@@ -14,10 +14,19 @@ The team charter is a foundational document that sets clear expectations for how
 ### 1. Team Name and Members
 - Team name (optional but encouraged)
 - Full names and student numbers of all members
+    Aaditya Golash
+    Gabriel Matuoca
+    Jessica Goel
+    Joshua Ward
+    Joy Musiel-Henseleit
+    Joy Umejiego
+    Sammie Scully - 40575060
 - Roles (initial division of responsibilities, e.g., frontend, backend, project manager)
 
 ### 2. Mission Statement / Project Goal
 - A concise description of your project and its intended purpose
+  Collaboritively pla, design, test and implment software for a responsive web application to help the CMPS department manage TA assignments and collect feedback.
+  The system will allow staff to manually assign TAs to courses and involve a notification system to streamline communication to TA's regarding their schedule.
 - Why it matters and what problem it aims to solve
 
 ### 3. Team Goals
@@ -32,6 +41,7 @@ The team charter is a foundational document that sets clear expectations for how
 
 ### 5. Working Norms and Expectations
 - Preferred tools for communication (e.g., Discord, Slack, Teams)
+    Discord
 - Meeting frequency and format (e.g., daily standups)
 - Code repository conventions (e.g., Git branching model, commit messages)
 - How you'll manage tasks (e.g., GitHub Projects)
