@@ -140,10 +140,10 @@ The team charter is a foundational document that sets clear expectations for how
 ### 10. Agreement
 - Signatures or typed names of all team members confirming agreement.  The document needs to be reviewed and merged with a PR and each team member *MUST* review as part of the signoff process.
 
-Gabriel Matuoca
-Joy Umejiego
-AADITYA GOLASH
-Samantha Scully
+- Gabriel Matuoca
+- Joy Umejiego
+- AADITYA GOLASH
+- Samantha Scully
 ---
 
 ## Tips for Success
