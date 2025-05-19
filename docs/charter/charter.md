@@ -15,7 +15,7 @@ The team charter is a foundational document that sets clear expectations for how
 - Team name (optional but encouraged)
 - Full names and student numbers of all members
     - Aaditya Golash
-    - Gabriel Matuoca
+    - Gabriel Matuoca - 98125438
     - Jessica Goel
     - Joshua Ward
     - Joy Musiel-Henseleit
