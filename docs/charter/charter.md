@@ -38,8 +38,8 @@ The team charter is a foundational document that sets clear expectations for how
 ### 3. Team Goals
 - Academic goals (e.g., achieve 90%+, learn CI/CD, publish on GitHub)
     - The goal of the team is to achieve an 85% or higher in our project
-    - Sharpen front/backend skills for those who feel more comfortable in one or the other.
-    - Create a product that will stand out on a resume
+    - Sharpen front/backend skills for those who feel more comfortable in one or the other
+    - Create a product that will stand out on a portfolio
     - Refine and practice software engineering skills such as:
         - Version control (GitHub) organization and best practices 
     - Learning and using dockerization
@@ -56,10 +56,10 @@ The team charter is a foundational document that sets clear expectations for how
     - Clearly communicate and document major decisions with all team members
 
 - Deliverables and milestones (reference major checkpoints)
-    - Avoid last-minute submissions; aim for early, reviewed delivery.
+    - Avoid last-minute submissions; aim for early, reviewed delivery
     - Submit polished and reviewed work
     - All team members do user test prior to deliverable
-    - Include rigorous testing for all components of the project.
+    - Include rigorous testing for all components of the project
 
 ### 4. Roles and Responsibilities
 - List of technical and organizational roles (e.g., DevOps lead, documentation lead)
@@ -73,7 +73,7 @@ The team charter is a foundational document that sets clear expectations for how
 
 - Clarify what each member is initially responsible for
     - Sammie - Frontend, Documentation, UI/UX, QA
-    - Joy MH - Frontend, UX, Documentation, QA
+    - Joy MH - Frontend, UX, QA
     - Joy U - Backend, Documentation, Flex
     - Gabriel - Frontend/Flex
     - Joshua - Backend, documentation, integration
@@ -81,6 +81,7 @@ The team charter is a foundational document that sets clear expectations for how
     - Aaditya - backend/flex
 
 - Plan for rotating or revisiting roles as needed
+    - Roles will be revised on an ongoing basis as the project progresses. It is expected that all team members will learn new things and gain experience to be better rounded and capable developers.
 
 ### 5. Working Norms and Expectations
 - Preferred tools for communication (e.g., Discord, Slack, Teams)
@@ -129,7 +130,7 @@ The team charter is a foundational document that sets clear expectations for how
 
 ### 9. Review and Revision
 - When the charter will be reviewed (e.g., mid-project checkpoint)
-    - To be reviewed at every major deliverable.
+    - To be reviewed at every major deliverable
 - Who is responsible for updating it
     - Sammie
 
@@ -141,6 +142,7 @@ The team charter is a foundational document that sets clear expectations for how
 - AADITYA GOLASH
 - Samantha Scully
 - Jessica Goel
+- Joy Musiel-Henseleit
 ---
 
 ## Tips for Success
