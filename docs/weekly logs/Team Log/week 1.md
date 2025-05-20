@@ -1,9 +1,47 @@
-Applicable date range: 12/05-17/05
+# Weekly Team Log
+## Date Range:
 
-Tasks you worked on (yours and others) and the times (make a couple of quick notes so you and the team is aware)
+- [12-05] - [17/05]
 
-Which features are you working on and which tasks from the project board are associated with these features?
+## Features in the Project Plan Cycle:
 
-What is currently completed/in progress since the last reporting date? (#tasks completed, task size (use T-shirt sizing), WIPs (work in progress))
+- Meet the team
+- Determine which project we will be working on
+- Create a contact point
 
-Recap on your week's goals (I will ask you to also reflect on your personal plan for the next cycle (3 days/4 days))
+## Associated Tasks from Project Board:
+Not applicable
+
+## Times for Team/Individual:
+
+| Team Member | Logged Hours |
+| ----------- | ------------ |
+| Aaditya      | NA      |
+| Gabriel    | NA      |
+| Joshua     | NA     |
+| Joy MH     | NA    |
+| Joy U     | NA      |
+| Sammie     | NA     |
+
+
+## Completed Tasks:
+
+Not Applicable yet
+
+## In Progress Tasks/ To do:
+
+| Task ID | Description        | Assigned To |
+| ------- | ------------------ | ----------- |
+| 1   | Set up github repo | No one in particular  |
+| 2       | Create project board    | No one in particular  |
+| 3   | Set up shared calendar | No one in particular  |
+| 4   | Set up Communication platform | No one in particular  |
+| 5   | Establish meeting pattern | No one in particular  |
+
+## Test Report / Testing Status:
+
+Not Applicable
+
+## Overview:
+
+The team focused on establishing the members. 
