@@ -18,6 +18,7 @@ Not applicable
 | ----------- | ------------ |
 | Aaditya      | NA      |
 | Gabriel    | NA      |
+| Jessica     | NA    |
 | Joshua     | NA     |
 | Joy MH     | NA    |
 | Joy U     | NA      |
