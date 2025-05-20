@@ -24,7 +24,7 @@ The team charter is a foundational document that sets clear expectations for how
 
 - Roles (initial division of responsibilities, e.g., frontend, backend, project manager)
     - Frontend Team - Joy Musiel-Henseleit, Sammie Scully, Gabriel Matuoca
-    - Backend Team -  Joy Umejiego
+    - Backend Team -  Joy Umejiego, Joshua Ward
     - Integration Team - 
 
 
@@ -42,9 +42,9 @@ The team charter is a foundational document that sets clear expectations for how
     - Create a product that will stand out on a portfolio
     - Refine and practice software engineering skills such as:
         - Version control (GitHub) organization and best practices 
-    - Learning and using dockerization
-    - Refactoring
-    - Testing
+        - Learning and using dockerization
+        - Refactoring
+        - Testing
 
 - Collaboration goals (e.g., maintain respectful communication, stay on schedule)
     - Practice teamwork with understanding and kindness
@@ -143,6 +143,7 @@ The team charter is a foundational document that sets clear expectations for how
 - Samantha Scully
 - Jessica Goel
 - Joy Musiel-Henseleit
+- Joshua Ward
 ---
 
 ## Tips for Success
