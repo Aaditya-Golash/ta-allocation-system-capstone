@@ -11,7 +11,7 @@
 - Joy Musiel-Henseleit - 16289167
 - Joy Umejiego - 81265373
 - Sammie Scully - 40575060
-  - I have just finished my 3rd year of my Compsci Degree with Economics Minor. I like organization and planning of projects. I have 2 cats named Spooky and Salem who I love very much. Outside of school I like crafting and going outside. 
+  - I have just finished my 3rd year of my Compsci Degree with Economics Minor. I have 2 cats named Spooky and Salem who I love very much. Outside of school I like crafting and going outside. 
 
 ## Overview:
 
