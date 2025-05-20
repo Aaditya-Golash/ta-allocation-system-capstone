@@ -122,8 +122,8 @@ Use this opportunity to discuss with your team who **may** do what in the projec
 |  **Integration**  |  |  |  |  |  |  |  |
 |  **Testing**  |  |  |  |  |  |  |  |
 |  **Database setup**  |  |  |   |   |  |  | :heavy_check_mark: |
-|  **Presentation Preparation**  |   |  |  |   |  |  |  |
-|  **Design Video Creation**  |  |   |  |  |  |  |  |
-|  **Design Video Editing**  |   |   |  |  |  |  |  |
+|  **Presentation Preparation**  |   |  |  |   |  |  | :heavy_check_mark: |
+|  **Design Video Creation**  |  |   |  |  |  |  | :heavy_check_mark: |
+|  **Design Video Editing**  |   |   |  |  |  |  | :heavy_check_mark: |
 |  **Design Report**  |   |  |  |  |  |  | :heavy_check_mark: |
   **Final Team Report**  |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  |
