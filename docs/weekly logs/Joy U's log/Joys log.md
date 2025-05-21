@@ -15,10 +15,10 @@ Clockify report was not used yet. It was about 30 minutes.
 ## Wednesday (5/21)
 
 ### Timesheet
-Clockify report
+![Image](https://github.com/user-attachments/assets/75e5443c-7d92-47d0-8539-b8cfc7d7ec78)
 ### Current Tasks (Provide sufficient detail)
-  * #1:
-
+  * #1: Wrote dowm my part under Teamwork Planning section to get ready for the discussion with teammates.
+  * #2: Wrote down my personal log of tasks that have been completed, as well as tasks for the upcoming days.
 ---
     
 ### Progress Update (since 6/5/2024) 
@@ -38,10 +38,10 @@ Clockify report
     <td>--</td>
     <td>--</td>
     <td>--</td>
-    <td>TODO</td>
-    <td>TODO</td>
-    <td>TODO</td>
-    <td>TODO</td>
+    <td>Completed</td>
+    <td>--</td>
+    <td>--</td>
+    <td>--</td>
   </tr>
   <tr>
     <td>Technical Requirements</td>
@@ -57,10 +57,8 @@ Clockify report
 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
-I completed Task A as planned, but Task B and C is taking longer than expected due to complexity in testing. 
+Successfully collaborated with teammates to complete the team charter. We began documenting Project Proposal and planning next steps.
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-  * Goal 1
-  * Goal 2
-  * Goal 3
+  * Complete the Technical Requirements section.
 
