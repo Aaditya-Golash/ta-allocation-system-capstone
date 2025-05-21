@@ -113,7 +113,7 @@ Estimate:
         <td>Researching</td>
     </tr>
     <tr>
-        <td>High-level project description and boundaries</td>
+        <td>Non-functional requirements</td>
         <td>--</td>
         <td>--</td>
         <td>Drafting</td>
@@ -121,26 +121,6 @@ Estimate:
         <td>Drafting</td>
         <td>Drafting</td>
         <td>Drafting</td>
-    </tr>
-    <tr>
-        <td>Write up team log for Week 1 and Tuesday Week 2</td>
-        <td>--</td>
-        <td>--</td>
-        <td>Started</td>
-        <td>Finalizing</td>
-        <td>--</td>
-        <td>--</td>
-        <td>Complete</td>
-    </tr>
-    <tr>
-        <td>Teamwork Planning</td>
-        <td>--</td>
-        <td>--</td>
-        <td>Discussion input</td>
-        <td>Follow-up notes</td>
-        <td>--</td>
-        <td>--</td>
-        <td>--</td>
     </tr>
 </table>
 
