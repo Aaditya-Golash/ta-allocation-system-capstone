@@ -10,6 +10,7 @@
 - Joshua Ward - 55543599
 - Joy Musiel-Henseleit - 16289167
 - Joy Umejiego - 81265373
+  - I'm a 4th-year Computer Science student with hopes of becoming a nurse someday in the future. Outside of coding, I enjoy cooking, playing games, and catching up with friends.
 - Sammie Scully - 40575060
   - I have just finished my 3rd year of my Compsci Degree with Economics Minor. I have 2 cats named Spooky and Salem who I love very much. Outside of school I like crafting and going outside. 
 
@@ -103,17 +104,17 @@ Tasks are to be assigned by group consensus. Members of the team are **not** to 
 
 |  Category  | Aaditya | Gabriel | Jessica | Joshua | Joy MH |Joy U | Sammie | 
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-|  **Experience**  |  |  |  |  |  |  |I have some experience with website development from 310 and 360. In my 310 I used a framework and with 360 we did not. This, along with other projects, gave me experience with html, css, a small amount of js, python, SQL and java. |
-|  **Good At**  |  |  |  |  |  |  | My experience/understanding from those courses is frontend and database integration. I also enjoy/am good at planning aspects of projects and organization. |
-|  **Expect to learn**  | Don’t ever leave this blank! We are all learning.  | Understanding your limits is important. Where do you expect you will need help? | It may not be technical skills. You may be a good coder but never worked with people in a team. Maybe you built a web- site but not used a framework. | It may also be a theoretical concept you already learned but never applied in practice. | Think about different project aspects: design, data security, web security, IDE tools, inte- gration testing, CICD, etc. There will be something. | Don’t ever leave this blank! We are all learning. | I mostly want to work on fine tuning the skills that I enjoy but am open to learning more about back-end and security. |
+|  **Experience**  |  |  |  |  |  | I have experience developing web applications through academic and personal projects, using tools like Python, Java, REST APIs, and a bit of JavaScript and React. |I have some experience with website development from 310 and 360. In my 310 I used a framework and with 360 we did not. This, along with other projects, gave me experience with html, css, a small amount of js, python, SQL and java. |
+|  **Good At**  |  |  |  |  |  | I'm good at developing practical software solutions, especially on the backend, quickly learning new technologies, and communicating effectively with team members. | My experience/understanding from those courses is frontend and database integration. I also enjoy/am good at planning aspects of projects and organization. |
+|  **Expect to learn**  | Don’t ever leave this blank! We are all learning.  | Understanding your limits is important. Where do you expect you will need help? | It may not be technical skills. You may be a good coder but never worked with people in a team. Maybe you built a web- site but not used a framework. | It may also be a theoretical concept you already learned but never applied in practice. | Think about different project aspects: design, data security, web security, IDE tools, inte- gration testing, CICD, etc. There will be something. | I expect to continue leveling up my backend skills and learn more about frontend development, especially creating responsive and user-friendly interfaces. | I mostly want to work on fine tuning the skills that I enjoy but am open to learning more about back-end and security. |
 
 Use this opportunity to discuss with your team who **may** do what in the project. Make use of everyone’s skill set and discuss each person’s role and responsibilities by considering how everyone will contribute.  Remember to identify project work (some examples are listed below at the top of the table) and course deliverables (the bottom half of the table). You might want to change the rows depending on what suits your project and team.  Understand that no one person will own a single task.  Recall that this is just an incomplete example.  Please explain how things are assigned in the caption below the table, or put the explanation into a separate paragraph so the reader understands why things are done this way and how to interpret your table.   Please note that this is just an example table and that you will need to complete this in more detail. - Scott
 
 |  Category of Work/Features  | Aaditya | Gabriel | Jessica | Joshua | Joy MH |Joy U | Sammie | 
 | ------------- | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: |
 |  **Project Management: Kanban Board Maintenance**  |   |  |   |  |  |  | :heavy_check_mark: |
-|  **System Architecture Design**  |  |  |  |   |  |  | | 
-|  **User Interface Design**  |   |  |  |  |  |  | :heavy_check_mark: |
+|  **System Architecture Design**  |  |  |  |   |  | :heavy_check_mark: | | 
+|  **User Interface Design**  |   |  |  |  |  | :heavy_check_mark: | :heavy_check_mark: |
 |  **CSS Development**  |  |  |  |  |  |   | :heavy_check_mark:|
 |  **Feature 1**  |   |  |  |  |  |  |  |
 |  **Feature 2**  |   |  |  |  |  |  |  |
@@ -121,10 +122,10 @@ Use this opportunity to discuss with your team who **may** do what in the projec
 |  **...**  |  |  |  |  |  |  |  |
 |  **...**  |  |  |  |  |  |  |  |
 |  **Integration**  |  |  |  |  |  |  |  |
-|  **Testing**  |  |  |  |  |  |  |  |
-|  **Database setup**  |  |  |   |   |  |  | :heavy_check_mark: |
-|  **Presentation Preparation**  |   |  |  |   |  |  | :heavy_check_mark: |
+|  **Testing**  |  |  |  |  |  | :heavy_check_mark: |  |
+|  **Database setup**  |  |  |   |   |  | :heavy_check_mark: | :heavy_check_mark: |
+|  **Presentation Preparation**  |   |  |  |   |  | :heavy_check_mark: | :heavy_check_mark: |
 |  **Design Video Creation**  |  |   |  |  |  |  | :heavy_check_mark: |
 |  **Design Video Editing**  |   |   |  |  |  |  | :heavy_check_mark: |
-|  **Design Report**  |   |  |  |  |  |  | :heavy_check_mark: |
+|  **Design Report**  |   |  |  |  |  | :heavy_check_mark: | :heavy_check_mark: |
   **Final Team Report**  |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  |
