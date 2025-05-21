@@ -46,8 +46,59 @@ In the requirements section, make sure to clearly define/describe the **function
 - Functional requirements are what you want the deliverable to do
 
 #### Non-functional Requirements:
-- Specify criteria that can be used to judge the final product or service that your project delivers
-- List restrictions or constraints to be placed on the deliverable and how to build it; remember that this is intended to restrict the number of solutions that will meet a set of requirements.
+<!--  Specify criteria that can be used to judge the final product or service that your project delivers
+- List restrictions or constraints to be placed on the deliverable and how to build it; remember that this is intended to restrict the number of solutions that will meet a set of requirements.-->
+The following non-functional requirements describe quality attributes and system constraints that must be satisfied to meet the goals of the TA Allocation and Management System. These requirements are scoped based on our team structure and project timeline, and cover key aspects such as performance, accessibility, security, and maintainability.
+
+1. **Performance**
+   - The system must respond to major user interactions (e.g., logins, form submissions, navigation) in under 2 seconds.
+   - CSV export and reporting operations must complete in under 3 seconds.
+   - The system must support up to 100 concurrent users without noticeable degradation in performance.
+
+2. **Reliability and Availability**
+   - The system must maintain ≥99% uptime during demo and evaluation weeks.
+   - Input errors or failed requests must be handled gracefully without application crashes or data loss.
+
+3. **Maintainability and Deployment**
+   - All services must be containerized and deployable using Docker Compose with a single command.
+   - The codebase must follow a modular structure with documentation and clear separation of concerns.
+   - All configuration should use `.env` files or similar mechanisms and be excluded from version control.
+
+4. **Testing and Continuous Integration**
+   - Core backend logic must be covered by automated unit tests (minimum 50% test coverage).
+   - A manual test checklist must be completed and maintained across milestones.
+   - GitHub Actions must be used to run lint and test workflows automatically on all pull requests.
+
+5. **Security and Privacy**
+   - Role-based access control must be enforced for students, instructors, and admins.
+   - Input validation must be implemented on both the frontend and backend.
+   - The system must not collect or store sensitive personal data such as SIN, GPA, or addresses.
+   - If CWL login and Duo 2FA are managed externally, the system must include documentation indicating integration points.
+   - If resumes are uploaded, an **optional redaction feature** must allow users to blur or suppress sensitive information (e.g., name, address, gender, race, religion) to reduce bias. This must be toggleable and clearly communicated.
+
+6. **Accessibility and Inclusivity**
+   - The UI must support light and dark mode based on user toggle or system settings.
+   - All components must meet WCAG 2.1 AA contrast standards.
+   - All inputs, buttons, and navigation elements must be fully operable by keyboard.
+   - Alt text must be provided for all non-decorative images and icons.
+   - Semantic HTML and ARIA labels must be used to ensure screen reader support.
+   - The system must support localization and allow for adding multiple languages. English is required at launch.
+
+7. **Usability**
+   - Instructors must be able to complete a TA request form in under 5 minutes without training.
+   - All forms must include helper text or tooltips to improve user understanding.
+   - UI elements must follow a consistent design system across the entire application.
+
+8. **Extensibility**
+   - The database schema must support adding new departments, user roles, or course types without significant refactoring.
+   - Export formats (e.g., CSV) must follow department reporting standards for compatibility.
+
+9. **Optional Stretch Goals**
+   - If time allows, local LLM (e.g., llama.cpp) may be integrated for search or resume redaction support.
+   - LLM features must run entirely offline, operate within ≤16GB RAM, and not require a GPU.
+   - All components must communicate using REST APIs, including any LLM-based services.
+
+
 
 #### User Requirements:
 - Describes what the user needs to do with the system (links to FR)
