@@ -55,7 +55,7 @@ The following non-functional requirements describe quality attributes and system
    - CSV export and reporting operations must complete in under 3 seconds.
    - The system must support up to 100 concurrent users without noticeable degradation in performance.
    - The system must be able to handle **up to 500 TA applications per term**, with scalable data handling for filtering, sorting, and reporting without delays.
-   - The system should support **bulk assignment actions** (e.g., assigning TAs to courses in batches of 10–20) with server-side processing time not exceeding **3 seconds** per request.
+   - The system must support **bulk assignment actions** (e.g., assigning TAs to courses in batches of 10–20) with server-side processing time not exceeding **3 seconds** per request.
    - Resume uploads (PDF, max 5MB) must complete within **5 seconds** under normal network conditions.
    - Filtering and paginating large lists (e.g., TA applicants or courses) must be optimized for server-side performance and complete within **1.5 seconds**.
 
