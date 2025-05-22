@@ -128,4 +128,4 @@ Use this opportunity to discuss with your team who **may** do what in the projec
 |  **Design Video Creation**  |  |   |  |  |  |  | :heavy_check_mark: |
 |  **Design Video Editing**  |   |   |  |  |  |  | :heavy_check_mark: |
 |  **Design Report**  |   |  |  |  |  | :heavy_check_mark: | :heavy_check_mark: |
-  **Final Team Report**  |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  |
+  **Final Team Report**  |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: | :heavy_check_mark: |
