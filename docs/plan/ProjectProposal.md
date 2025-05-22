@@ -68,6 +68,63 @@ In the requirements section, make sure to clearly define/describe the **function
 -- How will the problem be solved this time and will it be solved technologically and/or procedurally? 
 -- Specify how the system needs to be designed and implemented to provide required functionality and fulfill required operational characteristics.
   
+##### **1. System Architecture & Design**
+
+| **ID**    | **Requirement**                                                                 | **Priority** |
+|-----------|---------------------------------------------------------------------------------|-------------|
+| TEC-001   | The system shall follow a client-server architecture with a ________ frontend and a _________ backend. | High        |
+| TEC-002   | The backend shall expose RESTful APIs with Swagger/OpenAPI documentation.       | High        |
+| TEC-003   | Database interactions shall use ________.                                       | High        |
+| TEC-004   | The system shall implement server-side pagination and filtering for TA applicant lists to optimize performance. | High        |
+
+---
+
+##### **2. Performance & Scalability**
+
+| **ID**    | **Requirement**                                                                 | **Validation Method**               |
+|-----------|--------------------------------------------------------------------------------|------------------------------------|
+| TEC-005   | API responses for CRUD operations shall return in 2s under 100 concurrent users. | Load testing [Locust (python)/JMeter (java)]     |
+| TEC-006   | CSV exports shall use server-side streaming to avoid memory overload.            | Benchmark with 500-record dataset |
+| TEC-007   | Resume uploads shall be processed asynchronously to meet the 5s target.         | Network throttling tests          |
+
+---
+
+##### **3. Security & Compliance**
+
+| **ID**    | **Requirement**       | **Implementation**                              |
+|-----------|-----------------------|------------------------------------------------|
+| TEC-008   | Input Validation      | _________ validators + frontend validation        |
+| TEC-009   | Data Redaction        | PDF redaction via ___________    |
+| TEC-010   | RBAC                  | course/instructor permissions |
+
+---
+
+##### **4. Deployment & DevOps**
+
+| **ID**    | **Requirement**       | **Tools/Process**                              |
+|-----------|-----------------------|-----------------------------------------------|
+| TEC-011   | Containerization      | Docker + Docker Compose for local/dev environments |
+| TEC-012   | CI/CD                 | GitHub Actions (lint, test, deploy to staging) |
+
+---
+
+##### **5. Data Management**
+
+| **ID**    | **Requirement**       | **Details**                                   |
+|-----------|-----------------------|----------------------------------------------|
+| TEC-013   | Database Schema       | Supports dynamic departments/courses (see ERD Appendix A) |            |
+| TEC-014   | CSV Standards         | Follows UBC Faculty of Science reporting formats |
+
+---
+
+##### **6. Extensibility & Stretch Goals**
+
+| **ID**    | **Requirement**       | **Notes**                                   |
+|-----------|-----------------------|--------------------------------------------|
+| TEC-015   | Local LLM             | llama.cpp for resume redaction (offline, CPU-only). |
+| TEC-016   | Multi-language        |       |
+
+  
 ## Tech Stack
 Identify the “tech stack” you are using. This includes the technology the user is using to interact with your software (e.g., a web browser, an iPhone, any smartphone, etc.), the technology required to build the interface of your software, the technology required to handle the logic of your software (which may be part of the same framework as the technology for the interface), the technology required to handle any data storage, and the programming language(s) involved. You may also need to use an established API, in which case, say what that is. (Please don’t attempt to build your API in this course as you will need years of development experience to do it right.) You can explain your choices in a paragraph, in a list of bullet points, or a table. Just make sure you identify the full tech stack.
 For each choice you make, provide a short justification based on the current trends in the industry. For example, don’t choose an outdated technology because you learned it in a course. Also, don’t choose a technology because one of the team members knows it well. You need to make choices that are good for the project and that meet the client’s needs, otherwise, you will be asked to change those choices.  Consider risk analysis. - Scott
