@@ -15,10 +15,11 @@ Clockify report was not used yet. It was about 30 minutes.
 ## Wednesday (5/21)
 
 ### Timesheet
-![Image](https://github.com/user-attachments/assets/75e5443c-7d92-47d0-8539-b8cfc7d7ec78)
+![Image](https://github.com/user-attachments/assets/80045c78-f7c2-4e5a-952d-cff121b7d3d8)
 ### Current Tasks (Provide sufficient detail)
   * #1: Wrote dowm my part under Teamwork Planning section to get ready for the discussion with teammates.
   * #2: Wrote down my personal log of tasks that have been completed, as well as tasks for the upcoming days.
+  * #3: Established technical requirements baseline based on non-functional requirements for now.
 ---
     
 ### Progress Update (since 6/5/2024) 
