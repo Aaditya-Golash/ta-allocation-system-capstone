@@ -10,7 +10,28 @@
 
 What is the purpose of this software? What problem does it solve? What is the unique value proposition? Why is your solution better than others?
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
+We are creating a web application to help the Computer Science department manage how TAs (teaching assistants) get assigned to courses. The current system is not the most efficient as students have to reapply every year even if they’ve TA’d before. Students also do no have access to the process of the application process. This leaves their being notified of being assigned to a course quite close to the semester. For students who rely on the income of this part-time work, having to wait can be stressful if they ultimately need to find part-time work elsewhere.
+
+The system is inefficient and lacks transparency as students don't know what's going on with their applications.
+
+#### The system will act as 
+- an application portal for students 
+- an assignment viewing platform for TA's
+- a matching notification system for both TA's and instructors
+- a communication platform between instructors and their TA's
+- a requirements gathering platform for instructors to detail what they need of a potential TA
+
+#### What Makes Our App Different (and Better)?
+The main improvement of our application is that everything will be in one spot. From the application process, to being assigned to a course, the assignments a TA recieves in that course, communication and notifications from instructors will all be in one location. Once the course ends TA's are still saved in the system and need not fully re-apply in future semesters. 
+
+This also means the TA's can track their applications and help them plan for their semesters working needs. 
+
+The application will also assist in calrifying what instructors need from their TA's, making the assignment of TA's to courses clearer for the administrators of the system. This helps everyone stay on the same page in terms of instructors needs and their TA's capabilities. 
+
+The system would help instructors more easily communicate their needs and possibly request TA's they've had previously if they knew that TA worked for them before. Or if there was a TA they were dissatisfied with the system will allow the instructor to ensure they end up with a different TA.
+
+Overall this system will be more efficient and more transparent. This will allow to ensure that no one is left behind or misinformed. Instead of chasing emails and re-applying every year the application will keep everything all in one place. Students, instructors and admins will all benefit from a smoother and more organized system. 
+
 
 ### High-level project description and boundaries
 
