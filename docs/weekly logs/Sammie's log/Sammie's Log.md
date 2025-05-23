@@ -48,10 +48,14 @@ Clockify report
 ## Thursday (22/5)
 
 ### Timesheet
-Clockify report
+![alt text](image.png)
 
 ### Current Tasks (Provide sufficient detail)
-  * #1: 
+  * #1: Setup Repo Rules
+  * #2: Did a review for Aaditya
+  * #3: Worked on project proposal including:
+      - Teamwork Planning and Anticipated Hurdles
+      - Overview of project
 ---
 ## Friday (23/5)
 
@@ -59,7 +63,12 @@ Clockify report
 Clockify report
 
 ### Current Tasks (Provide sufficient detail)
-  * #1: 
+  * #1: Worked on project proposal including:
+      - High-level project description and boundaries
+      - Project purpose or justification (UVP)
+      - Users, Usage Scenarios and High Level Requirements 
+  * #2: Handled a PR for Gabe
+  * #3: Attended post-class meeting
 ---
 ## Saturday (24/5)
 
@@ -128,13 +137,13 @@ Clockify report
         </td>
         <td>TODO
         </td>
-        <td>TODO
+        <td>In Progress
         </td>
-        <td>TODO
+        <td>In Progress
         </td>
-        <td>TODO
+        <td>In Progress
         </td>
-        <td>TODO
+        <td>In Progress
         </td>
     </tr>
     <tr>
@@ -150,7 +159,7 @@ Clockify report
         </td>
         <td>TODO
         </td>
-        <td> --
+        <td> In Review
         </td>
         <td> --
         </td>
@@ -168,7 +177,7 @@ Clockify report
         </td>
         <td> Recorded
         </td>
-        <td> --
+        <td> NA
         </td>
         <td> --
         </td>
@@ -203,8 +212,6 @@ Clockify report
 Progress is going well. The team is starting to understand one another a bit better. I am taking on a more leadership role but I'm comofrtable with that.
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-  * Clarify whether cycle is week by week or class by class
-  * Finish Requirements Validation
-  * Clarify best use of logs
+  * 
 
 
