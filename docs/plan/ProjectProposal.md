@@ -90,6 +90,11 @@ Admins will be able to
 - message their TA's
 - review their TA
 
+#### Boundaries 
+The system will be a communication and application platform. The application will not
+- Auto assign TA's to courses
+- Check time conflicts of schedules
+
 
 ### Measurable project objectives and related success criteria (scope of project)
 
