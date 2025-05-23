@@ -75,25 +75,13 @@ Admins will be able to
 - create, modify and remove accounts both for TA's and instructors
 - Assign or remove TA's to a course
 
-### Additional Capabilities
-
-#### TA's
-- communicate with the instructor
-- message the other TA's of the course
-- mark the assigned tasks as completed
-- have a dedicated notification/communication platform
-- track the progress of their application
-- change username, email or password
-- Delete their account
-
-#### Instructors
-- message their TA's
-- review their TA
-
 #### Boundaries 
 The system will be a communication and application platform. The application will not
 - Auto assign TA's to courses
 - Check time conflicts of schedules
+- No internal messaging system
+- No system for tracking assignments
+- No analytics for admins
 
 
 ### Measurable project objectives and related success criteria (scope of project)
@@ -109,7 +97,30 @@ Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibu
 ### Users Groups:
 Provide a a descriotion of the primary users in the system and when their high-level goals are with the system (Hint: there is more than one group for most projects).  Proto-personas will help to identify user groups and their wants/needs. 
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
+For our project there are 3 user types:
+- TA's (Teaching Assistants)
+- Instructors
+- Admins
+
+
+#### TA's
+- communicate with the instructor
+- message the other TA's of the course
+- mark the assigned tasks as completed
+- have a dedicated notification/communication platform
+- track the progress of their application
+- change username, email or password
+- Delete their account
+
+#### Instructors
+The higher level goals of Instructors are to be able:
+- message their TA's
+- review their TA
+
+#### Admins
+The higher level goals of Admins are to be able:
+- have site analytics, historical dashboard and reporting tools
+
 
 ### Envisioned Usage
 What can the user do with your software? If there are multiple user groups, explain it from each of their perspectives. These are what we called *user scenarios* back in COSC 341. Use subsections if needed to make things more clear. Make sure you tell a full story about how the user will use your software. An MVP is a minimal and viable, so don’t go overboard with making things fancy (to claim you’ll put in a ton of extra features and not deliver in the end), and don’t focus solely on one part of your software so that the main purpose isn’t achievable. Scope wisely.  Don't forget about journey lines to describe the user scenarios.  
