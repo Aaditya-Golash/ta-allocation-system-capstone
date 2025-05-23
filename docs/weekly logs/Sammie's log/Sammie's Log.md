@@ -212,6 +212,8 @@ Clockify report
 Progress is going well. The team is starting to understand one another a bit better. I am taking on a more leadership role but I'm comofrtable with that.
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-  * 
+  * Clarify whether cycle is week by week or class by class
+  * Finish Requirements Validation
+  * Clarify best use of logs
 
 
