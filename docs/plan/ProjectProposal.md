@@ -95,13 +95,52 @@ Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibu
 ## Users, Usage Scenarios and High Level Requirements 
 
 ### Users Groups:
-Provide a a descriotion of the primary users in the system and when their high-level goals are with the system (Hint: there is more than one group for most projects).  Proto-personas will help to identify user groups and their wants/needs. 
-
 For our project there are 3 user types:
 - TA's (Teaching Assistants)
 - Instructors
 - Admins
 
+TA (Teaching Assistant) – Alex, a Returning TA
+Goals:
+- Apply quickly without re-filling the same info every term
+- See what course(s) they’ve been assigned to
+- Accept or decline offers
+- Communicate with instructors and other TAs
+- Track tasks and responsibilities
+- Be notified of changes or new assignments
+
+Frustrations with current system:
+- Reapplying every year from scratch
+- No idea what’s happening with their application
+- No centralized place for info/tasks
+
+Instructor – Dr. Fazackerly
+Goals:
+- Request TAs for each course with clear preferences (e.g., GPA, experience)
+- Approve or reject assigned TAs
+- Communicate with TAs
+- Assign and manage tasks like marking or labs
+- Review or give feedback on TA performance
+
+Frustrations with current system:
+- Needs to email back and forth with admins
+- No visibility on who has been assigned
+- Difficult to manage multiple TAs across courses
+
+Admin/Coordinator – Jacob, the TA Coordinator
+Goals:
+- Manage TA and instructor accounts
+- Assign TAs based on requests
+- Track which courses still need coverage
+- Ensure fair and accurate allocations
+- Access historical data (eventually)
+
+Frustrations with current system:
+- Too many emails
+- Unclear needs from instructors
+- Repetitive data entry
+
+### Capabilities beyond MVP
 
 #### TA's
 - communicate with the instructor
