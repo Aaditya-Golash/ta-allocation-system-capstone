@@ -6,6 +6,7 @@
 
 - Aaditya Golash - 42740209
 - Gabriel Matuoca - 98125438
+  - I am a Computer Science student going into my 5th year, with a Data Science Minor. Outside of school I enjoy weightlifting and playing chess. 
 - Jessica Goel - 41224841
 - Joshua Ward - 55543599
 - Joy Musiel-Henseleit - 16289167
@@ -51,9 +52,60 @@ Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibu
 ### Requirements:
 In the requirements section, make sure to clearly define/describe the **functional** requirements (what the system will do), **non-functional** requirements (performane/development), **user requirements (what the users will be able to do with the system and **technical** requirements.  These requirements will be used to develop the detailed uses in the design and form your feature list.
 #### Functional Requirements:
+<!--
 - Describe the characteristics of the final deliverable in ordinary non-technical language
 - Should be understandable to the customers
 - Functional requirements are what you want the deliverable to do
+-->
+The following functional requirements define the expected behaviors and features of the TA Allocation and Management System. These are structured to align with our project’s goals, timelines, and user needs.
+
+1. **User Management**
+   - The software must support login and user based access for students, instructors, and TA coordinators.
+   - The software must provide secure authentication.
+   - TA coordinators must be able to create, deactivate, or edit user accounts.
+   - Students must be able to register for an account and update their profile.
+   - Instructors must be able to log in and view their courses and TAs.
+   - Students must be able to log in and view present and past assignments.
+
+2. **Student Profile/Application**
+   - Students must be able to create and manage a profile including name, student ID, contact info, skills, and availability.
+   - Students must be able to upload resumes (PDF, max 5MB).
+   - Students must be able to view and apply to eligible courses.
+   - The application form must validate required fields before submission.
+   - Students must be able to view their submitted applications and assigned courses.
+  
+3. **TA Requests**
+   - Instructors must be able to fill out a TA request form for each course they are teaching.
+   - The TA request form must allow the input of number of TAs, preferred qualifications, expected workload, and misc. notes.
+   - Instructors must be able to view a summary of all requests and their status.
+
+4. **TA Allocation**
+   - TA coordinators must be able to view all submitted student applications in a table.
+   - TA coordinators must be able to view TA request summaries per course, including unfilled and filled assignments.
+   - TA coordinators must be able to assign TAs to courses.
+   - The system must record and display previous TA allocations per course.
+   - TA coordinators must be able to update or override assignments at any time.
+
+5. **TA Feedback**
+   - TA coordinators and instructors must be able to enter performance feedback for assigned TAs.
+   - Students must be able to view feedback from previous terms.
+   - TA coordinators must be able to export TA history and feedback data as PDF reports.
+  
+6. **Reporting**
+   - The system must include dashboards for each user role with relevant summaries.
+   - The system must allow export of TA requests and allocations.
+   - TA coordinators must be able to generate allocation statistics filtered by term, course, and instructor.
+
+7. **Notifications**
+   - Students must receive email or system notifications when assigned to a course or when application status changes.
+   - Instructors must receive a notification once TAs are assigned to their courses.
+   - TA coordinators must receive notifications if courses have unfilled TA requests near deadlines.
+
+8. **Administrative Permissions**
+   - Admins must be able to configure term dates, deadlines, and TA hours per student.
+   - The system must allow enabling or disabling application periods.
+   - All system operations related to allocation, applications, and feedback must be have logs visible to admins.
+
 
 #### Non-functional Requirements:
 - Specify criteria that can be used to judge the final product or service that your project delivers
