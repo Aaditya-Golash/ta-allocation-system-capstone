@@ -61,7 +61,8 @@ The following non-functional requirements describe quality attributes and system
 
 
 2. **Reliability and Availability**
-   - The system must maintain ≥99% uptime during demo and evaluation weeks.
+   - The system must maintain ≥99% uptime during the final two weeks of the project (July 25 to August 8), as measured by manual status logging and user testing reports. Uptime will be defined as the percentage of scheduled demo/test time (during meetings, peer testing, and client presentations) when the system remains fully accessible and responsive.
+
    - Input errors or failed requests must be handled gracefully without application crashes or data loss.
 
 3. **Maintainability and Deployment**
@@ -70,9 +71,10 @@ The following non-functional requirements describe quality attributes and system
    - All configuration should use `.env` files or similar mechanisms and be excluded from version control.
 
 4. **Testing and Continuous Integration**
-   - Core backend logic must be covered by automated unit tests (minimum 50% test coverage).
-   - A manual test checklist must be completed and maintained across milestones.
-   - GitHub Actions must be used to run lint and test workflows automatically on all pull requests.
+   - Automated unit tests must cover core backend logic, with at least 50% test coverage achieved by **July 4th (MVP Mini-Presentation milestone)**.
+   - A manual testing checklist must be maintained and completed before each milestone starting June 13th.
+   - GitHub Actions must run lint and test workflows automatically on every pull request to enforce consistent code quality and catch issues early.
+
 
 5. **Security and Privacy**
    - Role-based access control must be enforced for students, instructors, and admins.
@@ -88,6 +90,8 @@ The following non-functional requirements describe quality attributes and system
    - Alt text must be provided for all non-decorative images and icons.
    - Semantic HTML and ARIA labels must be used to ensure screen reader support.
    - The system must support localization and allow for adding multiple languages. English is required at launch.
+   - Accessibility compliance must be evaluated using **Google Lighthouse** and manual keyboard navigation testing. A minimum score of **90/100 on Lighthouse accessibility audits** must be achieved for all core pages (e.g., login, dashboard, application forms) by the **milestone on July 4th**.
+
 
 7. **Usability**
    - Instructors must be able to complete a TA request form in under 5 minutes without training.
@@ -99,9 +103,10 @@ The following non-functional requirements describe quality attributes and system
    - Export formats (e.g., CSV) must follow department reporting standards for compatibility.
 
 9. **Optional Stretch Goals**
-   - If time allows, local LLM (e.g., llama.cpp) may be integrated for search or resume redaction support.
-   - LLM features must run entirely offline, operate within ≤16GB RAM, and not require a GPU.
-   - All components must communicate using REST APIs, including any LLM-based services.
+   - If time permits, a local LLM (e.g., llama.cpp) may be integrated to enhance resume redaction or internal search functionality.
+   - LLM functionality must run entirely offline, operate within ≤16GB RAM, and not require a GPU.
+   - Integration must use RESTful APIs to ensure modularity with existing frontend and backend components.
+   - LLM features will only be considered if all core features (TA applications, instructor requests, assignment logic, role-based access, and CSV export) are completed and peer-tested by **The week of July 11th (Peer Testing Milestone)**.
 
 
 
