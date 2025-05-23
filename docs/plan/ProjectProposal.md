@@ -37,7 +37,59 @@ Overall this system will be more efficient and more transparent. This will allow
 
 Describe your MVP in a few statements and identify the boundaries of the system. 
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
+The MVP (Minimal Viable Product) is a system to manage TA applications and assignments more efficiently.
+
+TAs can create an account, apply to courses, track their application status, and accept or decline offers.
+
+Instructors can submit TA requests for their courses and approve or decline assigned TAs.
+
+Admins can manage user accounts and assign TAs to courses.
+
+### Included Capabilities
+#### TA's
+TA's will be able to
+- Create, login and logout of their account
+- Apply to a TA position
+- accept or decline their assigned course
+- view the other TA's of the course
+- modify or delete their application
+- recieve emails when assigned new tasks
+
+
+#### Instructors
+Instructors will
+- have their accounts created for them by admin team
+- be able to login and logout of their account
+- fill out TA request forms for each class that will explain what they are looking for in a TA such as:
+   - year standing
+   - GPA
+   - if they have worked as a TA before
+   - certain classes the TA should have taken
+   - the number of TA's they require
+- approve or decline a TA assigned to them
+- assign, modify and delete tasks for their TA's
+
+
+#### Admins
+Admins will be able to
+- create, modify and remove accounts both for TA's and instructors
+- Assign or remove TA's to a course
+
+### Additional Capabilities
+
+#### TA's
+- communicate with the instructor
+- message the other TA's of the course
+- mark the assigned tasks as completed
+- have a dedicated notification/communication platform
+- track the progress of their application
+- change username, email or password
+- Delete their account
+
+#### Instructors
+- message their TA's
+- review their TA
+
 
 ### Measurable project objectives and related success criteria (scope of project)
 
