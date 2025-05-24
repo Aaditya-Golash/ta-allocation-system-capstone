@@ -64,67 +64,54 @@ In the requirements section, make sure to clearly define/describe the **function
 - Focus is on the user experience with the system under all scenarios
 
 #### Technical Requirements:
-- These emerge from the functional requirements to answer the questions: 
--- How will the problem be solved this time and will it be solved technologically and/or procedurally? 
--- Specify how the system needs to be designed and implemented to provide required functionality and fulfill required operational characteristics.
+The following technical requirements outline the key tools and technologies selected for implementing each major component of the TA Allocation and Management System. Each tool was chosen based on its suitability for ensuring system performance, security, and maintainability.
   
-##### **1. System Architecture & Design**
+| Category         | Tools/Tech                                |
+|------------------|--------------------------------------------|
+| Auth             | bcrypt,         JWT            |
+| Backend          | Flask, RESTful API, validation, file I/O          |
+| Frontend         | React, AG Grid, Chart.js        |
+| Storage          | SQLite (DB), Filesystem (resumes)          |
+| PDF Generation   | PDFKit                         |
+| Email            | SMTP (SendGrid)                            |
+| Security         | RBAC, audit logs, secure endpoints         |
 
-| **ID**    | **Requirement**                                                                 | **Priority** |
-|-----------|---------------------------------------------------------------------------------|-------------|
-| TEC-001   | The system shall follow a client-server architecture with a ________ frontend and a _________ backend. | High        |
-| TEC-002   | The backend shall expose RESTful APIs with Swagger/OpenAPI documentation.       | High        |
-| TEC-003   | Database interactions shall use ________.                                       | High        |
-| TEC-004   | The system shall implement server-side pagination and filtering for TA applicant lists to optimize performance. | High        |
+**Auth (bcrypt, JWT):**
 
----
+bcrypt secures user passwords through strong hashing, while JWT enables stateless, scalable session management with embedded user roles for easy access control.
 
-##### **2. Performance & Scalability**
 
-| **ID**    | **Requirement**                                                                 | **Validation Method**               |
-|-----------|--------------------------------------------------------------------------------|------------------------------------|
-| TEC-005   | API responses for CRUD operations shall return in 2s under 100 concurrent users. | Load testing [Locust (python)/JMeter (java)]     |
-| TEC-006   | CSV exports shall use server-side streaming to avoid memory overload.            | Benchmark with 500-record dataset |
-| TEC-007   | Resume uploads shall be processed asynchronously to meet the 5s target.         | Network throttling tests          |
+**Backend (Flask, RESTful API, validation, file I/O):**
 
----
+ Flask provides a lightweight and flexible framework to build RESTful APIs. Validation ensures data integrity and security, while file I/O handles resume uploads efficiently.
 
-##### **3. Security & Compliance**
 
-| **ID**    | **Requirement**       | **Implementation**                              |
-|-----------|-----------------------|------------------------------------------------|
-| TEC-008   | Input Validation      | _________ validators + frontend validation        |
-| TEC-009   | Data Redaction        | PDF redaction via ___________    |
-| TEC-010   | RBAC                  | course/instructor permissions |
+**Frontend (React, AG Grid, Chart.js):**
 
----
+ React allows building dynamic, responsive UIs; AG Grid provides powerful data grid features for allocation management; Chart.js supports clear data visualization in dashboards.
 
-##### **4. Deployment & DevOps**
 
-| **ID**    | **Requirement**       | **Tools/Process**                              |
-|-----------|-----------------------|-----------------------------------------------|
-| TEC-011   | Containerization      | Docker + Docker Compose for local/dev environments |
-| TEC-012   | CI/CD                 | GitHub Actions (lint, test, deploy to staging) |
+**Storage (SQLite, Filesystem):**
 
----
+ SQLite offers a simple, serverless relational database for storing structured data, while the filesystem efficiently manages resume files by storing them separately.
 
-##### **5. Data Management**
 
-| **ID**    | **Requirement**       | **Details**                                   |
-|-----------|-----------------------|----------------------------------------------|
-| TEC-013   | Database Schema       | Supports dynamic departments/courses (see ERD Appendix A) |            |
-| TEC-014   | CSV Standards         | Follows UBC Faculty of Science reporting formats |
+**PDF Generation (PDFKit):**
+ 
+ PDFKit enables automated generation of professional PDF reports and feedback forms.
 
----
 
-##### **6. Extensibility & Stretch Goals**
+**Email (SMTP with SendGrid):**
 
-| **ID**    | **Requirement**       | **Notes**                                   |
-|-----------|-----------------------|--------------------------------------------|
-| TEC-015   | Local LLM             | llama.cpp for resume redaction (offline, CPU-only). |
-| TEC-016   | Multi-language        |       |
+ SMTP via SendGrid ensures reliable and scalable email delivery for notifications and communications.
 
-  
+
+**Security (RBAC, audit logs, secure endpoints):**
+
+ Role-Based Access Control enforces permission management; audit logs provide accountability; secure endpoints protect sensitive data and operations.
+
+
+
 ## Tech Stack
 Identify the “tech stack” you are using. This includes the technology the user is using to interact with your software (e.g., a web browser, an iPhone, any smartphone, etc.), the technology required to build the interface of your software, the technology required to handle the logic of your software (which may be part of the same framework as the technology for the interface), the technology required to handle any data storage, and the programming language(s) involved. You may also need to use an established API, in which case, say what that is. (Please don’t attempt to build your API in this course as you will need years of development experience to do it right.) You can explain your choices in a paragraph, in a list of bullet points, or a table. Just make sure you identify the full tech stack.
 For each choice you make, provide a short justification based on the current trends in the industry. For example, don’t choose an outdated technology because you learned it in a course. Also, don’t choose a technology because one of the team members knows it well. You need to make choices that are good for the project and that meet the client’s needs, otherwise, you will be asked to change those choices.  Consider risk analysis. - Scott
