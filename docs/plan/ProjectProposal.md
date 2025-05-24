@@ -72,6 +72,7 @@ The following technical requirements outline the key tools and technologies sele
 | Backend          | Flask, RESTful API, validation, file I/O          |
 | Frontend         | React, AG Grid, Chart.js        |
 | Storage          | SQLite (DB), Filesystem (resumes)          |
+| Deployment       | Docker, Docker Compose           |
 | PDF Generation   | PDFKit                         |
 | Email            | SMTP (SendGrid)                            |
 | Security         | RBAC, audit logs, secure endpoints         |
@@ -94,6 +95,10 @@ bcrypt secures user passwords through strong hashing, while JWT enables stateles
 **Storage (SQLite, Filesystem):**
 
  SQLite offers a simple, serverless relational database for storing structured data, while the filesystem efficiently manages resume files by storing them separately.
+
+**Deployment (Docker, Docker Compose):**
+
+In the CI pipeline, Docker containers run the backend and frontend services together to ensure builds and deployments are consistent, isolated, and reproducible. 
 
 
 **PDF Generation (PDFKit):**
