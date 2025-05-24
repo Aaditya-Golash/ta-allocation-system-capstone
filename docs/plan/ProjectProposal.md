@@ -113,20 +113,20 @@ Use this opportunity to discuss with your team who **may** do what in the projec
 
 |  Category of Work/Features  | Aaditya | Gabriel | Jessica | Joshua | Joy MH |Joy U | Sammie | 
 | ------------- | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: |
-|  **Project Management: Kanban Board Maintenance**  |   |  |   |  |  |  | :heavy_check_mark: |
-|  **System Architecture Design**  |  |  |  |   |  | :heavy_check_mark: | | 
-|  **User Interface Design**  |   |  |  |  |  | :heavy_check_mark: | :heavy_check_mark: |
-|  **CSS Development**  |  |  |  |  |  |   | :heavy_check_mark:|
+|  **Project Management: Kanban Board Maintenance**  |   |  |  :heavy_check_mark: |  |  |  | :heavy_check_mark: |
+|  **System Architecture Design**  |  |  |:heavy_check_mark:  |   |  | :heavy_check_mark: | | 
+|  **User Interface Design**  |   |  |:heavy_check_mark:  |  |  | :heavy_check_mark: | :heavy_check_mark: |
+|  **CSS Development**  |  |  |:heavy_check_mark:  |  |  |   | :heavy_check_mark:|
 |  **Feature 1**  |   |  |  |  |  |  |  |
 |  **Feature 2**  |   |  |  |  |  |  |  |
 |  **...**  |  |  |  |  |  |  |  |
 |  **...**  |  |  |  |  |  |  |  |
 |  **...**  |  |  |  |  |  |  |  |
-|  **Integration**  |  |  |  |  |  |  |  |
-|  **Testing**  |  |  |  |  |  | :heavy_check_mark: |  |
-|  **Database setup**  |  |  |   |   |  | :heavy_check_mark: | :heavy_check_mark: |
-|  **Presentation Preparation**  |   |  |  |   |  | :heavy_check_mark: | :heavy_check_mark: |
+|  **Integration**  |  |  |:heavy_check_mark:  |  |  |  |  |
+|  **Testing**  |  |  |:heavy_check_mark:  |  |  | :heavy_check_mark: |  |
+|  **Database setup**  |  |  | :heavy_check_mark:  |   |  | :heavy_check_mark: | :heavy_check_mark: |
+|  **Presentation Preparation**  |   |  |:heavy_check_mark:  |   |  | :heavy_check_mark: | :heavy_check_mark: |
 |  **Design Video Creation**  |  |   |  |  |  |  | :heavy_check_mark: |
 |  **Design Video Editing**  |   |   |  |  |  |  | :heavy_check_mark: |
-|  **Design Report**  |   |  |  |  |  | :heavy_check_mark: | :heavy_check_mark: |
+|  **Design Report**  |   |  | :heavy_check_mark: |  |  | :heavy_check_mark: | :heavy_check_mark: |
   **Final Team Report**  |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: | :heavy_check_mark: |
