@@ -20,8 +20,24 @@ Clockify report was not used yet. It was about 30 minutes.
   * #1: Wrote dowm my part under Teamwork Planning section to get ready for the discussion with teammates.
   * #2: Wrote down my personal log of tasks that have been completed, as well as tasks for the upcoming days.
   * #3: Established technical requirements baseline based on non-functional requirements for now.
----
-    
+
+## Thursday (5/22)
+
+### Timesheet
+![Image](https://github.com/user-attachments/assets/2d7e3f20-a6cd-4d8f-987d-012fd20b1d2e)
+### Current Tasks (Provide sufficient detail)
+  * #1: Review the PR for functional requirements.
+Planning to work on Technical Requirements tomorrow.
+
+## Friday (5/23)
+
+### Timesheet
+![Image](https://github.com/user-attachments/assets/548cebbb-9e16-4018-bc8e-2cde33efaa51)
+### Current Tasks (Provide sufficient detail)
+  * #1: Complete the technical requierments section with a table and justifications. Currently under review.
+
+ ---
+
 ### Progress Update (since 6/5/2024) 
 <table border="1">
   <tr>
@@ -49,10 +65,10 @@ Clockify report was not used yet. It was about 30 minutes.
     <td>--</td>
     <td>--</td>
     <td>--</td>
-    <td>TODO</td>
-    <td>TODO</td>
-    <td>TODO</td>
-    <td>TODO</td>
+    <td>--</td>
+    <td>--</td>
+    <td>Under Review</td>
+    <td>--</td>
   </tr>
 </table>
 
@@ -61,5 +77,5 @@ Clockify report was not used yet. It was about 30 minutes.
 Successfully collaborated with teammates to complete the team charter. We began documenting Project Proposal and planning next steps.
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-  * Complete the Technical Requirements section.
+  * Complete the Technical Requirements section and start working on System Design.
 
