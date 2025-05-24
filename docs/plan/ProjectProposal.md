@@ -46,8 +46,69 @@ In the requirements section, make sure to clearly define/describe the **function
 - Functional requirements are what you want the deliverable to do
 
 #### Non-functional Requirements:
-- Specify criteria that can be used to judge the final product or service that your project delivers
-- List restrictions or constraints to be placed on the deliverable and how to build it; remember that this is intended to restrict the number of solutions that will meet a set of requirements.
+<!--  Specify criteria that can be used to judge the final product or service that your project delivers
+- List restrictions or constraints to be placed on the deliverable and how to build it; remember that this is intended to restrict the number of solutions that will meet a set of requirements.-->
+The following non-functional requirements describe quality attributes and system constraints that must be satisfied to meet the goals of the TA Allocation and Management System. These requirements are scoped based on our team structure and project timeline, and cover key aspects such as performance, accessibility, security, and maintainability.
+
+1. **Performance**
+   - The system must respond to major user interactions (e.g., logins, form submissions, navigation) in under 2 seconds.
+   - CSV export and reporting operations must complete in under 3 seconds.
+   - The system must support up to 100 concurrent users without noticeable degradation in performance.
+   - The system must be able to handle **up to 500 TA applications per term**, with scalable data handling for filtering, sorting, and reporting without delays.
+   - The system must support **bulk assignment actions** (e.g., assigning TAs to courses in batches of 10–20) with server-side processing time not exceeding **3 seconds** per request.
+   - Resume uploads (PDF, max 5MB) must complete within **5 seconds** under normal network conditions.
+   - Filtering and paginating large lists (e.g., TA applicants or courses) must be optimized for server-side performance and complete within **1.5 seconds**.
+
+
+2. **Reliability and Availability**
+   - The system must maintain ≥99% uptime during the final two weeks of the project (July 25 to August 8), as measured by manual status logging and user testing reports. Uptime will be defined as the percentage of scheduled demo/test time (during meetings, peer testing, and client presentations) when the system remains fully accessible and responsive.
+
+   - Input errors or failed requests must be handled gracefully without application crashes or data loss.
+
+3. **Maintainability and Deployment**
+   - All services must be containerized and deployable using Docker Compose with a single command.
+   - The codebase must follow a modular structure with documentation and clear separation of concerns.
+   - All configuration should use `.env` files or similar mechanisms and be excluded from version control.
+
+4. **Testing and Continuous Integration**
+   - Automated unit tests must cover core backend logic, with at least 50% test coverage achieved by **July 4th (MVP Mini-Presentation milestone)**.
+   - A manual testing checklist must be maintained and completed before each milestone starting June 13th.
+   - GitHub Actions must run lint and test workflows automatically on every pull request to enforce consistent code quality and catch issues early.
+
+
+5. **Security and Privacy**
+   - Role-based access control must be enforced for students, instructors, and admins.
+   - Input validation must be implemented on both the frontend and backend.
+   - The system must not collect or store sensitive personal data such as SIN, GPA, or addresses.
+   - If CWL login and Duo 2FA are managed externally, the system must include documentation indicating integration points.
+   - If resumes are uploaded, an **optional redaction feature** must allow users to blur or suppress sensitive information (e.g., name, address, gender, race, religion) to reduce bias. This must be toggleable and clearly communicated.
+
+6. **Accessibility and Inclusivity**
+   - The UI must support light and dark mode based on user toggle or system settings.
+   - All components must meet WCAG 2.1 AA contrast standards.
+   - All inputs, buttons, and navigation elements must be fully operable by keyboard.
+   - Alt text must be provided for all non-decorative images and icons.
+   - Semantic HTML and ARIA labels must be used to ensure screen reader support.
+   - The system must support localization and allow for adding multiple languages. English is required at launch.
+   - Accessibility compliance must be evaluated using **Google Lighthouse** and manual keyboard navigation testing. A minimum score of **90/100 on Lighthouse accessibility audits** must be achieved for all core pages (e.g., login, dashboard, application forms) by the **milestone on July 4th**.
+
+
+7. **Usability**
+   - Instructors must be able to complete a TA request form in under 5 minutes without training.
+   - All forms must include helper text or tooltips to improve user understanding.
+   - UI elements must follow a consistent design system across the entire application.
+
+8. **Extensibility**
+   - The database schema must support adding new departments, user roles, or course types without significant refactoring.
+   - Export formats (e.g., CSV) must follow department reporting standards for compatibility.
+
+9. **Optional Stretch Goals**
+   - If time permits, a local LLM (e.g., llama.cpp) may be integrated to enhance resume redaction or internal search functionality.
+   - LLM functionality must run entirely offline, operate within ≤16GB RAM, and not require a GPU.
+   - Integration must use RESTful APIs to ensure modularity with existing frontend and backend components.
+   - LLM features will only be considered if all core features (TA applications, instructor requests, assignment logic, role-based access, and CSV export) are completed and peer-tested by **The week of July 11th (Peer Testing Milestone)**.
+
+
 
 #### User Requirements:
 - Describes what the user needs to do with the system (links to FR)
