@@ -8,6 +8,7 @@
 - **19/5 (Monday):** Not yet using Clockify – Estimated 30 minutes
 - **20–23/5 (Tues–Fri):** Not yet using Clockify – Estimated 0 hours  
 - **24/5 (Saturday):** Began using Clockify – Logged over 1 hour
+<img width="1090" alt="Screenshot 2025-05-24 at 16 04 23" src="https://github.com/user-attachments/assets/a8ef1566-4c3d-41e0-b028-d7c775e61539" />
 
 
 ##  Current Tasks (Provide sufficient detail)
