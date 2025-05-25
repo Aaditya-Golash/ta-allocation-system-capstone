@@ -1,9 +1,17 @@
+# Sun(5/18) ~ Sat(5/24)
 ## Sunday (5/18)
 
 ### Timesheet
 Clockify report was not used yet. It was about 1.5 hours.
 ### Current Tasks (Provide sufficient detail)
   * #1: Joined the meeting and collaborated with teammates to create a team charter, contributing some ideas to improve it.
+
+## Monday (5/19)
+
+### Timesheet
+N/A
+### Current Tasks (Provide sufficient detail)
+N/A
 
 ## Tuesday (5/20)
 
@@ -32,9 +40,10 @@ Planning to work on Technical Requirements tomorrow.
 ## Friday (5/23)
 
 ### Timesheet
-![Image](https://github.com/user-attachments/assets/548cebbb-9e16-4018-bc8e-2cde33efaa51)
+![Image](https://github.com/user-attachments/assets/6dac56b8-913b-49f8-abfe-8a7fb3438ce3)
 ### Current Tasks (Provide sufficient detail)
   * #1: Complete the technical requierments section with a table and justifications. Currently under review.
+  * #2: Joined the meeting after class.
 
 ## Saturday (5/24)
 
@@ -42,7 +51,7 @@ Planning to work on Technical Requirements tomorrow.
 ![Image](https://github.com/user-attachments/assets/fcaf4fb1-127d-4a11-bb09-36f6179170af)
 ### Current Tasks (Provide sufficient detail)
   * #1: Complete the scope of project section with success criteria. Currently under review.
-   * #2: Worked on the user scenario section. I will add more after Gabriel describes about summaries for each roles in functional requirements.
+  * #2: Worked on the user scenario section. I will add more after Gabriel describes about summaries for each roles in functional requirements.
 
  ---
 
@@ -59,27 +68,27 @@ Planning to work on Technical Requirements tomorrow.
     <th>STATUS 24/05</th>
   </tr>
   <tr>
-    <td>Teamwork Planning</td>
+    <td>Teamwork Planning #19</td>
     <td>--</td>
     <td>--</td>
     <td>--</td>
-    <td>Completed</td>
+    <td>My Part Completed</td>
     <td>--</td>
     <td>--</td>
     <td>--</td>
   </tr>
   <tr>
-    <td>Technical Requirements</td>
+    <td>Technical Requirements #8</td>
     <td>--</td>
     <td>--</td>
     <td>--</td>
     <td>--</td>
     <td>--</td>
     <td>Under Review</td>
-    <td>--</td>
+    <td>Under Review</td>
   </tr>
   <tr>
-    <td>Scope of Project</td>
+    <td>Scope of Project #13</td>
     <td>--</td>
     <td>--</td>
     <td>--</td>
@@ -89,7 +98,7 @@ Planning to work on Technical Requirements tomorrow.
     <td>Under Review</td>
   </tr>
   <tr>
-    <td>User Scenario</td>
+    <td>User Scenario #17</td>
     <td>--</td>
     <td>--</td>
     <td>--</td>
@@ -102,8 +111,11 @@ Planning to work on Technical Requirements tomorrow.
 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
-Successfully collaborated with teammates to complete the team charter. We began documenting Project Proposal and planning next steps.
+Successfully collaborated with teammates to complete the team charter. We began documenting the project proposal and planning our next steps. It took a bit longer than expected to adapt to new tools such as Clockify and to fully understand the project and use GitHub more efficiently, but I think I’m getting used to it now.
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-  * Complete the Technical Requirements section and start working on System Design.
+  * Complete the Technical Requirements section.
+  * Complete the Project Scope section.
+  * Complete the User Scenario section.
+  * Begin working on the system design once the project proposal has been submitted.
 
