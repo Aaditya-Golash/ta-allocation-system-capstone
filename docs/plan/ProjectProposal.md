@@ -36,12 +36,6 @@ Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibu
 ### Envisioned Usage
 <!-- What can the user do with your software? If there are multiple user groups, explain it from each of their perspectives. These are what we called *user scenarios* back in COSC 341. Use subsections if needed to make things more clear. Make sure you tell a full story about how the user will use your software. An MVP is a minimal and viable, so don’t go overboard with making things fancy (to claim you’ll put in a ton of extra features and not deliver in the end), and don’t focus solely on one part of your software so that the main purpose isn’t achievable. Scope wisely.  Don't forget about journey lines to describe the user scenarios.   -->
 
-This TA Allocation and Management System is designed to streamline the process of assigning Teaching Assistants to courses, managing their workloads, and tracking their responsibilities throughout an academic term. This system primarily serves three user groups:
-
-- **Administrators**
-- **Instructors**
-- **Students (TAs)**
-
 Each group has specific goals and tasks that our system will support. Below are user scenarios for each group that illustrate typical journeys through the software.
 
 ---
