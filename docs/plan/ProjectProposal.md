@@ -34,9 +34,73 @@ Provide a a descriotion of the primary users in the system and when their high-l
 Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
 
 ### Envisioned Usage
-What can the user do with your software? If there are multiple user groups, explain it from each of their perspectives. These are what we called *user scenarios* back in COSC 341. Use subsections if needed to make things more clear. Make sure you tell a full story about how the user will use your software. An MVP is a minimal and viable, so don’t go overboard with making things fancy (to claim you’ll put in a ton of extra features and not deliver in the end), and don’t focus solely on one part of your software so that the main purpose isn’t achievable. Scope wisely.  Don't forget about journey lines to describe the user scenarios.  
+<!-- What can the user do with your software? If there are multiple user groups, explain it from each of their perspectives. These are what we called *user scenarios* back in COSC 341. Use subsections if needed to make things more clear. Make sure you tell a full story about how the user will use your software. An MVP is a minimal and viable, so don’t go overboard with making things fancy (to claim you’ll put in a ton of extra features and not deliver in the end), and don’t focus solely on one part of your software so that the main purpose isn’t achievable. Scope wisely.  Don't forget about journey lines to describe the user scenarios.   -->
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
+This TA Allocation and Management System is designed to streamline the process of assigning Teaching Assistants to courses, managing their workloads, and tracking their responsibilities throughout an academic term. This system primarily serves three user groups:
+
+- **Administrators**
+- **Instructors**
+- **Students (TAs)**
+
+Each group has specific goals and tasks that our system will support. Below are user scenarios for each group that illustrate typical journeys through the software.
+
+---
+
+### 1. Department Administrators
+---
+#### Scenario: Allocating TAs to Courses Before the Term Starts
+
+**Journey Line:**
+
+- **Login and Dashboard Overview**  
+  The administrator logs into the system and is presented with a dashboard showing course listings, TA availability, and application statuses.
+
+- **Review TA Applications**  
+  They navigate to the TA Applications section to review submitted forms. TAs have already specified their course preferences, qualifications, and availability.
+
+- **View Instructor Requests**  
+  The administrator accesses requests submitted by instructors outlining their course needs (e.g. number of TAs, required skill sets).
+
+- **Assign TAs to Courses**  
+  The admin manually reviews applications and course requirements, then assigns TAs to courses using the system’s assignment interface.
+
+- **Confirm and Notify**  
+  Once finalized, the system sends automated notifications to assigned TAs and instructors.
+
+---
+
+### 2. Instructors
+---
+#### Scenario: Requesting TA Support
+
+**Journey Line:**
+
+- **Submit TA Request Form**  
+  The instructor logs in and fills out a request form for each course they are teaching. They specify the number of TAs needed, preferred qualifications, and estimated hours.
+
+- **Review Allocated TAs**  
+  Once the admin finalizes assignments, the instructor sees which TAs have been assigned and can review their qualifications.
+
+- **Submit Feedback**  
+  At the end of the term, instructors can submit performance feedback for each TA, stored for future allocation considerations.
+
+---
+
+### 3. Students (TAs)
+---
+#### Scenario: Applying for a TA Position
+
+**Journey Line:**
+
+- **Submit Application**  
+  The TA logs in and fills out and submits an application form including their academic background, course preferences, availability, and previous TA experience.
+
+- **Track Application Status**  
+  They can check their dashboard to see the status of their application and get notified once assignments are made.
+
+- **Review Assignment Details**  
+  Upon being assigned to a course, the TA can see information about the course, the instructor, and their expected hours.
+
 
 ### Requirements:
 In the requirements section, make sure to clearly define/describe the **functional** requirements (what the system will do), **non-functional** requirements (performane/development), **user requirements (what the users will be able to do with the system and **technical** requirements.  These requirements will be used to develop the detailed uses in the design and form your feature list.
