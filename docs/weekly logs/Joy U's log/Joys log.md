@@ -36,6 +36,14 @@ Planning to work on Technical Requirements tomorrow.
 ### Current Tasks (Provide sufficient detail)
   * #1: Complete the technical requierments section with a table and justifications. Currently under review.
 
+## Saturday (5/24)
+
+### Timesheet
+![Image](https://github.com/user-attachments/assets/fcaf4fb1-127d-4a11-bb09-36f6179170af)
+### Current Tasks (Provide sufficient detail)
+  * #1: Complete the scope of project section with success criteria. Currently under review.
+   * #2: Worked on the user scenario section. I will add more after Gabriel describes about summaries for each roles in functional requirements.
+
  ---
 
 ### Progress Update (since 6/5/2024) 
@@ -69,6 +77,26 @@ Planning to work on Technical Requirements tomorrow.
     <td>--</td>
     <td>Under Review</td>
     <td>--</td>
+  </tr>
+  <tr>
+    <td>Scope of Project</td>
+    <td>--</td>
+    <td>--</td>
+    <td>--</td>
+    <td>--</td>
+    <td>--</td>
+    <td>--</td>
+    <td>Under Review</td>
+  </tr>
+  <tr>
+    <td>User Scenario</td>
+    <td>--</td>
+    <td>--</td>
+    <td>--</td>
+    <td>--</td>
+    <td>--</td>
+    <td>--</td>
+    <td>Partialy Done</td>
   </tr>
 </table>
 
