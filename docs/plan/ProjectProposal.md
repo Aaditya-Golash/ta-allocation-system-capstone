@@ -67,9 +67,101 @@ Provide a a descriotion of the primary users in the system and when their high-l
 Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
 
 ### Envisioned Usage
-What can the user do with your software? If there are multiple user groups, explain it from each of their perspectives. These are what we called *user scenarios* back in COSC 341. Use subsections if needed to make things more clear. Make sure you tell a full story about how the user will use your software. An MVP is a minimal and viable, so don’t go overboard with making things fancy (to claim you’ll put in a ton of extra features and not deliver in the end), and don’t focus solely on one part of your software so that the main purpose isn’t achievable. Scope wisely.  Don't forget about journey lines to describe the user scenarios.  - Scott
+<!-- What can the user do with your software? If there are multiple user groups, explain it from each of their perspectives. These are what we called *user scenarios* back in COSC 341. Use subsections if needed to make things more clear. Make sure you tell a full story about how the user will use your software. An MVP is a minimal and viable, so don’t go overboard with making things fancy (to claim you’ll put in a ton of extra features and not deliver in the end), and don’t focus solely on one part of your software so that the main purpose isn’t achievable. Scope wisely.  Don't forget about journey lines to describe the user scenarios.   -->
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
+Each group has specific goals and tasks that our system will support. Below are user scenarios for each group that illustrate typical journeys through the software.
+
+---
+
+### 1. Department Administrators
+They want a centralized system to allocate TAs and monitor application progress efficiently which reduces manual work, avoids errors, and ensures fair placements.
+---
+#### Scenario 1: Allocating TAs to Courses Before the Term Starts
+
+**Journey Line:**
+
+- **Login and Dashboard Overview**  
+  The administrator logs into the system and is presented with a dashboard showing course listings, TA availability, and application statuses.
+
+- **Review TA Applications**  
+  They navigate to the TA Applications section to review submitted forms. TAs have already specified their course preferences, qualifications, and availability.
+
+- **View Instructor Requests**  
+  The administrator accesses requests submitted by instructors outlining their course needs (e.g. number of TAs, required skill sets).
+
+- **Assign TAs to Courses**  
+  The admin manually reviews applications and course requirements, then assigns TAs to courses using the system’s assignment interface.
+
+- **Confirm and Notify**  
+  Once finalized, the system sends automated notifications to assigned TAs and instructors.
+
+#### Scenario 2: Monitoring Allocation Progress During the Application Period
+
+**Journey Line:**
+- **Monitor Course Coverage:** Admin uses the dashboard to track how many TA positions per course have been requested, filled, or remain unfilled.  
+
+- **View Unmatched Applications:** Admin checks for students who applied but haven’t yet been matched, for possible reallocation. 
+
+- **Adjust Application Timeline:** If needed, the admin extends or shortens the application period via the admin settings.  
+
+- **Generate Reports:** Admin downloads a report of current allocation progress for departmental review.
+
+---
+
+### 2. Instructors
+They want an easy way to request TAs, review assignments which secures qualified support and maintains smooth course delivery.
+---
+#### Scenario 1: Requesting TA Support
+
+**Journey Line:**
+
+- **Submit TA Request Form**  
+  The instructor logs in and fills out a request form for each course they are teaching. They specify the number of TAs needed, preferred qualifications, and estimated hours.
+
+- **Review Allocated TAs**  
+  Once the admin finalizes assignments, the instructor sees which TAs have been assigned and can review their qualifications.
+
+- **Submit Feedback**  
+  At the end of the term, instructors can submit performance feedback for each TA, stored for future allocation considerations.
+
+#### Scenario 2: Mid-Term TA Change or Reassignment
+
+**Journey Line:**
+- **Request Change:** If a TA withdraws or becomes unavailable, the instructor notifies the admin and optionally submits a request for a replacement.  
+
+- **Review Updated Assignment:** Once the admin reassigns a new TA, the instructor is notified and can review the new TA’s profile. 
+
+- **Provide Interim Feedback:** The instructor submits early feedback for the departing TA for recordkeeping purposes.
+
+---
+
+### 3. Students (TAs)
+They want a clear, accessible platform to apply for TA positions and manage their applications so that they can be fairly and stay informed throughout the process.
+---
+#### Scenario 1: Applying for a TA Position
+
+**Journey Line:**
+
+- **Submit Application**  
+  The TA logs in and fills out and submits an application form including their academic background, course preferences, availability, and previous TA experience.
+
+- **Track Application Status**  
+  They can check their dashboard to see the status of their application and get notified once assignments are made.
+
+- **Review Assignment Details**  
+  Upon being assigned to a course, the TA can see information about the course, the instructor, and their expected hours.
+
+#### Scenario 2: Updating Profile and Preferences
+
+**Journey Line:**
+- **Edit Profile Information:** The student logs in to update contact info, skills, or availability due to schedule changes.  
+
+- **Upload Updated Resume:** They replace their previous resume with a new one if they've gained additional experience.  
+
+- **Modify Application:** Before the deadline, the student edits or withdraws one or more of their applications to reflect updated interests.
+  
+- **Accept/Decline Offer:** Upon assignment, the student can accept or decline the position based on new availability.
+
 
 ### Requirements:
 In the requirements section, make sure to clearly define/describe the **functional** requirements (what the system will do), **non-functional** requirements (performane/development), **user requirements (what the users will be able to do with the system and **technical** requirements.  These requirements will be used to develop the detailed uses in the design and form your feature list.
