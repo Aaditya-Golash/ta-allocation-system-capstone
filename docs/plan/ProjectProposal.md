@@ -30,11 +30,34 @@ Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibu
 
 ### Measurable project objectives and related success criteria (scope of project)
 
-Make sure to use simple but precise statement of goals for the project that will be included when it the project is completed.  Rememeber that goals must be clear and measurable and **SMART**.  It should be clearly understood what success means to the project and how the success will be measured (as a high level, what is success?). 
+<!-- Make sure to use simple but precise statement of goals for the project that will be included when it the project is completed.  Rememeber that goals must be clear and measurable and **SMART**.  It should be clearly understood what success means to the project and how the success will be measured (as a high level, what is success?).  -->
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
+**Project Scope Description**  
+The primary objective of this project is to design, develop, and deploy a centralized TA Allocation and Management System for the CMPS department at UBCO by the end of the current academic term. The system will streamline the TA application, allocation, and management process for students, instructors, and administrators.
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
+**In-Scope Features:**
+
+- Web-based TA application and management workflows
+- Authentication and role-based access for students, instructors, and administrators
+- Resume uploads and feedback system
+- Reporting and PDF exports
+- Email and/or system notifications
+- Local deployment via Docker
+
+**Out-of-Scope Features:**
+
+- Multi-language support
+- Mobile app version
+- Integration with UBC’s CWL
+
+
+| **Project Objective** | **Success Criteria** |
+|------------------------|----------------------|
+| **1. Develop and deploy a web-based TA Allocation and Management System**<br>- Students can submit applications for TA positions.<br>- Instructors can view applicants and request preferred candidates.<br>- Administrators can assign and manage TAs. | - System is fully functional and accessible via a local host environment.<br>- At least 95% of the functionality listed in functional requirements is implemented and tested.<br>- All three user roles can log in and complete their core tasks without errors.<br>- User acceptance testing (UAT) conducted with at least 3 representatives from each user group yields ≥ 85% satisfaction rate. |
+| **2. Ensure that all user roles and workflows are properly implemented and secure**<br>- Authentication and authorization enforced according to user roles. | - No unauthorized access during security testing.<br>- All core user roles and permission levels function correctly in 100% of test cases. |
+| **3. Improve the efficiency of TA allocation compared to the current manual process**<br>- Automate application intake, request review, and assignment processes to eliminate repetitive manual tasks that often cause delays. | - Administrative time spent on TA allocation is reduced by at least 40%, verified through post-deployment survey or time comparison.<br>- Error rate in assignment decisions (e.g. missing/incomplete applications or double-booked assignments) is reduced to near 0%. |
+| **4. Deliver comprehensive project documentation**<br>- Include system architecture, user manuals, and deployment instructions. | - All documentation submitted by the project deadline: **August 8th, 2025**.<br>- At least one non-developer stakeholder can successfully perform a test deployment or user task using the documentation. |
+
 
 ## Users, Usage Scenarios and High Level Requirements 
 
