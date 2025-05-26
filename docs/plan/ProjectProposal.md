@@ -61,6 +61,17 @@ Each group has specific goals and tasks that our system will support. Below are 
 - **Confirm and Notify**  
   Once finalized, the system sends automated notifications to assigned TAs and instructors.
 
+#### Scenario 2: Monitoring Allocation Progress During the Application Period
+
+**Journey Line:**
+- **Monitor Course Coverage:** Admin uses the dashboard to track how many TA positions per course have been requested, filled, or remain unfilled.  
+
+- **View Unmatched Applications:** Admin checks for students who applied but haven’t yet been matched, for possible reallocation. 
+
+- **Adjust Application Timeline:** If needed, the admin extends or shortens the application period via the admin settings.  
+
+- **Generate Reports:** Admin downloads a report of current allocation progress for departmental review.
+
 ---
 
 ### 2. Instructors
@@ -78,6 +89,15 @@ Each group has specific goals and tasks that our system will support. Below are 
 - **Submit Feedback**  
   At the end of the term, instructors can submit performance feedback for each TA, stored for future allocation considerations.
 
+#### Scenario 2: Mid-Term TA Change or Reassignment
+
+**Journey Line:**
+- **Request Change:** If a TA withdraws or becomes unavailable, the instructor notifies the admin and optionally submits a request for a replacement.  
+
+- **Review Updated Assignment:** Once the admin reassigns a new TA, the instructor is notified and can review the new TA’s profile. 
+
+- **Provide Interim Feedback:** The instructor submits early feedback for the departing TA for recordkeeping purposes.
+
 ---
 
 ### 3. Students (TAs)
@@ -94,6 +114,17 @@ Each group has specific goals and tasks that our system will support. Below are 
 
 - **Review Assignment Details**  
   Upon being assigned to a course, the TA can see information about the course, the instructor, and their expected hours.
+
+#### Scenario 2: Updating Profile and Preferences
+
+**Journey Line:**
+- **Edit Profile Information:** The student logs in to update contact info, skills, or availability due to schedule changes.  
+
+- **Upload Updated Resume:** They replace their previous resume with a new one if they've gained additional experience.  
+
+- **Modify Application:** Before the deadline, the student edits or withdraws one or more of their applications to reflect updated interests.
+  
+- **Accept/Decline Offer:** Upon assignment, the student can accept or decline the position based on new availability.
 
 
 ### Requirements:
