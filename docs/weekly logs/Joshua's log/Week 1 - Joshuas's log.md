@@ -57,9 +57,9 @@ Clockify not yet implemented. Meeting over Discord, approximately 1 1/2 hours
 ---
 
 ### Misc. Tasks from the week (18/5-24/5)
-  * #1: Created and shared a Google calendar
-  * #2: Initiated meetings
-  * #3: Familiarized myself with assignment details and shared with group to ensure we remained on schedule
+  * #1: 
+  * #2: 
+  * #3: 
 
 ---
 
