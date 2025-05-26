@@ -74,8 +74,9 @@ Each group has specific goals and tasks that our system will support. Below are 
 ---
 
 ### 1. Department Administrators
+They want a centralized system to allocate TAs and monitor application progress efficiently which reduces manual work, avoids errors, and ensures fair placements.
 ---
-#### Scenario: Allocating TAs to Courses Before the Term Starts
+#### Scenario 1: Allocating TAs to Courses Before the Term Starts
 
 **Journey Line:**
 
@@ -108,8 +109,9 @@ Each group has specific goals and tasks that our system will support. Below are 
 ---
 
 ### 2. Instructors
+They want an easy way to request TAs, review assignments which secures qualified support and maintains smooth course delivery.
 ---
-#### Scenario: Requesting TA Support
+#### Scenario 1: Requesting TA Support
 
 **Journey Line:**
 
@@ -134,8 +136,9 @@ Each group has specific goals and tasks that our system will support. Below are 
 ---
 
 ### 3. Students (TAs)
+They want a clear, accessible platform to apply for TA positions and manage their applications so that they can be fairly and stay informed throughout the process.
 ---
-#### Scenario: Applying for a TA Position
+#### Scenario 1: Applying for a TA Position
 
 **Journey Line:**
 
