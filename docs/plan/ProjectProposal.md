@@ -60,22 +60,27 @@ In the requirements section, make sure to clearly define/describe the **function
 The following functional requirements define the expected behaviors and features of the TA Allocation and Management System. These are structured to align with our project’s goals, timelines, and user needs.
 
 1. **User Management**
-   - The software must support login and user based access for students, instructors, and TA coordinators.
+   - The software must support login and user based access for students, instructors, and TA coordinators (admin users).
    - The software must provide secure authentication.
-   - TA coordinators must be able to create, deactivate, or edit user accounts.
+   - Admins must be able to create, deactivate, or edit user accounts.
    - Students must be able to register for an account and update their profile.
    - Instructors must be able to log in and view their courses and TAs.
    - Students must be able to log in and view present and past assignments.
+   - Users will be able to reset and forget password as well.
 
 2. **Student Profile/Application**
    - Students must be able to create and manage a profile including name, student ID, contact info, skills, and availability.
-   - Students must be able to upload resumes (PDF, max 5MB).
-   - Students must be able to view and apply to eligible courses.
+   - Students must be able to upload resumes (PDF, max 5MB) with error messaging for invalid submissions.
+   - Students must be able to view available courses.
+   - Students must be able to apply to eligible courses.
+   - Students may edit or delete their applications
+   - Students are able to decline or accept their matched TA positions.
    - The application form must validate required fields before submission.
    - Students must be able to view their submitted applications and assigned courses.
   
 3. **TA Requests**
    - Instructors must be able to fill out a TA request form for each course they are teaching.
+   - Instructors may edit or delete their requests for TA's
    - The TA request form must allow the input of number of TAs, preferred qualifications, expected workload, and misc. notes.
    - Instructors must be able to view a summary of all requests and their status.
 
@@ -83,7 +88,7 @@ The following functional requirements define the expected behaviors and features
    - TA coordinators must be able to view all submitted student applications in a table.
    - TA coordinators must be able to view TA request summaries per course, including unfilled and filled assignments.
    - TA coordinators must be able to assign TAs to courses.
-   - The system must record and display previous TA allocations per course.
+   - The system must record and display previous TA allocations per course, this stays until the student graduates.
    - TA coordinators must be able to update or override assignments at any time.
 
 5. **TA Feedback**
@@ -93,13 +98,15 @@ The following functional requirements define the expected behaviors and features
   
 6. **Reporting**
    - The system must include dashboards for each user role with relevant summaries.
+      - TA's could see their assigned tasks
+      - Instructors could see tasks that have yet to be assigned or if assignments have been completed
    - The system must allow export of TA requests and allocations.
    - TA coordinators must be able to generate allocation statistics filtered by term, course, and instructor.
 
 7. **Notifications**
-   - Students must receive email or system notifications when assigned to a course or when application status changes.
-   - Instructors must receive a notification once TAs are assigned to their courses.
-   - TA coordinators must receive notifications if courses have unfilled TA requests near deadlines.
+   - Students must receive email or system notifications (depending on MVP completion) when assigned to a course or when application status changes.
+   - Instructors must receive a email once TAs are assigned to their courses.
+   - TA coordinators must receive emails if courses have unfilled TA requests near deadlines.
 
 8. **Administrative Permissions**
    - Admins must be able to configure term dates, deadlines, and TA hours per student.
