@@ -105,7 +105,7 @@ The following functional requirements define the expected behaviors and features
    - TA coordinators must be able to generate allocation statistics filtered by term, course, and instructor.
 
 7. **Notifications**
-   - Students must receive email or system notifications (depending on MVP completion) when assigned to a course or when application status changes.
+   - Students must receive email or system notifications (depending on MVP completion) when assigned or re-assigned/moved to a course and when application status changes.
    - Instructors must receive a email once TAs are assigned to their courses.
    - TA coordinators must receive emails if courses have unfilled TA requests near deadlines.
 
