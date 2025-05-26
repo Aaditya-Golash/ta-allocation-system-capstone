@@ -25,6 +25,22 @@ Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibu
 **Project Scope Description**  
 The primary objective of this project is to design, develop, and deploy a centralized TA Allocation and Management System for the CMPS department at UBCO by the end of the current academic term. The system will streamline the TA application, allocation, and management process for students, instructors, and administrators.
 
+**In-Scope Features:**
+
+- Web-based TA application and management workflows
+- Authentication and role-based access for students, instructors, and administrators
+- Resume uploads and feedback system
+- Reporting and PDF exports
+- Email and/or system notifications
+- Local deployment via Docker
+
+**Out-of-Scope Features:**
+
+- Multi-language support
+- Mobile app version
+- Integration with UBC’s CWL
+
+
 | **Project Objective** | **Success Criteria** |
 |------------------------|----------------------|
 | **1. Develop and deploy a web-based TA Allocation and Management System**<br>- Students can submit applications for TA positions.<br>- Instructors can view applicants and request preferred candidates.<br>- Administrators can assign and manage TAs. | - System is fully functional and accessible via a local host environment.<br>- At least 95% of the functionality listed in functional requirements is implemented and tested.<br>- All three user roles can log in and complete their core tasks without errors.<br>- User acceptance testing (UAT) conducted with at least 3 representatives from each user group yields ≥ 85% satisfaction rate. |
