@@ -2,9 +2,14 @@
 
 ### Timesheet
 
+![image](https://github.com/user-attachments/assets/6d9ab95a-e7f1-4044-8173-44c8483c6154)
 
 ### Current Tasks (Provide sufficient detail)
-  * 
+  * Added my personal information to the group's project proposal. (personal blurb, what tools I'm comfortable with, what do I expect to learn, etc...)
+  * Filled and completed week 1 log. Added log templates with dates filled for all future weeks so that they are ready to be filled out.
+  * Reviewed pull requests, communicated with the authors in the team about the pull requests.
+     * (#38, #30, #29, #32)
+  * Personal log filled for today
 
 ---
 
