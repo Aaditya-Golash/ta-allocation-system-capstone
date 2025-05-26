@@ -76,8 +76,49 @@ For each choice you make, provide a short justification based on the current tre
 ## High-level risks
 Describe and analyze any risks identified or associated with the project. 
 
-## Assumptions and constraints
-What assumptions is the project team making and what are the constraints for the project?
+## Assumptions and Constraints
+
+### Assumptions
+1. **User Access & Infrastructure**  
+   - All users (students, instructors, admins) have consistent internet access and modern web browsers (Chrome/Firefox/Edge). 
+   - UBC’s CMPS department will provide course listings and TA eligibility criteria for integration.
+
+2. **Stakeholder Cooperation**  
+   - Instructors will respond to TA assignment requests within 48 hours during testing.
+   - Admins will manually resolve scheduling conflicts (no auto-assignment).  
+
+3. **Technical Requirements**  
+   - Docker will be available for local deployment on all team members’ machines.
+   - Python 3.10+ and Node.js 18+ will be supported across development environments.
+     
+4. **Data & Security**  
+   - Sensitive data (e.g., student IDs) will be anonymized during testing.
+   - Basic authentication (JWT/bcrypt) will satisfy security requirements for the MVP.
+     
+5. **User Behavior**  
+   - Students will provide accurate availability information.
+   - Instructors will submit TA requests at least 2 weeks before term start.
+     
+### Constraints
+1. **Time**  
+   - All features must be delivered by August 8th, with no deadline extensions.
+   - Peer testing (July 11–25) cannot exceed 10 hours per team member.
+     
+2. **Technical**  
+   - No integration with UBC’s CWL authentication system.  
+   - SQLite will be used instead of cloud databases due to deployment complexity.
+
+3. **Scope**  
+   - Mobile responsiveness will be limited to desktop/laptop views only.
+   - No auto-assignment algorithms – all matches require manual admin approval.
+
+4. **Legal**  
+   - Must comply with FIPPA for handling student data (resumes excluded from MVP).
+   - No storage of GPA or academic records beyond course eligibility checks.
+
+5. **Resource**  
+   - Team size fixed at 7 members with varying skill levels. 
+   - Maximum 20 hours/week per member due to summer course load.
 
 ## Summary milestone schedule
 
