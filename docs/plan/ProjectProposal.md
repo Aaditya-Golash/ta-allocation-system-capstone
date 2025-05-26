@@ -73,8 +73,74 @@ In the requirements section, make sure to clearly define/describe the **function
 Identify the “tech stack” you are using. This includes the technology the user is using to interact with your software (e.g., a web browser, an iPhone, any smartphone, etc.), the technology required to build the interface of your software, the technology required to handle the logic of your software (which may be part of the same framework as the technology for the interface), the technology required to handle any data storage, and the programming language(s) involved. You may also need to use an established API, in which case, say what that is. (Please don’t attempt to build your API in this course as you will need years of development experience to do it right.) You can explain your choices in a paragraph, in a list of bullet points, or a table. Just make sure you identify the full tech stack.
 For each choice you make, provide a short justification based on the current trends in the industry. For example, don’t choose an outdated technology because you learned it in a course. Also, don’t choose a technology because one of the team members knows it well. You need to make choices that are good for the project and that meet the client’s needs, otherwise, you will be asked to change those choices.  Consider risk analysis. - Scott
 
-## High-level risks
-Describe and analyze any risks identified or associated with the project. 
+## High-Level Risks
+
+### 1. Technical Implementation
+- **Frontend-Backend Integration Complexity**  
+  **Impact:** High | **Likelihood:** Medium  
+  *Mitigation:*  
+  - Finalize API contracts by June 10th   
+  *Contingency:* Simplify data models temporarily
+
+- **SQLite Performance with 500+ Applications**  
+  **Impact:** Medium | **Likelihood:** Low  
+  *Mitigation:*  
+  - Index optimization for common queries  
+  - Batch processing for bulk operations  
+  *Contingency:* Migrate to PostgreSQL if needed
+
+### 2. Team Coordination
+- **Skill Gaps in React/Flask**  
+  **Impact:** High | **Likelihood:** Medium  
+  *Mitigation:*  
+  - Weekly peer programming sessions   
+  *Contingency:* Reassign features based on mid-June skill audit
+
+### 3. Stakeholder Engagement
+- **Delayed Client Feedback**  
+  **Impact:** Medium | **Likelihood:** High  
+  *Mitigation:*  
+  - Submit demo previews 72hrs before milestones   
+  *Contingency:* Proceed with team-approved changes
+
+### 4. Compliance & Accessibility
+- **WCAG 2.1 AA Audit Failures**  
+  **Impact:** High | **Likelihood:** Medium  
+  *Mitigation:*  
+  - Lighthouse CI integration by June 17th  
+  - Screen reader testing sprint
+  *Contingency:* Implement temporary accessibility overlay
+
+- **FIPPA Data Exposure Risk**  
+  **Impact:** Critical | **Likelihood:** Low  
+  *Mitigation:*  
+  - Automated PII redaction scripts  
+  - Weekly security reviews starting June 10th  
+  *Contingency:* Immediate database sanitization protocol
+
+### 5. Deployment & Maintenance
+- **Cross-Browser Compatibility Issues**  
+  **Impact:** Medium | **Likelihood:** High  
+  *Mitigation:*  
+  - BrowserStack testing for Chrome/Firefox/Edge  
+  - Progressive enhancement approach  
+  *Contingency:* Graceful degradation for unsupported browsers
+
+
+### Risk Prioritization
+| Risk Level | Criteria | Example Risks |
+|------------|----------|---------------|
+| **Critical** | High Impact + Medium+ Likelihood | FIPPA violations, Core feature failures |
+| **High** | Medium Impact + High Likelihood | Client feedback delays, Major UI breaks |
+| **Medium** | Low Impact + High Likelihood | Minor styling inconsistencies |
+| **Low** | Low Impact + Low Likelihood | Edge case form validation issues |
+
+### Risk Management Strategy
+
+1. **Buffer Allocation**  
+   - Reserve 15% of timeline (July 29-Aug 5) for mitigation
+2. **Capstone-Specific Protocols**  
+   - Escalate blockers to course staff after 48hrs unresolved
 
 ## Assumptions and Constraints
 
