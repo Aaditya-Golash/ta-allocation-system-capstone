@@ -102,7 +102,7 @@ Describe and analyze any risks identified or associated with the project.
 ### Constraints
 1. **Time**  
    - All features must be delivered by August 8th, with no deadline extensions.
-   - Peer testing (July 11–25) cannot exceed 10 hours per team member.
+   - Peer testing (July 11) cannot exceed 10 hours per team member.
      
 2. **Technical**  
    - No integration with UBC’s CWL authentication system.  
