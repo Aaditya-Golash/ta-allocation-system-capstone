@@ -98,6 +98,10 @@ Describe and analyze any risks identified or associated with the project.
 5. **User Behavior**  
    - Students will provide accurate availability information.
    - Instructors will submit TA requests at least 2 weeks before term start.
+
+6. **Client Interaction**  
+   - Client feedback will be provided *asynchronously* via GitHub Issues/MR comments.  
+   - Formal client participation limited to milestone demos (July 4th & August 8th).  
      
 ### Constraints
 1. **Time**  
@@ -119,6 +123,13 @@ Describe and analyze any risks identified or associated with the project.
 5. **Resource**  
    - Team size fixed at 7 members with varying skill levels. 
    - Maximum 20 hours/week per member due to summer course load.
+
+6.**Accessibility**  
+   - WCAG 2.1 AA compliance prioritized for core pages:  
+     - Login/registration  
+     - TA application forms  
+     - Admin dashboard  
+   - Advanced features (dark mode, keyboard navigation improvements) marked as stretch goals.  
 
 ## Summary milestone schedule
 
