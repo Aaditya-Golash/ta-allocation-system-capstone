@@ -6,6 +6,7 @@
 
 - Aaditya Golash - 42740209
 - Gabriel Matuoca - 98125438
+  - I am a Computer Science student going into my 5th year, with a Data Science Minor. Outside of school I enjoy weightlifting and playing chess. 
 - Jessica Goel - 41224841
    - I’m a 4th year Computer Science student with a strong interest in technology both inside and outside the classroom. In my free time, I enjoy playing and exploring different types of video games and sports. I'm eager to expand my knowledge of programming languages and continue building skills that will strengthen my resume and prepare me for a career in tech.I am also a part of a few dance clubs as well.
 - Joshua Ward - 55543599
@@ -52,9 +53,67 @@ Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibu
 ### Requirements:
 In the requirements section, make sure to clearly define/describe the **functional** requirements (what the system will do), **non-functional** requirements (performane/development), **user requirements (what the users will be able to do with the system and **technical** requirements.  These requirements will be used to develop the detailed uses in the design and form your feature list.
 #### Functional Requirements:
+<!--
 - Describe the characteristics of the final deliverable in ordinary non-technical language
 - Should be understandable to the customers
 - Functional requirements are what you want the deliverable to do
+-->
+The following functional requirements define the expected behaviors and features of the TA Allocation and Management System. These are structured to align with our project’s goals, timelines, and user needs.
+
+1. **User Management**
+   - The software must support login and user based access for students, instructors, and TA coordinators (admin users).
+   - The software must provide secure authentication.
+   - Admins must be able to create, deactivate, or edit user accounts.
+   - Students must be able to register for an account and update their profile.
+   - Instructors must be able to log in and view their courses and TAs.
+   - Students must be able to log in and view present and past assignments.
+   - Users will be able to reset and forget password as well.
+
+2. **Student Profile/Application**
+   - Students must be able to create and manage a profile including name, student ID, contact info, skills, and availability.
+   - Students must be able to upload resumes (PDF, max 5MB) with error messaging for invalid submissions.
+   - Students must be able to view available courses.
+   - Students must be able to apply to eligible courses.
+   - Students may edit or delete their applications
+   - Students are able to decline or accept their matched TA positions.
+   - The application form must validate required fields before submission.
+   - Students must be able to view their submitted applications and assigned courses.
+  
+3. **TA Requests**
+   - Instructors must be able to fill out a TA request form for each course they are teaching.
+   - Instructors may edit or delete their requests for TA's
+   - The TA request form must allow the input of number of TAs, preferred qualifications, expected workload, and misc. notes.
+   - Instructors must be able to view a summary of all requests and their status.
+
+4. **TA Allocation**
+   - TA coordinators must be able to view all submitted student applications in a table.
+   - TA coordinators must be able to view TA request summaries per course, including unfilled and filled assignments.
+   - TA coordinators must be able to assign TAs to courses.
+   - The system must record and display previous TA allocations per course, this stays until the student graduates.
+   - TA coordinators must be able to update or override assignments at any time.
+
+5. **TA Feedback**
+   - TA coordinators and instructors must be able to enter performance feedback for assigned TAs.
+   - Students must be able to view feedback from previous terms.
+   - TA coordinators must be able to export TA history and feedback data as PDF reports.
+  
+6. **Reporting**
+   - The system must include dashboards for each user role with relevant summaries.
+      - TA's could see their assigned tasks
+      - Instructors could see tasks that have yet to be assigned or if assignments have been completed
+   - The system must allow export of TA requests and allocations.
+   - TA coordinators must be able to generate allocation statistics filtered by term, course, and instructor.
+
+7. **Notifications**
+   - Students must receive email or system notifications (depending on MVP completion) when assigned or re-assigned/moved to a course and when application status changes.
+   - Instructors must receive a email once TAs are assigned to their courses.
+   - TA coordinators must receive emails if courses have unfilled TA requests near deadlines.
+
+8. **Administrative Permissions**
+   - Admins must be able to configure term dates, deadlines, and TA hours per student.
+   - The system must allow enabling or disabling application periods.
+   - All system operations related to allocation, applications, and feedback must be have logs visible to admins.
+
 
 #### Non-functional Requirements:
 - Specify criteria that can be used to judge the final product or service that your project delivers
@@ -105,18 +164,19 @@ Tasks are to be assigned by group consensus. Members of the team are **not** to 
 
 |  Category  | Aaditya | Gabriel | Jessica | Joshua | Joy MH |Joy U | Sammie | 
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-|  **Experience**  |  |  | I  have experience developing web applications through academic and personal projects. I’ve worked as a full-stack developer on projects like the Medico Learning App and The Immigration Hub, using technologies such as HTML, CSS, JavaScript,typescript,React and some backend tools. I’ve also contributed to Python-based and data-focused projects like an escape room simulation and language model analysis. |  |  | I have experience developing web applications through academic and personal projects, using tools like Python, Java, REST APIs, and a bit of JavaScript and React. |I have some experience with website development from 310 and 360. In my 310 I used a framework and with 360 we did not. This, along with other projects, gave me experience with html, css, a small amount of js, python, SQL and java. |
-|  **Good At**  |  |  | I’m good at frontend development and UI/UX design, organizing and planning project work, and collaborating effectively in group settings. I have a strong eye for user experience and detail, and I’m comfortable using Git/GitHub for version control. |  |  | I'm good at developing practical software solutions, especially on the backend, quickly learning new technologies, and communicating effectively with team members. | My experience/understanding from those courses is frontend and database integration. I also enjoy/am good at planning aspects of projects and organization. |
-|  **Expect to learn**  | Don’t ever leave this blank! We are all learning.  | Understanding your limits is important. Where do you expect you will need help? | I expect to deepen my understanding of backend systems and how to integrate them efficiently with frontends. I’d like to gain more experience using full web development frameworks like Django, and improve my technical communication within a development team. I also want to learn more about applying theoretical knowledge in practical, real-world settings. | | Think about different project aspects: design, data security, web security, IDE tools, inte- gration testing, CICD, etc. There will be something. | I expect to continue leveling up my backend skills and learn more about frontend development, especially creating responsive and user-friendly interfaces. | I mostly want to work on fine tuning the skills that I enjoy but am open to learning more about back-end and security. |
+|  **Experience**  |  | I have experience developing web applications in both personal and academic projects. I am most familiar with Java, Javascript, HTML/CSS, SQL and React, with limited Python experience. | I  have experience developing web applications through academic and personal projects. I’ve worked as a full-stack developer on projects like the Medico Learning App and The Immigration Hub, using technologies such as HTML, CSS, JavaScript,typescript,React and some backend tools. I’ve also contributed to Python-based and data-focused projects like an escape room simulation and language model analysis. |  |  | I have experience developing web applications through academic and personal projects, using tools like Python, Java, REST APIs, and a bit of JavaScript and React. |I have some experience with website development from 310 and 360. In my 310 I used a framework and with 360 we did not. This, along with other projects, gave me experience with html, css, a small amount of js, python, SQL and java. |
+|  **Good At**  |  | I am good at frontend development and design primarily, however I can also develop backend and database solutions. I am fast to pick up new languages and frameworks, and effectively supporting team management. | I’m good at frontend development and UI/UX design, organizing and planning project work, and collaborating effectively in group settings. I have a strong eye for user experience and detail, and I’m comfortable using Git/GitHub for version control. |  |  | I'm good at developing practical software solutions, especially on the backend, quickly learning new technologies, and communicating effectively with team members. | My experience/understanding from those courses is frontend and database integration. I also enjoy/am good at planning aspects of projects and organization. |
+|  **Expect to learn**  | Don’t ever leave this blank! We are all learning.  | I expect to gain more experience in frontend development, as well as improving my database and backend development skills. I also plan to improve my ability to work in large teams. | It may not be technical skills. You may be a good coder but never worked with people in a team. Maybe you built a web- site but not used a framework. | I expect to deepen my understanding of backend systems and how to integrate them efficiently with frontends. I’d like to gain more experience using full web development frameworks like Django, and improve my technical communication within a development team. I also want to learn more about applying theoretical knowledge in practical, real-world settings. | Think about different project aspects: design, data security, web security, IDE tools, inte- gration testing, CICD, etc. There will be something. | I expect to continue leveling up my backend skills and learn more about frontend development, especially creating responsive and user-friendly interfaces. | I mostly want to work on fine tuning the skills that I enjoy but am open to learning more about back-end and security. |
+
 
 Use this opportunity to discuss with your team who **may** do what in the project. Make use of everyone’s skill set and discuss each person’s role and responsibilities by considering how everyone will contribute.  Remember to identify project work (some examples are listed below at the top of the table) and course deliverables (the bottom half of the table). You might want to change the rows depending on what suits your project and team.  Understand that no one person will own a single task.  Recall that this is just an incomplete example.  Please explain how things are assigned in the caption below the table, or put the explanation into a separate paragraph so the reader understands why things are done this way and how to interpret your table.   Please note that this is just an example table and that you will need to complete this in more detail. - Scott
 
 |  Category of Work/Features  | Aaditya | Gabriel | Jessica | Joshua | Joy MH |Joy U | Sammie | 
 | ------------- | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: | :-------------: |
-|  **Project Management: Kanban Board Maintenance**  |   |  |  :heavy_check_mark: |  |  |  | :heavy_check_mark: |
-|  **System Architecture Design**  |  |  |:heavy_check_mark:  |   |  | :heavy_check_mark: | | 
+|  **Project Management: Kanban Board Maintenance**  |   | :heavy_check_mark: |  :heavy_check_mark: |  |  |  | :heavy_check_mark: |
+|  **System Architecture Design**  |  | :heavy_check_mark: |:heavy_check_mark:  |   |  | :heavy_check_mark: | | 
 |  **User Interface Design**  |   |  |:heavy_check_mark:  |  |  | :heavy_check_mark: | :heavy_check_mark: |
-|  **CSS Development**  |  |  |:heavy_check_mark:  |  |  |   | :heavy_check_mark:|
+|  **CSS Development**  |  | :heavy_check_mark: |:heavy_check_mark:  |  |  |   | :heavy_check_mark:|
 |  **Feature 1**  |   |  |  |  |  |  |  |
 |  **Feature 2**  |   |  |  |  |  |  |  |
 |  **...**  |  |  |  |  |  |  |  |
@@ -124,9 +184,9 @@ Use this opportunity to discuss with your team who **may** do what in the projec
 |  **...**  |  |  |  |  |  |  |  |
 |  **Integration**  |  |  |:heavy_check_mark:  |  |  |  |  |
 |  **Testing**  |  |  |:heavy_check_mark:  |  |  | :heavy_check_mark: |  |
-|  **Database setup**  |  |  | :heavy_check_mark:  |   |  | :heavy_check_mark: | :heavy_check_mark: |
-|  **Presentation Preparation**  |   |  |:heavy_check_mark:  |   |  | :heavy_check_mark: | :heavy_check_mark: |
-|  **Design Video Creation**  |  |   |  |  |  |  | :heavy_check_mark: |
-|  **Design Video Editing**  |   |   |  |  |  |  | :heavy_check_mark: |
+|  **Database setup**  |  | :heavy_check_mark: | :heavy_check_mark:  |   |  | :heavy_check_mark: | :heavy_check_mark: |
+|  **Presentation Preparation**  |   | :heavy_check_mark: |:heavy_check_mark:  |   |  | :heavy_check_mark: | :heavy_check_mark: |
+|  **Design Video Creation**  |  | :heavy_check_mark: |  |  |  |  | :heavy_check_mark: |
+|  **Design Video Editing**  |   | :heavy_check_mark: |  |  |  |  | :heavy_check_mark: |
 |  **Design Report**  |   |  | :heavy_check_mark: |  |  | :heavy_check_mark: | :heavy_check_mark: |
   **Final Team Report**  |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: | :heavy_check_mark: |
