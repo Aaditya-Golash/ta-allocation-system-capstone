@@ -1,7 +1,10 @@
-FROM node:18
+FROM python:3.10
+
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
 COPY . .
-EXPOSE 5000
-CMD ["node", "server.js"]
+
+EXPOSE 5050
+CMD ["python", "app.py"]
