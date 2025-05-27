@@ -10,34 +10,35 @@
 
 What is the purpose of this software? What problem does it solve? What is the unique value proposition? Why is your solution better than others?
 
-We are creating a web application to help the Computer Science department manage how TAs (teaching assistants) get assigned to courses. The current system is not the most efficient as students have to reapply every year even if they’ve TA’d before. Students also do no have access to the process of the application process. This leaves their being notified of being assigned to a course quite close to the semester. For students who rely on the income of this part-time work, having to wait can be stressful if they ultimately need to find part-time work elsewhere.
+We are creating a web application to help the Computer Science department manage how TAs (Teaching Assistants) are assigned to courses. The current system is inefficient—students must reapply every year, even if they have previously worked as TAs. Additionally, students have no visibility into the application process, and notifications about course assignments often come too close to the start of the semester. For students who rely on this part-time work for income, the uncertainty can be stressful and make it difficult to plan ahead.
 
-The system is inefficient and lacks transparency as students don't know what's going on with their applications.
+The system is both inefficient and lacking in transparency, leaving students unaware of their application status throughout the process.
 
 #### The system will act as 
-- an application portal for students 
-- an assignment viewing platform for TA's
-- a matching notification system for both TA's and instructors
-- a communication platform between instructors and their TA's
-- a requirements gathering platform for instructors to detail what they need of a potential TA
+- An application portal for students
+- An assignment viewing platform for TAs
+- A matching and notification system for both TAs and instructors
+- A communication platform between instructors and their TAs
+- A requirements-gathering tool for instructors to specify what they need in a potential TA
 
 #### What Makes Our App Different (and Better)?
-The main improvement of our application is that everything will be in one spot. From the application process, to being assigned to a course, the assignments a TA recieves in that course, communication and notifications from instructors will all be in one location. Once the course ends TA's are still saved in the system and need not fully re-apply in future semesters. 
+The main improvement is centralization. Our application combines all parts of the TA management workflow into a single platform. From applying to being assigned to a course, receiving tasks, and communicating with instructors—everything happens in one place.
 
-This also means the TA's can track their applications and help them plan for their semesters working needs. 
+Once a TA is registered in the system, they won't need to reapply from scratch in future semesters. Their previous information and assignments are retained, streamlining future applications.
 
-The application will also assist in calrifying what instructors need from their TA's, making the assignment of TA's to courses clearer for the administrators of the system. This helps everyone stay on the same page in terms of instructors needs and their TA's capabilities. 
+This also allows TAs to track their application status in real-time, helping them better plan their schedules and work commitments.
 
-The system would help instructors more easily communicate their needs and possibly request TA's they've had previously if they knew that TA worked for them before. Or if there was a TA they were dissatisfied with the system will allow the instructor to ensure they end up with a different TA.
+The application will also allow instructors to clearly define the qualifications they require in a TA, making the assignment process more effective for administrators. It ensures all parties—students, instructors, and admins-are aligned regarding expectations and capabilities.
 
-Overall this system will be more efficient and more transparent. This will allow to ensure that no one is left behind or misinformed. Instead of chasing emails and re-applying every year the application will keep everything all in one place. Students, instructors and admins will all benefit from a smoother and more organized system. 
+Instructors can also view past interactions with TAs, making it easier to rehire someone they found effective or avoid reassigning a TA they were dissatisfied with.
 
+Overall, our system is more efficient and transparent. It reduces the need for back-and-forth emails and repetitive yearly applications. All participants benefit from a smoother, more organized process.
 
 ### High-level project description and boundaries
 
 Describe your MVP in a few statements and identify the boundaries of the system. 
 
-The MVP (Minimal Viable Product) is a system to manage TA applications and assignments more efficiently.
+The MVP (Minimum Viable Product) is a system to manage TA applications and assignments more efficiently.
 
 TAs can create an account, apply to courses, track their application status, and accept or decline offers.
 
@@ -48,41 +49,38 @@ Admins can manage user accounts and assign TAs to courses.
 ### Included Capabilities
 #### TA's
 TA's will be able to
-- Create, login and logout of their account
-- Apply to a TA position
-- accept or decline their assigned course
-- view the other TA's of the course
-- modify or delete their application
-- recieve emails when assigned new tasks
-
+- Create, log in, and log out of their accounts
+- Apply for a TA position
+- Accept or decline their assigned course
+- View other TAs assigned to the same course
+- Modify or delete their application
+- Receive email notifications when assigned new tasks
 
 #### Instructors
 Instructors will
-- have their accounts created for them by admin team
-- be able to login and logout of their account
-- fill out TA request forms for each class that will explain what they are looking for in a TA such as:
-   - year standing
-   - GPA
-   - if they have worked as a TA before
-   - certain classes the TA should have taken
-   - the number of TA's they require
-- approve or decline a TA assigned to them
-- assign, modify and delete tasks for their TA's
-
+- Have their accounts created by the admin team
+- Be able to log in and out of their accounts
+- Fill out TA request forms for each class, specifying needs such as:
+      -Year standing
+      -GPA
+      -Prior TA experience
+      -Required completed courses
+      -Number of TAs needed
+-Approve or decline a TA assigned to them
+-Assign, modify, and delete tasks for their TAs
 
 #### Admins
 Admins will be able to
-- create, modify and remove accounts both for TA's and instructors
-- Assign or remove TA's to a course
+- Create, modify, and remove accounts for both TAs and instructors
+- Assign or remove TAs from courses
 
 #### Boundaries 
-The system will be a communication and application platform. The application will not
-- Auto assign TA's to courses
-- Check time conflicts of schedules
-- No internal messaging system
-- No system for tracking assignments
-- No analytics for admins
-
+The system will be a communication and application platform. The application will not:
+-Automatically assign TAs to courses
+-Check for scheduling conflicts
+-Include an internal messaging system
+-Track task completion or performance
+-Provide analytics or reporting tools for admins
 
 ### Measurable project objectives and related success criteria (scope of project)
 
