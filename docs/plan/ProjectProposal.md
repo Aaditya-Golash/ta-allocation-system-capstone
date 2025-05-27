@@ -489,7 +489,7 @@ The following non-functional requirements describe quality attributes and system
 
 
 
-#### Technical Requirements:
+# Technical Requirements:
 The following technical requirements outline the key tools and technologies selected for implementing each major component of the TA Allocation and Management System. Each tool was chosen based on its suitability for ensuring system performance, security, and maintainability.
   
 | Category         | Tools/Tech                                |
@@ -730,11 +730,18 @@ Tasks are to be assigned by group consensus. Members of the team are **not** to 
 |  **System Architecture Design**  |  :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |  | :heavy_check_mark: |  |
 |  **User Interface Design**  | :heavy_check_mark:  |   | :heavy_check_mark: |  |  | :heavy_check_mark: | :heavy_check_mark: |
 |  **CSS Development**  |   | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |  |   | :heavy_check_mark: |
-|  **Feature 1**  |   |   |   |   |   |   |   |
-|  **Feature 2**  |   |   |   |   |   |   |   |
-|  **...**  |   |   |   |   |   |   |   |
-|  **...**  |   |   |   |   |   |   |   |
-|  **...**  |   |   |   |   |   |   |   |
+|  **User Authentication System**  |   |   |   |   |   |   |   |
+|  **Ta application portal**  |   |   |   |   |   |   |   |
+|  **Instructor Request Module**  |   |   |   |   |   |   |   |
+|  **Admin Allocation Dashboard**  |   |   |   |   |   |   |   |
+|  **Notification Engine**  |   |   |   |   |   |   |   |
+|  **PDF Reporting**  |   |   |   |   |   |   |   |
+|  **Database Architecture**  |   |   |   |   |   |   |   |
+|  **REST API Development**  |   |   |   |   |   |   |   |
+|  **Accessibility Compliance**  |   |   |   |   |   |   |   |
+|  **Docker Deployment**  |   |   |   |   |   |   |   |
+|  **Security Implementation**  |   |   |   |   |   |   |   |
+|  **Testing Suite**  |   |   |   |   |   |   |   |
 |  **Integration**  |   |   | :heavy_check_mark: | :heavy_check_mark: |  |  |  |
 |  **Testing**  | :heavy_check_mark: |   | :heavy_check_mark: | :heavy_check_mark: |  | :heavy_check_mark: |  |
 |  **Database setup**  | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |  | :heavy_check_mark: | :heavy_check_mark: |
