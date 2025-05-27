@@ -155,7 +155,7 @@ The following technical requirements outline the key tools and technologies sele
 | Auth             | bcrypt,         JWT            |
 | Backend          | Flask, RESTful API, validation, file I/O          |
 | Frontend         | React, AG Grid, Chart.js        |
-| Storage          | SQLite (DB), Filesystem (resumes)          |
+| Storage          | MySQL (DB), Filesystem (resumes)          |
 | Deployment       | Docker, Docker Compose           |
 | PDF Generation   | PDFKit                         |
 | Email            | SMTP (SendGrid)                            |
@@ -200,10 +200,77 @@ In the CI pipeline, Docker containers run the backend and frontend services toge
  Role-Based Access Control enforces permission management; audit logs provide accountability; secure endpoints protect sensitive data and operations.
 
 
-
 ## Tech Stack
-Identify the “tech stack” you are using. This includes the technology the user is using to interact with your software (e.g., a web browser, an iPhone, any smartphone, etc.), the technology required to build the interface of your software, the technology required to handle the logic of your software (which may be part of the same framework as the technology for the interface), the technology required to handle any data storage, and the programming language(s) involved. You may also need to use an established API, in which case, say what that is. (Please don’t attempt to build your API in this course as you will need years of development experience to do it right.) You can explain your choices in a paragraph, in a list of bullet points, or a table. Just make sure you identify the full tech stack.
-For each choice you make, provide a short justification based on the current trends in the industry. For example, don’t choose an outdated technology because you learned it in a course. Also, don’t choose a technology because one of the team members knows it well. You need to make choices that are good for the project and that meet the client’s needs, otherwise, you will be asked to change those choices.  Consider risk analysis. - Scott
+<!-- Identify the “tech stack” you are using. This includes the technology the user is using to interact with your software (e.g., a web browser, an iPhone, any smartphone, etc.), the technology required to build the interface of your software, the technology required to handle the logic of your software (which may be part of the same framework as the technology for the interface), the technology required to handle any data storage, and the programming language(s) involved. You may also need to use an established API, in which case, say what that is. (Please don’t attempt to build your API in this course as you will need years of development experience to do it right.) You can explain your choices in a paragraph, in a list of bullet points, or a table. Just make sure you identify the full tech stack. For each choice you make, provide a short justification based on the current trends in the industry. For example, don’t choose an outdated technology because you learned it in a course. Also, don’t choose a technology because one of the team members knows it well. You need to make choices that are good for the project and that meet the client’s needs, otherwise, you will be asked to change those choices. Consider risk analysis. -->
+
+### User Interface (Frontend)
+- **Technology**: Web browser (Chrome, Firefox, Edge, Safari)  
+  Chosen to ensure cross-platform compatibility and accessibility for users on any modern device.
+
+- **Framework**: React.js  
+  Selected for its component-based architecture, high performance, and broad community support.
+
+- **Styling**: Tailwind CSS  
+  Enables rapid UI development with utility-first classes and responsive design out of the box.
+
+- **Language**: JavaScript  
+  The standard language for frontend web development, supported by React and all major browsers.
+
+### Application Logic (Backend)
+- **Framework**: Flask (Python)  
+  Chosen for its simplicity and flexibility in building lightweight RESTful APIs.
+
+- **Architecture**: RESTful API  
+  Provides a clear and scalable interface for frontend-backend communication using HTTP methods.
+
+- **Security**: Input validation, file I/O handling  
+  Ensures user input integrity and safe management of uploaded resumes and other files.
+
+### Database (Data Storage)
+- **Database**: MySQL  
+  Selected for its reliability, strong support for relational data, and ability to handle multi-user access efficiently.
+
+### Authentication & Security
+- **Authentication**: bcrypt (for password hashing), JWT (for session management)  
+  bcrypt ensures secure password storage, while JWT allows stateless and scalable authentication.
+
+- **Security**: Role-Based Access Control (RBAC), secure API endpoints, audit logs  
+  Implements granular access control, secure data handling, and accountability through activity tracking.
+
+### APIs & Integrations
+- **Email Notifications**: SendGrid (via SMTP)  
+  Chosen for its robust infrastructure and ability to deliver transactional emails reliably at scale.
+
+- **PDF Generation**: PDFKit (for generating TA reports)  
+  Used to dynamically create professional-quality PDF documents directly from backend logic.
+
+### Hosting & Deployment
+
+- **Containerization**: Docker, Docker Compose  
+  All parts of the application (frontend, backend, database) are containerized using Docker, ensuring consistent environments and easy orchestration across development and deployment.
+
+- **Frontend Hosting**: Docker container on local or institutional server  
+  The React frontend runs in a Docker container hosted on a designated server, simplifying deployment and ensuring compatibility across environments.
+
+- **Backend Hosting**: Docker container on the same server  
+  The Flask backend is also hosted in a Docker container on the same machine as the frontend, enabling straightforward integration and communication between services.
+
+- **Database Hosting**: MySQL running in a Docker container  
+  The MySQL database is containerized to allow isolated, reproducible, and portable data storage with minimal setup across machines.
+
+### Version Control & Collaboration
+- **Platform**: GitHub (for version control, issue tracking, collaboration)  
+  Provides a centralized, collaborative environment with version history, issue tracking, and code reviews.
+
+### Development Tools
+- **Code Editor**: Visual Studio Code  
+  Chosen for its rich ecosystem, ease of use, and powerful extensions for both frontend and backend work.
+
+- **Package Manager**: npm or yarn (for frontend)  
+  Facilitates efficient management of project dependencies and scripts for React applications.
+
+- **Testing Tools**: Jest (frontend/unit testing), Postman (API testing)  
+  Used to ensure code quality and API correctness through automated and manual test workflows.
 
 ## High-level risks
 Describe and analyze any risks identified or associated with the project. 
