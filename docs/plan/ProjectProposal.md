@@ -420,11 +420,84 @@ The following non-functional requirements describe quality attributes and system
    - Integration must use RESTful APIs to ensure modularity with existing frontend and backend components.
    - LLM features will only be considered if all core features (TA applications, instructor requests, assignment logic, role-based access, and CSV export) are completed and peer-tested by **The week of July 11th (Peer Testing Milestone)**.
 
-
-
 #### User Requirements:
-- Describes what the user needs to do with the system (links to FR)
-- Focus is on the user experience with the system under all scenarios
+
+## 1. Department Administrators
+
+### 1.1 TA Allocation Management
+- Assign TAs to courses manually via drag-and-drop interface
+- Override assignments due to conflicts or withdrawals
+- View real-time dashboards of filled/unfilled TA positions
+
+### 1.2 Monitoring & Compliance
+- Track allocation progress with visual indicators (e.g., progress bars)
+- Generate FIPPA-compliant reports (PDF/CSV) for audits
+- Extend/shorten application periods via admin settings
+
+### 1.3 System Configuration
+- Configure term dates, deadlines, and TA hour limits
+- Audit user activity logs for security compliance
+
+## 2. Instructors
+
+### 2.1 TA Requests
+- Submit TA requests with required qualifications and availability
+- Edit/delete pending requests before admin review
+
+### 2.2 Assignment Oversight
+- Review assigned TA profiles (skills, past feedback)
+- Request mid-term reassignments via system alerts
+
+### 2.3 Feedback & Reporting
+- Submit end-of-term or interim TA performance feedback
+- Export course-specific TA workload summaries
+
+## 3. Students (TAs)
+
+### 3.1 Application Management
+- Apply to multiple courses with priority rankings
+- Edit/withdraw applications before deadlines
+
+### 3.2 Profile & Assignment Handling
+- Update availability/skills mid-term
+- Accept/decline assignments via one-click confirmation
+
+### 3.3 Transparency & Support
+- View assignment history and feedback across terms
+- Export application/assignment records as PDF
+
+## 4. Shared Requirements
+
+### 4.1 Accessibility
+- Navigate core workflows using keyboard-only input
+- Toggle high-contrast/dark modes for readability
+
+### 4.2 Notifications
+- Receive email alerts for assignment changes
+- Get deadline warnings (48hr/24hr reminders)
+
+### 4.3 Error Recovery
+- Recover draft applications/forms after timeout
+- View clear error messages for invalid submissions
+
+## 5. Edge Case Handling
+
+| **Scenario**             | **User Requirement**            | **System Response**                                      |
+|--------------------------|----------------------------------|-----------------------------------------------------------|
+| Late TA Application      | Student submits post-deadline   | Block submission; suggest contacting admin               |
+| Over-Requested TAs       | Instructor exceeds quota        | Flag invalid entry; show approved limits                 |
+| TA Dropout Mid-Term      | Admin needs replacement         | Prioritize unmatched applicants by skills                |
+
+
+## 6. Technical Design Links
+
+| **User Requirement**             | **Technical Implementation**                    |
+|----------------------------------|--------------------------------------------------|
+| Drag-and-drop TA assignment      | AG Grid (Frontend) + Flask API (Backend)         |
+| Real-time dashboards             | Chart.js visualizations + SQLite triggers        |
+| Automated notifications          | SendGrid SMTP integration                        |
+
+
 
 #### Technical Requirements:
 The following technical requirements outline the key tools and technologies selected for implementing each major component of the TA Allocation and Management System. Each tool was chosen based on its suitability for ensuring system performance, security, and maintainability.
