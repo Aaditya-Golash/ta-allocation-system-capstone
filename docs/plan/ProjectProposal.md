@@ -22,13 +22,77 @@
 
 What is the purpose of this software? What problem does it solve? What is the unique value proposition? Why is your solution better than others?
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
+We are creating a web application to help the Computer Science department manage how TAs (Teaching Assistants) are assigned to courses. The current system is inefficient—students must reapply every year, even if they have previously worked as TAs. Additionally, students have no visibility into the application process, and notifications about course assignments often come too close to the start of the semester. For students who rely on this part-time work for income, the uncertainty can be stressful and make it difficult to plan ahead.
+
+The system is both inefficient and lacking in transparency, leaving students unaware of their application status throughout the process.
+
+#### The system will act as 
+- An application portal for students
+- An assignment viewing platform for TAs
+- A matching and notification system for both TAs and instructors
+- A communication platform between instructors and their TAs
+- A requirements-gathering tool for instructors to specify what they need in a potential TA
+
+#### What Makes Our App Different (and Better)?
+The main improvement is centralization. Our application combines all parts of the TA management workflow into a single platform. From applying to being assigned to a course, receiving tasks, and communicating with instructors—everything happens in one place.
+
+Once a TA is registered in the system, they won't need to reapply from scratch in future semesters. Their previous information and assignments are retained, streamlining future applications.
+
+This also allows TAs to track their application status in real-time, helping them better plan their schedules and work commitments.
+
+The application will also allow instructors to clearly define the qualifications they require in a TA, making the assignment process more effective for administrators. It ensures all parties—students, instructors, and admins-are aligned regarding expectations and capabilities.
+
+Instructors can also view past interactions with TAs, making it easier to rehire someone they found effective or avoid reassigning a TA they were dissatisfied with.
+
+Overall, our system is more efficient and transparent. It reduces the need for back-and-forth emails and repetitive yearly applications. All participants benefit from a smoother, more organized process.
 
 ### High-level project description and boundaries
 
 Describe your MVP in a few statements and identify the boundaries of the system. 
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
+The MVP (Minimum Viable Product) is a system to manage TA applications and assignments more efficiently.
+
+TAs can create an account, apply to courses, track their application status, and accept or decline offers.
+
+Instructors can submit TA requests for their courses and approve or decline assigned TAs.
+
+Admins can manage user accounts and assign TAs to courses.
+
+### Included Capabilities
+#### TA's
+TA's will be able to
+- Create, log in, and log out of their accounts
+- Apply for a TA position
+- Accept or decline their assigned course
+- View other TAs assigned to the same course
+- Modify or delete their application
+- Receive email notifications when assigned new tasks
+
+#### Instructors
+Instructors will
+- Have their accounts created by the admin team
+- Be able to log in and out of their accounts
+- Fill out TA request forms for each class, specifying needs such as:  
+   - Year standing  
+   - GPA  
+   - Prior TA experience  
+   - Required completed courses  
+   - Number of TAs needed 
+- Approve or decline a TA assigned to them
+- Assign, modify, and delete tasks for their TAs
+
+#### Admins
+Admins will be able to
+- Create, modify, and remove accounts for both TAs and instructors
+- Assign or remove TAs from courses
+
+#### Boundaries 
+The system will be a communication and application platform. The application will not:
+-Automatically assign TAs to courses
+-Check for scheduling conflicts
+-Include an internal messaging system
+-Track task completion or performance
+-Provide analytics or reporting tools for admins
 
 ### Measurable project objectives and related success criteria (scope of project)
 
@@ -64,9 +128,71 @@ The primary objective of this project is to design, develop, and deploy a centra
 ## Users, Usage Scenarios and High Level Requirements 
 
 ### Users Groups:
-Provide a a descriotion of the primary users in the system and when their high-level goals are with the system (Hint: there is more than one group for most projects).  Proto-personas will help to identify user groups and their wants/needs. 
+For our project there are 3 user types:
+- TA's (Teaching Assistants)
+- Instructors
+- Admins
 
-Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibulum ut, placerat ac, adipiscing vitae, felis. Curabitur dictum gravida mauris. Nam arcu libero, nonummy eget, consectetuer id, vulputate a, magna. Donec vehicula augue eu neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Mauris ut leo. Cras viverra metus rhoncus sem. Nulla et lectus vestibulum urna fringilla ultrices. Phasellus eu tellus sit amet tortor gravida placerat. Integer sapien est, iaculis in, pretium quis, viverra ac, nunc. Praesent eget sem vel leo ultrices bibendum. Aenean faucibus. Morbi dolor nulla, malesuada eu, pulvinar at, mollis ac, nulla. Curabitur auctor semper nulla. Donec varius orci eget risus. Duis nibh mi, congue eu, accumsan eleifend, sagittis quis, diam. Duis eget orci sit amet orci dignissim rutrum.
+TA (Teaching Assistant) – Alex, a Returning TA
+Goals:
+- Apply quickly without re-filling the same info every term
+- See what course(s) they’ve been assigned to
+- Accept or decline offers
+- Communicate with instructors and other TAs
+- Track tasks and responsibilities
+- Be notified of changes or new assignments
+
+Frustrations with current system:
+- Reapplying every year from scratch
+- No idea what’s happening with their application
+- No centralized place for info/tasks
+
+Instructor – Dr. Fazackerly
+Goals:
+- Request TAs for each course with clear preferences (e.g., GPA, experience)
+- Approve or reject assigned TAs
+- Communicate with TAs
+- Assign and manage tasks like marking or labs
+- Review or give feedback on TA performance
+
+Frustrations with current system:
+- Needs to email back and forth with admins
+- No visibility on who has been assigned
+- Difficult to manage multiple TAs across courses
+
+Admin/Coordinator – Jacob, the TA Coordinator
+Goals:
+- Manage TA and instructor accounts
+- Assign TAs based on requests
+- Track which courses still need coverage
+- Ensure fair and accurate allocations
+- Access historical data (eventually)
+
+Frustrations with current system:
+- Too many emails
+- Unclear needs from instructors
+- Repetitive data entry
+
+### Capabilities beyond MVP
+
+#### TA's
+- communicate with the instructor
+- message the other TA's of the course
+- mark the assigned tasks as completed
+- have a dedicated notification/communication platform
+- track the progress of their application
+- change username, email or password
+- Delete their account
+
+#### Instructors
+The higher level goals of Instructors are to be able:
+- message their TA's
+- review their TA
+
+#### Admins
+The higher level goals of Admins are to be able:
+- have site analytics, historical dashboard and reporting tools
+
 
 ### Envisioned Usage
 <!-- What can the user do with your software? If there are multiple user groups, explain it from each of their perspectives. These are what we called *user scenarios* back in COSC 341. Use subsections if needed to make things more clear. Make sure you tell a full story about how the user will use your software. An MVP is a minimal and viable, so don’t go overboard with making things fancy (to claim you’ll put in a ton of extra features and not deliver in the end), and don’t focus solely on one part of your software so that the main purpose isn’t achievable. Scope wisely.  Don't forget about journey lines to describe the user scenarios.   -->
