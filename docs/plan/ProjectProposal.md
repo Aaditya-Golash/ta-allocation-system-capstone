@@ -494,7 +494,7 @@ The following non-functional requirements describe quality attributes and system
 | **User Requirement**             | **Technical Implementation**                    |
 |----------------------------------|--------------------------------------------------|
 | Drag-and-drop TA assignment      | AG Grid (Frontend) + Flask API (Backend)         |
-| Real-time dashboards             | Chart.js visualizations + SQLite triggers        |
+| Real-time dashboards             | Chart.js visualizations + MySQL triggers        |
 | Automated notifications          | SendGrid SMTP integration                        |
 
 
