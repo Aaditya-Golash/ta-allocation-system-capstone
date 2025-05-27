@@ -61,13 +61,13 @@ Instructors will
 - Have their accounts created by the admin team
 - Be able to log in and out of their accounts
 - Fill out TA request forms for each class, specifying needs such as:
-      -Year standing
-      -GPA
-      -Prior TA experience
-      -Required completed courses
-      -Number of TAs needed
--Approve or decline a TA assigned to them
--Assign, modify, and delete tasks for their TAs
+        - Year standing
+        - GPA
+        - Prior TA experience
+        - Required completed courses
+        - Number of TAs needed
+- Approve or decline a TA assigned to them
+- Assign, modify, and delete tasks for their TAs
 
 #### Admins
 Admins will be able to
