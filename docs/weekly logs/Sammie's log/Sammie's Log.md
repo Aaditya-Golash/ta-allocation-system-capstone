@@ -1,210 +1,182 @@
+# Cycle 2 and 3
+  ## Sunday (18/5)
 
-## Sunday (18/5)
+  ### Timesheet
+  Clockify report
+  Was not yet using clockify but have discord call time of roughly 1.5 hours
 
-### Timesheet
-Clockify report
-Was not yet using clockify but have discord call time of roughly 1.5 hours
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Attended the meeting discussing the charter and contributed to leading discussion for the creation
+  ---
+  ## Monday (19/5)
 
-### Current Tasks (Provide sufficient detail)
-  * #1: Attended the meeting discussing the charter and contributed to leading discussion for the creation
----
-## Monday (19/5)
+  ### Timesheet
+  Clockify report
+  Was not yet using clockify - this was about 30 minutes
 
-### Timesheet
-Clockify report
-Was not yet using clockify - this was about 30 minutes
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Wrote over our charter into our github. We had made a google doc and collabortively wrote there so I moved that information over to our github board. It took the time it did as I was moving it to markdown format.
+  ---
 
-### Current Tasks (Provide sufficient detail)
-  * #1: Wrote over our charter into our github. We had made a google doc and collabortively wrote there so I moved that information over to our github board. It took the time it did as I was moving it to markdown format.
----
+  ## Tuesday (20/5)
 
-## Tuesday (20/5)
+  ### Timesheet
+  Clockify report
+  Was not yet using clockify for the kanban board section - Maybe 2 hours or so
+  Was not yet using clockify for the after lecture meeting - Roughly 30 minutes
 
-### Timesheet
-Clockify report
-Was not yet using clockify for the kanban board section - Maybe 2 hours or so
-Was not yet using clockify for the after lecture meeting - Roughly 30 minutes
-
-![image](https://github.com/user-attachments/assets/27d2253b-a24b-4d3c-907c-ca6232071e98)
-
-
-
-### Current Tasks (Provide sufficient detail)
-  * #1: Created out Kanban board. I then populated the board with all of the Action Items found on Canvas and included details found in the slide deck. I created Milestones for each action item and dated them.
-  * #2: Attended meeting after lecture to split tasks from the Kanban board between the group members.
-  * #3: Wrote out team logs
-  * #4: Worked on project proposal
-  * #5: Worked on self log
----
-
-## Wednesday (21/5)
-
-### Timesheet
-Clockify report
-
-### Current Tasks (Provide sufficient detail)
-  * #1: 
----
-## Thursday (22/5)
-
-### Timesheet
-Clockify report
-
-### Current Tasks (Provide sufficient detail)
-  * #1: 
----
-## Friday (23/5)
-
-### Timesheet
-Clockify report
-
-### Current Tasks (Provide sufficient detail)
-  * #1: 
----
-## Saturday (24/5)
-
-### Timesheet
-Clockify report
-
-### Current Tasks (Provide sufficient detail)
-  * #1: 
----
-
-### Misc. Tasks from the week (18/5-24/5)
-  * #1: Created and shared a Google calendar
-  * #2: Initiated meetings
-  * #3: Familiarized myself with assignment details and shared with group to ensure we remained on schedule
----
+  ![image](https://github.com/user-attachments/assets/27d2253b-a24b-4d3c-907c-ca6232071e98)
 
 
-### Progress Update (since 18/5/2025) 
-<table>
-    <tr>
-        <td><strong>TASK/ISSUE #</strong>
-        </td>
-        <td><strong>STATUS 18/05</strong>
-        </td>
-        <td><strong>STATUS 19/05</strong>
-        </td>
-        <td><strong>STATUS 20/05</strong>
-        </td>
-        <td><strong>STATUS 21/05</strong>
-        </td>
-        <td><strong>STATUS 22/05</strong>
-        </td>
-        <td><strong>STATUS 23/05</strong>
-        </td>
-        <td><strong>STATUS 24/05</strong>
-        </td>
-    </tr>
-    <tr>
-        <!-- Task/Issue # -->
-        <td>Kanban Board
-        </td>
-        <!-- Status -->
-        <td> --
-        </td>
-        <td> --
-        </td>
-        <td>Complete
-        </td>
-        <td>Complete
-        </td>
-        <td>Complete
-        </td>
-        <td>Complete
-        </td>
-        <td>Complete
-        </td>
-    </tr>
-    <tr>
-        <!-- Task/Issue # -->
-        <td>Requirements Validation
-        </td>
-        <!-- Status -->
-        <td> --
-        </td>
-        <td> --
-        </td>
-        <td>TODO
-        </td>
-        <td>TODO
-        </td>
-        <td>TODO
-        </td>
-        <td>TODO
-        </td>
-        <td>TODO
-        </td>
-    </tr>
-    <tr>
-        <!-- Task/Issue # -->
-        <td>High-level project description and boundaries
-        </td>
-        <!-- Status -->
-        <td> --
-        </td>
-        <td> --
-        </td>
-        <td> --
-        </td>
-        <td>TODO
-        </td>
-        <td> --
-        </td>
-        <td> --
-        </td>
-        <td> --
-        </td>
-    </tr>
-    <tr>
-        <!-- Task/Issue # -->
-        <td>Write up team log for Week 1, Sunday and Tuesday Week 2
-        </td>
-        <!-- Status -->
-        <td> Recorded
-        </td>
-        <td> NA
-        </td>
-        <td> Recorded
-        </td>
-        <td> --
-        </td>
-        <td> --
-        </td>
-        <td> --
-        </td>
-        <td> --
-        </td>
-    </tr>
-    <tr>
-        <!-- Task/Issue # -->
-        <td>Teamwork Planning
-        </td>
-        <!-- Status -->
-        <td> --
-        </td>
-        <td> --
-        </td>
-        <td>Completed my section
-        </td>
-        <td> --
-        </td>
-        <td> --
-        </td>
-        <td> --
-        </td>
-        <td> --
-        </td>
-    </tr>
-</table>
 
-### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
-Progress is going well. The team is starting to understand one another a bit better. I am taking on a more leadership role but I'm comofrtable with that.
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Created out Kanban board. I then populated the board with all of the Action Items found on Canvas and included details found in the slide deck. I created Milestones for each action item and dated them.
+    * #2: Attended meeting after lecture to split tasks from the Kanban board between the group members.
+    * #3: Wrote out team logs
+    * #4: Worked on project proposal
+    * #5: Worked on self log
+  ---
 
-### Next Cycle Goals (What are you going to accomplish during the next cycle)
-  * Clarify whether cycle is week by week or class by class
-  * Finish Requirements Validation
-  * Clarify best use of logs
+  ## Wednesday (21/5)
+
+  ---
+  ## Thursday (22/5)
+
+  ### Timesheet
+  Clockify report
+  ![alt text](image.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Worked on general organization, github rulesets and reviews
+  ---
+  ## Friday (23/5)
+
+  ### Timesheet
+  Clockify report
+  ![alt text](image-1.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Attended lecture
+    * #2: Attended a meeting to discuss group progress
+    * #3: Worked on project purpose
+    * #4: Worked on high level product description and boundaries
+    * #5: Worked on high level user reqs
+    * #6: Personal Logs
+
+  ---
+  ## Saturday (24/5)
+
+  ### Timesheet
+  Clockify report
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+  ---
+
+  ### Misc. Tasks from the week (18/5-24/5)
+    * #1: Created and shared a Google calendar
+    * #2: Initiated meetings
+    * #3: Familiarized myself with assignment details and shared with group to ensure we remained on schedule
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+  Progress is going well. The team is starting to understand one another a bit better. I am taking on a more leadership role but I'm comofrtable with that.
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Clarify whether cycle is week by week or class by class
+    * Finish Requirements Validation
+    * Clarify best use of logs
+
+
+
+# Cycle 4
+  ## Sunday (25/5)
+
+  ### Timesheet
+ ![alt text](image-2.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Broke PR rules since the charter wasn't being followed. I resolved all suggestions on teammate's PR and requested re-review. I also closed a PR with very little changes without another reviewer. I also deleted a duplicate PR. 
+    * #2: I also did general PR Reviews
+  ---
+  ## Monday (26/5)
+
+  ---
+
+  ## Tuesday (27/5)
+
+  ### Timesheet
+ ![alt text](image-3.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Team logs
+    * #2: Personal Logs
+    * #3: Meetings with scott and team
+  ---
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+  Reflection: Joy was really on it with following the team charter and being pro-active. While efforts were made my Aaditya in getting his work done early unfortunately we ddin't get him a PR quickly enough and he was away. The work did all get done in the end thanks to the team grouping together last minute to make sure things were taken care of. 
+  
+  Retrospective: Not super content with how team communication and work has been divided. I felt there was little sense of personal responsability from team members and felt I had to take on the majority of the work early in previous cycle and the responsability of organizing individuals. Work had to be rushed very last minute when I was unavailable and I had hoped we would have more work done throughout the week so we would not be left scrambling. I felt I had to sacrifice time I had planned off despite taking the efforts to do my portions of work earlier in the week. 
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * I'm hoping to finish my assigned tasks that Im sharing with Jessica
+    * Hoping for clearer and faster communication
+    * Hoping we take care of PRs quickly
+
+
+# Cycle 5
+  ## Wednesday (28/5)
+  
+  ### Timesheet
+  Clockify report
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+    * #3: 
+  ---
+  ## Thursday (29/5)
+
+  ### Timesheet
+  Clockify report
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+  ---
+  ## Friday (30/5)
+
+  ### Timesheet
+  Clockify report
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+    * #3: 
+    
+
+  ---
+  ## Saturday (31/5)
+
+  ### Timesheet
+  Clockify report
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+  ---
+
+  ### Misc. Tasks from the week (25/5-30/5)
+    * #1: 
+    * #2: 
+    * #3: 
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * 
+    * 
+    * 
 
 
