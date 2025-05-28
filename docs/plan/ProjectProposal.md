@@ -730,18 +730,18 @@ Tasks are to be assigned by group consensus. Members of the team are **not** to 
 |  **System Architecture Design**  |  :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |  | :heavy_check_mark: |  |
 |  **User Interface Design**  | :heavy_check_mark:  |   | :heavy_check_mark: |  |  | :heavy_check_mark: | :heavy_check_mark: |
 |  **CSS Development**  |   | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |  |   | :heavy_check_mark: |
-|  **User Authentication System**  |   |   |   |   |   |   |   |
+|  **User Authentication System**  |   |   |   | :heavy_check_mark:  |   |   |   |
 |  **Ta application portal**  |   |   |   |   |   |   |   |
 |  **Instructor Request Module**  |   |   |   |   |   |   |   |
 |  **Admin Allocation Dashboard**  |   |   |   |   |   |   |   |
-|  **Notification Engine**  |   |   |   |   |   |   |   |
+|  **Notification Engine**  |   |   |   | :heavy_check_mark:  |   |   |   |
 |  **PDF Reporting**  |   |   |   |   |   |   |   |
 |  **Database Architecture**  |   |   |   |   |   |   |   |
 |  **REST API Development**  |   |   |   |   |   |   |   |
 |  **Accessibility Compliance**  |   |   |   |   |   |   |   |
 |  **Docker Deployment**  |   |   |   |   |   |   |   |
-|  **Security Implementation**  |   |   |   |   |   |   |   |
-|  **Testing Suite**  |   |   |   |   |   |   |   |
+|  **Security Implementation**  |   |   |   | :heavy_check_mark:  |   |   |   |
+|  **Testing Suite**  |   |   |   | :heavy_check_mark:  |   |   |   |
 |  **Integration**  |   |   | :heavy_check_mark: | :heavy_check_mark: |  |  |  |
 |  **Testing**  | :heavy_check_mark: |   | :heavy_check_mark: | :heavy_check_mark: |  | :heavy_check_mark: |  |
 |  **Database setup**  | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |  | :heavy_check_mark: | :heavy_check_mark: |
