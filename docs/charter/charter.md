@@ -23,7 +23,7 @@ The team charter is a foundational document that sets clear expectations for how
 
 - Roles (initial division of responsibilities, e.g., frontend, backend, project manager)
     - Frontend Team - Sammie Scully, Gabriel Matuoca
-    - Backend Team -  Joy Umejiego, Joshua Ward
+    - Backend Team -  Joy Umejiego, Joshua Ward, Aaditya Golash
     - Integration Team - 
 
 
