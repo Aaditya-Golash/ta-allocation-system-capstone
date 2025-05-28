@@ -108,6 +108,15 @@ Planning to work on Technical Requirements tomorrow.
 </table>
 <br>
 
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Successfully collaborated with teammates to complete the team charter. We began documenting the project proposal and planning our next steps. It took a bit longer than expected to adapt to new tools such as Clockify and to fully understand the project and use GitHub more efficiently, but I think I’m getting used to it now.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+  * Complete the Technical Requirements section.
+  * Complete the Project Scope section.
+  * Complete the User Scenario section.
+
+
 # Cycle 4 Sun(5/24) ~ Mon(5/26)
 
 ## Saturday (5/24)
@@ -187,14 +196,10 @@ Planning to work on Technical Requirements tomorrow.
 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
-Successfully collaborated with teammates to complete the team charter. We began documenting the project proposal and planning our next steps. It took a bit longer than expected to adapt to new tools such as Clockify and to fully understand the project and use GitHub more efficiently, but I think I’m getting used to it now.
+It seems the team was rushing the day before the submission, likely due to a lack of communication during the last cycle. While the team managed to complete the work on time, the last-minute push indicates that coordination and timely updates were lacking. This suggests that our current process may benefit from more frequent check-ins or clearer communication throughout the cycle to ensure smoother progress and avoid similar issues in future sprints.
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-  * Complete the Technical Requirements section.
-  * Complete the Project Scope section.
-  * Complete the User Scenario section.
-  * Complete the Tech Stack section.
-  * Begin working on the system design once the project proposal has been submitted.
+  * Begin working on the Use Case Model once the project proposal has been submitted.
 
 ---
 
