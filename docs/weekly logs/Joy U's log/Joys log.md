@@ -51,6 +51,8 @@ N/A
 Clockify report was not used yet. It was about 30 minutes.
 ### Current Tasks (Provide sufficient detail)
   * #1: Joined the post-lecture meeting to divide tasks from the issue board among group members.
+  
+--- 
 
 ## Wednesday (5/21)
 
@@ -114,6 +116,8 @@ Successfully collaborated with teammates to complete the team charter. We began 
 ### Current Tasks (Provide sufficient detail)
   * #1: Complete the technical requierments section with a table and justifications. Currently under review.
   * #2: Joined the meeting after class.
+  
+--- 
 
 ## Saturday (5/24)
 
