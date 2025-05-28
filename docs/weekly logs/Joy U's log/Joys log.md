@@ -1,4 +1,4 @@
-# Cycle 2 Sun(5/18) ~ Mon(5/20)
+# Cycle 2 Sun(5/18) ~ Mon(5/19)
 ## Sunday (5/18)
 
 ### Timesheet
@@ -14,16 +14,6 @@ Clockify report was not used yet. It was about 1.5 hours.
 N/A
 ### Current Tasks (Provide sufficient detail)
 N/A
-
---- 
-
-# Cycle 3 Tue(5/20) ~ Thu(5/22)
-## Tuesday (5/20)
-
-### Timesheet
-Clockify report was not used yet. It was about 30 minutes.
-### Current Tasks (Provide sufficient detail)
-  * #1: Joined the post-lecture meeting to divide tasks from the issue board among group members.
 
 ### Progress Update (since 5/18/2024) 
 <table>
@@ -52,6 +42,16 @@ Clockify report was not used yet. It was about 30 minutes.
 </table>
 <br>
 
+--- 
+
+# Cycle 3 Tue(5/20) ~ Thu(5/22)
+## Tuesday (5/20)
+
+### Timesheet
+Clockify report was not used yet. It was about 30 minutes.
+### Current Tasks (Provide sufficient detail)
+  * #1: Joined the post-lecture meeting to divide tasks from the issue board among group members.
+
 ## Wednesday (5/21)
 
 ### Timesheet
@@ -71,18 +71,7 @@ Clockify report was not used yet. It was about 30 minutes.
   * #1: Review the PR for functional requirements.
 Planning to work on Technical Requirements tomorrow.
 
---- 
-
-# Cycle 4 Fri(5/23) ~ Mon(5/26)
-## Friday (5/23)
-
-### Timesheet
-![Image](https://github.com/user-attachments/assets/6dac56b8-913b-49f8-abfe-8a7fb3438ce3)
-### Current Tasks (Provide sufficient detail)
-  * #1: Complete the technical requierments section with a table and justifications. Currently under review.
-  * #2: Joined the meeting after class.
-
-### Progress Update (since 5/23/2024) 
+### Progress Update (since 5/18/2024) 
 <table>
     <tr>
         <td><strong>TASK/ISSUE #</strong>
@@ -95,7 +84,7 @@ Planning to work on Technical Requirements tomorrow.
         <td>Teamwork Planning #19
         </td>
         <!-- Status -->
-        <td>Complete (My Part)
+        <td>Complete
         </td>
     </tr>
     <tr>
@@ -103,7 +92,7 @@ Planning to work on Technical Requirements tomorrow.
         <td>Technical Requirements #8
         </td>
         <!-- Status -->
-        <td>Under Review
+        <td>In Progress
         </td>
     </tr>
 </table>
@@ -115,7 +104,16 @@ Successfully collaborated with teammates to complete the team charter. We began 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
   * Complete the Technical Requirements section.
 
-# Cycle 4 Sun(5/24) ~ Mon(5/26)
+--- 
+
+# Cycle 4 Fri(5/23) ~ Mon(5/26)
+## Friday (5/23)
+
+### Timesheet
+![Image](https://github.com/user-attachments/assets/6dac56b8-913b-49f8-abfe-8a7fb3438ce3)
+### Current Tasks (Provide sufficient detail)
+  * #1: Complete the technical requierments section with a table and justifications. Currently under review.
+  * #2: Joined the meeting after class.
 
 ## Saturday (5/24)
 
