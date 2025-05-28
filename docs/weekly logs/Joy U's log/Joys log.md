@@ -17,6 +17,7 @@ N/A
 
 --- 
 
+# Cycle 3 Tue(5/20) ~ Thu(5/22)
 ## Tuesday (5/20)
 
 ### Timesheet
@@ -24,7 +25,7 @@ Clockify report was not used yet. It was about 30 minutes.
 ### Current Tasks (Provide sufficient detail)
   * #1: Joined the post-lecture meeting to divide tasks from the issue board among group members.
 
-### Progress Update (since 5/19/2024) 
+### Progress Update (since 5/18/2024) 
 <table>
     <tr>
         <td><strong>TASK/ISSUE #</strong>
@@ -51,7 +52,6 @@ Clockify report was not used yet. It was about 30 minutes.
 </table>
 <br>
 
-# Cycle 3 Sun(5/21) ~ Mon(5/23)
 ## Wednesday (5/21)
 
 ### Timesheet
@@ -73,6 +73,7 @@ Planning to work on Technical Requirements tomorrow.
 
 --- 
 
+# Cycle 4 Fri(5/23) ~ Mon(5/26)
 ## Friday (5/23)
 
 ### Timesheet
@@ -81,7 +82,7 @@ Planning to work on Technical Requirements tomorrow.
   * #1: Complete the technical requierments section with a table and justifications. Currently under review.
   * #2: Joined the meeting after class.
 
-### Progress Update (since 5/21/2024) 
+### Progress Update (since 5/23/2024) 
 <table>
     <tr>
         <td><strong>TASK/ISSUE #</strong>
@@ -113,9 +114,6 @@ Successfully collaborated with teammates to complete the team charter. We began 
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
   * Complete the Technical Requirements section.
-  * Complete the Project Scope section.
-  * Complete the User Scenario section.
-
 
 # Cycle 4 Sun(5/24) ~ Mon(5/26)
 
