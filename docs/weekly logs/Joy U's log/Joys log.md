@@ -1,10 +1,12 @@
-# Sun(5/18) ~ Sat(5/24)
+# Cycle 2 Sun(5/18) ~ Mon(5/20)
 ## Sunday (5/18)
 
 ### Timesheet
 Clockify report was not used yet. It was about 1.5 hours.
 ### Current Tasks (Provide sufficient detail)
   * #1: Joined the meeting and collaborated with teammates to create a team charter, contributing some ideas to improve it.
+
+--- 
 
 ## Monday (5/19)
 
@@ -13,6 +15,8 @@ N/A
 ### Current Tasks (Provide sufficient detail)
 N/A
 
+--- 
+
 ## Tuesday (5/20)
 
 ### Timesheet
@@ -20,6 +24,34 @@ Clockify report was not used yet. It was about 30 minutes.
 ### Current Tasks (Provide sufficient detail)
   * #1: Joined the post-lecture meeting to divide tasks from the issue board among group members.
 
+### Progress Update (since 5/19/2024) 
+<table>
+    <tr>
+        <td><strong>TASK/ISSUE #</strong>
+        </td>
+        <td><strong>STATUS</strong>
+        </td>
+    </tr>
+    <tr>
+        <!-- Task/Issue # -->
+        <td>Teamwork Planning #19
+        </td>
+        <!-- Status -->
+        <td>In Progress
+        </td>
+    </tr>
+    <tr>
+        <!-- Task/Issue # -->
+        <td>Technical Requirements #8
+        </td>
+        <!-- Status -->
+        <td>In Progress
+        </td>
+    </tr>
+</table>
+<br>
+
+# Cycle 3 Sun(5/21) ~ Mon(5/23)
 ## Wednesday (5/21)
 
 ### Timesheet
@@ -29,6 +61,8 @@ Clockify report was not used yet. It was about 30 minutes.
   * #2: Wrote down my personal log of tasks that have been completed, as well as tasks for the upcoming days.
   * #3: Established technical requirements baseline based on non-functional requirements for now.
 
+--- 
+
 ## Thursday (5/22)
 
 ### Timesheet
@@ -37,6 +71,8 @@ Clockify report was not used yet. It was about 30 minutes.
   * #1: Review the PR for functional requirements.
 Planning to work on Technical Requirements tomorrow.
 
+--- 
+
 ## Friday (5/23)
 
 ### Timesheet
@@ -44,6 +80,35 @@ Planning to work on Technical Requirements tomorrow.
 ### Current Tasks (Provide sufficient detail)
   * #1: Complete the technical requierments section with a table and justifications. Currently under review.
   * #2: Joined the meeting after class.
+
+### Progress Update (since 5/21/2024) 
+<table>
+    <tr>
+        <td><strong>TASK/ISSUE #</strong>
+        </td>
+        <td><strong>STATUS</strong>
+        </td>
+    </tr>
+    <tr>
+        <!-- Task/Issue # -->
+        <td>Teamwork Planning #19
+        </td>
+        <!-- Status -->
+        <td>Complete (My Part)
+        </td>
+    </tr>
+    <tr>
+        <!-- Task/Issue # -->
+        <td>Technical Requirements #8
+        </td>
+        <!-- Status -->
+        <td>Under Review
+        </td>
+    </tr>
+</table>
+<br>
+
+# Cycle 4 Sun(5/24) ~ Mon(5/26)
 
 ## Saturday (5/24)
 
@@ -55,58 +120,67 @@ Planning to work on Technical Requirements tomorrow.
 
  ---
 
-### Progress Update (since 6/5/2024) 
-<table border="1">
-  <tr>
-    <th>TASK/ISSUE #</th>
-    <th>STATUS 18/05</th>
-    <th>STATUS 19/05</th>
-    <th>STATUS 20/05</th>
-    <th>STATUS 21/05</th>
-    <th>STATUS 22/05</th>
-    <th>STATUS 23/05</th>
-    <th>STATUS 24/05</th>
-  </tr>
-  <tr>
-    <td>Teamwork Planning #19</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>My Part Completed</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-  </tr>
-  <tr>
-    <td>Technical Requirements #8</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>Under Review</td>
-    <td>Under Review</td>
-  </tr>
-  <tr>
-    <td>Scope of Project #13</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>Under Review</td>
-  </tr>
-  <tr>
-    <td>User Scenario #17</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>--</td>
-    <td>Partialy Done</td>
-  </tr>
+ ## Sunday (5/25)
+
+### Timesheet
+![Image](https://github.com/user-attachments/assets/12353e29-a1ba-4096-9fac-6cbd0a6fc055)
+
+### Current Tasks (Provide sufficient detail)
+  * #1: Completed the Technical Requirements task.
+  * #2: Resolved the comment received for pr and completed the Scope of Project.
+  * #3: Resolved the comment received for pr and completd the User Scenario.
+  * #4: Reviewed Jessica's logs and Teamwork Planning PR.
+
+--- 
+
+## Monday (5/26)
+
+### Timesheet
+![Image](https://github.com/user-attachments/assets/58c859a9-6266-4b4f-9a08-eff263fa0e3b)
+
+### Current Tasks (Provide sufficient detail)
+
+### Progress Update (since 5/24/2024) 
+<table>
+    <tr>
+        <td><strong>TASK/ISSUE #</strong>
+        </td>
+        <td><strong>STATUS</strong>
+        </td>
+    </tr>
+    <tr>
+        <!-- Task/Issue # -->
+        <td>Technical Requirements #8
+        </td>
+        <!-- Status -->
+        <td>Comeplte
+        </td>
+    </tr>
+     <tr>
+        <!-- Task/Issue # -->
+        <td>Scope of Project #13
+        </td>
+        <!-- Status -->
+        <td>Complete
+        </td>
+    </tr>
+     <tr>
+        <!-- Task/Issue # -->
+        <td>User Scenario #17
+        </td>
+        <!-- Status -->
+        <td>Complete
+        </td>
+    </tr>
+    </tr>
+     <tr>
+        <!-- Task/Issue # -->
+        <td>Determine Stack #4
+        </td>
+        <!-- Status -->
+        <td>Complete
+        </td>
+    </tr>
 </table>
 
 
@@ -117,5 +191,51 @@ Successfully collaborated with teammates to complete the team charter. We began 
   * Complete the Technical Requirements section.
   * Complete the Project Scope section.
   * Complete the User Scenario section.
+  * Complete the Tech Stack section.
   * Begin working on the system design once the project proposal has been submitted.
+
+---
+
+## Tuesday (5/27)
+
+### Timesheet
+
+### Current Tasks (Provide sufficient detail)
+
+
+## Wednesday (5/28)
+
+### Timesheet
+
+### Current Tasks (Provide sufficient detail)
+
+ 
+## Thursday (5/29)
+
+### Timesheet
+
+### Current Tasks (Provide sufficient detail)
+ 
+
+## Friday (5/30)
+
+### Timesheet
+
+### Current Tasks (Provide sufficient detail)
+
+
+## Saturday (5/31)
+
+### Timesheet
+
+### Current Tasks (Provide sufficient detail)
+
+ 
+ ---
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+
 
