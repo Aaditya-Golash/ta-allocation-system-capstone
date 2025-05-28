@@ -139,6 +139,8 @@ Planning to work on Technical Requirements tomorrow.
 ![Image](https://github.com/user-attachments/assets/58c859a9-6266-4b4f-9a08-eff263fa0e3b)
 
 ### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting to wrap up the Project Proposal.
+* #2: Completed the Tech Stack task.
 
 ### Progress Update (since 5/24/2024) 
 <table>
