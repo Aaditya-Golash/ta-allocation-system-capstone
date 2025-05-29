@@ -2,10 +2,6 @@
 
 We had a 1.5-hour meeting on Monday the 26th, to finish up documenting the Project Proposal.
 
-We had an hour meeting on Tuesday the 27th to divide the tasks. All members were present.
-
-We also met Scott at Team meeting on the 27th and were suggested to have 2-3 meetings per week and to build/test the components on both backend and frontend after development phase has started.
-
 ## Date Range:
 
 - [24-05] - [26-05]
