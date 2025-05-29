@@ -33,14 +33,16 @@ We had a 1.5-hour meeting on Monday the 26th, to finish up documenting the Proje
 | 41      | High-Level Risks                                 |         | TBD         | |
 
 
+
 ## Tasks for Next Cycle:
 
-| Task ID | Description        | Estimated Time (hrs) | Assigned To |
-| ------- | ------------------ | -------------------- | ----------- |
-| 24  | UI Design | | Sammie & Jessica  |
-| 21  | Use Case Models | | Joy   |
-| 23  | Data Flow Diagram | | Gabriel   |
-| 20  | System Architecture Design | | Josh & Aaditya   |
+| Task ID | Description              | Estimated Time (hrs) | Assigned To       |
+|---------|--------------------------|----------------------|-------------------|
+| 20      | System Architecture Design |                      | Josh & Aaditya    |
+| 21      | Use Case Models            |                      | Joy               |
+| 23      | Data Flow Diagram          |                      | Gabriel           |
+| 24      | UI Design                  |                      | Sammie & Jessica  |
+
 
 
 ## Burn-up Chart (Velocity):
@@ -60,23 +62,25 @@ We had a 1.5-hour meeting on Monday the 26th, to finish up documenting the Proje
 
 ## Completed Tasks:
 
-| Task ID | Description        | Completed By |
-| ------- | ------------------ | ------------ |
-| 9  | User Requirements | Jessica  |
-| 11  | Milestone Schedule  |  All  | 
-| 8  | Technical Requirements |  Joy U   |
-| 6   | Functional Requirements |  Gabriel   |
-| 12   |  Requirements Validation| Sammie   |
-| 17   |  High level Requirements and usage scenarios|  Sammie |
-| 10   |  Project purpose| Sammie   |
-| 14   |  High level porject description and boundaries|  Sammie |
-| 13   |  Scope of project|  Joy U|
-| 41  |  High level Risks| Jessica |
-| 37   | User scenario | Joy U  |
-| 18   | Assumptions and constraints | Jessica |
-| 16   | Identification section | All |
-| 4   | Determine stack | Joy U |
-| 19   | Team work planning | All |
+| Task ID | Description                                      | Completed By |
+|---------|--------------------------------------------------|--------------|
+| 4       | Determine stack                                  | Joy U        |
+| 6       | Functional Requirements                          | Gabriel      |
+| 8       | Technical Requirements                           | Joy U        |
+| 9       | User Requirements                                | Jessica      |
+| 10      | Project purpose                                  | Sammie       |
+| 11      | Milestone Schedule                               | All          |
+| 12      | Requirements Validation                          | Sammie       |
+| 13      | Scope of project                                 | Joy U        |
+| 14      | High level project description and boundaries    | Sammie       |
+| 16      | Identification section                           | All          |
+| 17      | High level Requirements and usage scenarios      | Sammie       |
+| 18      | Assumptions and constraints                      | Jessica      |
+| 19      | Team work planning                               | All          |
+| 22      | Database Design                                  | Aaditya      |
+| 37      | User scenario                                    | Joy U        |
+| 41      | High level Risks                                 | Jessica      |
+
 
 ## In Progress Tasks/ To do:
 
