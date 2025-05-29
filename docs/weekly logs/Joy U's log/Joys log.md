@@ -203,26 +203,62 @@ It seems the team was rushing the day before the submission, likely due to a lac
 
 ---
 
+# Cycle 5 Fri(5/27) ~ Mon(5/29)
+
 ## Tuesday (5/27)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/2a1edf43-5142-48df-bd29-9e729934c9c4)
 
 ### Current Tasks (Provide sufficient detail)
-
+* #1: Had a 1.5-hour meeting before the Team Meeting with Scott and devided the task for following cycle.
+* #2: Had a 20-minute meeting with Scott and reported on our project and how we’re working on it.
 
 ## Wednesday (5/28)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/a081323f-e510-41dc-acf3-7baebff78f30)
 
 ### Current Tasks (Provide sufficient detail)
-
+* #1: Worked on Use Case Model task (created a Use Case Diagram).
  
 ## Thursday (5/29)
 
 ### Timesheet
 
 ### Current Tasks (Provide sufficient detail)
- 
+* #1: Documented the team log for Cycle 4 & 5 and made preparations for tomorrow’s team meeting.
+* #2: Wrote down the descriptions for some use cases.
+
+
+### Progress Update (since 5/24/2024) 
+<table>
+    <tr>
+        <td><strong>TASK/ISSUE #</strong>
+        </td>
+        <td><strong>STATUS</strong>
+        </td>
+    </tr>
+    <tr>
+        <!-- Task/Issue # -->
+        <td>Use Case Model #21
+        </td>
+        <!-- Status -->
+        <td>In Progress
+        </td>
+    </tr>
+</table>
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Since I didn’t record the log on time, it took much longer to recall what we had done, check the records, and format everything properly. I realized that keeping the log updated regularly is far more efficient which should only take around 5 minutes if done promptly.
+
+Maintaining the log in real time helps ensure clarity on what’s going well, what’s being accomplished, and what needs improvement. It also contributes to a smoother and more efficient workflow overall.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+  * Continue working on the Use Case Model and start planning for the development phase.
+
+
+# Cycle 6 Fri(5/30) ~ Mon(6/2)
 
 ## Friday (5/30)
 
