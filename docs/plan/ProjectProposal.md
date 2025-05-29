@@ -730,15 +730,15 @@ Tasks are to be assigned by group consensus. Members of the team are **not** to 
 |  **System Architecture Design**  |  :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |  :heavy_check_mark: |  |
 |  **User Interface Design**  | :heavy_check_mark:  |   | :heavy_check_mark: |  | :heavy_check_mark: | :heavy_check_mark: |
 |  **CSS Development**  |   | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |    | :heavy_check_mark: |
-|  **User Authentication System**  | :heavy_check_mark:   |   |   | :heavy_check_mark:  |   |    |
-|  **Ta application portal**  |  :heavy_check_mark:  |   |   |   |   |    |
-|  **Instructor Request Module**  |   |   |   |    | :heavy_check_mark:  |   |
-|  **Admin Allocation Dashboard**  |:heavy_check_mark:    |   |   |    |  :heavy_check_mark: |   |
+|  **User Authentication System**  | :heavy_check_mark:   |   |:heavy_check_mark:   | :heavy_check_mark:  |   |    |
+|  **Ta application portal**  |  :heavy_check_mark:  |   |:heavy_check_mark:   |   |   |    |
+|  **Instructor Request Module**  |   |   |:heavy_check_mark:   |    | :heavy_check_mark:  |   |
+|  **Admin Allocation Dashboard**  |:heavy_check_mark:    |   | :heavy_check_mark:  |    |  :heavy_check_mark: |   |
 |  **Notification Engine**  |   |    | :heavy_check_mark:  |   | :heavy_check_mark:  |   |
-|  **PDF Reporting**  |   |   |   |    | :heavy_check_mark:  |   |
+|  **PDF Reporting**  |   |   |:heavy_check_mark:   |    | :heavy_check_mark:  |   |
 |  **Database Architecture**  |   |     |   |   |   |   |
 |  **REST API Development**  |  :heavy_check_mark:  |     |   |   | :heavy_check_mark:  |   |
-|  **Accessibility Compliance**  | :heavy_check_mark:     |   |   |   |   |   |
+|  **Accessibility Compliance**  | :heavy_check_mark:     |   | :heavy_check_mark:  |   |   |   |
 |  **Docker Deployment**  |   |   |     |   | :heavy_check_mark: |   |
 |  **Security Implementation**  |  :heavy_check_mark:   |   | :heavy_check_mark:  |   |   |   |
 |  **Testing Suite**  |   |   |   | :heavy_check_mark:  |   |     |
