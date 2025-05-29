@@ -127,13 +127,12 @@
   ## Wednesday (28/5)
   
   ### Timesheet
-  Clockify report
+  ![alt text](image-4.png)
 
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: 
-    * #2: 
-    * #3: 
+    * #1: I fixed requested changes on the PRs I had submitted
+    * #2: I started work on the UI Design 
   ---
   ## Thursday (29/5)
 
@@ -142,7 +141,8 @@
 
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: 
+    * #1: Continued work on the UI Design, specifically the TA Portal
+    * #2: Personal Logs
   ---
   ## Friday (30/5)
 
