@@ -25,14 +25,14 @@ We had a half hour meeting on Tuesday the 20th to divide the tasks. 5 members we
 
 | Task ID | Description        | Estimated Time (hrs) | Assigned To |
 | ------- | ------------------ | -------------------- | ----------- |
-| 12  | Requirements Validation | Sammie   |
-| 4  | Determine Stack | All   |
-| 14  | High-level project description and boundaries | Sammie   |
-| 10  | Project Purpose | TBD   |
-| 11 | Milestone Schedule | Sammie   |
-| 13  | Scope of Project  | TBD   |
-| 17  | High-level requirements and usage scenarios | TBD   |
-| 18  | Assumptions and constraints | TBD   |
+| 12  | Requirements Validation | | Sammie   |
+| 4  | Determine Stack | | All   |
+| 14  | High-level project description and boundaries | | Sammie   |
+| 10  | Project Purpose | | TBD   |
+| 11 | Milestone Schedule | |  Sammie   |
+| 13  | Scope of Project  | | TBD   |
+| 17  | High-level requirements and usage scenarios | | TBD   |
+| 18  | Assumptions and constraints | | TBD   |
 
 
 ## Times for Team/Individual:

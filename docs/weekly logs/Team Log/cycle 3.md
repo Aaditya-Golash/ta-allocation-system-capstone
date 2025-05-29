@@ -23,10 +23,10 @@ We had an additional 20 minute meeting on Friday the 23rd to discuss what needed
 
 | Task ID | Description        | Estimated Time (hrs) | Assigned To |
 | ------- | ------------------ | -------------------- | ----------- |
-| 24  | UI Design | Sammie & Jessica  |
-| 21  | Use Case Models | Joy   |
-| 23  | Data Flow Diagram | Gabe   |
-| 20  | System Architecture Design | Josh & Aaditya   |
+| 24  | UI Design | | Sammie & Jessica  |
+| 21  | Use Case Models | | Joy   |
+| 23  | Data Flow Diagram | | Gabe   |
+| 20  | System Architecture Design | | Josh & Aaditya   |
 
 
 
@@ -55,21 +55,21 @@ We had an additional 20 minute meeting on Friday the 23rd to discuss what needed
 
 | Task ID | Description        | Assigned To |
 | ------- | ------------------ | ----------- |
-| 9  | User Requirements |   |
-| 11  | Milestone Schedule  | All  |
-| 8  | Technical Requirements | Joy U   |
-| 6   | Functional Requirements | Gabriel   |
-| 12   |  Requirements Validation| Sammie   |
-| 17   |  High level Requirements and usage scenarios| Sammie   |
+| 9  | User Requirements |   |  |
+| 11  | Milestone Schedule  | | All  | 
+| 8  | Technical Requirements | | Joy U   |
+| 6   | Functional Requirements | | Gabriel   |
+| 12   |  Requirements Validation| | Sammie   |
+| 17   |  High level Requirements and usage scenarios| | Sammie   |
 | 10   |  Project purpose|    |
-| 14   |  High level porject description and boundaries|  |
-| 13   |  Scope of project|    |
-| 41  |  High level Risks|    |
-| 37   | User scenario |    |
-| 18   | Assumptions and constraints |    |
-| 16   | Identification section |    |
-| 4   | Determine stack |    |
-| 19   | Team work planning |    |
+| 14   |  High level porject description and boundaries|  | |
+| 13   |  Scope of project|    | |
+| 41  |  High level Risks|    | |
+| 37   | User scenario |    | |
+| 18   | Assumptions and constraints |    | |
+| 16   | Identification section |    | |
+| 4   | Determine stack |    | |
+| 19   | Team work planning |   | |
 
 
 ## Test Report / Testing Status:
