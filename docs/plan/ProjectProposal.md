@@ -21,8 +21,6 @@
 
 ### Project purpose or justification (UVP)
 
-What is the purpose of this software? What problem does it solve? What is the unique value proposition? Why is your solution better than others?
-
 We are creating a web application to help the Computer Science department manage how TAs (Teaching Assistants) are assigned to courses. The current system is inefficient—students must reapply every year, even if they have previously worked as TAs. Additionally, students have no visibility into the application process, and notifications about course assignments often come too close to the start of the semester. For students who rely on this part-time work for income, the uncertainty can be stressful and make it difficult to plan ahead.
 
 The system is both inefficient and lacking in transparency, leaving students unaware of their application status throughout the process.
@@ -96,8 +94,6 @@ The system will be a communication and application platform. The application wil
 -Provide analytics or reporting tools for admins
 
 ### Measurable project objectives and related success criteria (scope of project)
-
-<!-- Make sure to use simple but precise statement of goals for the project that will be included when it the project is completed.  Rememeber that goals must be clear and measurable and **SMART**.  It should be clearly understood what success means to the project and how the success will be measured (as a high level, what is success?).  -->
 
 **Project Scope Description**  
 The primary objective of this project is to design, develop, and deploy a centralized TA Allocation and Management System for the CMPS department at UBCO by the end of the current academic term. The system will streamline the TA application, allocation, and management process for students, instructors, and administrators.
@@ -196,7 +192,6 @@ The higher level goals of Admins are to be able:
 
 
 ### Envisioned Usage
-<!-- What can the user do with your software? If there are multiple user groups, explain it from each of their perspectives. These are what we called *user scenarios* back in COSC 341. Use subsections if needed to make things more clear. Make sure you tell a full story about how the user will use your software. An MVP is a minimal and viable, so don’t go overboard with making things fancy (to claim you’ll put in a ton of extra features and not deliver in the end), and don’t focus solely on one part of your software so that the main purpose isn’t achievable. Scope wisely.  Don't forget about journey lines to describe the user scenarios.   -->
 
 Each group has specific goals and tasks that our system will support. Below are user scenarios for each group that illustrate typical journeys through the software.
 
@@ -292,14 +287,10 @@ They want a clear, accessible platform to apply for TA positions and manage thei
 - **Accept/Decline Offer:** Upon assignment, the student can accept or decline the position based on new availability.
 
 
-### Requirements:
-In the requirements section, make sure to clearly define/describe the **functional** requirements (what the system will do), **non-functional** requirements (performane/development), **user requirements (what the users will be able to do with the system and **technical** requirements.  These requirements will be used to develop the detailed uses in the design and form your feature list.
-#### Functional Requirements:
-<!--
-- Describe the characteristics of the final deliverable in ordinary non-technical language
-- Should be understandable to the customers
-- Functional requirements are what you want the deliverable to do
--->
+# Requirements:
+
+# Functional Requirements:
+
 The following functional requirements define the expected behaviors and features of the TA Allocation and Management System. These are structured to align with our project’s goals, timelines, and user needs.
 
 1. **User Management**
@@ -357,9 +348,8 @@ The following functional requirements define the expected behaviors and features
    - All system operations related to allocation, applications, and feedback must be have logs visible to admins.
 
 
-#### Non-functional Requirements:
-<!--  Specify criteria that can be used to judge the final product or service that your project delivers
-- List restrictions or constraints to be placed on the deliverable and how to build it; remember that this is intended to restrict the number of solutions that will meet a set of requirements.-->
+# Non-functional Requirements:
+
 The following non-functional requirements describe quality attributes and system constraints that must be satisfied to meet the goals of the TA Allocation and Management System. These requirements are scoped based on our team structure and project timeline, and cover key aspects such as performance, accessibility, security, and maintainability.
 
 1. **Performance**
@@ -420,7 +410,7 @@ The following non-functional requirements describe quality attributes and system
    - Integration must use RESTful APIs to ensure modularity with existing frontend and backend components.
    - LLM features will only be considered if all core features (TA applications, instructor requests, assignment logic, role-based access, and CSV export) are completed and peer-tested by **The week of July 11th (Peer Testing Milestone)**.
 
-#### User Requirements:
+# User Requirements:
 
 ## 1. Department Administrators
 
@@ -499,7 +489,7 @@ The following non-functional requirements describe quality attributes and system
 
 
 
-#### Technical Requirements:
+# Technical Requirements:
 The following technical requirements outline the key tools and technologies selected for implementing each major component of the TA Allocation and Management System. Each tool was chosen based on its suitability for ensuring system performance, security, and maintainability.
   
 | Category         | Tools/Tech                                |
@@ -514,7 +504,6 @@ The following technical requirements outline the key tools and technologies sele
 | Security         | RBAC, audit logs, secure endpoints         |
 
 ## Tech Stack
-<!-- Identify the “tech stack” you are using. This includes the technology the user is using to interact with your software (e.g., a web browser, an iPhone, any smartphone, etc.), the technology required to build the interface of your software, the technology required to handle the logic of your software (which may be part of the same framework as the technology for the interface), the technology required to handle any data storage, and the programming language(s) involved. You may also need to use an established API, in which case, say what that is. (Please don’t attempt to build your API in this course as you will need years of development experience to do it right.) You can explain your choices in a paragraph, in a list of bullet points, or a table. Just make sure you identify the full tech stack. For each choice you make, provide a short justification based on the current trends in the industry. For example, don’t choose an outdated technology because you learned it in a course. Also, don’t choose a technology because one of the team members knows it well. You need to make choices that are good for the project and that meet the client’s needs, otherwise, you will be asked to change those choices. Consider risk analysis. -->
 
 ### User Interface (Frontend)
 - **Technology**: Web browser (Chrome, Firefox, Edge, Safari)  
@@ -711,7 +700,6 @@ The following technical requirements outline the key tools and technologies sele
 
 ## Summary milestone schedule
 
-Identify the major milestones in your solution and align them to the course timeline. In particular, what will you have ready to present and/or submit for the following deadlines? List the anticipated features you will have for each milestone, and we will help you scope things out in advance and along the way. Use the table below and just fill in the appropriate text to describe what you expect to submit for each deliverable. Use the placeholder text in there to guide you on the expected length of the deliverable descriptions. You may also use bullet points to clearly identify the features associated with each milestone (which means your table will be lengthier, but that’s okay).  The dates are correct for the milestones.  - Scott
 
 |  Milestone  | Deliverable |
 | :-------------: | ------------- |
@@ -725,43 +713,41 @@ Identify the major milestones in your solution and align them to the course time
 | August 8th  |  Final project submission and group presentions - Feature set #2: Details to follow |
 
 ## Teamwork Planning and Anticipated Hurdles
-Based on the teamwork icebreaker survey, talk about the different types of work involved in a software development project. Start thinking about what you are good at as a way to get to know your teammates better. At the same time, know your limits so you can identify which areas you need to learn more about. These will be different for everyone. But in the end, you all have strengths and you all have areas where you can improve. Think about what those are, and think about how you can contribute to the team project. Nobody is expected to know everything, and you will be expected to learn (just some things, not everything).
-Use the table below to help line up everyone’s strengths and areas of improvement together. The table should give the reader some context and explanation about the values in your table. - Scott
-
-For **experience** provide a description of a previous project that would be similar to the technical difficulty of this project’s proposal.  None, if nothing
-For **good At**, list of skills relevant to the project that you think you are good at and can contribute to the project.  These could be soft skills, such as communication, planning, project management, and presentation.  Consider different aspects: design, coding, testing, and documentation. It is not just about the code.  You can be good at multiple things. List them all! It doesn’t mean you have to do it all.  Don’t ever leave this blank! Everyone is good at something! - Scott
 
 Tasks are to be assigned by group consensus. Members of the team are **not** to self-assign tasks without discussing it with the group. This will ensure that members of the team are working on aspects they enjoy, working in areas they understand and everyone has equal oppourtunity to being assigned specific work. Task assignments will be done in group meetings, disputes handled by rps. - Sammie
 
 
-|  Category  | Aaditya | Gabriel | Jessica | Joshua |  Joy U | Sammie | 
+|  Category  | Aaditya | Gabriel | Jessica | Joshua | Joy U | Sammie | 
 |------------|---------|---------|---------|--------|--------|---------|
 |  **Experience**  | I have worked on a few full-stack academic and personal projects using Python, SQL, JavaScript, and React. In my previous co-op as a Student Support Analyst at UBCO IT, I worked on internal ticketing systems and contributed to technical documentation and UI testing. This gave me familiarity with systems like CWL, DUO, and MFA. I’ve also developed Java desktop applications and completed several integrations with APIs and databases. | I have experience developing web applications in both personal and academic projects. I am most familiar with Java, Javascript, HTML/CSS, SQL and React, with limited Python experience. | I have experience developing web applications through academic and personal projects. I’ve worked as a full-stack developer on projects like the Medico Learning App and The Immigration Hub, using technologies such as HTML, CSS, JavaScript, TypeScript, React and some backend tools. I’ve also contributed to Python-based and data-focused projects like an escape room simulation and language model analysis. | I have developed a few web applications for school projects, including a weather app for 310 and a blog page for 360. I also have game dev experience and UI/UX experience working on a project for 341. The languages and tools I am most comfortable with are Java, HTML, PHP, and C#, and CSS and I have a bit of experience working with Python and JavaScript. |  I have experience developing web applications through academic and personal projects, using tools like Python, Java, REST APIs, and a bit of JavaScript and React. | I have some experience with website development from 310 and 360. In my 310 I used a framework and with 360 we did not. This, along with other projects, gave me experience with HTML, CSS, a small amount of JS, Python, SQL and Java. |
-|  **Good At**  | I'm good at backend logic, designing secure database structures, leading presentations, and preparing demo walkthroughs. I’m comfortable with Git/GitHub workflows and enjoy creating visually clear diagrams to explain systems. | I am good at frontend development and design primarily, however I can also develop backend and database solutions. I am fast to pick up new languages and frameworks, and effectively supporting team management. | I’m good at frontend development and UI/UX design, organizing and planning project work, and collaborating effectively in group settings. I have a strong eye for user experience and detail, and I’m comfortable using Git/GitHub for version control. | I am most skilled at database management and backend work on software. I am fairly skilled at navigating Git/GitHub and version control systems and keeping repositories clean and organized. I can pick up new frameworks and languages fairly quickly and enjoy learning as much as I can about them. |  I'm good at developing practical software solutions, especially on the backend, quickly learning new technologies, and communicating effectively with team members. | My experience/understanding from those courses is frontend and database integration. I also enjoy/am good at planning aspects of projects and organization. |
+|  **Good At**  | I'm good at backend logic, designing secure database structures, leading presentations, and preparing demo walkthroughs. I’m comfortable with Git/GitHub workflows and enjoy creating visually clear diagrams to explain systems. | I am good at frontend development and design primarily, however I can also develop backend and database solutions. I am fast to pick up new languages and frameworks, and effectively supporting team management. | I’m good at frontend development and UI/UX design, organizing and planning project work, and collaborating effectively in group settings. I have a strong eye for user experience and detail, and I’m comfortable using Git/GitHub for version control. | I am most skilled at database management and backend work on software. I am fairly skilled at navigating Git/GitHub and version control systems and keeping repositories clean and organized. I can pick up new frameworks and languages fairly quickly and enjoy learning as much as I can about them.  | I'm good at developing practical software solutions, especially on the backend, quickly learning new technologies, and communicating effectively with team members. | My experience/understanding from those courses is frontend and database integration. I also enjoy/am good at planning aspects of projects and organization. |
 |  **Expect to learn**  | I want to grow more confident with React and front-end accessibility best practices (e.g., WCAG), sharpen my Docker/devops understanding, and strengthen my skills in project planning and system architecture. I also want to improve at writing clear technical documentation and get more experience with system integration. | I expect to gain more experience in frontend development, as well as improving my database and backend development skills. I also plan to improve my ability to work in large teams. | I expect to deepen my understanding of backend systems and how to integrate them efficiently with frontends. I’d like to gain more experience using full web development frameworks like Django, and improve my technical communication within a development team. I also want to learn more about applying theoretical knowledge in practical, real-world settings. | I expect to learn a lot more about JavaScript and React as well as dockerization, as I have less experience with these. I also expect to expand my knowledge base about web application systems and their implementation. I am also going to work on learning best practices for version control and integration. | I expect to continue leveling up my backend skills and learn more about frontend development, especially creating responsive and user-friendly interfaces. | I mostly want to work on fine tuning the skills that I enjoy but am open to learning more about back-end and security. |
 
 
-
-Use this opportunity to discuss with your team who **may** do what in the project. Make use of everyone’s skill set and discuss each person’s role and responsibilities by considering how everyone will contribute.  Remember to identify project work (some examples are listed below at the top of the table) and course deliverables (the bottom half of the table). You might want to change the rows depending on what suits your project and team.  Understand that no one person will own a single task.  Recall that this is just an incomplete example.  Please explain how things are assigned in the caption below the table, or put the explanation into a separate paragraph so the reader understands why things are done this way and how to interpret your table.   Please note that this is just an example table and that you will need to complete this in more detail. - Scott
-
-
-|  Category of Work/Features  | Aaditya | Gabriel | Jessica | Joshua  | Joy U | Sammie | 
-|-----------------------------|:-------:|:-------:|:-------:|:------:|:------:|:-------:|
-|  **Project Management: Kanban Board Maintenance**  |   | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |    | :heavy_check_mark: |
-|  **System Architecture Design**  |  :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |   :heavy_check_mark: |  |
-|  **User Interface Design**  | :heavy_check_mark:  |   | :heavy_check_mark: |  |   :heavy_check_mark: | :heavy_check_mark: |
-|  **CSS Development**  |   | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |     | :heavy_check_mark: |
-|  **Feature 1**  |   |   |   |    |   |   |
-|  **Feature 2**  |   |   |   |    |   |   |
-|  **...**  |   |   |   |   |      |   |
-|  **...**  |   |   |   |   |      |   |
-|  **...**  |   |   |   |   |      |   |
-|  **Integration**  |   |   | :heavy_check_mark: | :heavy_check_mark: |    |  |
-|  **Testing**  | :heavy_check_mark: |   | :heavy_check_mark: | :heavy_check_mark: |   :heavy_check_mark: |  |
-|  **Database setup**  | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:  | :heavy_check_mark: | :heavy_check_mark: |
-|  **Presentation Preparation**  | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |     | :heavy_check_mark: | :heavy_check_mark: |
-|  **Design Video Creation**  | :heavy_check_mark: | :heavy_check_mark: |   |     |   | :heavy_check_mark: |
-|  **Design Video Editing**  |   | :heavy_check_mark: |   | :heavy_check_mark:   |   | :heavy_check_mark: |
+|  Category of Work/Features  | Aaditya | Gabriel | Jessica | Joshua | Joy U | Sammie | 
+|-----------------------------|:-------:|:-------:|:-------:|:------:|:------:|:------:|
+|  **Project Management: Kanban Board Maintenance**  |   | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |   | :heavy_check_mark: |
+|  **System Architecture Design**  |  :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |  :heavy_check_mark: |  |
+|  **User Interface Design**  | :heavy_check_mark:  |   | :heavy_check_mark: |  | :heavy_check_mark: | :heavy_check_mark: |
+|  **CSS Development**  |   | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |    | :heavy_check_mark: |
+|  **User Authentication System**  | :heavy_check_mark:   |   |:heavy_check_mark:   | :heavy_check_mark:  |   |    |
+|  **Ta application portal**  |  :heavy_check_mark:  |   |:heavy_check_mark:   |   |   |    |
+|  **Instructor Request Module**  |   |   |:heavy_check_mark:   |    | :heavy_check_mark:  |   |
+|  **Admin Allocation Dashboard**  |:heavy_check_mark:    |   | :heavy_check_mark:  |    |  :heavy_check_mark: |   |
+|  **Notification Engine**  |   |    | :heavy_check_mark:  |   | :heavy_check_mark:  |   |
+|  **PDF Reporting**  |   |   |:heavy_check_mark:   |    | :heavy_check_mark:  |   |
+|  **Database Architecture**  |   |     |   |   |   |   |
+|  **REST API Development**  |  :heavy_check_mark:  |     |   |   | :heavy_check_mark:  |   |
+|  **Accessibility Compliance**  | :heavy_check_mark:     |   | :heavy_check_mark:  |   |   |   |
+|  **Docker Deployment**  |   |   |     |   | :heavy_check_mark: |   |
+|  **Security Implementation**  |  :heavy_check_mark:   |   | :heavy_check_mark:  |   |   |   |
+|  **Testing Suite**  |   |   |   | :heavy_check_mark:  |   |     |
+|  **Integration**  |   |   | :heavy_check_mark: | :heavy_check_mark: |  |   |
+|  **Testing**  | :heavy_check_mark: |  :heavy_check_mark: | :heavy_check_mark: |  | :heavy_check_mark: |  |
+|  **Database setup**  | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |  :heavy_check_mark: | :heavy_check_mark: |
+|  **Presentation Preparation**  | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |    | :heavy_check_mark: | :heavy_check_mark: |
+|  **Design Video Creation**  | :heavy_check_mark: | :heavy_check_mark: |   |   |    | :heavy_check_mark: |
+|  **Design Video Editing**  |   | :heavy_check_mark: |   | :heavy_check_mark: |   | :heavy_check_mark: |
 |  **Design Report**  |   |   | :heavy_check_mark: | :heavy_check_mark: |   :heavy_check_mark: | :heavy_check_mark: |
-|  **Final Team Report**  | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | 
+|  **Final Team Report**  | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
 
