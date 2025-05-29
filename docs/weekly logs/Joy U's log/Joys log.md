@@ -225,6 +225,7 @@ It seems the team was rushing the day before the submission, likely due to a lac
 ## Thursday (5/29)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/d036abaa-d113-43b0-a102-47597c44e1fd)
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Documented the team log for Cycle 4 & 5 and made preparations for tomorrow’s team meeting.
