@@ -15,10 +15,12 @@
 
 ### Timesheet
 
+![image](https://github.com/user-attachments/assets/6f4d2bd9-e7ee-4c95-82a1-cc21ffd51133)
 
 
 ### Current Tasks (Provide sufficient detail)
-  * 
+ * Changed logs from weekly to cyclical. This took a bit of time to do all at once, but I think doing it all is time better spent now. I think having all of the templates ready to fill out will help me keep to filling out my logs as a daily occurence.
+   
 ---
     
 ## Thursday (29/5)
