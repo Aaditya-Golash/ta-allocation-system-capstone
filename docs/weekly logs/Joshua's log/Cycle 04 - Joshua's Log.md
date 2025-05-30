@@ -27,8 +27,13 @@
 
 ### Timesheet
 
-### Current Tasks (Provide sufficient detail)
+![image](https://github.com/user-attachments/assets/bfb4e041-10f6-40af-814a-dcf6e053c45c)
 
+
+### Current Tasks (Provide sufficient detail)
+ * Reviewed PRs
+    * (#52, #58)
+ * System Architecture Design
 ---
 
 ### Misc. Tasks from the week (27/5-29/5)
@@ -54,7 +59,7 @@
         <!-- Task/Issue # -->
         <td> Convert Logs to Cycle-based </td>
         <!-- Status -->
-        <td> In Progress </td>
+        <td> Complete </td>
     </tr>
     <tr>
         <!-- Task/Issue # -->
@@ -65,8 +70,10 @@
 </table>
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+I am noticing how quick the mid-week cycle goes by. I am starting to get into the flow of the work, and am making a habit of checking in with the team and the repository multiple times in a day to see if there is stuff that needs doing. I think, however, I will need to start allocating specific times in the day that I dedicate to working, as this past cycle I worked in bursts, and I think it lead to my work not being as efficient as it should be. I am looking forward to getting everything prepared and for the team to continue to refine our workflow so that we get a nice, efficient process down.
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-  * 
-  * 
-  * 
+  * Finish Architecture Design doc
+  * Get meeting minutes file drafted and get minutes logged for each meeting
+  * Get everyone on the same page with GitHub practices
+  * Clean up the GitHub and get the repository set up for future workflow
