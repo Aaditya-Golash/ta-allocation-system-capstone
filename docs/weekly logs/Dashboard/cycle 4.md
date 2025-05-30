@@ -7,8 +7,8 @@
 ## Tasks
 ![Image](https://github.com/user-attachments/assets/1dac1f08-c930-47ea-a4cc-fd2cffc5de93)
 
-## Team Summary
-<embed src="https://github.com/user-attachments/files/20525543/Clockify_Time_Report_Summary_05_27_2025-05_29_2025.pdf" width="100%" height="600px" />
+## Clockify Summary
+![Image](https://github.com/user-attachments/assets/ffcfdec4-35f7-4f8a-9179-15a4c65d49ea)
 
 ---
 
