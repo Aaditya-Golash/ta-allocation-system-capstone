@@ -43,12 +43,12 @@ We also met Scott at Team meeting on the 27th and were suggested to have 2-3 mee
 
 | Team Member | Logged Hours |
 | ----------- | ------------ |
-| Aaditya      |  |
-| Gabriel    |     |
-| Jessica     |     |
-| Joshua     |      |
-| Joy U     |    |
-| Sammie     |     |
+| Aaditya      | 4h 3m |
+| Gabriel    |  4h 8m |
+| Jessica     | 4h 52m    |
+| Joshua     |  7h 7m    |
+| Joy U     | 5h 20m   |
+| Sammie     | 5h 40m    |
 
 ## Completed Tasks:
 
