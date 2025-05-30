@@ -135,7 +135,8 @@ This week involved a lot of setup and exploration. I caught up on team dynamics 
 * Ensure time tracking continues daily via Clockify
 
 Cycle 4 Fri(5/23) ~ Mon(5/26)
-Friday (5/23)
+
+Friday
 Timesheet
 Clockify not used. Estimate: ~1 hour.
 Current Tasks (Provide sufficient detail)
