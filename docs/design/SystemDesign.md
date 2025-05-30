@@ -1,0 +1,169 @@
+# System Design
+
+## Introduction
+
+Start with a brief introduction of **what** you are building, reminding the reader of the high-level usage scenarios (project purpose).   Complete each section with the required components.  Don't forget that you can include [images in your markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#images).  
+
+Start each section with a lead-in, detailing what it is.  Also, do not just have a collection of images.   Each diagram must be explained clearly. **Do not assume that the reader understands the intentions of your designs**.
+
+## System Architecture Design
+
+Recall the system architecture slides and tell us which architecture pattern you are using and why (it may also be something not in the slides or be a combination). Provide more details about the components you have written, and where these components fit in the overall architecture so we can visualize how you have decomposed your system. Basically, this should all be captured in ONE diagram with the components on them and a few sentences explaining (i) why you chose this architecture and (ii) why the components are where you put them. If you want to just focus on a certain aspect of your system and not show the entire architecture for your system in the diagram, that should be fine as well.
+
+## Use Case Models
+
+Extending from your requirements, the team will need to develop a set of usage scenarios for each user group documented as properly dressed use cases  (including diagrams following the UML syntax and descriptions as presented in class).   You may also want to include journey lines with some use cases. 
+
+## Database Design 
+
+Provide an ER diagram of the entities and relationships you anticipate having in your system (this will most likely change, but you need a starting point).  In a few sentences, explain why the data is modelled this way and what is the purpose of each table/attribute.  For this part, you only need to have ONE diagram and an explanation.
+
+## Database Design
+
+The following section outlines the **Entity-Relationship (ER) diagram** and corresponding data model that supports the TA Allocation and Management System. This design is focused on separating roles (students, instructors, admins), ensuring data integrity, and enabling clear workflows around TA applications, reviews, and assignments. This is our **initial design** and may evolve as requirements become more refined.
+
+![ER Diagram](docs/design/images/databasedesignER.png)
+
+### Entity Descriptions and Relationships
+
+---
+
+### **students**
+Represents UBC students who can apply to become TAs.
+
+- `student_id`: Primary Key
+- `cwl`: UBC login (unique)
+- `email`: Student email (unique)
+- `program`: Academic program (e.g., BSc CS)
+- `year`: Academic year (e.g., 3)
+
+Each student can apply to multiple courses and may eventually become a TA.
+
+---
+
+### **tas**
+Represents students who have been selected as TAs.
+
+- `student_id`: PK and FK from `students` (1-to-1 relationship)
+- `staff_email`: UBC-issued staff email for TA access
+- `last_active_date`: Timestamp of last active assignment
+
+A student **may or may not** be a TA. Every TA is a student.
+
+---
+
+### **instructors**
+Represents course instructors who post positions and review applications.
+
+- `instructor_id`: Primary Key
+- `cwl`: Unique login
+- `email`: UBC instructor email
+- `department`: Department they belong to
+
+Each instructor can review multiple applications and teach many courses.
+
+---
+
+### **admins**
+UBCO IT staff who approve and assign TAs.
+
+- `admin_id`: Primary Key
+- `cwl`: Admin CWL
+- `email`: Admin staff email
+
+Admins are the only users with authority to finalize TA assignments.
+
+---
+
+### **courses**
+Courses for which instructors may request TA support.
+
+- `course_id`: Primary Key
+- `title`: Course title
+- `term`: Academic term
+- `instructor_id`: FK to `instructors`
+
+An instructor can teach **0..*** courses.  
+Each course can receive **0..*** TA applications.
+
+---
+
+### **ta_applications**
+Applications submitted by students to become a TA for a course.
+
+- `application_id`: Primary Key
+- `student_id`: FK to `students`
+- `course_id`: FK to `courses`
+- `application_date`: Date of application
+- `status`: Pending, Reviewed, Hired, Rejected, etc.
+
+Each application belongs to **1 student** and **1 course**.  
+Each student may submit **0..*** applications.
+
+---
+
+### **ta_reviews**
+Instructor’s evaluation of a TA application.
+
+- `review_id`: Primary Key
+- `application_id`: FK to `ta_applications`
+- `instructor_id`: FK to `instructors`
+- `action`: Preferred / Denied / Hired
+- `review_date`: Timestamp of review
+
+Each application can have **0..*** reviews.  
+Each instructor can make **0..*** reviews.
+
+---
+
+### **ta_assignments**
+Final assignment of a student as a TA, made by an admin.
+
+- `assignment_id`: Primary Key
+- `application_id`: FK to `ta_applications`
+- `admin_id`: FK to `admins`
+- `staff_email`: Assigned UBC TA staff email
+- `assignment_start`: Start date of the assignment
+- `assignment_end`: End date of the assignment
+- `is_active`: Whether the TA is currently active
+- `auto_expire`: Whether the system will auto-deactivate the TA
+- `expired_by_admin`: If manually expired early
+
+Each admin may approve **0..*** assignments.  
+Each application can have **0..1** final assignment.
+
+---
+
+### Cardinality Summary
+
+| Relationship                       | Type           |
+|-----------------------------------|----------------|
+| Student → TA                      | 1 : 0..1       |
+| Student → TA Applications         | 1 : 0..*       |
+| Instructor → Course               | 1 : 0..*       |
+| Course → TA Applications          | 1 : 0..*       |
+| Instructor → TA Reviews           | 1 : 0..*       |
+| TA Application → TA Reviews       | 1 : 0..*       |
+| TA Application → TA Assignment    | 1 : 0..1       |
+| Admin → TA Assignments            | 1 : 0..*       |
+
+---
+
+### Why This Model?
+
+This structure models **real-world UBC workflows**:
+- Students can apply to many courses
+- Instructors only **review**, but cannot assign
+- Admins finalize all decisions
+- TAs are **temporarily elevated students**, tracked via `ta_assignments`
+- TA lifecycle (start/end dates, auto-expiry, staff emails) is captured
+- The design is fully normalized and extendable for future logs, feedback, or reporting.
+
+
+## Data Flow Diagram (Level 0/Level 1)
+
+The team is required to create comprehensive Level 0 and Level 1 Data Flow Diagrams (DFDs) to visually represent the system’s data flow, including key processes, data stores, and data movements.  The deliverables will include a high-level context diagram, a detailed Level 1 DFD, and supporting documentation to facilitate the understanding of data movement within the system.   Remember that within a L1 DFD, the same general level of abstraction should apply to all processes (review 310 notes for guidance),
+
+## User Interface (UI) Design
+
+The team is required to put forward a series of UI mock-ups that will be used as starting points for the design of the system   They can be minimal but the team will need to  have at least made some choices about the interaction flow of the application.  You should consider the different major aspects of user interactions and develop UI mockups for those (think about the different features/use cases and what pages are needed; you will have a number most likely).  Additionally, create a diagram to explain the navigation flow for the MVP  prototype (and any alternate flows).  When considering your UI, think about usability, accessibility, desktop and mobile uses.  As a team, you will need to discuss design choices for the system.
