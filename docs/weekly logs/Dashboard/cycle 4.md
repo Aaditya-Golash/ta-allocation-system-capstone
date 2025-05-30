@@ -1,11 +1,17 @@
+# Cycle 4 (5/27-5/29)
+---
 ## Burn-up Chart (Velocity)
 
-![Image](https://github.com/user-attachments/assets/1a9af401-c9b2-4512-80a2-a0ff47e62ebc)
+![Image](https://github.com/user-attachments/assets/5064369c-4641-4e04-8859-6517bc85ee3c)
 
 ## Tasks
 ![Image](https://github.com/user-attachments/assets/1dac1f08-c930-47ea-a4cc-fd2cffc5de93)
 
-## Personal Logs
+## Team Summary
+[Clockify_Time_Report_Summary_05_27_2025-05_29_2025.pdf](https://github.com/user-attachments/files/20525543/Clockify_Time_Report_Summary_05_27_2025-05_29_2025.pdf)
+
+---
+
 ### Aaditya:
 ![Image](https://github.com/user-attachments/assets/46902fa6-6ebf-439e-a35a-0fa51c8c5be6)
 ### Gabriel:
