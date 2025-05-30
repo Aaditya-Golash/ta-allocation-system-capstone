@@ -1,7 +1,5 @@
 
 # Cycle 2 Sun(18/5) ~ Tuesday(20/5)
-## Sunday (5/18)
-
 ## Sunday (18/5)
 
 ### Timesheet  
@@ -200,19 +198,21 @@ Current Tasks (Provide sufficient detail)
 
 Progress Update (since 5/23/2025)
 <table> <tr> <td><strong>TASK/ISSUE #</strong></td> <td><strong>STATUS</strong></td> </tr> <tr> <td>Non-functional Requirements #14</td> <td>Completed initial draft & revisions</td> </tr> <tr> <td>System Architecture #22</td> <td>In Progress</td> </tr> <tr> <td>Database Design #23</td> <td>In Progress</td> </tr> <tr> <td>Team Logs #20</td> <td>Updated</td> </tr> </table>
-Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 This week I transitioned from planning and proposal-writing to deeper technical design work. The PR merge process and architecture drafting were collaborative and insightful. However, I need to get more consistent with Clockify logging and syncing PR work with teammates more proactively to minimize overlapping efforts.
-Next Cycle Goals (What are you going to accomplish during the next cycle)
-Finalize system architecture diagram and documentation.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Finalize system architecture diagram and documentation.
 
 
-Complete ERD and schema proposal.
+- Complete ERD and schema proposal.
 
 
-Begin drafting Use Case documentation.
+- Begin drafting Use Case documentation.
 
 
-Commit to daily Clockify tracking and team GitHub activity reviews.
+- Commit to daily Clockify tracking and team GitHub activity reviews.
 
 
 
