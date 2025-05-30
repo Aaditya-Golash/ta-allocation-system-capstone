@@ -1,4 +1,6 @@
 
+# Cycle 2 Sun(18/5) ~ Tuesday(20/5)
+## Sunday (5/18)
 
 ## Sunday (18/5)
 
@@ -33,6 +35,7 @@ Not yet using Clockify. Estimated: ~2.5 hours
 * #3: Researched how other TA systems manage role assignments.  
 * #4: Participated in team log planning and milestone discussion.
 ---
+# Cycle 3 wed(21/5) ~ fri(23/5)
 ## Wednesday (21/5)
 
 ### Timesheet  
@@ -54,22 +57,6 @@ Estimate: 2 hours research
 ### Current Tasks (Provide sufficient detail)  
 * #1: Continued independent research into AI role-matching systems.  
 * #2: Began draft of non-functional requirements for proposal.
----
-## Friday (23/5)
-
-### Timesheet  
-Clockify report  
-Estimate:
-
-### Current Tasks (Provide sufficient detail)  
-
----
-## Saturday (24/5)
-
-### Timesheet  
-
-
-### Current Tasks (Provide sufficient detail)  
 
 ---
 
@@ -134,9 +121,9 @@ This week involved a lot of setup and exploration. I caught up on team dynamics 
 * Explore lightweight LLaMA implementations that can run on limited infrastructure  
 * Ensure time tracking continues daily via Clockify
 
-Cycle 4 Fri(5/23) ~ Mon(5/26)
+# Cycle 4 Fri(5/23) ~ Mon(5/26)
 
-Friday
+## Friday(5/23)
 Timesheet
 Clockify not used. Estimate: ~1 hour.
 Current Tasks (Provide sufficient detail)
@@ -144,7 +131,7 @@ Current Tasks (Provide sufficient detail)
 
 
 
-Saturday (5/24)
+## Saturday (5/24)
 Timesheet
 Clockify not used. Estimate: ~1 hour.
 Current Tasks (Provide sufficient detail)
@@ -152,7 +139,7 @@ Current Tasks (Provide sufficient detail)
 
 
 
-Sunday (5/25)
+## Sunday (5/25)
 Timesheet
 Clockify not used. Estimate: ~2 hours.
 Current Tasks (Provide sufficient detail)
@@ -163,8 +150,8 @@ Current Tasks (Provide sufficient detail)
 
 
 
-Cycle 5 Mon(5/26) ~ Fri(5/29)
-Monday (5/26)
+# Cycle 5 Mon(5/26) ~ Fri(5/29)
+## Monday (5/26)
 Timesheet
 Clockify not used. Estimate: ~2.5 hours.
 Current Tasks (Provide sufficient detail)
@@ -172,7 +159,7 @@ Current Tasks (Provide sufficient detail)
 
 
 
-Tuesday (5/27)
+## Tuesday (5/27)
 Timesheet
 Clockify not used. Estimate: ~1.5 hours.
 Current Tasks (Provide sufficient detail)
@@ -183,7 +170,7 @@ Current Tasks (Provide sufficient detail)
 
 
 
-Wednesday (5/28)
+## Wednesday (5/28)
 Timesheet
 Clockify not used. Estimate: ~1 hour.
 Current Tasks (Provide sufficient detail)
@@ -194,7 +181,7 @@ Current Tasks (Provide sufficient detail)
 
 
 
-Thursday (5/29)
+## Thursday (5/29)
 Timesheet
 Clockify not used. Estimate: ~3.5 hours.
 Current Tasks (Provide sufficient detail)
