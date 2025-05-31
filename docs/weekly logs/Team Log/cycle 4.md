@@ -20,7 +20,7 @@ We also met Scott at Team meeting on the 27th and were suggested to have 2-3 mee
 
 | Task ID | Description                                      | Feature | Assigned To | Status      |
 |---------|--------------------------------------------------|---------|-------------|-------------|
-| 24  | UI Design | | Sammie & Jessica  |In Progress |
+| [24](https://github.com/orgs/UBCO-COSC499-S2025/projects/17)| UI Design | | Sammie & Jessica  |In Progress |
 | 21  | Use Case Models | | Joy   |In Progress|
 | 23  | Data Flow Diagram | | Gabriel   |In Progress|
 | 20  | System Architecture Design | | Josh & Aaditya   |In Progress|
