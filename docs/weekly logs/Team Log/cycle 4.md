@@ -1,14 +1,16 @@
 # Weekly Team Log
 
-We had a 1.5-hour meeting on Monday the 26th, to finish up documenting the Project Proposal.
+We had an hour meeting on Tuesday the 27th to divide the tasks. All members were present.
+
+We also met Scott at Team meeting on the 27th and were suggested to have 2-3 meetings per week and to build/test the components on both backend and frontend after development phase has started.
 
 ## Date Range:
 
-- [24-05] - [26-05]
+- [27-05] - [29-05]
 
 ## Features in the Project Plan Cycle:
 
-- Complete the project proposal
+- Continue work on the System Design
 
 - Address weekly action items:
     - Prerequisites
@@ -18,76 +20,51 @@ We had a 1.5-hour meeting on Monday the 26th, to finish up documenting the Proje
 
 | Task ID | Description                                      | Feature | Assigned To | Status      |
 |---------|--------------------------------------------------|---------|-------------|-------------|
-| 4       | Determine Stack                                  |         | All         | In Progress |
-| 6       | Functional Requirements                          |         | Gabriel     | In Progress |
-| 8       | Technical Requirements                           |         | Joy U       | In Progress |
-| 9       | User Requirements                                |         | Joy MH      | In Progress |
-| 11      | Milestone Schedule                               |         | All         | In Progress |
-| 12      | Requirements Validation                          |         | Sammie      | In Progress |
-| 13      | Scope of project                                 |         | Joy U       | In Progress |
-| 14      | High-level project description and boundaries    |         | Sammie      | In Progress |
-| 16      | Identification section                           |         | All         | In Progress |
-| 17      | Users, Usage Scenarios and High Level Requirements |       | Sammie      | In Progress |
-| 18      | Assumptions and Constraints                      |         | TBD         | |
-| 19      | Team work planning                               |         | All         | In Progress |
-| 41      | High-Level Risks                                 |         | TBD         | |
-
-
+| [24](https://github.com/orgs/UBCO-COSC499-S2025/projects/17)| UI Design | | Sammie & Jessica  |In Progress |
+| 21  | Use Case Models | | Joy   |In Progress|
+| 23  | Data Flow Diagram | | Gabriel   |In Progress|
+| 20  | System Architecture Design | | Josh & Aaditya   |In Progress|
 
 ## Tasks for Next Cycle:
 
-| Task ID | Description              | Estimated Time (hrs) | Assigned To       |
-|---------|--------------------------|----------------------|-------------------|
-| 20      | System Architecture Design |                      | Josh & Aaditya    |
-| 21      | Use Case Models            |                      | Joy               |
-| 23      | Data Flow Diagram          |                      | Gabriel           |
-| 24      | UI Design                  |                      | Sammie & Jessica  |
-
+| Task ID | Description        | Estimated Time (hrs) | Assigned To |
+| ------- | ------------------ | -------------------- | ----------- |
+| 24  | UI Design | | Sammie & Jessica  |
+| 21  | Use Case Models | | Joy   |
+| 23  | Data Flow Diagram | | Gabriel   |
+| 20  | System Architecture Design | | Josh & Aaditya   |
 
 
 ## Burn-up Chart (Velocity):
 
-![Image](https://github.com/user-attachments/assets/0541cc89-d3e2-4d87-ab6c-f031235362ae)
+![Image](https://github.com/user-attachments/assets/1a9af401-c9b2-4512-80a2-a0ff47e62ebc)
 
 ## Times for Team/Individual:
 
 | Team Member | Logged Hours |
 | ----------- | ------------ |
-| Aaditya      | 0 |
-| Gabriel    | 6h 30m     |
-| Jessica     | 5h 21m    |
-| Joshua     | 0     |
-| Joy U     | 5h 59m    |
-| Sammie     | 41m     |
+| Aaditya      | 4h 42m |
+| Gabriel    |  4h 8m |
+| Jessica     | 4h 52m    |
+| Joshua     |  7h 7m    |
+| Joy U     | 5h 20m   |
+| Sammie     | 5h 40m    |
 
 ## Completed Tasks:
 
-| Task ID | Description                                      | Completed By |
-|---------|--------------------------------------------------|--------------|
-| 4       | Determine stack                                  | Joy U        |
-| 6       | Functional Requirements                          | Gabriel      |
-| 8       | Technical Requirements                           | Joy U        |
-| 9       | User Requirements                                | Jessica      |
-| 10      | Project purpose                                  | Sammie       |
-| 11      | Milestone Schedule                               | All          |
-| 12      | Requirements Validation                          | Sammie       |
-| 13      | Scope of project                                 | Joy U        |
-| 14      | High level project description and boundaries    | Sammie       |
-| 16      | Identification section                           | All          |
-| 17      | High level Requirements and usage scenarios      | Sammie       |
-| 18      | Assumptions and constraints                      | Jessica      |
-| 19      | Team work planning                               | All          |
-| 22      | Database Design                                  | Aaditya      |
-| 37      | User scenario                                    | Joy U        |
-| 41      | High level Risks                                 | Jessica      |
+| Task ID | Description        | Completed By |
+| ------- | ------------------ | ------------ |
+| N/A | N/A  | N/A  |
 
 
 ## In Progress Tasks/ To do:
 
-TO DO: 
-
-- Devide the tasks for the next Milestone: **System Design**.
-- Add the check marks to the table and show which features everyone wants to work on.
+| Task ID | Description        | Estimated Time (hrs) | Assigned To |
+| ------- | ------------------ | -------------------- | ----------- |
+| 24  | UI Design | | Sammie & Jessica  |
+| 21  | Use Case Models | | Joy   |
+| 23  | Data Flow Diagram | | Gabriel   |
+| 20  | System Architecture Design | | Josh & Aaditya   |
 
 ## Test Report / Testing Status:
 
@@ -95,4 +72,4 @@ Not Applicable as of yet
 
 ## Overview:
 
-The team focused on completing the Project Proposal during this cycle. In the next cycle, we will shift our focus to the second milestone, System Design, and continue working on improving communication to avoid last-minute rushes like we experienced this week.
+The team focused on working on the System Design during this cycle. In the next cycle, we will focus on completing it.

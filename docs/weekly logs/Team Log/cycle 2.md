@@ -2,37 +2,32 @@
 
 We had one meeting on Sunday the 18th, to collaboratively discuss the team charter. This lasted 1.5 hours and all team members signed and reviewed.
 
-We had a half hour meeting on Tuesday the 20th to divide the tasks. 5 members were present.
+We had a half hour meeting on Tuesday the 20th to divide the tasks. 5 members were present. The split tasks were due on Friday.
+
+We had an additional 20 minute meeting on Friday the 23rd to discuss what needed doing, the group was a bit behind our intended schedule. 
 
 ## Date Range:
 
-- [16-05] - [20-05]
+- [21-05] - [23-05]
 
 ## Features in the Project Plan Cycle:
 
-- Charter outline
-- Initial Project Steps outlined
 - Planning stages implemented
+- Take care of weekly action items
+    - pre-reqs
+    - project progession
 
 ## Associated Tasks from Project Board:
-
-![image](https://github.com/user-attachments/assets/ee291d49-8e05-4cc9-9bd4-747be685332e)
-![image](https://github.com/user-attachments/assets/a3d5814e-374f-4a43-a274-42aaf5d66abe)
-![image](https://github.com/user-attachments/assets/201a1623-46fd-48d1-9839-4f027e9056c2)
-![image](https://github.com/user-attachments/assets/0d23fdba-c6f7-4ed5-8597-7378f5c777a0)
-
+![alt text](image.png)
 ## Tasks for Next Cycle:
 
 | Task ID | Description        | Estimated Time (hrs) | Assigned To |
 | ------- | ------------------ | -------------------- | ----------- |
-| 12  | Requirements Validation | | Sammie   |
-| 4  | Determine Stack | | All   |
-| 14  | High-level project description and boundaries | | Sammie   |
-| 10  | Project Purpose | | TBD   |
-| 11 | Milestone Schedule | |  Sammie   |
-| 13  | Scope of Project  | | TBD   |
-| 17  | High-level requirements and usage scenarios | | TBD   |
-| 18  | Assumptions and constraints | | TBD   |
+| 24  | UI Design | | Sammie & Jessica  |
+| 21  | Use Case Models | | Joy   |
+| 23  | Data Flow Diagram | | Gabe   |
+| 20  | System Architecture Design | | Josh & Aaditya   |
+
 
 
 ## Times for Team/Individual:
@@ -40,11 +35,11 @@ We had a half hour meeting on Tuesday the 20th to divide the tasks. 5 members we
 | Team Member | Logged Hours |
 | ----------- | ------------ |
 | Aaditya      | 2      |
-| Gabriel    | 2     |
-| Jessica     | 0.65    |
-| Joshua     | 1.5     |
-| Joy U     | 2    |
-| Sammie     | 3     |
+| Gabriel    | 3     |
+| Jessica     | 0    |
+| Joshua     | 0     |
+| Joy U     | 9    |
+| Sammie     | 7.5     |
 
 
 ## Completed Tasks:
@@ -53,15 +48,28 @@ We had a half hour meeting on Tuesday the 20th to divide the tasks. 5 members we
 | ------- | ------------------ | ------------ |
 | 1   | Charter Outline | All   |
 | 2   | Kanban Board | Sammie   |
+| 7   | Non-functional Requirements | Aaditya   |
+
 
 ## In Progress Tasks/ To do:
 
 | Task ID | Description        | Assigned To |
 | ------- | ------------------ | ----------- |
-| 6   | Functional Requirements | Gabriel   |
-| 7   | Non-functional Requirements | Aaditya   |
-| 8  | Technical Requirements | Joy U   |
-| 9  | User Requirements | Joy MH   |
+| 9  | User Requirements |   |  |
+| 11  | Milestone Schedule  | | All  | 
+| 8  | Technical Requirements | | Joy U   |
+| 6   | Functional Requirements | | Gabriel   |
+| 12   |  Requirements Validation| | Sammie   |
+| 17   |  High level Requirements and usage scenarios| | Sammie   |
+| 10   |  Project purpose|    |
+| 14   |  High level porject description and boundaries|  | |
+| 13   |  Scope of project|    | |
+| 41  |  High level Risks|    | |
+| 37   | User scenario |    | |
+| 18   | Assumptions and constraints |    | |
+| 16   | Identification section |    | |
+| 4   | Determine stack |    | |
+| 19   | Team work planning |   | |
 
 
 ## Test Report / Testing Status:
@@ -70,4 +78,4 @@ Not Applicable as of yet
 
 ## Overview:
 
-The team focused on getting organized. The Kanban Board has been populated with tasks, milestones have been added, and tasks have been assigned. The next cycle will focus on finalizing the requirements.
+The next cycle will focus on closing all these todo items out and working on an improvement in communication.
