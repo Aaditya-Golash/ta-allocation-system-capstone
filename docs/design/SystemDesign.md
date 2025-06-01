@@ -12,7 +12,77 @@ Recall the system architecture slides and tell us which architecture pattern you
 
 ## Use Case Models
 
-Extending from your requirements, the team will need to develop a set of usage scenarios for each user group documented as properly dressed use cases  (including diagrams following the UML syntax and descriptions as presented in class).   You may also want to include journey lines with some use cases. 
+![Image](https://github.com/user-attachments/assets/4bf82618-f4bd-448c-8457-008999f49cda)
+---
+### Student
+---
+### Use Case 15. View Submitted Application
+
+- **Primary Actor**: Student  
+- **Description**: Describes the process by which a student views the status and details of their TA application.  
+- **Preconditions**: Student is logged in and has previously submitted an application.  
+- **Postconditions**: Application status and details are displayed to the student.  
+
+#### Main Scenario
+1. Student logs into the system  
+2. Navigates to “My Applications” section  
+3. System retrieves a list of submitted applications  
+4. Student selects an application to view  
+5. System displays application details and current status (e.g. Pending, Accepted, Rejected)  
+
+#### Extensions
+- **1a. Student hasn’t submitted any application**  
+  - 1a1. System displays a message: **“No applications found”**
+
+---
+
+### Instructor
+---
+### Use Case 16. View Assignments
+
+- **Primary Actor**: Instructor  
+- **Description**: Describes the process where an instructor views the list of TAs assigned to their courses.  
+- **Preconditions**: Instructor is logged in and at least one course they teach has a TA assigned.  
+- **Postconditions**: Instructor sees a list of assigned TAs with relevant details.  
+
+#### Main Scenario
+1. Instructor logs into the system  
+2. Navigates to “TA Assignments” section  
+3. System retrieves list of courses and assigned TAs  
+4. Instructor selects a course to view assignment details  
+5. System displays TA names, contact info, hours, and roles  
+
+#### Extensions
+- **1a. No TAs are assigned**  
+  - 1a1. System shows: **“No TA assigned to this course”**  
+- **2a. Filter Assignments Search**  
+  - 2a1. Instructor can filter or search assignments by course or TA name
+
+---
+
+### Admin
+---
+### Use Case 23. Notify Applicants of Results
+
+- **Primary Actor**: TA coordinator  
+- **Description**: Describes the process in which the TA coordinator notifies all student applicants of the results of their TA applications.  
+- **Preconditions**: TA allocations have been finalized and application statuses are recorded in the system.  
+- **Postconditions**: All applicants receive notifications and can view their results in the system.  
+
+#### Main Scenario
+1. TA coordinator logs into the system  
+2. Navigates to the “Allocated TA” section  
+3. Reviews allocation and confirms final list  
+4. Selects the option to notify all applicants  
+5. System sends notifications to students (via email)  
+6. System updates each student's application status  
+
+#### Extensions
+- **1a. Allocations are not finalized**  
+  - 1a1. System shows error message: **“Cannot notify applicants before finalizing results”**  
+- **2a. Number of notifications**  
+  - 2a1. Admin can choose to notify applicants individually instead of in bulk
+
 
 ## Database Design 
 
