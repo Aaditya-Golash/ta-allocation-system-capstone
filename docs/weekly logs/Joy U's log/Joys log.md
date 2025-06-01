@@ -1,4 +1,4 @@
-# Cycle 2 Sun(5/18) ~ Mon(5/19)
+# Cycle 1 Sun(5/18) ~ Mon(5/19)
 ## Sunday (5/18)
 
 ### Timesheet
@@ -44,7 +44,7 @@ N/A
 
 --- 
 
-# Cycle 3 Tue(5/20) ~ Thu(5/22)
+# Cycle 2 Tue(5/20) ~ Thu(5/22)
 ## Tuesday (5/20)
 
 ### Timesheet
@@ -108,7 +108,7 @@ Successfully collaborated with teammates to complete the team charter. We began 
 
 --- 
 
-# Cycle 4 Fri(5/23) ~ Mon(5/26)
+# Cycle 3 Fri(5/23) ~ Mon(5/26)
 ## Friday (5/23)
 
 ### Timesheet
@@ -203,7 +203,7 @@ It seems the team was rushing the day before the submission, likely due to a lac
 
 ---
 
-# Cycle 5 Fri(5/27) ~ Mon(5/29)
+# Cycle 4 Fri(5/27) ~ Mon(5/29)
 
 ## Tuesday (5/27)
 
@@ -213,6 +213,8 @@ It seems the team was rushing the day before the submission, likely due to a lac
 ### Current Tasks (Provide sufficient detail)
 * #1: Had a 1.5-hour meeting before the Team Meeting with Scott and devided the task for following cycle.
 * #2: Had a 20-minute meeting with Scott and reported on our project and how we’re working on it.
+  
+--- 
 
 ## Wednesday (5/28)
 
@@ -221,7 +223,9 @@ It seems the team was rushing the day before the submission, likely due to a lac
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Worked on Use Case Model task (created a Use Case Diagram).
- 
+   
+--- 
+
 ## Thursday (5/29)
 
 ### Timesheet
@@ -258,24 +262,46 @@ Maintaining the log in real time helps ensure clarity on what’s going well, wh
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
   * Continue working on the Use Case Model and start planning for the development phase.
 
+  
+--- 
 
-# Cycle 6 Fri(5/30) ~ Mon(6/2)
+# Cycle 5 Fri(5/30) ~ Mon(6/2)
 
 ## Friday (5/30)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/fefd4548-3897-495e-ae47-dedc86cdca2b)
 
 ### Current Tasks (Provide sufficient detail)
-
+* #1: Modify the project proposal so that the requirements becomes clearer(TA Coordinator and Admin.
+* #2: Created a Dashboard for Cycle 4.
+* #3: Did a PR review for Aaditya's log.
+  
+--- 
 
 ## Saturday (5/31)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/5f828be2-840e-4943-a014-17d780901b0f)
 
 ### Current Tasks (Provide sufficient detail)
-
+* #1: Completed a Use Case Model task(Use Case Diagram and descriptions). Currently under review.
  
- ---
+---
+## Sunday (6/1)
+
+### Timesheet
+
+### Current Tasks (Provide sufficient detail)
+ 
+--- 
+## Monday (6/2)
+
+### Timesheet
+
+### Current Tasks (Provide sufficient detail)
+ 
+--- 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
