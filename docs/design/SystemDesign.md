@@ -60,7 +60,7 @@ Recall the system architecture slides and tell us which architecture pattern you
 
 ---
 
-### Admin
+### TA Coordinator
 ---
 ### Use Case 23. Notify Applicants of Results
 
