@@ -117,6 +117,8 @@ Initial team communication has been strong, and reviewing others’ work gave in
 
 
 <img width="819" alt="Screenshot 2025-05-30 at 20 49 32" src="https://github.com/user-attachments/assets/ed47626d-a1bc-4a23-a7e6-bad2427e312f" />
+
+
 ## **Progress Update (since 18/5/2025)**
 
 | **TASK/ISSUE #**                                | **STATUS**              |
