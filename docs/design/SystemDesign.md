@@ -19,20 +19,21 @@ Recall the system architecture slides and tell us which architecture pattern you
 ### Use Case 15. View Submitted Application
 
 - **Primary Actor**: Student  
-- **Description**: Describes the process by which a student views the status and details of their TA application.  
-- **Preconditions**: Student is logged in and has previously submitted an application.  
+- **Description**: Describes the process by which a student views the status and details of their previously submitted TA applications from their dashboard.
+- **Preconditions**: Student is logged into the system and has submitted at least one TA application
 - **Postconditions**: Application status and details are displayed to the student.  
 
 #### Main Scenario
 1. Student logs into the system  
-2. Navigates to “My Applications” section  
-3. System retrieves a list of submitted applications  
-4. Student selects an application to view  
-5. System displays application details and current status (e.g. Pending, Accepted, Rejected)  
+2. System loads the student dashboard
+3. Navigates to “My Applications” section  
+4. System retrieves a list of submitted applications  
+5. Student selects an application to view  
+6. System displays application details and current status (e.g. Pending, Accepted, Rejected)  
 
 #### Extensions
-- **1a. Student hasn’t submitted any application**  
-  - 1a1. System displays a message: **“No applications found”**
+- **4a. Student hasn’t submitted any application**  
+  - 4a1. System displays a message: **“No applications found”**
 
 ---
 
@@ -41,22 +42,21 @@ Recall the system architecture slides and tell us which architecture pattern you
 ### Use Case 16. View Assignments
 
 - **Primary Actor**: Instructor  
-- **Description**: Describes the process where an instructor views the list of TAs assigned to their courses.  
-- **Preconditions**: Instructor is logged in and at least one course they teach has a TA assigned.  
-- **Postconditions**: Instructor sees a list of assigned TAs with relevant details.  
+- **Description**: Describes how an instructor views the TAs assigned to their courses directly from their dashboard after logging in.
+- **Preconditions**: Instructor is logged into the system.
+- **Postconditions**: Instructor sees a summary of assigned TAs per course on their dashboard.
+  
 
 #### Main Scenario
 1. Instructor logs into the system  
-2. Navigates to “TA Assignments” section  
-3. System retrieves list of courses and assigned TAs  
-4. Instructor selects a course to view assignment details  
-5. System displays TA names, contact info, hours, and roles  
+2. System loads the instructor dashboard
+3. System displays a list of courses the instructor is teaching
+4. For each course, the system shows the names
+5. When pressed a TA's name, the system shows the TA's contact info, and assigned hours of the TAs
 
 #### Extensions
-- **1a. No TAs are assigned**  
-  - 1a1. System shows: **“No TA assigned to this course”**  
-- **2a. Filter Assignments Search**  
-  - 2a1. Instructor can filter or search assignments by course or TA name
+- **3a. No TAs are assigned**  
+  - 3a1. System shows: **“No TA assigned to this course”**
 
 ---
 
@@ -78,11 +78,40 @@ Recall the system architecture slides and tell us which architecture pattern you
 6. System updates each student's application status  
 
 #### Extensions
-- **1a. Allocations are not finalized**  
-  - 1a1. System shows error message: **“Cannot notify applicants before finalizing results”**  
-- **2a. Number of notifications**  
-  - 2a1. Admin can choose to notify applicants individually instead of in bulk
+- **4a. Allocations are not finalized**  
+  - 4a1. System shows error message: **“Cannot notify applicants before finalizing results”**  
+- **4b. TA coordinator wants to notify applicants individually instead of in bulk**  
+  - 4b1. System provides option to select individual applicants
+  - 4b2. TA coordinator selects applicants and sends notifications one-by-one
+  - 4b3. System updates the status for only those notified applicants
 
+---
+
+### Admin
+---
+
+### Use Case: Admin Deletes a User Account
+
+**Actor:** Admin (System Administrator)  
+**Description:**  
+The Admin deletes a user account to remove the user’s access and data from the system, typically for security, privacy, or administrative reasons.
+
+#### Main Scenario
+1. Admin logs into the system with appropriate credentials.  
+2. Navigates to the “User Management” or “Accounts” section.  
+3. Searches for the user account to be deleted.  
+4. Selects the user account from the list.  
+5. Chooses the “Delete Account” option.  
+6. System asks for confirmation to delete the account.  
+7. Admin confirms the deletion.  
+8. System deletes the user account and all associated data according to retention policies.  
+9. System displays a success message confirming the deletion.
+
+#### Extensions
+- **6a. Admin cancels the deletion**  
+  - 6a1. System aborts the deletion process and returns to the user account details page without changes.  
+
+---
 
 ## Database Design 
 
