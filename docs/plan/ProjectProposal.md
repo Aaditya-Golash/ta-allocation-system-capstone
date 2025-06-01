@@ -338,7 +338,7 @@ The following functional requirements define the expected behaviors and features
 6. **Reporting**
    - The system must include dashboards for each user role with relevant summaries.
       - TA's could see their assigned tasks
-      - Instructors could see tasks that have yet to be assigned or if assignments have been completed
+      - Instructors could see TA positions that have yet to be assigned or if assignments have been completed
    - The system must allow export of TA requests and allocations.
    - TA coordinators must be able to generate allocation statistics filtered by term, course, and instructor.
 
