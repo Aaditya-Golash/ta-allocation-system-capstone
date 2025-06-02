@@ -113,12 +113,7 @@ The Admin deletes a user account to remove the user’s access and data from the
 
 ---
 
-## Database Design 
-
-Provide an ER diagram of the entities and relationships you anticipate having in your system (this will most likely change, but you need a starting point).  In a few sentences, explain why the data is modelled this way and what is the purpose of each table/attribute.  For this part, you only need to have ONE diagram and an explanation.
-
 ## Database Design
-
 The following section outlines the updated **Entity-Relationship (ER) diagram** and corresponding data model for the TA Allocation and Management System. This structure separates users (students, instructors, admins, and TA Schedulers), preserves data integrity, and supports workflows around TA applications, reviews, and assignments.
 
 ![ER Diagram](docs/design/images/db_design_updated.png)
@@ -162,7 +157,7 @@ System administrators who oversee the platform and finalize TA assignments.
 
 ---
 
-### **courses**
+#### **courses**
 - `course_id`: PK  
 - `title`, `term`, `instructor_id`  
 Each course is linked to an instructor. A course can receive many TA applications.
@@ -217,7 +212,7 @@ This model better reflects UBC's real-world allocation structure, based on clari
 
 ---
 
-Note: “TA Coordinator” was renamed to **TA Scheduler** to avoid confusion with the informal “TA captain” designation, which is simply a TA user with extra responsibilities—not a separate user role.
+<!Note: “TA Coordinator” was renamed to **TA Scheduler** to avoid confusion with the informal “TA captain” designation, which is simply a TA user with extra responsibilities—not a separate user role.!>
 
 
 ## Data Flow Diagram (Level 0/Level 1)
