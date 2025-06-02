@@ -28,14 +28,6 @@
   ### Current Tasks (Provide sufficient detail)
     * #1: Inactive today
   ---
-## Saturday (31/5)
-   ### Timesheet
-  
-
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Inactive today
-  ---
 
   ## Monday (02/5)
 
