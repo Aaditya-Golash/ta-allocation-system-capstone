@@ -114,9 +114,9 @@ The Admin deletes a user account to remove the user’s access and data from the
 ---
 ## Database Design
 
-The following section outlines the updated **Entity-Relationship (ER) diagram** and corresponding data model for the TA Allocation and Management System. This structure uses a unified users table, supports flexible role-based access, clearly links TAs to courses, and enables robust review and assignment workflows.
+The following section outlines the updated **Entity-Relationship (ER) diagram** and corresponding data model for the TA Allocation and Management System. This structure uses a unified users table, supports flexible role-based access, clearly links TAs to courses, allows dynamic application questions, and enables robust review and assignment workflows.
 
-![ER Diagram](docs\design\images\databasedesignER_v2.png)
+![ER Diagram](docs\design\images\databasedesignER_v3.png)
 
 ---
 
@@ -158,6 +158,21 @@ Tracks applications from students to TA roles in specific courses. Status can in
 
 ---
 
+#### **application_questions**
+- `question_id`: Primary Key  
+- `course_id`: Optional foreign key for course-specific questions  
+- `question_text`, `question_type`, `is_required`, `order_index`  
+Stores dynamic questions for the TA application form. Supports text, checkbox, radio, etc.
+
+---
+
+#### **application_responses**
+- `response_id`: Primary Key  
+- `application_id`, `question_id`, `response_text`  
+Stores each applicant’s answers to the dynamic application questions.
+
+---
+
 #### **ta_reviews**
 - `review_id`: Primary Key  
 - `student_id`, `course_id`, `reviewer_id`, `action`, `content`, `review_date`  
@@ -181,6 +196,8 @@ Represents final assignment of a TA to a course. Created by a TA Scheduler and a
 | Instructor → Courses                 | 1 : 0..*       |
 | Student → TA Applications            | 1 : 0..*       |
 | Course → TA Applications             | 1 : 0..*       |
+| Application → Application Responses  | 1 : 0..*       |
+| Question → Application Responses     | 1 : 0..*       |
 | Instructor → TA Reviews              | 1 : 0..*       |
 | (Student, Course) → TA Reviews       | 1 : 0..*       |
 | TA Application → TA Assignment       | 1 : 0..1       |
@@ -192,16 +209,18 @@ Represents final assignment of a TA to a course. Created by a TA Scheduler and a
 ### Why This Model?
 
 This model better reflects UBC’s real-world allocation structure, based on clarifications from Dr. Scott Fazackerley and peer feedback:
-- **Unified user table** simplifies account management and prevents identity conflicts across roles
-- **Role assignments** via a separate table allow users to hold multiple roles (e.g., Instructor + Admin)
-- **TA-to-course assignments** are explicitly defined, supporting auditability and reporting
-- **Decoupled reviews** make it easier to collect feedback per course and applicant
-- **Course categories** help distinguish between different TA responsibilities
-- **Expandable design** allows future integration with dashboards, microservices, notifications, or advanced reporting
+- Unified user table simplifies account management and prevents identity conflicts across roles
+- Role assignments via a separate table allow users to hold multiple roles (e.g., Instructor + Admin)
+- TA-to-course assignments are explicitly defined, supporting auditability and reporting
+- Decoupled reviews make it easier to collect feedback per course and applicant
+- Course categories help distinguish between different TA responsibilities
+- Dynamic application questions and responses allow the intake form to be edited without code changes
+- Expandable design allows future integration with dashboards, microservices, notifications, or advanced reporting
 
 ---
 
 Note: “TA Coordinator” was renamed to **TA Scheduler** to avoid confusion with the informal “TA captain” designation, which refers to a senior TA and not a separate system role.
+
 
 
 
