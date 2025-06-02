@@ -12,7 +12,106 @@ Recall the system architecture slides and tell us which architecture pattern you
 
 ## Use Case Models
 
-Extending from your requirements, the team will need to develop a set of usage scenarios for each user group documented as properly dressed use cases  (including diagrams following the UML syntax and descriptions as presented in class).   You may also want to include journey lines with some use cases. 
+![Image](https://github.com/user-attachments/assets/4bf82618-f4bd-448c-8457-008999f49cda)
+---
+### Student
+---
+### Use Case 15. View Submitted Application
+
+- **Primary Actor**: Student  
+- **Description**: Describes the process by which a student views the status and details of their previously submitted TA applications from their dashboard.
+- **Preconditions**: Student is logged into the system and has submitted at least one TA application
+- **Postconditions**: Application status and details are displayed to the student.  
+
+#### Main Scenario
+1. Student logs into the system  
+2. System loads the student dashboard
+3. Navigates to “My Applications” section  
+4. System retrieves a list of submitted applications  
+5. Student selects an application to view  
+6. System displays application details and current status (e.g. Pending, Accepted, Rejected)  
+
+#### Extensions
+- **4a. Student hasn’t submitted any application**  
+  - 4a1. System displays a message: **“No applications found”**
+
+---
+
+### Instructor
+---
+### Use Case 16. View Assignments
+
+- **Primary Actor**: Instructor  
+- **Description**: Describes how an instructor views the TAs assigned to their courses directly from their dashboard after logging in.
+- **Preconditions**: Instructor is logged into the system.
+- **Postconditions**: Instructor sees a summary of assigned TAs per course on their dashboard.
+  
+
+#### Main Scenario
+1. Instructor logs into the system  
+2. System loads the instructor dashboard
+3. System displays a list of courses the instructor is teaching
+4. For each course, the system shows the names
+5. When pressed a TA's name, the system shows the TA's contact info, and assigned hours of the TAs
+
+#### Extensions
+- **3a. No TAs are assigned**  
+  - 3a1. System shows: **“No TA assigned to this course”**
+
+---
+
+### TA Coordinator
+---
+### Use Case 23. Notify Applicants of Results
+
+- **Primary Actor**: TA coordinator  
+- **Description**: Describes the process in which the TA coordinator notifies all student applicants of the results of their TA applications.  
+- **Preconditions**: TA allocations have been finalized and application statuses are recorded in the system.  
+- **Postconditions**: All applicants receive notifications and can view their results in the system.  
+
+#### Main Scenario
+1. TA coordinator logs into the system  
+2. Navigates to the “Allocated TA” section  
+3. Reviews allocation and confirms final list  
+4. Selects the option to notify all applicants  
+5. System sends notifications to students (via email)  
+6. System updates each student's application status  
+
+#### Extensions
+- **4a. Allocations are not finalized**  
+  - 4a1. System shows error message: **“Cannot notify applicants before finalizing results”**  
+- **4b. TA coordinator wants to notify applicants individually instead of in bulk**  
+  - 4b1. System provides option to select individual applicants
+  - 4b2. TA coordinator selects applicants and sends notifications one-by-one
+  - 4b3. System updates the status for only those notified applicants
+
+---
+
+### Admin
+---
+
+### Use Case: Admin Deletes a User Account
+
+**Actor:** Admin (System Administrator)  
+**Description:**  
+The Admin deletes a user account to remove the user’s access and data from the system, typically for security, privacy, or administrative reasons.
+
+#### Main Scenario
+1. Admin logs into the system with appropriate credentials.  
+2. Navigates to the “User Management” or “Accounts” section.  
+3. Searches for the user account to be deleted.  
+4. Selects the user account from the list.  
+5. Chooses the “Delete Account” option.  
+6. System asks for confirmation to delete the account.  
+7. Admin confirms the deletion.  
+8. System deletes the user account and all associated data according to retention policies.  
+9. System displays a success message confirming the deletion.
+
+#### Extensions
+- **6a. Admin cancels the deletion**  
+  - 6a1. System aborts the deletion process and returns to the user account details page without changes.  
+
+---
 
 ## Database Design 
 
