@@ -119,144 +119,105 @@ Provide an ER diagram of the entities and relationships you anticipate having in
 
 ## Database Design
 
-The following section outlines the **Entity-Relationship (ER) diagram** and corresponding data model that supports the TA Allocation and Management System. This design is focused on separating roles (students, instructors, admins), ensuring data integrity, and enabling clear workflows around TA applications, reviews, and assignments. This is our **initial design** and may evolve as requirements become more refined.
+The following section outlines the updated **Entity-Relationship (ER) diagram** and corresponding data model for the TA Allocation and Management System. This structure separates users (students, instructors, admins, and TA Schedulers), preserves data integrity, and supports workflows around TA applications, reviews, and assignments.
 
-![ER Diagram](docs/design/images/databasedesignER.png)
+![ER Diagram](docs/design/images/db_design_updated.png)
 
 ### Entity Descriptions and Relationships
 
 ---
 
-### **students**
-Represents UBC students who can apply to become TAs.
-
-- `student_id`: Primary Key
-- `cwl`: UBC login (unique)
-- `email`: Student email (unique)
-- `program`: Academic program (e.g., BSc CS)
-- `year`: Academic year (e.g., 3)
-
-Each student can apply to multiple courses and may eventually become a TA.
+#### **students**
+- `student_id`: Primary Key  
+- `cwl`, `email`, `program`, `year`  
+Represents students eligible to apply for TA positions. One student may apply for many courses.
 
 ---
 
-### **tas**
-Represents students who have been selected as TAs.
-
-- `student_id`: PK and FK from `students` (1-to-1 relationship)
-- `staff_email`: UBC-issued staff email for TA access
-- `last_active_date`: Timestamp of last active assignment
-
-A student **may or may not** be a TA. Every TA is a student.
+#### **tas**
+- `student_id`: PK & FK to `students`  
+- `staff_email`, `last_active_date`  
+Students who are selected and active as TAs. One-to-one relationship with a student.
 
 ---
 
-### **instructors**
-Represents course instructors who post positions and review applications.
-
-- `instructor_id`: Primary Key
-- `cwl`: Unique login
-- `email`: UBC instructor email
-- `department`: Department they belong to
-
-Each instructor can review multiple applications and teach many courses.
+#### **instructors**
+- `instructor_id`: PK  
+- `cwl`, `email`, `department`  
+Instructors can review TA applications and submit TA requests. One-to-many with courses and reviews.
 
 ---
 
-### **admins**
-UBCO IT staff who approve and assign TAs.
+#### **ta_schedulers**
+- `scheduler_id`: PK  
+- `cwl`, `email`, `name`  
+TA Schedulers are designated system users who manage allocation and scheduling of TAs to courses. They do not represent TAs themselves and are distinct from instructor or admin roles. This replaces the earlier "TA Coordinator" role name to avoid confusion with TA leadership positions.
 
-- `admin_id`: Primary Key
-- `cwl`: Admin CWL
-- `email`: Admin staff email
+---
 
-Admins are the only users with authority to finalize TA assignments.
+#### **admins**
+- `admin_id`: PK  
+- `cwl`, `email`  
+System administrators who oversee the platform and finalize TA assignments.
 
 ---
 
 ### **courses**
-Courses for which instructors may request TA support.
-
-- `course_id`: Primary Key
-- `title`: Course title
-- `term`: Academic term
-- `instructor_id`: FK to `instructors`
-
-An instructor can teach **0..*** courses.  
-Each course can receive **0..*** TA applications.
+- `course_id`: PK  
+- `title`, `term`, `instructor_id`  
+Each course is linked to an instructor. A course can receive many TA applications.
 
 ---
 
-### **ta_applications**
-Applications submitted by students to become a TA for a course.
-
-- `application_id`: Primary Key
-- `student_id`: FK to `students`
-- `course_id`: FK to `courses`
-- `application_date`: Date of application
-- `status`: Pending, Reviewed, Hired, Rejected, etc.
-
-Each application belongs to **1 student** and **1 course**.  
-Each student may submit **0..*** applications.
+#### **ta_applications**
+- `application_id`: PK  
+- `student_id`, `course_id`, `application_date`, `status`  
+Represents a student’s application to become a TA for a specific course.
 
 ---
 
-### **ta_reviews**
-Instructor’s evaluation of a TA application.
-
-- `review_id`: Primary Key
-- `application_id`: FK to `ta_applications`
-- `instructor_id`: FK to `instructors`
-- `action`: Preferred / Denied / Hired
-- `review_date`: Timestamp of review
-
-Each application can have **0..*** reviews.  
-Each instructor can make **0..*** reviews.
+#### **ta_reviews**
+- `review_id`: PK  
+- `application_id`, `instructor_id`, `action`, `review_date`  
+Instructor feedback on each TA application. These actions are advisory and do not finalize assignment.
 
 ---
 
-### **ta_assignments**
-Final assignment of a student as a TA, made by an admin.
-
-- `assignment_id`: Primary Key
-- `application_id`: FK to `ta_applications`
-- `admin_id`: FK to `admins`
-- `staff_email`: Assigned UBC TA staff email
-- `assignment_start`: Start date of the assignment
-- `assignment_end`: End date of the assignment
-- `is_active`: Whether the TA is currently active
-- `auto_expire`: Whether the system will auto-deactivate the TA
-- `expired_by_admin`: If manually expired early
-
-Each admin may approve **0..*** assignments.  
-Each application can have **0..1** final assignment.
+#### **ta_assignments**
+- `assignment_id`: PK  
+- `application_id`, `scheduler_id` (assigned by TA Scheduler), `admin_id`, `staff_email`, `assignment_start`, `assignment_end`, `is_active`, `auto_expire`, `expired_by_admin`  
+Final assignment of a student to a course as a TA. Proposed by the TA Scheduler and officially approved by an Admin.
 
 ---
 
 ### Cardinality Summary
 
-| Relationship                       | Type           |
-|-----------------------------------|----------------|
-| Student → TA                      | 1 : 0..1       |
-| Student → TA Applications         | 1 : 0..*       |
-| Instructor → Course               | 1 : 0..*       |
-| Course → TA Applications          | 1 : 0..*       |
-| Instructor → TA Reviews           | 1 : 0..*       |
-| TA Application → TA Reviews       | 1 : 0..*       |
-| TA Application → TA Assignment    | 1 : 0..1       |
-| Admin → TA Assignments            | 1 : 0..*       |
+| Relationship                        | Type           |
+|------------------------------------|----------------|
+| Student → TA                       | 1 : 0..1       |
+| Student → TA Applications          | 1 : 0..*       |
+| Instructor → Course                | 1 : 0..*       |
+| Course → TA Applications           | 1 : 0..*       |
+| Instructor → TA Reviews            | 1 : 0..*       |
+| TA Application → TA Reviews        | 1 : 0..*       |
+| TA Application → TA Assignment     | 1 : 0..1       |
+| TA Scheduler → TA Assignment       | 1 : 0..*       |
+| Admin → TA Assignment              | 1 : 0..*       |
 
 ---
 
 ### Why This Model?
 
-This structure models **real-world UBC workflows**:
-- Students can apply to many courses
-- Instructors only **review**, but cannot assign
-- Admins finalize all decisions
-- TAs are **temporarily elevated students**, tracked via `ta_assignments`
-- TA lifecycle (start/end dates, auto-expiry, staff emails) is captured
-- The design is fully normalized and extendable for future logs, feedback, or reporting.
+This model better reflects UBC's real-world allocation structure, based on clarifications from Dr. Scott Fazackerley.  
+- **TA Schedulers** handle the actual matching and scheduling of TAs to courses  
+- **Admins** formally approve those assignments  
+- **Instructors** provide input and preferences, but do not make final decisions  
+- Distinguishing between a TA Scheduler (user role) and a TA captain (within-course TA leader) ensures clarity and minimizes confusion  
+- This modular, normalized structure supports future microservice-oriented backend design, enabling separate services for auth, application management, scheduling, and notifications
+
+---
+
+Note: “TA Coordinator” was renamed to **TA Scheduler** to avoid confusion with the informal “TA captain” designation, which is simply a TA user with extra responsibilities—not a separate user role.
 
 
 ## Data Flow Diagram (Level 0/Level 1)
