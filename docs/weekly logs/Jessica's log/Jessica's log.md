@@ -1,4 +1,4 @@
-# **Cycle 2 Sun(18/5) ~ Monday(19/5)**
+# **Cycle 1: Sun(18/5) ~ Monday(19/5)**
 ### **Sunday (18/5)**  
 **Timesheet**  
 **Clockify Report:** Not yet using Clockify – Estimate: ~40 minutes
@@ -13,7 +13,7 @@
 - Investigated typical TA application processes and made a list of requirements that would be suitable for our system
 - Identified pain points from both admin and student perspectives
 
-# **Cycle 3 Tuesday(20/5) ~ thurs(22/5)**
+# **Cycle 2 :Tuesday(20/5) ~ thurs(22/5)**
 ### **Tuesday (20/5)**  
 **Timesheet**  
 **Clockify Report:** No activity – 0 hours  
@@ -24,7 +24,7 @@
 **Timesheet**  
 **Clockify Report:** No activity – 0 hours  
 
-# **Cycle 4: Fri (23/5) – Monday (26/5)**
+# **Cycle 3 :Fri (23/5) – Monday (26/5)**
 ### **Friday (23/5)**  
 **Timesheet**  
 **Clockify Report:** No activity – 0 hours  
@@ -66,7 +66,7 @@ Initial team communication has been strong, and reviewing others’ work gave in
 - Engage more in team GitHub and PR activities
   
 
-# **Cycle 5: Tuesday(27/5) – Thursday (29/5)**
+# **Cycle 4: Tuesday(27/5) – Thursday (29/5)**
  
 ### **Tuesday (27/5)**  
 **Timesheet**  
@@ -91,10 +91,34 @@ Initial team communication has been strong, and reviewing others’ work gave in
 
 **Current Tasks (Provide sufficient detail)**  
 - Continued UI wireframe sketching and incorporated feedback  
-- Coordinated with teammates to sync visual elements and flow  
+- Coordinated with teammates to sync visual elements and flow
+
+# **Cycle 5: Fri (30/5) – Monday (2/6)**
+### **Friday (30/5)**  
+**Timesheet**  
+**Clockify Report:** 01:53:27 – Logged via Clockify  
+
+**Current Tasks (Provide sufficient detail)**  
+- Participated in Friday team meeting - reviewed design direction  
+- Helped finalize personal log and reviewed several PRs  
+- Suggested design improvements and layout adjustments
+-  Iteratively refined the design and incorporated feedback from the meeting 
+
+### **Saturday (31/5)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+
+### **Sunday (1/6)**  
+**Timesheet**  
+**Clockify Report:**   
+### **Monday (2/6)**  
+**Timesheet**  
+**Clockify Report:**   
+
 
 
 <img width="819" alt="Screenshot 2025-05-30 at 20 49 32" src="https://github.com/user-attachments/assets/ed47626d-a1bc-4a23-a7e6-bad2427e312f" />
+
 
 
 ## **Progress Update (since 18/5/2025)**
@@ -107,8 +131,11 @@ Initial team communication has been strong, and reviewing others’ work gave in
 | Project Proposal + Logs                          | Completed (24/5)        |
 | Reviewed 2 Pull Requests                         | Completed (24/5)        |
 | Project Proposal Final Edits                     | Completed (26–27/5)     |
-| Team Meetings (x2)                               | Completed (26, 27)|
+| Team Meetings (x3)                               | Completed (26, 27,30/5)|
 | UI Design Mockup Draft                           | In Progress             |
+| Pull Request Review (9 PRs)                      | Completed (30/5)        |
+| Weekly Log + Retrospective                       | Completed (30/5)        |
+
 
 
 ## **Cycle Goal Review**  
