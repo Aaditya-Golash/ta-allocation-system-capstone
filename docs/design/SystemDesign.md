@@ -259,9 +259,15 @@ This structure models **real-world UBC workflows**:
 - The design is fully normalized and extendable for future logs, feedback, or reporting.
 
 
-## Data Flow Diagram (Level 0/Level 1)
+## Data Flow Diagram Level 0
 
-The team is required to create comprehensive Level 0 and Level 1 Data Flow Diagrams (DFDs) to visually represent the system’s data flow, including key processes, data stores, and data movements.  The deliverables will include a high-level context diagram, a detailed Level 1 DFD, and supporting documentation to facilitate the understanding of data movement within the system.   Remember that within a L1 DFD, the same general level of abstraction should apply to all processes (review 310 notes for guidance),
+![Level-0-DFD](https://github.com/user-attachments/assets/b04ae954-3fed-4a70-a35f-27de1bc659d7)
+
+
+## Data Flow Diagram Level 1
+
+![Level-1-DFD](https://github.com/user-attachments/assets/f7a35d4e-b21c-438d-b728-cc915f4e7f91)
+
 
 ## User Interface (UI) Design
 
