@@ -225,9 +225,62 @@ Note: “TA Coordinator” was renamed to **TA Scheduler** to avoid confusion wi
 
 
 
-## Data Flow Diagram (Level 0/Level 1)
+## Data Flow Diagrams
+In the below section is an overview of the data flow design for the TA Allocation & Management System. We begin with a high‐level diagram (Level 0) to show how the system interacts with external entities, then examine a more detailed Level 1 Data Flow Diagram that focuses on the systems core processes and data stores.
 
-The team is required to create comprehensive Level 0 and Level 1 Data Flow Diagrams (DFDs) to visually represent the system’s data flow, including key processes, data stores, and data movements.  The deliverables will include a high-level context diagram, a detailed Level 1 DFD, and supporting documentation to facilitate the understanding of data movement within the system.   Remember that within a L1 DFD, the same general level of abstraction should apply to all processes (review 310 notes for guidance),
+## Data Flow Diagram Level 0
+
+![level0dfdfinalfinal](https://github.com/user-attachments/assets/927823cc-a1e8-4622-a6db-999a2cd7dc06)
+
+Entities/Key Data Flows:
+- TAs (Students) submit their applications, accept or decline offers, and receive feedback.
+- Instructors send TA requests and receive notifications when TAs are assigned.
+- TA Coordinators assign or override TA assignments and get status updates and statistics.
+- Admins view TA assignments and create instructor accounts.
+
+## Data Flow Diagram Level 1
+
+![Level1final](https://github.com/user-attachments/assets/0ada2a61-ea40-44c3-a48c-a6baa8acff69)
+
+Key Processes/Dataflows:
+
+Process 1: Application Management
+- Receives new TA applications from students and updates application status.
+- Reads from and writes to Applications.
+- Sends status updates back to TAs.
+
+Process 2: Request Management
+- Collects TA request forms from instructors, specifying qualifications and course details.
+- Reads from and writes to Requests.
+
+Process 3: User Management
+- Handles all account-related tasks (registration, login, profile updates) for TAs, instructors, and admins.
+- Reads from and writes to User Accounts.
+- Ensures role-based access so only authorized users can perform certain actions.
+
+Process 4: Assignment Management
+- Merges application data and request data, allowing TA Coordinators to assign or override assignments.
+- Writes final assignment records into Assignments.
+
+Process 5: Notification Management
+- Sends email/system notifications when assignments change.
+- Sends notifications to TAs, instructors, and TA Coordinators.
+
+Process 6: Feedback Management
+- Takes instructor provided feedback on TA assignments and stores it in Feedback.
+- Allows TAs to retrieve their feedback.
+
+Process 7: Reporting and Analytics
+- Generates summary reports.
+- Returns reports/statistics to TA Coordinators and admins.
+
+Data Stores:
+-	User Accounts: All user profiles, credentials, and roles.
+-	Applications: All TA application records.
+-	Requests: Instructor-submitted TA request forms.
+-	Assignments: Final TA course assignments and status.
+- System Logs: Statistics and generated reports.
+- Feedback: All TA feedback records.
 
 ## User Interface (UI) Design
 
