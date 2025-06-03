@@ -2,15 +2,38 @@
 
 ## Introduction
 
-Start with a brief introduction of **what** you are building, reminding the reader of the high-level usage scenarios (project purpose).   Complete each section with the required components.  Don't forget that you can include [images in your markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#images).  
+We are building a TA Allocation and Management System to streamline the process of assigning Teaching Assistants (TAs) to courses within the Department of Computer Science, Mathematics, Physics and Statistics. This system is designed to address the administrative overhead, communication gaps, and lack of transparency currently faced by students, instructors, TA coordinators, and departmental administrators.
 
-Start each section with a lead-in, detailing what it is.  Also, do not just have a collection of images.   Each diagram must be explained clearly. **Do not assume that the reader understands the intentions of your designs**.
+At a high level, the system enables:
+
+- Students to apply for positions, track their application status, and view performance feedback.
+
+- Instructors to request TA support, review assigned TAs, and provide feedback.
+
+- TA Coordinators to oversee the entire allocation process which is to review applications, match students to courses based on preferences and qualifications, and monitor assignment coverage.
+
+- Admins to configure system settings, manage users and ensure compliance with institutional policies.
+
+By supporting clear and well-defined workflows for each user group, the system improves operational efficiency, reduces manual errors, and ensures fair and consistent TA placements across academic terms.
 
 ## System Architecture Design
 
 Recall the system architecture slides and tell us which architecture pattern you are using and why (it may also be something not in the slides or be a combination). Provide more details about the components you have written, and where these components fit in the overall architecture so we can visualize how you have decomposed your system. Basically, this should all be captured in ONE diagram with the components on them and a few sentences explaining (i) why you chose this architecture and (ii) why the components are where you put them. If you want to just focus on a certain aspect of your system and not show the entire architecture for your system in the diagram, that should be fine as well.
 
 ## Use Case Models
+
+The use case model for our system outlines the key interactions between four primary user roles, which are Students (TAs), Instructors, TA Coordinators, and Admins. Each actor has a specific set of tasks that reflect their real-world responsibilities in the TA allocation process.
+
+Students (TAs) apply for TA positions, manage their profiles, and track application status.
+
+Instructors submit TA requests, review assigned TAs, and provide feedback.
+
+TA Coordinators oversee applications, match TAs to courses, and monitor allocation progress.
+
+Admins manage system-wide settings, user accounts, and compliance-related reporting.
+
+This model helps ensure the system supports all critical workflows, from application and assignment to feedback and reporting, aligning with the goal of streamlining TA allocation and improving transparency across the department.
+
 
 ![Image](https://github.com/user-attachments/assets/4bf82618-f4bd-448c-8457-008999f49cda)
 ---
