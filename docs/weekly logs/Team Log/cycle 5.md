@@ -16,9 +16,48 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
     - Prerequisites
     - Project progression
 
-##
+### 🔍 Team Dashboard – Cycle 5 (May 30 – June 3)
+
+## ✅ Weekly Summary
+- Met as a full team and with Scott on May 30 to review progress and receive design feedback.
+- Addressed major updates to:
+  - Use Case Models
+  - Data Flow Diagrams
+  - System Architecture
+  - Database Design
+
+## 🔨 Completed Tasks
+| Task                      | Completed By |
+|---------------------------|--------------|
+| Use Case Models           | Joy          |
+| DFD Level 0 & 1           | Gabriel      |
+| Updated Database Design   | Aaditya      |
+
+## 🔄 In Progress Tasks
+| Task                      | Assigned To         |
+|---------------------------|---------------------|
+| UI Design                 | Sammie & Jessica    |
+| System Architecture       | Josh & Aaditya      |
+| Team Video                | Entire Team         |
+
+## ⏱ Clockify Time Log
+| Team Member | Hours Logged |
+|-------------|--------------|
+| Sammie      | 10h 16m      |
+| Joshua      | 7h 36m       |
+| Joy         | 6h 28m       |
+| Aaditya     | 6h 03m       |
+| Gabriel     | 5h 48m       |
+| Jessica     | 5h 10m       |
+| **Total**   | **41h 21m**  |
+
 Clockify Screenshot for Team:
 ![Dashboard](cycle-5-team-logs.png)
+
+## 🎯 Next Cycle Focus
+- Finalize System Architecture
+- Complete UI Design
+- Record and edit project video
 
 ## Associated Tasks from Project Board:
 
