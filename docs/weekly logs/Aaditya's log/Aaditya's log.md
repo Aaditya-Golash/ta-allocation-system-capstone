@@ -215,4 +215,69 @@ This week I transitioned from planning and proposal-writing to deeper technical 
 - Commit to daily Clockify tracking and team GitHub activity reviews.
 
 
+Cycle 5.5 Fri (30/5) – Mon (2/6)
 
+## Friday (30/5)
+
+### Timesheet
+![clockify](image.png)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended team meeting to review progress before the meeting with Scott
+* #2: Participated in the meeting with Scott and noted suggestions for database and architecture design
+* #3: Discussed PR status and progress with teammates
+
+---
+
+## Saturday (31/5)
+
+### Timesheet
+(not tracked on clockify but 1 hr 20 mins)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Conducted research to revise database design based on Scott’s feedback
+* #2: Reviewed existing schema limitations and outlined improvements
+* #3: Planned dynamic question handling in schema (based on TA intake form discussion)
+
+---
+
+## Sunday (01/6)
+
+### Timesheet
+![clockify](image-1.png)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented revised database schema based on peer and instructor feedback
+* #2: Reviewed and responded to PRs
+* #3: Incorporated dynamic application questions and role-based access logic into database design
+
+---
+
+## Monday (02/6)
+
+### Timesheet
+![clockify](image-2.png)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Completed and committed final version of the updated database design
+* #2: Gave feedback on Josh's system architecture design draft
+* #3: Compiled and updated team logs and personal logs
+* #4: Reviewed PRs and assisted with documentation
+
+---
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+**Reflection**  
+I took responsibility for team and personal logs this cycle and submitted all tasks on time. Finalized the database schema in alignment with Scott’s feedback and peer suggestions. Also helped Josh refine the system architecture. Gabe and Joy were proactive and delivered quality work. Sammie managed a lot with design and documentation. Jessica seemed a bit frazzled this week but contributed. Josh did well and responded positively to feedback.
+
+**Retrospective**  
+The team is becoming more cohesive. Communication is improving and everyone is gradually taking daily ownership. There’s a noticeable shift toward shared accountability. With more steady engagement, we’ll gain momentum and meet future deadlines more smoothly.
+
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+* Work on team video with Josh, Sammie, Jessica, Gabriel, and Joy
+* Help finalize system architecture and ensure diagrams match use cases
+* Begin implementing GitHub workflow and issue resolution structure
+* Continue documenting logs and team progress clearly
