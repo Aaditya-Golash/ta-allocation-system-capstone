@@ -168,6 +168,7 @@
     * #1: I finished my portion of the UI work and submitted it for review
     * #2: I responded to a PR for Joy
     * #3: Filled out personal log
+    * #4: Meeting preperation
   ---
 
   ## Sunday (01/6)
@@ -182,20 +183,25 @@
   ## Monday (02/6)
 
   ### Timesheet
+  ![alt text](image-9.png)
 
   ### Current Tasks (Provide sufficient detail)
     * #1: Responded to PR for Aaditya, Joshua, and Joy
     * #2: Responded to PR from Gabe
     * #3: UI Design integration to main document
+    * #4: Meeting preperation
+    * #5: Personal Logs
   ---
 
-  ### Misc. Tasks from the week (25/5-30/5)
-    * #1: 
-    * #2: 
-    * #3: 
-  ---
 
   ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  Aaditya did relatively well with DB just needing some adjustments. Gabes Data flow diagrams looks great although submitted a bit late, Joshua and Aaditya also did quite well on the system architechture design and got that out of the way earlier, Joy killed it as usual by being proactive, I really appreciate her being on the team. My design work got a bit behind but I got changes up and the system document portion finished before the meeting. Jessica's pages have yet to be completed. I don't think we'll be able to have them done for the document submission tomorrow. It would have been better had we split the design mockups a bit more as they are a large part of the system that everyone should have a say in.
+
+  Retrospective
+  I think more of the team is starting to take on daily work which I'm finding absolutely essential to this project to operate. I think we still need to work towards being ahead of ourselves as we are beginning to fall behind with having our work deadlines also be the day were finishing these items. I think if everyone gets on board with a bit of daily work and communication becomes a bit better we will be rolling well. 
+
 
 
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
