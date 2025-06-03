@@ -16,8 +16,6 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
     - Prerequisites
     - Project progression
 
-### 🔍 Team Dashboard – Cycle 5 (May 30 – June 3)
-![Dashboard](image-1.png)
 
 ## Associated Tasks from Project Board:
 
@@ -42,7 +40,7 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
 
 ## Burn-up Chart (Velocity):
 
-![Image](https://github.com/user-attachments/assets/1a9af401-c9b2-4512-80a2-a0ff47e62ebc)
+![Velocity](image-1.png)
 
 ## Times for Team/Individual:
 
