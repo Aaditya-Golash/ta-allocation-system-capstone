@@ -8,7 +8,13 @@ Start each section with a lead-in, detailing what it is.  Also, do not just have
 
 ## System Architecture Design
 
-Recall the system architecture slides and tell us which architecture pattern you are using and why (it may also be something not in the slides or be a combination). Provide more details about the components you have written, and where these components fit in the overall architecture so we can visualize how you have decomposed your system. Basically, this should all be captured in ONE diagram with the components on them and a few sentences explaining (i) why you chose this architecture and (ii) why the components are where you put them. If you want to just focus on a certain aspect of your system and not show the entire architecture for your system in the diagram, that should be fine as well.
+The system architecture is a fundamental piece of the project's design, as it models how the system is decomposed into its components, modules, and features. These models are crucial, as they give the team a shared understanding of the systems core structure, guide development towards a common model, and give the team a set of decomposed tasks that will fit together to make the entire system.
+
+### Architecture Patterns
+
+Our system uses a **three-tier microservices architecture**. The three-tier model is a view of the system which creates a division of three distinct layers. Each layer represents a portion of the system that have logically similar functions. This pattern allows the team to create a clear separation of concerns, helps facilitate our strategy of pair programming, supports modular testing of each layer, and aligns with the Agile practices of our development plan. The microservices architecture supports our goals of a scalable, flexible system, will ensure that our system is robust and resistant to faults, creates a modular framework that will make testing easier and issue tracking quicker, and will yield quicker feature implementation that aligns more closely with our quick cycle development approach.
+
+The three-tier view of our system is abstract: it is a representation of our system that will guide development and segmentation. The microservices architecture model is a closer look at the individual containers, modules, and components that make up our system.
 
 ## Use Case Models
 
