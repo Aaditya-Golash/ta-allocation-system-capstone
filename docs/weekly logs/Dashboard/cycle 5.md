@@ -5,7 +5,7 @@
 ![Velocity](image-5.png)
 
 ## Tasks
-(![Tasks](image.png))
+![Tasks](image-6.png)
 
 ## Clockify Summary
 (![clockify](image-1.png))
