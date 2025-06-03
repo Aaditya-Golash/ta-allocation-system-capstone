@@ -101,17 +101,6 @@
   ## Monday (26/5)
 
   ---
-
-  ## Tuesday (27/5)
-
-  ### Timesheet
- ![alt text](image-3.png)
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Team logs
-    * #2: Personal Logs
-    * #3: Meetings with scott and team
-  ---
   ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
   Reflection: Joy was really on it with following the team charter and being pro-active. While efforts were made my Aaditya in getting his work done early unfortunately we ddin't get him a PR quickly enough and he was away. The work did all get done in the end thanks to the team grouping together last minute to make sure things were taken care of. 
   
@@ -124,6 +113,18 @@
 
 
 # Cycle 5
+
+   ## Tuesday (27/5)
+
+  ### Timesheet
+ ![alt text](image-3.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Team logs
+    * #2: Personal Logs
+    * #3: Meetings with scott and team
+  ---
+
   ## Wednesday (28/5)
   
   ### Timesheet
@@ -137,46 +138,75 @@
   ## Thursday (29/5)
 
   ### Timesheet
-  Clockify report
-
+  ![alt text](image-5.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: Continued work on the UI Design, specifically the TA Portal
+    * #1: Reviewed and merged PR's for Joy and myself (merged my reviews not reviewed them lol)
     * #2: Personal Logs
   ---
+
+# Cycle 5.5
   ## Friday (30/5)
 
   ### Timesheet
-  Clockify report
+  ![alt text](image-6.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: 
-    * #2: 
-    * #3: 
+    * #1: Finalized UI Design Documents for Student portal, instructor portal, and general pages such as About section and Help section
+    * #2: Submitted UI documents for review
+    * #3: Adjusted Kanban board
+    * #4: Filled out daily logs
+    * #5: Reviewed a PR
     
-
   ---
   ## Saturday (31/5)
 
   ### Timesheet
-  Clockify report
+![alt text](image-7.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: 
+    * #1: I finished my portion of the UI work and submitted it for review
+    * #2: I responded to a PR for Joy
+    * #3: Filled out personal log
+    * #4: Meeting preperation
   ---
 
-  ### Misc. Tasks from the week (25/5-30/5)
-    * #1: 
-    * #2: 
-    * #3: 
+  ## Sunday (01/6)
+
+  ### Timesheet
+  ![alt text](image-8.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Handled Pr's for the team including Joy
+
   ---
+  ## Monday (02/6)
+
+  ### Timesheet
+  ![alt text](image-9.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Responded to PR for Aaditya, Joshua, and Joy
+    * #2: Responded to PR from Gabe
+    * #3: UI Design integration to main document
+    * #4: Meeting preperation
+    * #5: Personal Logs
+  ---
+
 
   ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
+  Reflection
+  Aaditya did relatively well with DB just needing some adjustments. Gabes Data flow diagrams looks great although submitted a bit late, Joshua and Aaditya also did quite well on the system architechture design and got that out of the way earlier, Joy killed it as usual by being proactive, I really appreciate her being on the team. My design work got a bit behind but I got changes up and the system document portion finished before the meeting. Jessica's pages have yet to be completed. I don't think we'll be able to have them done for the document submission tomorrow. It would have been better had we split the design mockups a bit more as they are a large part of the system that everyone should have a say in.
+
+  Retrospective
+  I think more of the team is starting to take on daily work which I'm finding absolutely essential to this project to operate. I think we still need to work towards being ahead of ourselves as we are beginning to fall behind with having our work deadlines also be the day were finishing these items. I think if everyone gets on board with a bit of daily work and communication becomes a bit better we will be rolling well. 
+
+
 
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * 
-    * 
-    * 
+    * Working on the video submission
+    * Hopefully starting on the intial coding
+    * GitHub redesign/management
 
 
