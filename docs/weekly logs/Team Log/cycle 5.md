@@ -39,7 +39,7 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
 
 
 ## Burn-up Chart (Velocity):
-
+### May 30 - June 2
 ![Velocity](image-1.png)
 
 ## Times for Team/Individual:

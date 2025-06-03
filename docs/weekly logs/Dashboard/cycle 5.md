@@ -1,7 +1,7 @@
 # Cycle 5 (5/30-6/02)
 ---
 ## Burn-up Chart (Velocity)
-### May 29 - June 4
+### May 30 - June 2
 ![Velocity](image-5.png)
 
 ## Tasks
