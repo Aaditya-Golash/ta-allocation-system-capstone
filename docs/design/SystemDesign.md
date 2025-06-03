@@ -25,7 +25,7 @@ The three-tier architecture divides our system into three discrete layers:
 
 We chose this architecture pattern because it supports parallel development and pair programming, which are key points of our development strategy, and aligns closely with the Agile workflow that we are following. It also encourages scalable, maintainable code, with each layer being modular and able to be tested independently.
 
-#### **Components and Breakdown**
+#### **Components Breakdown**
 
 #### Presentation Layer: React Frontend
 
@@ -59,9 +59,51 @@ The modularity of this system is useful for development and maintenance, as each
 
 The model above shows the decomposition of the system into its component services, and groups some of these modules into categories based on the system requirements. The next section further breaks down the components and explains some of their function and their place in the system's whole.
 
-#### Components Breakdown
+#### **Components Breakdown**
 
+#### Client
 
+This is the user's web browser which they will user to ineract with the application. This system will not support mobile browsers.
+
+#### Reverse Proxy
+
+This is the public facing entry point for requests. It routes and passes the requests to the Flask Application content service.
+
+#### Content Services
+
+Accepts and processes the forwarded requests. Retrieves and generates the requested content and sends back a response to the client.
+
+#### Third Party Authenticator
+
+Authentication handled via a third party authenticator. This system will be called upon by our system, but is not in our system's architecture.
+
+#### User Authentication/Authorization
+
+User authentication is handled via a third party authenticator. This is integrated via an adapter pattern so that the application does not care *how* the user is authenticated, but only *that* the user has been authenticated. This leaves the application open to CWL authentication integration after project completion.
+
+#### TA Position Posting Services
+
+Grouped modules that provide all the functionality for the TA position postings. This involves creating/editing/deleting postings, viewing the postings, and retrieving all of the open postings.
+
+#### User Profile Services
+
+Grouped modules that provide all the functionality for each user profile. There are different kinds of user profiles, such as Instructors, Students, and TAs, and these modules support their functionalities, such as viewing, editing, and deleting profiles.
+
+#### Dashboard Services
+
+Grouped Modules that provide the functionalities for each user types’ Dashboards. For example, a Student can view their applications, view applications that require a response (accept/decline position), or see their accepted applications
+
+#### Notification Services
+
+Notification Service API that sends out notifications to users when a specified action occurs.
+
+#### Application Services
+
+Grouped Modules that provide functionality for the applications. This involves accepting or declining an application, resolving an application (assigning a student that has applied to the posted course position), and applying for applications.
+
+#### Database
+
+Database that holds all of the long-lived data that needs to be stored. Interacts with the various modules to give the data requested or be altered when the data are altered/added
 
 ### Other Architectural Considerations
 
