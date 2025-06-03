@@ -49,7 +49,24 @@ The database provides a reliable, normalised, relational storage accessed only v
 * Technologies to be used: MySQL
 * Responsibilities: stores static data like user profile information, course data, application records, and feedback
 
+### Microservices Architecture
 
+
+
+The microservices architecture decomposes the entire system into discrete modules that work independently of one another. These modules communicate with each other via interfaces and APIs. The scalability and flexibility of this architecture supports the end goal of having a system that can continue to grow past our development cycle and will support further development to provide new features and functionality after the project's end. 
+
+The modularity of this system is useful for development and maintenance, as each service has well-defined inputs and outputs and are independent within the system. This aspect allows for simple bug-fixing and issue tracking, as the modules will have their own testing suites to make it easy to pin-point critical areas, but also supports rapid feature implementation. Each module is independent of each other, so creating new modules requires little integration work and can be deployed quickly.
+
+The model above shows the decomposition of the system into its component services, and groups some of these modules into categories based on the system requirements. The next section further breaks down the components and explains some of their function and their place in the system's whole.
+
+#### Components Breakdown
+
+
+
+### Other Architectural Considerations
+
+
+---
 
 ## Use Case Models
 
