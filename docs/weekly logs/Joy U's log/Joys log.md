@@ -291,21 +291,32 @@ Maintaining the log in real time helps ensure clarity on what’s going well, wh
 ## Sunday (6/1)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/40e95bac-c91b-4f84-b611-feef0aaf2bc9)
 
 ### Current Tasks (Provide sufficient detail)
+* #1: Added a use case description for an admin and fixed some wording to align with the scope of the project (Use Case Model).
+* #2: Did a PR review for Josh's and Jessica's log.
  
 --- 
 ## Monday (6/2)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/b50b7aac-e5ef-4c68-bbc8-c84368cda879)
 
 ### Current Tasks (Provide sufficient detail)
- 
+* #1: Wrote down the introduction of System Design Document and explanations for use cases (on my doc).
+* #2: Did a PR review for Gabriel's log and DFD.
 --- 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+This cycle, I completed the Use Case Model as planned, which helped clarify the system’s functional scope and user interactions. That part of the goal went well and provided a solid foundation for future development discussions.
+
+However, I wasn't able to start planning for the development phase as initially intended. This was mainly due to some parts of the design still being in progress, which made it difficult to make concrete development plans.
 
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Begin planning for the development phase after all the designs have been finalized.
+- Identify and prioritize core system features to include in the initial development iteration.
+- Set up a preliminary development timeline and task breakdown, depending on design readiness.
 
 
