@@ -16,6 +16,10 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
     - Prerequisites
     - Project progression
 
+##
+Clockify Screenshot for Team:
+![Dashboard](cycle-5-team-logs.png)
+
 ## Associated Tasks from Project Board:
 
 | Task ID | Description                                      | Feature | Assigned To | Status      |
