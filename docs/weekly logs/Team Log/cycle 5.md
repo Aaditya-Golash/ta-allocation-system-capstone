@@ -54,7 +54,7 @@ Clockify Screenshot for Team:
 | Jessica     | 5h 10m    |
 | Joshua     |  7h 36m    |
 | Joy U     | 6h 28m   |
-| Sammie     | 9h 15m    |
+| Sammie     | 10h 16m    |
 
 ## Completed Tasks:
 
