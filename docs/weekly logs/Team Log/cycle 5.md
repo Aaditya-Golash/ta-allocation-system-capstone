@@ -48,7 +48,7 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
 
 | Team Member | Logged Hours |
 | ----------- | ------------ |
-| Aaditya      | 6h 03m |
+| Aaditya      | 7h 14m |
 | Gabriel    |  5h 48m |
 | Jessica     | 5h 10m    |
 | Joshua     |  7h 36m    |
@@ -62,6 +62,8 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
 | [#21](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/21)      | Use Case Models    |  Joy         |
 | [#23](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/23)      | DFD level 0 and level 1   |  Gabriel         |
 | [#75](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/75) | Updated Database Design | Aaditya |
+| [#24](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/24)  | UI Design | | Sammie & Jessica  |
+| [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/20)  | System Architecture Design | | Josh & Aaditya   |
 
 ## In Progress Tasks/ To do:
 
