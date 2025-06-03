@@ -8,7 +8,8 @@
 ![Tasks](image-6.png)
 
 ## Clockify Summary
-(![clockify](image-1.png))
+### team Summary
+![clockify](image-8.png)
 
 ---
 
@@ -23,5 +24,5 @@
 ### Joy:
 ![Joy](image-3.png)
 ### Sammie:
-![Sammie](image-2.png)
+![Sammie](image-7.png)
 
