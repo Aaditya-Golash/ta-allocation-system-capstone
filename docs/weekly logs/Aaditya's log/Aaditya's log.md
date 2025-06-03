@@ -1,5 +1,5 @@
 
-
+# Cycle 2 Sun(18/5) ~ Tuesday(20/5)
 ## Sunday (18/5)
 
 ### Timesheet  
@@ -33,6 +33,7 @@ Not yet using Clockify. Estimated: ~2.5 hours
 * #3: Researched how other TA systems manage role assignments.  
 * #4: Participated in team log planning and milestone discussion.
 ---
+# Cycle 3 wed(21/5) ~ fri(23/5)
 ## Wednesday (21/5)
 
 ### Timesheet  
@@ -54,22 +55,6 @@ Estimate: 2 hours research
 ### Current Tasks (Provide sufficient detail)  
 * #1: Continued independent research into AI role-matching systems.  
 * #2: Began draft of non-functional requirements for proposal.
----
-## Friday (23/5)
-
-### Timesheet  
-Clockify report  
-Estimate:
-
-### Current Tasks (Provide sufficient detail)  
-
----
-## Saturday (24/5)
-
-### Timesheet  
-
-
-### Current Tasks (Provide sufficient detail)  
 
 ---
 
@@ -133,4 +118,101 @@ This week involved a lot of setup and exploration. I caught up on team dynamics 
 * Begin Git branching and pushing test commits  
 * Explore lightweight LLaMA implementations that can run on limited infrastructure  
 * Ensure time tracking continues daily via Clockify
+
+# Cycle 4 Fri(5/23) ~ Mon(5/26)
+
+## Friday(5/23)
+Timesheet
+Clockify not used. Estimate: ~1 hour.
+Current Tasks (Provide sufficient detail)
+#1: Researched resolutions to fix my PR for the non-functional requirements section.
+
+
+
+## Saturday (5/24)
+Timesheet
+Clockify not used. Estimate: ~1 hour.
+Current Tasks (Provide sufficient detail)
+#1: Conducted additional research related to TA matching system architecture.
+
+
+
+## Sunday (5/25)
+Timesheet
+Clockify not used. Estimate: ~2 hours.
+Current Tasks (Provide sufficient detail)
+#1: Helped merge other team members' PRs.
+
+
+#2: Completed personal logs for previous cycles.
+
+
+
+# Cycle 5 Mon(5/26) ~ Fri(5/29)
+## Monday (5/26)
+Timesheet
+Clockify not used. Estimate: ~2.5 hours.
+Current Tasks (Provide sufficient detail)
+#1: Worked on database design including ER diagrams and schema research.
+
+
+
+## Tuesday (5/27)
+Timesheet
+Clockify not used. Estimate: ~1.5 hours.
+Current Tasks (Provide sufficient detail)
+#1: Attended team strategy meeting before meeting with Scott.
+
+
+#2: Participated in discussion with Scott about team progress and direction.
+
+
+
+## Wednesday (5/28)
+Timesheet
+Clockify not used. Estimate: ~1 hour.
+Current Tasks (Provide sufficient detail)
+#1: Helped merge PRs.
+
+
+#2: Conducted further technical research on role-assignment systems.
+
+
+
+## Thursday (5/29)
+Timesheet
+Clockify not used. Estimate: ~3.5 hours.
+Current Tasks (Provide sufficient detail)
+#1: Updated and finalized personal logs.
+
+
+#2: Merged PRs and reviewed others’ updates.
+
+
+#3: Drafted system architecture and design documentation.
+
+
+#4: Continued research into system design and infrastructure constraints.
+
+
+
+Progress Update (since 5/23/2025)
+<table> <tr> <td><strong>TASK/ISSUE #</strong></td> <td><strong>STATUS</strong></td> </tr> <tr> <td>Non-functional Requirements #14</td> <td>Completed initial draft & revisions</td> </tr> <tr> <td>System Architecture #22</td> <td>In Progress</td> </tr> <tr> <td>Database Design #23</td> <td>In Progress</td> </tr> <tr> <td>Team Logs #20</td> <td>Updated</td> </tr> </table>
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+This week I transitioned from planning and proposal-writing to deeper technical design work. The PR merge process and architecture drafting were collaborative and insightful. However, I need to get more consistent with Clockify logging and syncing PR work with teammates more proactively to minimize overlapping efforts.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Finalize system architecture diagram and documentation.
+
+
+- Complete ERD and schema proposal.
+
+
+- Begin drafting Use Case documentation.
+
+
+- Commit to daily Clockify tracking and team GitHub activity reviews.
+
+
 
