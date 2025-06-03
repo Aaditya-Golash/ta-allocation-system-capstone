@@ -24,14 +24,6 @@ Recall the system architecture slides and tell us which architecture pattern you
 
 The use case model for our system outlines the key interactions between four primary user roles, which are Students (TAs), Instructors, TA Coordinators, and Admins. Each actor has a specific set of tasks that reflect their real-world responsibilities in the TA allocation process.
 
-Students (TAs) apply for TA positions, manage their profiles, and track application status.
-
-Instructors submit TA requests, review assigned TAs, and provide feedback.
-
-TA Coordinators oversee applications, match TAs to courses, and monitor allocation progress.
-
-Admins manage system-wide settings, user accounts, and compliance-related reporting.
-
 This model helps ensure the system supports all critical workflows, from application and assignment to feedback and reporting, aligning with the goal of streamlining TA allocation and improving transparency across the department.
 
 
