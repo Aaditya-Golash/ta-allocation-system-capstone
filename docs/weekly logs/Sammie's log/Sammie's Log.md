@@ -205,8 +205,8 @@
 
 
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * 
-    * 
-    * 
+    * Working on the video submission
+    * Hopefully starting on the intial coding
+    * GitHub redesign/management
 
 
