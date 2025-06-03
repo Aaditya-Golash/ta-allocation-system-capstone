@@ -10,11 +10,46 @@ Start each section with a lead-in, detailing what it is.  Also, do not just have
 
 The system architecture is a fundamental piece of the project's design, as it models how the system is decomposed into its components, modules, and features. These models are crucial, as they give the team a shared understanding of the systems core structure, guide development towards a common model, and give the team a set of decomposed tasks that will fit together to make the entire system.
 
-### Architecture Patterns
-
-Our system uses a **three-tier microservices architecture**. The three-tier model is a view of the system which creates a division of three distinct layers. Each layer represents a portion of the system that have logically similar functions. This pattern allows the team to create a clear separation of concerns, helps facilitate our strategy of pair programming, supports modular testing of each layer, and aligns with the Agile practices of our development plan. The microservices architecture supports our goals of a scalable, flexible system, will ensure that our system is robust and resistant to faults, creates a modular framework that will make testing easier and issue tracking quicker, and will yield quicker feature implementation that aligns more closely with our quick cycle development approach.
+Our system uses a **three-tier, microservices architecture**. The three-tier model is a view of the system which creates a division of three distinct layers. Each layer represents a portion of the system that have logically similar functions. This pattern allows the team to create a clear separation of concerns, helps facilitate our strategy of pair programming, supports modular testing of each layer, and aligns with the Agile practices of our development plan. The microservices architecture supports our goals of a scalable, flexible system, will ensure that our system is robust and resistant to faults, creates a modular framework that will make testing easier and issue tracking quicker, and will yield quicker feature implementation that aligns more closely with our quick cycle development approach.
 
 The three-tier view of our system is abstract: it is a representation of our system that will guide development and segmentation. The microservices architecture model is a closer look at the individual containers, modules, and components that make up our system.
+
+### Three-Tier Architecture
+
+
+
+The three-tier architecture divides our system into three discrete layers:
+- **Presentation Layer**: The web-based user interface and the client that the user interacts with to access our systems
+- **Application Layer**: Backend logic and the modules that support the user's interaction
+- **Data Layer**: The persistent, structured data storage; the database
+
+We chose this architecture pattern because it supports parallel development and pair programming, which are key points of our development strategy, and aligns closely with the Agile workflow that we are following. It also encourages scalable, maintainable code, with each layer being modular and able to be tested independently.
+
+#### **Components and Breakdown**
+
+#### Presentation Layer: React Frontend
+
+  This is the front-most layer, it is the interface in which the users interact with the system and will communicate with the backend by providing API endpoints and making API calls.
+
+* Technologies to be used: React.js, Tailwind CSS, TypeScript
+* Responsibilities: TA fpplication forms, Instructor TA request forms, User dashboards, Data report visualizations
+
+#### Application Layer: Flask Backend
+
+This layer handles the systems logic and securely connects the front end to the database.
+
+* Technologies to be used: Flask (Python), REST APIs
+* Responsibilities: User authentication and authorization (adapting third party tokens), User profile management, Application systems, TA assignment systems, Feedback management, Email notifications (Sendgrid), PDF report generation (PDFKit)
+
+
+#### Data Layer: MySQL Database
+
+The database provides a reliable, normalised, relational storage accessed only via the backend logic
+
+* Technologies to be used: MySQL
+* Responsibilities: stores static data like user profile information, course data, application records, and feedback
+
+
 
 ## Use Case Models
 
