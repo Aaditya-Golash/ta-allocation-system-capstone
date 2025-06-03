@@ -101,17 +101,6 @@
   ## Monday (26/5)
 
   ---
-
-  ## Tuesday (27/5)
-
-  ### Timesheet
- ![alt text](image-3.png)
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Team logs
-    * #2: Personal Logs
-    * #3: Meetings with scott and team
-  ---
   ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
   Reflection: Joy was really on it with following the team charter and being pro-active. While efforts were made my Aaditya in getting his work done early unfortunately we ddin't get him a PR quickly enough and he was away. The work did all get done in the end thanks to the team grouping together last minute to make sure things were taken care of. 
   
@@ -124,6 +113,18 @@
 
 
 # Cycle 5
+
+   ## Tuesday (27/5)
+
+  ### Timesheet
+ ![alt text](image-3.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Team logs
+    * #2: Personal Logs
+    * #3: Meetings with scott and team
+  ---
+
   ## Wednesday (28/5)
   
   ### Timesheet
@@ -137,32 +138,55 @@
   ## Thursday (29/5)
 
   ### Timesheet
-  Clockify report
-
+  ![alt text](image-5.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: Continued work on the UI Design, specifically the TA Portal
+    * #1: Reviewed and merged PR's for Joy and myself (merged my reviews not reviewed them lol)
     * #2: Personal Logs
   ---
+
+# Cycle 5.5
   ## Friday (30/5)
 
   ### Timesheet
-  Clockify report
+  ![alt text](image-6.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: 
-    * #2: 
-    * #3: 
+    * #1: Finalized UI Design Documents for Student portal, instructor portal, and general pages such as About section and Help section
+    * #2: Submitted UI documents for review
+    * #3: Adjusted Kanban board
+    * #4: Filled out daily logs
+    * #5: Reviewed a PR
     
-
   ---
   ## Saturday (31/5)
 
   ### Timesheet
-  Clockify report
+![alt text](image-7.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: 
+    * #1: I finished my portion of the UI work and submitted it for review
+    * #2: I responded to a PR for Joy
+    * #3: Filled out personal log
+  ---
+
+  ## Sunday (01/6)
+
+  ### Timesheet
+  ![alt text](image-8.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Handled Pr's for the team including Joy
+
+  ---
+  ## Monday (02/6)
+
+  ### Timesheet
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Responded to PR for Aaditya, Joshua, and Joy
+    * #2: Responded to PR from Gabe
+    * #3: UI Design integration to main document
   ---
 
   ### Misc. Tasks from the week (25/5-30/5)
