@@ -20,21 +20,21 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
 
 | Task ID | Description                                      | Feature | Assigned To | Status      |
 |---------|--------------------------------------------------|---------|-------------|-------------|
-| [24](https://github.com/orgs/UBCO-COSC499-S2025/projects/17)| UI Design | | Sammie & Jessica  |In Progress |
-| 21  | Use Case Models | | Joy   |In Progress|
-| 23  | Data Flow Diagram | | Gabriel   |In Progress|
-| [20](https://github.com/orgs/UBCO-COSC499-S2025/projects/20)  | System Architecture Design | | Josh & Aaditya   |In Progress|
+| [#24](https://github.com/orgs/UBCO-COSC499-S2025/projects/17)| UI Design | | Sammie & Jessica  |In Progress |
+| [#21](https://github.com/orgs/UBCO-COSC499-S2025/projects/21)  | Use Case Models | | Joy   |In Progress|
+| [#23](https://github.com/orgs/UBCO-COSC499-S2025/projects/23)  | Data Flow Diagram | | Gabriel   |In Progress|
+| [#20](https://github.com/orgs/UBCO-COSC499-S2025/projects/20)  | System Architecture Design | | Josh & Aaditya   |In Progress|
 | [#75](https://github.com/orgs/UBCO-COSC499-S2025/projects/75) | Updated database design | | Aaditya   |Completed|
 
 ## Tasks for Next Cycle:
 
 | Task ID | Description        | Estimated Time (hrs) | Assigned To |
 | ------- | ------------------ | -------------------- | ----------- |
-| 24  | UI Design | | Sammie & Jessica  |
-| 21  | Use Case Models | | Joy   |
-| 23  | Data Flow Diagram | | Gabriel   |
+| [#24](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/24)  | UI Design | | Sammie & Jessica  |
 | [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/20) | System Architecture Design | | Josh & Aaditya   |
-| [#75](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/75) | Updated Database Design | | Aaditya   |
+| [#25](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/25) | Video | | Josh, Sammie, Jessica, Aaditya, Gabriel, Joy   |
+
+
 
 
 ## Burn-up Chart (Velocity):
@@ -56,16 +56,15 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
 
 | Task ID | Description        | Completed By |
 | ------- | ------------------ | ------------ |
-| #21      | Use Case Models    |  Joy         |
+| [#21](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/21)      | Use Case Models    |  Joy         |
+| [#23](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/23)      | Use Case Models    |  Gabriel         |
 | [#75](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/75) | Updated Database Design | Aaditya |
 
 ## In Progress Tasks/ To do:
 
 | Task ID | Description        | Estimated Time (hrs) | Assigned To |
 | ------- | ------------------ | -------------------- | ----------- |
-| 24  | UI Design | | Sammie & Jessica  |
-| 21  | Use Case Models | | Joy   |
-| 23  | Data Flow Diagram | | Gabriel   |
+| [#24](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/24)  | UI Design | | Sammie & Jessica  |
 | [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/20)  | System Architecture Design | | Josh & Aaditya   |
 
 ## Test Report / Testing Status:
@@ -74,4 +73,4 @@ Not Applicable as of yet
 
 ## Overview:
 
-The team focused on working on the System Design during this cycle. In the next cycle, we will focus on completing it.
+The team focused on working on the System Design during this cycle. In the next cycle, we will focus on working on the video.
