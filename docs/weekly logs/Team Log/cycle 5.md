@@ -45,18 +45,18 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
 
 | Team Member | Logged Hours |
 | ----------- | ------------ |
-| Aaditya      | 4h 42m |
-| Gabriel    |  4h 8m |
-| Jessica     | 4h 52m    |
-| Joshua     |  7h 7m    |
-| Joy U     | 5h 20m   |
-| Sammie     | 5h 40m    |
+| Aaditya      | 6h 03m |
+| Gabriel    |  5h 48m |
+| Jessica     | 5h 10m    |
+| Joshua     |  7h 36m    |
+| Joy U     | 6h 28m   |
+| Sammie     | 9h 15m    |
 
 ## Completed Tasks:
 
 | Task ID | Description        | Completed By |
 | ------- | ------------------ | ------------ |
-| 21      | Use Case Models    |  Joy         |
+| #21      | Use Case Models    |  Joy         |
 | [#75](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/75) | Updated Database Design | Aaditya |
 
 ## In Progress Tasks/ To do:
