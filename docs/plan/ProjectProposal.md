@@ -29,17 +29,16 @@ The system is both inefficient and lacking in transparency, leaving students una
 - An application portal for students
 - An assignment viewing platform for TAs
 - A matching and notification system for both TAs and instructors
-- A communication platform between instructors and their TAs
 - A requirements-gathering tool for instructors to specify what they need in a potential TA
 
 #### What Makes Our App Different (and Better)?
-The main improvement is centralization. Our application combines all parts of the TA management workflow into a single platform. From applying to being assigned to a course, receiving tasks, and communicating with instructors—everything happens in one place.
+The main improvement is centralization. Our application combines all parts of the TA management workflow into a single platform. From requirement input by instructors to application submission by students, to assignment, notification, everything happens in one place. This reduces redundancy, improves transparency, and streamlines administrative processes.
 
 Once a TA is registered in the system, they won't need to reapply from scratch in future semesters. Their previous information and assignments are retained, streamlining future applications.
 
 This also allows TAs to track their application status in real-time, helping them better plan their schedules and work commitments.
 
-The application will also allow instructors to clearly define the qualifications they require in a TA, making the assignment process more effective for administrators. It ensures all parties—students, instructors, and admins-are aligned regarding expectations and capabilities.
+The application will also allow instructors to clearly define the qualifications they require in a TA, making the assignment process more effective for TA Coordinators. It ensures all parties—students, instructors, and TA Coordinators are aligned regarding expectations and capabilities.
 
 Instructors can also view past interactions with TAs, making it easier to rehire someone they found effective or avoid reassigning a TA they were dissatisfied with.
 
@@ -47,18 +46,18 @@ Overall, our system is more efficient and transparent. It reduces the need for b
 
 ### High-level project description and boundaries
 
-Describe your MVP in a few statements and identify the boundaries of the system. 
-
 The MVP (Minimum Viable Product) is a system to manage TA applications and assignments more efficiently.
 
 TAs can create an account, apply to courses, track their application status, and accept or decline offers.
 
 Instructors can submit TA requests for their courses and approve or decline assigned TAs.
 
-Admins can manage user accounts and assign TAs to courses.
+TA Coordinators can assign TAs to courses.
+
+Admins can manage user accounts and the system.
 
 ### Included Capabilities
-#### TA's
+#### TA's (Students)
 TA's will be able to
 - Create, log in, and log out of their accounts
 - Apply for a TA position
@@ -80,13 +79,15 @@ Instructors will
 - Approve or decline a TA assigned to them
 - Assign, modify, and delete tasks for their TAs
 
-#### Admins
-Admins will be able to
-- Create, modify, and remove accounts for both TAs and instructors
+#### TA Coordinators
+TA Coordinators will be able to
 - Assign or remove TAs from courses
 
+#### Admins
+- Create, modify, and remove accounts for both TAs and instructors
+
 #### Boundaries 
-The system will be a communication and application platform. The application will not:
+The system will be an application and allocation platform. The system will not:
 -Automatically assign TAs to courses
 -Check for scheduling conflicts
 -Include an internal messaging system
@@ -102,7 +103,7 @@ The primary objective of this project is to design, develop, and deploy a centra
 
 - Web-based TA application and management workflows
 - Authentication and role-based access for students, instructors, and administrators
-- Resume uploads and feedback system
+- Resume/Schedule uploads and feedback system
 - Reporting and PDF exports
 - Email and/or system notifications
 - Local deployment via Docker
@@ -116,7 +117,7 @@ The primary objective of this project is to design, develop, and deploy a centra
 
 | **Project Objective** | **Success Criteria** |
 |------------------------|----------------------|
-| **1. Develop and deploy a web-based TA Allocation and Management System**<br>- Students can submit applications for TA positions.<br>- Instructors can view applicants and request preferred candidates.<br>- Administrators can assign and manage TAs. | - System is fully functional and accessible via a local host environment.<br>- At least 95% of the functionality listed in functional requirements is implemented and tested.<br>- All three user roles can log in and complete their core tasks without errors.<br>- User acceptance testing (UAT) conducted with at least 3 representatives from each user group yields ≥ 85% satisfaction rate. |
+| **1. Develop and deploy a web-based TA Allocation and Management System**<br>- Students can submit applications for TA positions.<br>- Instructors can view applicants and request preferred candidates.<br>- TA Coordinators can assign and manage TAs. | - System is fully functional and accessible via a local host environment.<br>- At least 95% of the functionality listed in functional requirements is implemented and tested.<br>- All four user roles can log in(except admin) and complete their core tasks without errors.<br>- User acceptance testing (UAT) conducted with at least 3 representatives from each user group yields ≥ 85% satisfaction rate. |
 | **2. Ensure that all user roles and workflows are properly implemented and secure**<br>- Authentication and authorization enforced according to user roles. | - No unauthorized access during security testing.<br>- All core user roles and permission levels function correctly in 100% of test cases. |
 | **3. Improve the efficiency of TA allocation compared to the current manual process**<br>- Automate application intake, request review, and assignment processes to eliminate repetitive manual tasks that often cause delays. | - Administrative time spent on TA allocation is reduced by at least 40%, verified through post-deployment survey or time comparison.<br>- Error rate in assignment decisions (e.g. missing/incomplete applications or double-booked assignments) is reduced to near 0%. |
 | **4. Deliver comprehensive project documentation**<br>- Include system architecture, user manuals, and deployment instructions. | - All documentation submitted by the project deadline: **August 8th, 2025**.<br>- At least one non-developer stakeholder can successfully perform a test deployment or user task using the documentation. |
@@ -125,9 +126,10 @@ The primary objective of this project is to design, develop, and deploy a centra
 ## Users, Usage Scenarios and High Level Requirements 
 
 ### Users Groups:
-For our project there are 3 user types:
+For our project there are 4 user types:
 - TA's (Teaching Assistants)
 - Instructors
+- TA Coordinators
 - Admins
 
 TA (Teaching Assistant) – Alex, a Returning TA
@@ -157,7 +159,7 @@ Frustrations with current system:
 - No visibility on who has been assigned
 - Difficult to manage multiple TAs across courses
 
-Admin/Coordinator – Jacob, the TA Coordinator
+TA Coordinators – Jacob
 Goals:
 - Manage TA and instructor accounts
 - Assign TAs based on requests
@@ -173,20 +175,17 @@ Frustrations with current system:
 ### Capabilities beyond MVP
 
 #### TA's
-- communicate with the instructor
-- message the other TA's of the course
-- mark the assigned tasks as completed
-- have a dedicated notification/communication platform
+- have a dedicated notification platform
 - track the progress of their application
 - change username, email or password
 - Delete their account
 
 #### Instructors
 The higher level goals of Instructors are to be able:
-- message their TA's
 - review their TA
+- give feedback to their TA's
 
-#### Admins
+#### TA Coordinators
 The higher level goals of Admins are to be able:
 - have site analytics, historical dashboard and reporting tools
 
@@ -197,7 +196,7 @@ Each group has specific goals and tasks that our system will support. Below are 
 
 ---
 
-### 1. Department Administrators
+### 1. TA Coordinators
 They want a centralized system to allocate TAs and monitor application progress efficiently which reduces manual work, avoids errors, and ensures fair placements.
 ---
 #### Scenario 1: Allocating TAs to Courses Before the Term Starts
@@ -205,30 +204,37 @@ They want a centralized system to allocate TAs and monitor application progress 
 **Journey Line:**
 
 - **Login and Dashboard Overview**  
-  The administrator logs into the system and is presented with a dashboard showing course listings, TA availability, and application statuses.
+  The TA Coordinators logs into the system and is presented with a dashboard showing course listings, TA availability, and application statuses.
 
 - **Review TA Applications**  
   They navigate to the TA Applications section to review submitted forms. TAs have already specified their course preferences, qualifications, and availability.
 
 - **View Instructor Requests**  
-  The administrator accesses requests submitted by instructors outlining their course needs (e.g. number of TAs, required skill sets).
+  The TA Coordinators accesses requests submitted by instructors outlining their course needs (e.g. number of TAs, required skill sets).
 
 - **Assign TAs to Courses**  
-  The admin manually reviews applications and course requirements, then assigns TAs to courses using the system’s assignment interface.
+  The coordinator manually reviews applications and course requirements, then assigns TAs to courses using the system’s assignment interface.
 
 - **Confirm and Notify**  
   Once finalized, the system sends automated notifications to assigned TAs and instructors.
 
 #### Scenario 2: Monitoring Allocation Progress During the Application Period
 
+### Scenario 2: Monitoring Allocation Progress During the Application Period
+
 **Journey Line:**
-- **Monitor Course Coverage:** Admin uses the dashboard to track how many TA positions per course have been requested, filled, or remain unfilled.  
 
-- **View Unmatched Applications:** Admin checks for students who applied but haven’t yet been matched, for possible reallocation. 
+- **Monitor Course Coverage:**  
+  TA Coordinator uses the dashboard to track the number of TA positions requested, filled, and unfilled for each course.
 
-- **Adjust Application Timeline:** If needed, the admin extends or shortens the application period via the admin settings.  
+- **View Unmatched Applications:**  
+  TA Coordinator reviews the list of students who have applied but are not yet matched to any course, identifying candidates for potential reassignment.
 
-- **Generate Reports:** Admin downloads a report of current allocation progress for departmental review.
+- **Adjust Application Timeline:**  
+  If needed, the TA Coordinator requests an adjustment to the application period. The Admin then updates the application timeline via system settings to extend or shorten the deadline.
+  
+- **Generate Reports:**  
+  Admin downloads and reviews reports on allocation progress to provide insights for departmental decision-making.
 
 ---
 
@@ -243,7 +249,7 @@ They want an easy way to request TAs, review assignments which secures qualified
   The instructor logs in and fills out a request form for each course they are teaching. They specify the number of TAs needed, preferred qualifications, and estimated hours.
 
 - **Review Allocated TAs**  
-  Once the admin finalizes assignments, the instructor sees which TAs have been assigned and can review their qualifications.
+  Once the TA Coordinator finalizes assignments, the instructor sees which TAs have been assigned and can review their qualifications.
 
 - **Submit Feedback**  
   At the end of the term, instructors can submit performance feedback for each TA, stored for future allocation considerations.
@@ -251,9 +257,9 @@ They want an easy way to request TAs, review assignments which secures qualified
 #### Scenario 2: Mid-Term TA Change or Reassignment
 
 **Journey Line:**
-- **Request Change:** If a TA withdraws or becomes unavailable, the instructor notifies the admin and optionally submits a request for a replacement.  
+- **Request Change:** If a TA withdraws or becomes unavailable, the instructor notifies the TA Coordinator and optionally submits a request for a replacement.  
 
-- **Review Updated Assignment:** Once the admin reassigns a new TA, the instructor is notified and can review the new TA’s profile. 
+- **Review Updated Assignment:** Once the TA Coordinator reassigns a new TA, the instructor is notified and can review the new TA’s profile. 
 
 - **Provide Interim Feedback:** The instructor submits early feedback for the departing TA for recordkeeping purposes.
 
@@ -286,7 +292,6 @@ They want a clear, accessible platform to apply for TA positions and manage thei
   
 - **Accept/Decline Offer:** Upon assignment, the student can accept or decline the position based on new availability.
 
-
 # Requirements:
 
 # Functional Requirements:
@@ -294,7 +299,7 @@ They want a clear, accessible platform to apply for TA positions and manage thei
 The following functional requirements define the expected behaviors and features of the TA Allocation and Management System. These are structured to align with our project’s goals, timelines, and user needs.
 
 1. **User Management**
-   - The software must support login and user based access for students, instructors, and TA coordinators (admin users).
+   - The software must support login(except admin) and user based access for students, instructors, and TA Coordinators and admin users.
    - The software must provide secure authentication.
    - Admins must be able to create, deactivate, or edit user accounts.
    - Students must be able to register for an account and update their profile.
@@ -333,7 +338,7 @@ The following functional requirements define the expected behaviors and features
 6. **Reporting**
    - The system must include dashboards for each user role with relevant summaries.
       - TA's could see their assigned tasks
-      - Instructors could see tasks that have yet to be assigned or if assignments have been completed
+      - Instructors could see TA positions that have yet to be assigned or if assignments have been completed
    - The system must allow export of TA requests and allocations.
    - TA coordinators must be able to generate allocation statistics filtered by term, course, and instructor.
 
@@ -379,7 +384,7 @@ The following non-functional requirements describe quality attributes and system
 
 
 5. **Security and Privacy**
-   - Role-based access control must be enforced for students, instructors, and admins.
+   - Role-based access control must be enforced for students, instructors, TA coordinator and admins.
    - Input validation must be implemented on both the frontend and backend.
    - The system must not collect or store sensitive personal data such as SIN, GPA, or addresses.
    - If CWL login and Duo 2FA are managed externally, the system must include documentation indicating integration points.
@@ -393,7 +398,6 @@ The following non-functional requirements describe quality attributes and system
    - Semantic HTML and ARIA labels must be used to ensure screen reader support.
    - The system must support localization and allow for adding multiple languages. English is required at launch.
    - Accessibility compliance must be evaluated using **Google Lighthouse** and manual keyboard navigation testing. A minimum score of **90/100 on Lighthouse accessibility audits** must be achieved for all core pages (e.g., login, dashboard, application forms) by the **milestone on July 4th**.
-
 
 7. **Usability**
    - Instructors must be able to complete a TA request form in under 5 minutes without training.
@@ -412,21 +416,12 @@ The following non-functional requirements describe quality attributes and system
 
 # User Requirements:
 
-## 1. Department Administrators
+## 1. TA Coordinator
 
 ### 1.1 TA Allocation Management
 - Assign TAs to courses manually via drag-and-drop interface
 - Override assignments due to conflicts or withdrawals
 - View real-time dashboards of filled/unfilled TA positions
-
-### 1.2 Monitoring & Compliance
-- Track allocation progress with visual indicators (e.g., progress bars)
-- Generate FIPPA-compliant reports (PDF/CSV) for audits
-- Extend/shorten application periods via admin settings
-
-### 1.3 System Configuration
-- Configure term dates, deadlines, and TA hour limits
-- Audit user activity logs for security compliance
 
 ## 2. Instructors
 
@@ -456,17 +451,28 @@ The following non-functional requirements describe quality attributes and system
 - View assignment history and feedback across terms
 - Export application/assignment records as PDF
 
-## 4. Shared Requirements
+## 4. Department Admin
 
-### 4.1 Accessibility
+### 4.2 Monitoring & Compliance
+- Track allocation progress with visual indicators (e.g., progress bars)
+- Generate FIPPA-compliant reports (PDF/CSV) for audits
+- Extend/shorten application periods via admin settings
+
+### 4.3 System Configuration
+- Configure term dates, deadlines, and TA hour limits
+- Audit user activity logs for security compliance
+
+## 5. Shared Requirements
+
+### 5.1 Accessibility
 - Navigate core workflows using keyboard-only input
 - Toggle high-contrast/dark modes for readability
 
-### 4.2 Notifications
+### 5.2 Notifications
 - Receive email alerts for assignment changes
 - Get deadline warnings (48hr/24hr reminders)
 
-### 4.3 Error Recovery
+### 5.3 Error Recovery
 - Recover draft applications/forms after timeout
 - View clear error messages for invalid submissions
 
@@ -476,10 +482,10 @@ The following non-functional requirements describe quality attributes and system
 |--------------------------|----------------------------------|-----------------------------------------------------------|
 | Late TA Application      | Student submits post-deadline   | Block submission; suggest contacting admin               |
 | Over-Requested TAs       | Instructor exceeds quota        | Flag invalid entry; show approved limits                 |
-| TA Dropout Mid-Term      | Admin needs replacement         | Prioritize unmatched applicants by skills                |
+| TA Dropout Mid-Term      | TA Coordinator needs replacement         | Prioritize unmatched applicants by skills                |
 
 
-## 6. Technical Design Links
+## 7. Technical Design Links
 
 | **User Requirement**             | **Technical Implementation**                    |
 |----------------------------------|--------------------------------------------------|
@@ -583,7 +589,7 @@ The following technical requirements outline the key tools and technologies sele
   - Finalize API contracts by June 10th   
   *Contingency:* Simplify data models temporarily
 
-- **SQLite Performance with 500+ Applications**  
+- **MySQL Performance with 500+ Applications**  
   **Impact:** Medium | **Likelihood:** Low  
   *Mitigation:*  
   - Index optimization for common queries  
@@ -647,12 +653,12 @@ The following technical requirements outline the key tools and technologies sele
 
 ### Assumptions
 1. **User Access & Infrastructure**  
-   - All users (students, instructors, admins) have consistent internet access and modern web browsers (Chrome/Firefox/Edge). 
+   - All users (students, instructors, TA Coordinator, admins) have consistent internet access and modern web browsers (Chrome/Firefox/Edge). 
    - UBC’s CMPS department will provide course listings and TA eligibility criteria for integration.
 
 2. **Stakeholder Cooperation**  
    - Instructors will respond to TA assignment requests within 48 hours during testing.
-   - Admins will manually resolve scheduling conflicts (no auto-assignment).  
+   - TA Coordinator will manually resolve scheduling conflicts (no auto-assignment).  
 
 3. **Technical Requirements**  
    - Docker will be available for local deployment on all team members’ machines.
@@ -677,24 +683,25 @@ The following technical requirements outline the key tools and technologies sele
      
 2. **Technical**  
    - No integration with UBC’s CWL authentication system.  
-   - SQLite will be used instead of cloud databases due to deployment complexity.
+   - MySQL will be used instead of cloud databases due to deployment complexity.
 
 3. **Scope**  
    - Mobile responsiveness will be limited to desktop/laptop views only.
-   - No auto-assignment algorithms – all matches require manual admin approval.
+   - No auto-assignment algorithms – all matches require manual TA Coordinator approval.
 
 4. **Legal**  
    - Must comply with FIPPA for handling student data (resumes excluded from MVP).
    - No storage of GPA or academic records beyond course eligibility checks.
 
 5. **Resource**  
-   - Team size fixed at 7 members with varying skill levels. 
+   - Team size fixed at 6 members with varying skill levels. 
    - Maximum 20 hours/week per member due to summer course load.
 
 6.**Accessibility**  
    - WCAG 2.1 AA compliance prioritized for core pages:  
      - Login/registration  
-     - TA application forms  
+     - TA application forms 
+     - TA Coordinator dashboard  
      - Admin dashboard  
    - Advanced features (dark mode, keyboard navigation improvements) marked as stretch goals.  
 
