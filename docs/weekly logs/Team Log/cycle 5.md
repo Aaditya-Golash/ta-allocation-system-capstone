@@ -21,8 +21,8 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
 | Task ID | Description                                      | Feature | Assigned To | Status      |
 |---------|--------------------------------------------------|---------|-------------|-------------|
 | [#24](https://github.com/orgs/UBCO-COSC499-S2025/projects/17)| UI Design | | Sammie & Jessica  |In Progress |
-| [#21](https://github.com/orgs/UBCO-COSC499-S2025/projects/21)  | Use Case Models | | Joy   |In Progress|
-| [#23](https://github.com/orgs/UBCO-COSC499-S2025/projects/23)  | Data Flow Diagram | | Gabriel   |In Progress|
+| [#21](https://github.com/orgs/UBCO-COSC499-S2025/projects/21)  | Use Case Models | | Joy   |Completed|
+| [#23](https://github.com/orgs/UBCO-COSC499-S2025/projects/23)  | Data Flow Diagram | | Gabriel   |Completed|
 | [#20](https://github.com/orgs/UBCO-COSC499-S2025/projects/20)  | System Architecture Design | | Josh & Aaditya   |In Progress|
 | [#75](https://github.com/orgs/UBCO-COSC499-S2025/projects/75) | Updated database design | | Aaditya   |Completed|
 
@@ -57,7 +57,7 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
 | Task ID | Description        | Completed By |
 | ------- | ------------------ | ------------ |
 | [#21](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/21)      | Use Case Models    |  Joy         |
-| [#23](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/23)      | Use Case Models    |  Gabriel         |
+| [#23](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/23)      | DFD level 0 and level 1   |  Gabriel         |
 | [#75](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/75) | Updated Database Design | Aaditya |
 
 ## In Progress Tasks/ To do:
@@ -66,6 +66,7 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
 | ------- | ------------------ | -------------------- | ----------- |
 | [#24](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/24)  | UI Design | | Sammie & Jessica  |
 | [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/20)  | System Architecture Design | | Josh & Aaditya   |
+| [#25](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/25) | Video | | Josh, Sammie, Jessica, Aaditya, Gabriel, Joy   |
 
 ## Test Report / Testing Status:
 
