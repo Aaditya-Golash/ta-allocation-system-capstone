@@ -300,3 +300,71 @@ Data Stores:
 ## User Interface (UI) Design
 
 The team is required to put forward a series of UI mock-ups that will be used as starting points for the design of the system   They can be minimal but the team will need to  have at least made some choices about the interaction flow of the application.  You should consider the different major aspects of user interactions and develop UI mockups for those (think about the different features/use cases and what pages are needed; you will have a number most likely).  Additionally, create a diagram to explain the navigation flow for the MVP  prototype (and any alternate flows).  When considering your UI, think about usability, accessibility, desktop and mobile uses.  As a team, you will need to discuss design choices for the system.
+
+
+
+### Student Portal 
+The student portal would consist of a Dashboard, candidate home, timetable (a goal for us currently), and a settings page.
+
+The dashboard would show available TA positions being offered. Each one would include the course being offered and a brief description of the responsabilities. Students would be able to hit apply directly from the dashboard or get more info by clicking on the listing. If a student does not meet the requirements set by the instructor the listing will not be avialable for them to apply to.
+
+![alt text](image-7.png)
+
+Clicking on the listing would open up a more detailed view of the position. The position page would include the professor, responsabilities, and the required courses needed to be a TA for this class. It would also include a button to apply with.
+
+![alt text](image-8.png)
+
+The candidate home page would show a student the positions they submitted for, including the course name, instructor, when they submitted and where their application is in the submission progress. The home page would also show them tasks such as if they have been assigned a position or a proctar assignment for grad students. There will also be a suggested positions section where positions a student has not applied for but are in the same faculty as other positions they have applied for.
+
+![alt text](image-14.png)
+
+A student will be able to click into their assigned positions and either accept or decline the position. For an exam the TA will be able to see the information about when and where the exam is located.
+
+![alt text](image-11.png)
+![alt text](image-13.png)
+
+The settings page will allow a student to:
+- change their information such as email, photo, or password
+- Adjust email preferences
+- Upload their schedule
+- Upload their resume
+
+![alt text](image-9.png)
+![alt text](image-10.png)
+
+If we have the resources to implement the timetable functions a student will be able to see their school schedule and also their TA-associated time blocks such as lab instruction time.
+
+![alt text](image-12.png)
+
+### Instrcutor Portal
+The instructor page will be made up of an instructor dashboard, request form and a settings page.
+
+The instructor dashboard shows 2 pieces of information. The status of their TA request for each course they have and what students have been assigned to each class.
+
+![alt text](image-2.png)
+
+The course display shows which courses they are teahcing, the number of labs, the status of their request for TAs, and the current number of TA's they have been assigned. There is also a request button which directs to the request form.
+
+The other piece of show information if who has been assigned to their courses. Each students name is clickable whic links to that students review page.
+
+The request form allows the instructor to set requirements for their TA's if they so choose. The form consists of choosing what course the instructor is requesting for, the number of TA's required, a minimum GPA of the requested TA's, if the student has to have taken the course before, a specified grade in the course they're applying to, how recently the TA took the course, if there is a required academic level, if the student has TA'd before, a minimum rating if the student has TA'd in the past and preffered roles for the students.
+
+![alt text](image-3.png)
+
+The review page will bring up a specific student's information showing their previous reviews if they have TA'd before including a rating, their year, their program and comments. There will also be a button for the instructor to leave a review of the student. Clicking that links to the review form where the instructor is able to fill out a likert scale questionnaire based on their experience of working with the TA as well as leaving comments.
+
+![alt text](image-5.png)
+![alt text](image-6.png)
+
+The instructor will also have a settings page similar to the students setting page but it will the ability to set default requirements for TA requests.
+
+![alt text](image-4.png)
+
+### General Pages
+We will include an about page where we explain the purpose and general use of our system. This will also include access to view the code we used, the developers personal github pages, and any attributions included in the program. 
+
+![alt text](image.png)
+
+We will also include a help page to help users using the system for the first time, a FAQ section, and a contact option.
+
+![alt text](image-1.png)
