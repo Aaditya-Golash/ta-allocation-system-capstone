@@ -301,7 +301,7 @@ Maintaining the log in real time helps ensure clarity on what’s going well, wh
 ## Monday (6/2)
 
 ### Timesheet
-![Image](https://github.com/user-attachments/assets/3e99414f-1f8b-447f-80e1-93db069d96ab)
+![Image](https://github.com/user-attachments/assets/f56b591b-f5df-4ac9-9a20-d3b0e8124693)
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Wrote down the introduction of System Design Document and explanations for use cases (on my doc).
