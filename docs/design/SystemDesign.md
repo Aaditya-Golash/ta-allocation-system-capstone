@@ -107,6 +107,15 @@ Database that holds all of the long-lived data that needs to be stored. Interact
 
 ### Other Architectural Considerations
 
+Our system's design is built with specific goals in mind that are not captured by the overall patterns. These goals represent key points of the system that 
+
+#### Security
+
+Our system will have sensitive information that can identify individuals, and as such, our architecture is designed to be secure and safe for all users who have a stake in the system or are storing their information within it. Our system will ensure that HTTPS is used for a stronger, safer web protocol, and will force authentication for any user that wishes to access the system. A trusted third party authentication service will be utilized and all users will only have access to information and system functionality that they are authorized to have. Any sensitive data will be encrypted when being sent or being stored in the database.
+
+#### Scalability and Integration
+
+Our system is designed to be scaled up, developed further, and to be integrated seamlessly into the UBCO workflow. It is a core design goal that this system should feel natural and at home in the suite of tools and systems that all parties at UBCO use. Integral to achieving this goal is how authentication is integrated and the choice of microservices as an architectural pattern. Using a third party authentication tool and adapting the token received from it in our system allows for an easier transition to CWL authentication after the project's closure and the software is handed over to the client. The microservices architecture also leaves this software open and accessible for future developers to refine this system and expand the functionalities and features offered. These design choices allow for this software to act as a core system that can be built upon in the future by different developers and be maintained by UBCO with minimal effort.
 
 ---
 
