@@ -18,7 +18,117 @@ By supporting clear and well-defined workflows for each user group, the system i
 
 ## System Architecture Design
 
-Recall the system architecture slides and tell us which architecture pattern you are using and why (it may also be something not in the slides or be a combination). Provide more details about the components you have written, and where these components fit in the overall architecture so we can visualize how you have decomposed your system. Basically, this should all be captured in ONE diagram with the components on them and a few sentences explaining (i) why you chose this architecture and (ii) why the components are where you put them. If you want to just focus on a certain aspect of your system and not show the entire architecture for your system in the diagram, that should be fine as well.
+The system architecture is a fundamental piece of the project's design, as it models how the system is decomposed into its components, modules, and features. These models are crucial, as they give the team a shared understanding of the systems core structure, guide development towards a common model, and give the team a set of decomposed tasks that will fit together to make the entire system.
+
+Our system uses a **three-tier, microservices architecture**. The three-tier model is a view of the system which creates a division of three distinct layers. Each layer represents a portion of the system that have logically similar functions. This pattern allows the team to create a clear separation of concerns, helps facilitate our strategy of pair programming, supports modular testing of each layer, and aligns with the Agile practices of our development plan. The microservices architecture supports our goals of a scalable, flexible system, will ensure that our system is robust and resistant to faults, creates a modular framework that will make testing easier and issue tracking quicker, and will yield quicker feature implementation that aligns more closely with our quick cycle development approach.
+
+The three-tier view of our system is abstract: it is a representation of our system that will guide development and segmentation. The microservices architecture model is a closer look at the individual containers, modules, and components that make up our system.
+
+### Three-Tier Architecture
+
+![Three-Tier Architecture Diagram](https://github.com/user-attachments/assets/c5ff5e2c-c293-49da-8342-b3c29b27d95c)
+
+
+The three-tier architecture divides our system into three discrete layers:
+- **Presentation Layer**: The web-based user interface and the client that the user interacts with to access our systems
+- **Application Layer**: Backend logic and the modules that support the user's interaction
+- **Data Layer**: The persistent, structured data storage; the database
+
+We chose this architecture pattern because it supports parallel development and pair programming, which are key points of our development strategy, and aligns closely with the Agile workflow that we are following. It also encourages scalable, maintainable code, with each layer being modular and able to be tested independently.
+
+#### **Components Breakdown**
+
+#### Presentation Layer: React Frontend
+
+  This is the front-most layer, it is the interface in which the users interact with the system and will communicate with the backend by providing API endpoints and making API calls.
+
+* Technologies to be used: React.js, Tailwind CSS, TypeScript
+* Responsibilities: TA application forms, Instructor TA request forms, User dashboards, Data report visualizations
+
+#### Application Layer: Flask Backend
+
+This layer handles the systems logic and securely connects the front end to the database.
+
+* Technologies to be used: Flask (Python), REST APIs
+* Responsibilities: User authentication and authorization (adapting third party tokens), User profile management, Application systems, TA assignment systems, Feedback management, Email notifications (Sendgrid), PDF report generation (PDFKit)
+
+
+#### Data Layer: MySQL Database
+
+The database provides a reliable, normalised, relational storage accessed only via the backend logic
+
+* Technologies to be used: MySQL
+* Responsibilities: stores static data like user profile information, course data, application records, and feedback
+
+### Microservices Architecture
+
+![System Architecture Diagram](https://github.com/user-attachments/assets/72d08055-a551-4fca-ab2d-228cda86ead1)
+
+The microservices architecture decomposes the entire system into discrete modules that work independently of one another. These modules communicate with each other via interfaces and APIs. The scalability and flexibility of this architecture supports the end goal of having a system that can continue to grow past our development cycle and will support further development to provide new features and functionality after the project's end. 
+
+The modularity of this system is useful for development and maintenance, as each service has well-defined inputs and outputs and are independent within the system. This aspect allows for simple bug-fixing and issue tracking, as the modules will have their own testing suites to make it easy to pin-point critical areas, but also supports rapid feature implementation. Each module is independent of each other, so creating new modules requires little integration work and can be deployed quickly.
+
+The model above shows the decomposition of the system into its component services, and groups some of these modules into categories based on the system requirements. The next section further breaks down the components and explains some of their function and their place in the system's whole.
+
+#### **Components Breakdown**
+
+#### Client
+
+This is the user's web browser which they will user to ineract with the application. This system will not support mobile browsers.
+
+#### Reverse Proxy
+
+This is the public facing entry point for requests. It routes and passes the requests to the Flask Application content service.
+
+#### Content Services
+
+Accepts and processes the forwarded requests. Retrieves and generates the requested content and sends back a response to the client.
+
+#### Third Party Authenticator
+
+Authentication handled via a third party authenticator. This system will be called upon by our system, but is not in our system's architecture.
+
+#### User Authentication/Authorization
+
+User authentication is handled via a third party authenticator. This is integrated via an adapter pattern so that the application does not care *how* the user is authenticated, but only *that* the user has been authenticated. This leaves the application open to CWL authentication integration after project completion.
+
+#### TA Position Posting Services
+
+Grouped modules that provide all the functionality for the TA position postings. This involves creating/editing/deleting postings, viewing the postings, and retrieving all of the open postings.
+
+#### User Profile Services
+
+Grouped modules that provide all the functionality for each user profile. There are different kinds of user profiles, such as Instructors, Students, and TAs, and these modules support their functionalities, such as viewing, editing, and deleting profiles.
+
+#### Dashboard Services
+
+Grouped Modules that provide the functionalities for each user types’ Dashboards. For example, a Student can view their applications, view applications that require a response (accept/decline position), or see their accepted applications
+
+#### Notification Services
+
+Notification Service API that sends out notifications to users when a specified action occurs.
+
+#### Application Services
+
+Grouped Modules that provide functionality for the applications. This involves accepting or declining an application, resolving an application (assigning a student that has applied to the posted course position), and applying for applications.
+
+#### Database
+
+Database that holds all of the long-lived data that needs to be stored. Interacts with the various modules to give the data requested or be altered when the data are altered/added
+
+### Other Architectural Considerations
+
+Our system's design is built with key architectural considerations that are not detailed above, yet significantly influence the system's design and its operational chracteristics. Specificaly, these considertaions are about security, scalability, and integration into the UBCO systems.
+
+#### Security
+
+Our system will have sensitive information that can identify individuals, and as such, our architecture is designed to be secure and safe for all users who have a stake in the system or are storing their information within it. Our system will ensure that HTTPS is used for a stronger, safer web protocol, and will force authentication for any user that wishes to access the system. A trusted third party authentication service will be utilized and all users will only have access to information and system functionality that they are authorized to have. Any sensitive data will be encrypted when being sent or being stored in the database.
+
+#### Scalability and Integration
+
+Our system is designed to be scaled up, developed further, and to be integrated seamlessly into the UBCO workflow. It is a core design goal that this system should feel natural and at home in the suite of tools and systems that all parties at UBCO use. Integral to achieving this goal is how authentication is integrated and the choice of microservices as an architectural pattern. Using a third party authentication tool and adapting the token received from it in our system allows for an easier transition to CWL authentication after the project's closure and the software is handed over to the client. The microservices architecture also leaves this software open and accessible for future developers to refine this system and expand the functionalities and features offered. These design choices allow for this software to act as a core system that can be built upon in the future by different developers and be maintained by UBCO with minimal effort.
+
+---
 
 ## Use Case Models
 
