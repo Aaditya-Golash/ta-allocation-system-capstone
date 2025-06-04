@@ -478,3 +478,50 @@ We will include an about page where we explain the purpose and general use of ou
 We will also include a help page to help users using the system for the first time, a FAQ section, and a contact option.
 
 ![alt text](image-1.png)
+
+### Coordinator Portal 
+The coordinator portal will be made up of a coordinator dashboard, assignments page, an issue board and a settings page.
+
+The dashboard will show both the TA requests made by instructor showing:
+- Course name
+- Course section
+- Instructor's name
+- Number of lab slots
+- Status
+- Number of assigned TA's
+
+It will also include the ability to view more details for each request
+
+Below that the coordinator will be able to see a list of the students who have applied to be a TA including
+- Students name
+- Student number
+- Which courses they applied for
+- The status of their applications
+
+Below this will be a general tracking system showing critical issues such as
+- Positions with no or only inelligible applicants
+- Declined position offers
+
+![alt text](image-15.png)
+
+Clicking view details will show more details of the TA reuqest made by an instructor including the requirements the instructor set for the TA. There will be 3 buttons to delete the request, contact the prof, or move to the assignment section. This is important for scenarios where perhaps an instructor has made too restrict of requirements and may need to adjust the applcation. The coordinator will also be able to edit the application on behalf of the professor.
+
+![alt text](image-18.png)
+
+Moving to assignment via the request details will pre-fill the requirements and info of the selected course. The coordinator is then able to filter more so in reagrds to the TA's availability through each day and through the week. This section will also show the lab sections associated with this section and the details as to whether or not they have been filled. The drop down menu will show any TA who matches the requirements and time filters applied by the coordinator. This is how the coordinators will assign the TA's.
+
+Accessing via navigation will show a blank filtering system.
+
+![alt text](image-17.png)
+
+The system will allow you to click on a students name from dashboard to see more about their previous TA experiences, their general information, and current applications. The coordinator will be able to delete individual applications or remove the student from the portal altogether.
+
+![alt text](image-19.png)
+
+The system will also show an issue board to highlight applications that have either been denied or no one has applied for. This is to ensure issues that come up are able to easily be noticed by the coordinators.
+
+![alt text](image-20.png)
+
+And just like students and instructors the coordinators will also have a settings page where they can reset their email and or password.
+
+![alt text](image-21.png)
