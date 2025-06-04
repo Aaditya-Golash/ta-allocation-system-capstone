@@ -18,13 +18,12 @@ The team charter is a foundational document that sets clear expectations for how
     - Gabriel Matuoca - 98125438
     - Jessica Goel - 41224841
     - Joshua Ward - 55543599
-    - Joy Musiel-Henseleit - 16289167
     - Joy Umejiego - 81265373
     - Sammie Scully - 40575060
 
 - Roles (initial division of responsibilities, e.g., frontend, backend, project manager)
-    - Frontend Team - Joy Musiel-Henseleit, Sammie Scully, Gabriel Matuoca
-    - Backend Team -  Joy Umejiego, Joshua Ward
+    - Frontend Team - Sammie Scully, Gabriel Matuoca
+    - Backend Team -  Joy Umejiego, Joshua Ward, Aaditya Golash
     - Integration Team - 
 
 
@@ -33,7 +32,7 @@ The team charter is a foundational document that sets clear expectations for how
     - Collaboratively plan, design, test and implement software for a responsive web application to help the CMPS department manage TA assignments and collect feedback. The system will allow staff to manually assign TAs to courses and include a notification feature to streamline communication about scheduling updates.
       
 - Why it matters and what problem it aims to solve
-    - Streamlining communication between instructors and TA’s to ensure TA’s understand and     receive changes to their schedule. Improving the efficiency and organization of scheduling for Professors and TAs.
+    - Streamlining communication between instructors and TA’s to ensure TA’s understand and receive changes to their schedule. Improving the efficiency and organization of scheduling for Professors and TAs.
 
 ### 3. Team Goals
 - Academic goals (e.g., achieve 90%+, learn CI/CD, publish on GitHub)
@@ -73,7 +72,6 @@ The team charter is a foundational document that sets clear expectations for how
 
 - Clarify what each member is initially responsible for
     - Sammie - Frontend, Documentation, UI/UX, QA
-    - Joy MH - Frontend, UX, QA
     - Joy U - Backend, Documentation, Flex
     - Gabriel - Frontend/Flex
     - Joshua - Backend, documentation, integration
@@ -142,7 +140,6 @@ The team charter is a foundational document that sets clear expectations for how
 - AADITYA GOLASH
 - Samantha Scully
 - Jessica Goel
-- Joy Musiel-Henseleit
 - Joshua Ward
 ---
 
