@@ -328,7 +328,7 @@ However, I wasn't able to start planning for the development phase as initially 
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Had a meeting with team members, Scott and the TA.
-* #2: Reviewed the System Architecture Design PR created by Joshua and Aaditya [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7.git/issues/20).
+* #2: Reviewed the System Architecture Design PR created by Joshua and Aaditya [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/20).
 * #3: Created mockups and wrote a description for the Admin portal on Jessica’s behalf.
 
 --- 
