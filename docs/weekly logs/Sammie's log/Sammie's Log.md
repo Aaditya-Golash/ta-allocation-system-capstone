@@ -1,3 +1,61 @@
+# Cycle 6
+  ## Tuesday (03/6)
+
+  ### Timesheet
+  
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Meetings both with Scott, Gaith, and the group 
+    * #2: PR's for our System Design document final submission
+    * #3: Personal Logs
+    * #4: Reviewed Jessica's UI Design document
+    * #5: PR's for groups logs
+    * #6: Implemented the requested redesign of Register and Coordinator wireframes on Jessica's behalf
+    * #7: Wrote up the description for Jessica's wireframes in the System design document
+    
+  ---
+  ## Wednesday (04/6)
+
+  ### Timesheet
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+  ## Sunday (05/6)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+
+  ---
+  ## Monday (06/6)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  
+
+  Retrospective
+
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * 
+    * 
+    * 
+
 # Cycle 2 and 3
   ## Sunday (18/5)
 
@@ -210,3 +268,58 @@
     * GitHub redesign/management
 
 
+
+
+
+# Cycle 6
+  ## Tuesday (03/6)
+
+  ### Timesheet
+  
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+    
+  ---
+  ## Wednesday (04/6)
+
+  ### Timesheet
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+  ## Sunday (05/6)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+
+  ---
+  ## Monday (06/6)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  
+
+  Retrospective
+
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * 
+    * 
+    * 
