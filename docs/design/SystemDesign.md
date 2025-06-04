@@ -242,7 +242,7 @@ The Admin deletes a user account to remove the user’s access and data from the
 
 The following section outlines the updated **Entity-Relationship (ER) diagram** and corresponding data model for the TA Allocation and Management System. This structure uses a unified users table, supports flexible role-based access, clearly links TAs to courses, allows dynamic application questions, and enables robust review and assignment workflows.
 
-![ER Diagram](docs\design\images\databasedesignER_v3.png)
+![ER Diagram](images/databasedesignER_v3.png)
 
 ---
 
