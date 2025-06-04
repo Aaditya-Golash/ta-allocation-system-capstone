@@ -242,7 +242,7 @@ The Admin deletes a user account to remove the user’s access and data from the
 
 The following section outlines the updated **Entity-Relationship (ER) diagram** and corresponding data model for the TA Allocation and Management System. This structure uses a unified users table, supports flexible role-based access, clearly links TAs to courses, allows dynamic application questions, and enables robust review and assignment workflows.
 
-![ER Diagram](docs\design\images\databasedesignER_v3.png)
+![ER Diagram](images/databasedesignER_v3.png)
 
 ---
 
@@ -409,8 +409,6 @@ Data Stores:
 
 ## User Interface (UI) Design
 
-The team is required to put forward a series of UI mock-ups that will be used as starting points for the design of the system   They can be minimal but the team will need to  have at least made some choices about the interaction flow of the application.  You should consider the different major aspects of user interactions and develop UI mockups for those (think about the different features/use cases and what pages are needed; you will have a number most likely).  Additionally, create a diagram to explain the navigation flow for the MVP  prototype (and any alternate flows).  When considering your UI, think about usability, accessibility, desktop and mobile uses.  As a team, you will need to discuss design choices for the system.
-
 ### Login and Register Page
 Upon opening the system the user willk be met with an intro screen where they can either log in or sign up if they are a first time student.
 
@@ -546,3 +544,34 @@ The system will also show an issue board to highlight applications that have eit
 And just like students and instructors the coordinators will also have a settings page where they can reset their email and or password.
 
 ![alt text](image-21.png)
+
+### Admin Portal 
+Admin Portal consists with Dashboard, user accounts, courses, TA applications, TA request pages, TA requests, TA assignments, and TA reviews pages.
+
+In the dashboard, admins can control when the application period starts and ends, enable or disable it as needed, and access all system activity logs. For the logs, they can filter by the name of the user who performed the action, the action type, or a date range.
+
+![Image](https://github.com/user-attachments/assets/a88df770-3f48-4362-a5ef-95ba4209bc70)
+
+On the User Account page, admins can view all user accounts with details such as name, email, and, for students, whether their resume and/or availability is submitted. They can switch between viewing students, instructors, and TA coordinators, filter users by name within each user type, edit student information by clicking the Edit button, or deactivate accounts.
+
+![Image](https://github.com/user-attachments/assets/ec81db7e-05ed-4ab2-bbb0-d930dada15f9)
+
+On the Courses page, admins can view a list of courses along with the instructor names. They can filter courses by instructor name, view course details, edit courses, or remove courses.
+
+![Image](https://github.com/user-attachments/assets/390ea966-6fbc-4233-b8bd-4ba894ba2f18)
+
+On the Applications page, admins can view a list of applications showing the application ID, applicant (student) name, and the course for which they applied to TA. They can filter applications by student name, and also edit or delete applications.
+
+![Image](https://github.com/user-attachments/assets/1c107cc9-81a0-4c85-9cb8-e8b2c7a4d61c)
+
+On the Requests page, admins can view a list of TA requests from instructors, including the request ID, instructor name, and course for which the TA is requested. They can filter requests by instructor name, and also edit or delete requests.
+
+![Image](https://github.com/user-attachments/assets/1605af4b-0125-42fb-ad40-39afdd4e3ff3)
+
+On the Assignments page, admins can view a list of TA assignments with the TA’s name and the courses they are assigned to. They can filter assignments by course, and also edit or delete assignments if needed.
+
+![Image](https://github.com/user-attachments/assets/6fd53c4e-e75d-4e91-a956-522adf07f22a)
+
+On the Reviews page, admins can view a list of reviews showing the TA’s name, instructor’s name, and the courses they TAed. They can filter reviews by TA name, and also edit or delete reviews if needed.
+
+![Image](https://github.com/user-attachments/assets/9688c934-f779-4242-8db1-dadd8f77fc46)
