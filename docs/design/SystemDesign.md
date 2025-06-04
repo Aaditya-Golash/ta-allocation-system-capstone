@@ -411,7 +411,28 @@ Data Stores:
 
 The team is required to put forward a series of UI mock-ups that will be used as starting points for the design of the system   They can be minimal but the team will need to  have at least made some choices about the interaction flow of the application.  You should consider the different major aspects of user interactions and develop UI mockups for those (think about the different features/use cases and what pages are needed; you will have a number most likely).  Additionally, create a diagram to explain the navigation flow for the MVP  prototype (and any alternate flows).  When considering your UI, think about usability, accessibility, desktop and mobile uses.  As a team, you will need to discuss design choices for the system.
 
+### Login and Register Page
+Upon opening the system the user willk be met with an intro screen where they can either log in or sign up if they are a first time student.
 
+![alt text](image-22.png)
+
+Choosing log in will take you to a log in page where a user can enter their email and password to gain access to the system.
+
+![alt text](image-23.png)
+
+Choosing register which is only necessary for students will bring a user to the register page. Here a student must: 
+- Enter an email
+- Enter and re-enter a password
+- Include their student number
+- Include their program
+- Include their year
+- Upload a resume
+- Upload their schedule
+- Optionally upload a profile photo
+
+If all criteria is met they will be re-directed to the student dashboard.
+
+![alt text](image-24.png)
 
 ### Student Portal 
 The student portal would consist of a Dashboard, candidate home, timetable (a goal for us currently), and a settings page.
