@@ -33,7 +33,7 @@ We chose this architecture pattern because it supports parallel development and 
   This is the front-most layer, it is the interface in which the users interact with the system and will communicate with the backend by providing API endpoints and making API calls.
 
 * Technologies to be used: React.js, Tailwind CSS, TypeScript
-* Responsibilities: TA fpplication forms, Instructor TA request forms, User dashboards, Data report visualizations
+* Responsibilities: TA application forms, Instructor TA request forms, User dashboards, Data report visualizations
 
 #### Application Layer: Flask Backend
 
