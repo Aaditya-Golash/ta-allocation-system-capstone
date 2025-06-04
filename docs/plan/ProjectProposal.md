@@ -749,7 +749,7 @@ Tasks are to be assigned by group consensus. Members of the team are **not** to 
 |  **Docker Deployment**  |   |   |     |   | :heavy_check_mark: |   |
 |  **Security Implementation**  |  :heavy_check_mark:   |   | :heavy_check_mark:  |   |   | :heavy_check_mark:  |
 |  **Testing Suite**  |   |   |   | :heavy_check_mark:  |   |     |
-|  **Integration**  |   |   | :heavy_check_mark: | :heavy_check_mark: |  |   |
+|  **Integration**  |   |   |  | :heavy_check_mark: |  |   |
 |  **Testing**  | :heavy_check_mark: |  :heavy_check_mark: | :heavy_check_mark: |  | :heavy_check_mark: |  |
 |  **Database setup**  | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |  :heavy_check_mark: | :heavy_check_mark: |
 |  **Presentation Preparation**  | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |    | :heavy_check_mark: | :heavy_check_mark: |
