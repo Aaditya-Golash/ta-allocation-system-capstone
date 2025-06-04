@@ -319,4 +319,41 @@ However, I wasn't able to start planning for the development phase as initially 
 - Identify and prioritize core system features to include in the initial development iteration.
 - Set up a preliminary development timeline and task breakdown, depending on design readiness.
 
+--- 
+
+## Tuesday (6/3)
+
+### Timesheet
+![Image](https://github.com/user-attachments/assets/9507129f-aced-495d-b7f1-ac1f36b8dde3)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with team members, Scott and the TA.
+* #2: Reviewed the System Architecture Design PR created by Joshua and Aaditya [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7.git/issues/20).
+* #3: Created mockups and wrote a description for the Admin portal on Jessica’s behalf.
+
+--- 
+
+## Wednesday (6/4)
+
+### Timesheet
+
+### Current Tasks (Provide sufficient detail)
+
+--- 
+
+## Thursday (6/5)
+
+### Timesheet
+
+### Current Tasks (Provide sufficient detail)
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+
+
+
 
