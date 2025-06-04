@@ -16,6 +16,7 @@ The three-tier view of our system is abstract: it is a representation of our sys
 
 ### Three-Tier Architecture
 
+![Three-Tier Architecture Diagram](https://github.com/user-attachments/assets/c5ff5e2c-c293-49da-8342-b3c29b27d95c)
 
 
 The three-tier architecture divides our system into three discrete layers:
@@ -51,7 +52,7 @@ The database provides a reliable, normalised, relational storage accessed only v
 
 ### Microservices Architecture
 
-
+![System Architecture Diagram](https://github.com/user-attachments/assets/72d08055-a551-4fca-ab2d-228cda86ead1)
 
 The microservices architecture decomposes the entire system into discrete modules that work independently of one another. These modules communicate with each other via interfaces and APIs. The scalability and flexibility of this architecture supports the end goal of having a system that can continue to grow past our development cycle and will support further development to provide new features and functionality after the project's end. 
 
@@ -107,7 +108,7 @@ Database that holds all of the long-lived data that needs to be stored. Interact
 
 ### Other Architectural Considerations
 
-Our system's design is built with specific goals in mind that are not captured by the overall patterns. These goals represent key points of the system that 
+Our system's design is built with key architectural considerations that are not detailed above, yet significantly influence the system's design and its operational chracteristics. Specificaly, these considertaions are about security, scalability, and integration into the UBCO systems.
 
 #### Security
 
