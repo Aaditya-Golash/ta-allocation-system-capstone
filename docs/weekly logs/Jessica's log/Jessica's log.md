@@ -110,10 +110,17 @@ Initial team communication has been strong, and reviewing others’ work gave in
 
 ### **Sunday (1/6)**  
 **Timesheet**  
-**Clockify Report:**   
+**Clockify Report:** 01:00:07 – Logged via Clockify
+
+**Current Tasks**  
+- Updated personal log
+
 ### **Monday (2/6)**  
 **Timesheet**  
-**Clockify Report:**   
+**Clockify Report:** 02:17:39 – Logged via Clockify
+
+**Current Tasks**  
+- Continued work on completing the UI design  
 
 
 
@@ -137,7 +144,6 @@ Initial team communication has been strong, and reviewing others’ work gave in
 | Weekly Log + Retrospective                       | Completed (30/5)        |
 
 
-
 ## **Cycle Goal Review**  
 
 **Reflection:**  
@@ -151,6 +157,46 @@ Team is syncing well across GitHub and meetings. Clockify tracking became a cons
 - Finalize and polish UI design mockups  
 - Begin frontend implementation with reusable components  
 - Maintain daily Clockify tracking  
-- Continue support with PR reviews and teammate collaboration  
+- Continue support with PR reviews and teammate collaboration
+
+## **Cycle 6: Tuesday (3/6) – Thursday (5/6)**
+
+### **Tuesday (3/6)**  
+**Timesheet**  
+**Clockify Report:** 05:23:56 – Logged via Clockify
+
+**Current Tasks**  
+- Continued development on UI design mockups  
+- Participated in team meeting  
+
+### **Wednesday (4/6)**  
+**Timesheet**  
+**Clockify Report:** 04:45:13 – Logged via Clockify
+
+**Current Tasks**  
+- Started frontend implementation  
+- Built initial reusable components  
+
+### **Thursday (5/6)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours
+<img width="631" alt="Screenshot 2025-06-06 at 10 38 17" src="https://github.com/user-attachments/assets/79e84abf-ad25-42c4-89c6-4b48969c51e2" />
+
+### **Cycle 6 – Goal Review**
+
+**Reflection**  
+This cycle marked the shift to hands-on development. Designs were translated into functional components, and team collaboration remained strong.
+
+**Retrospective**  
+Clockify logging was consistent. Progress from wireframes to implementation was smooth. Focus for the next cycle will be deeper frontend output and early integration planning.
+
+**Next Cycle Goals**  
+- Build more frontend screens and shared components  
+- Begin backend integration planning  
+- Continue PR reviews and team feedback  
+- Maintain consistent daily tracking in Clockify
+
+
+
 
  
