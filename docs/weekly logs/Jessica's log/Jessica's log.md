@@ -24,7 +24,7 @@
 **Timesheet**  
 **Clockify Report:** No activity – 0 hours  
 
-# **Cycle 3 :Fri (23/5) – Monday (26/5)**
+# **Cycle 3 :Fri (23/5) ~ Monday (26/5)**
 ### **Friday (23/5)**  
 **Timesheet**  
 **Clockify Report:** No activity – 0 hours  
@@ -66,7 +66,7 @@ Initial team communication has been strong, and reviewing others’ work gave in
 - Engage more in team GitHub and PR activities
   
 
-# **Cycle 4: Tuesday(27/5) – Thursday (29/5)**
+# **Cycle 4: Tuesday(27/5) ~ Thursday (29/5)**
  
 ### **Tuesday (27/5)**  
 **Timesheet**  
@@ -93,7 +93,7 @@ Initial team communication has been strong, and reviewing others’ work gave in
 - Continued UI wireframe sketching and incorporated feedback  
 - Coordinated with teammates to sync visual elements and flow
 
-# **Cycle 5: Fri (30/5) – Monday (2/6)**
+# **Cycle 5: Fri (30/5) ~ Monday (2/6)**
 ### **Friday (30/5)**  
 **Timesheet**  
 **Clockify Report:** 01:53:27 – Logged via Clockify  
@@ -159,7 +159,7 @@ Team is syncing well across GitHub and meetings. Clockify tracking became a cons
 - Maintain daily Clockify tracking  
 - Continue support with PR reviews and teammate collaboration
 
-## **Cycle 6: Tuesday (3/6) – Thursday (5/6)**
+# **Cycle 6: Tuesday (3/6) ~ Thursday (5/6)**
 
 ### **Tuesday (3/6)**  
 **Timesheet**  
