@@ -1,3 +1,53 @@
+# Cycle 6
+  ## Tuesday (03/6)
+
+  ### Timesheet
+  ![alt text](image-10.png)
+  
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Meetings both with Scott, Gaith, and the group 
+    * #2: PR's for our System Design document final submission
+    * #3: Personal Logs
+    * #4: Reviewed Jessica's UI Design document
+    * #5: PR's for groups logs
+    * #6: Implemented the requested redesign of Register and Coordinator wireframes on Jessica's behalf
+    * #7: Wrote up the description for Jessica's wireframes in the System design document
+    
+  ---
+  ## Wednesday (04/6)
+
+  ### Timesheet
+![alt text](image-11.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Reccorded my portion for the video submission
+  ---
+
+  ## Thursday (05/6)
+
+  ### Timesheet
+![alt text](image-12.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I worked on a peer performance review, focusing not just on this week’s cycle, but on identifying patterns in your teammate’s behavior over time. The task took longer than expected because I took the time to review the project as a whole to better understand how their actions this week reflect ongoing trends rather than isolated issues. This included looking at participation, communication, and consistency across multiple cycles to give a more fair, informed, and constructive review.
+    * #2: I also spent splicing together the video for review during Friday's meeting
+
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  For the most part the team is working more in unison. I'm finding this significantly less stressful as all but 1 team members seems fully engaged. Communication is getting better and therefore work is being submitted more smoothly. We had all of the submitted videos posted to the group in the agreed upon time and of appropriate quality. 
+  
+  Retrospective
+  I think the progress is going well. I think the team is eager to start coding. We are realizing that having the work submitted by the day before submission is going to be important since its important to be ready to start on the next cycles work.
+
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Keeping communication moving clearly
+    * Get a jump start on the coding of the system
+    * Try and get our submissions done the day before our group meetings
+
 # Cycle 2 and 3
   ## Sunday (18/5)
 
@@ -210,3 +260,58 @@
     * GitHub redesign/management
 
 
+
+
+
+# Cycle 6
+  ## Tuesday (03/6)
+
+  ### Timesheet
+  
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+    
+  ---
+  ## Wednesday (04/6)
+
+  ### Timesheet
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+  ## Sunday (05/6)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+
+  ---
+  ## Monday (06/6)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  
+
+  Retrospective
+
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * 
+    * 
+    * 
