@@ -12,7 +12,7 @@ We also met with the TA on the 3rd and were suggested to make a few changes in o
 
 ## Features in the Project Plan Cycle:
 
-- Continue work on the System Design
+- Continue work on the System Design video and presentation
 
 - Address weekly action items:
     - Prerequisites
@@ -23,26 +23,22 @@ x
 
 | Task ID | Description                                      | Feature | Assigned To | Status      |
 |---------|--------------------------------------------------|---------|-------------|-------------|
-| [#24](https://github.com/orgs/UBCO-COSC499-S2025/projects/17)| UI Design | | Sammie & Jessica  |In Progress |
-| [#21](https://github.com/orgs/UBCO-COSC499-S2025/projects/21)  | Use Case Models | | Joy   |Completed|
-| [#23](https://github.com/orgs/UBCO-COSC499-S2025/projects/23)  | Data Flow Diagram | | Gabriel   |Completed|
-| [#20](https://github.com/orgs/UBCO-COSC499-S2025/projects/20)  | System Architecture Design | | Josh & Aaditya   |In Progress|
-| [#75](https://github.com/orgs/UBCO-COSC499-S2025/projects/75) | Updated database design | | Aaditya   |Completed|
+| [#24](https://github.com/orgs/UBCO-COSC499-S2025/projects/17)| UI Design | | Sammie & Jessica  |Completed |
+| [#20](https://github.com/orgs/UBCO-COSC499-S2025/projects/20)  | System Architecture Design | | Josh & Aaditya   |Completed|
+
 
 ## Tasks for Next Cycle:
 
 | Task ID | Description        | Estimated Time (hrs) | Assigned To |
 | ------- | ------------------ | -------------------- | ----------- |
-| [#24](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/24)  | UI Design | | Sammie & Jessica  |
-| [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/20) | System Architecture Design | | Josh & Aaditya   |
 | [#25](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/25) | Video | | Josh, Sammie, Jessica, Aaditya, Gabriel, Joy   |
 
 
 
 
 ## Burn-up Chart (Velocity):
-### May 30 - June 2
-![Velocity](image-1.png)
+### June 3 - June 6
+![Velocity](image-10.png)
 
 ## Times for Team/Individual:
 
@@ -59,18 +55,13 @@ x
 
 | Task ID | Description        | Completed By |
 | ------- | ------------------ | ------------ |
-| [#21](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/21)      | Use Case Models    |  Joy         |
-| [#23](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/23)      | DFD level 0 and level 1   |  Gabriel         |
-| [#75](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/75) | Updated Database Design | Aaditya |
-| [#24](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/24)  | UI Design | | Sammie & Jessica  |
-| [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/20)  | System Architecture Design | | Josh & Aaditya   |
+| [#24](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/24)  | UI Design |  Sammie & Jessica  |
+| [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/20)  | System Architecture Design  | Josh & Aaditya   |
 
 ## In Progress Tasks/ To do:
 
 | Task ID | Description        | Estimated Time (hrs) | Assigned To |
 | ------- | ------------------ | -------------------- | ----------- |
-| [#24](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/24)  | UI Design | | Sammie & Jessica  |
-| [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/20)  | System Architecture Design | | Josh & Aaditya   |
 | [#25](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/25) | Video | | Josh, Sammie, Jessica, Aaditya, Gabriel, Joy   |
 
 ## Test Report / Testing Status:
@@ -79,4 +70,4 @@ Not Applicable as of yet
 
 ## Overview:
 
-The team focused on working on the System Design during this cycle. In the next cycle, we will focus on working on the video.
+The team focused on working on the video during this cycle. In the next cycle, we will focus on working on the docker, setup and pair programming.
