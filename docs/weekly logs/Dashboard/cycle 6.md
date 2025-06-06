@@ -1,7 +1,7 @@
-# Cycle 6 (6/03-6/06)
+# Cycle 6 (6/03-5/06)
 ---
 ## Burn-up Chart (Velocity)
-### June 3 - June 6
+### June 3 - June 5
 ![Velocity](image-10.png)
 
 ## Tasks
@@ -12,8 +12,7 @@
 ![clockify](image-16.png)
 
 ### Summary:
-[View the PDF](docs/weekly%20logs/Dashboard/cycle_6_dashboard.pdf)
-
+[View the PDF](cycle_6_dashboard.pdf)
 ---
 
 
