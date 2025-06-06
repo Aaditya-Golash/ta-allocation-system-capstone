@@ -8,7 +8,7 @@ We also met with the TA on the 3rd and were suggested to make a few changes in o
 
 ## Date Range:
 
-- [3-06] - [6-06]
+- [3-06] - [5-06]
 
 ## Features in the Project Plan Cycle:
 
@@ -37,7 +37,7 @@ x
 
 
 ## Burn-up Chart (Velocity):
-### June 3 - June 6
+### June 3 - June 5
 ![Velocity](image-10.png)
 
 ## Times for Team/Individual:
