@@ -345,10 +345,10 @@ However, I wasn't able to start planning for the development phase as initially 
 ## Thursday (6/5)
 
 ### Timesheet
-<img width="1336" alt="Image" src="https://github.com/user-attachments/assets/8fb91511-77d6-4b1d-8559-0b45b3abeca0" />
+N/A
 
 ### Current Tasks (Provide sufficient detail)
-* #1: Filled the personal log.
+N/A
 
 --- 
 
