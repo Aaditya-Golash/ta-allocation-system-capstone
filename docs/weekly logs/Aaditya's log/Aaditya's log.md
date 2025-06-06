@@ -324,7 +324,7 @@ Clockify report
 ---
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
-Took responsibility for team logs again and ensured everything was submitted on time. Helped Gabriel with details for his video portion. Joy was especially helpful with logging and coordination. Joshua did a great job managing GitHub and keeping everything clean. Sammie helped map out deadlines and project timelines, which made planning smoother. Everyone contributed and responded well to feedback.
+I took responsibility for team logs again and ensured everything was submitted on time. Helped Gabriel with details for his video portion. Joy was especially helpful with logging and coordination. Joshua did a great job managing GitHub and keeping everything clean. Sammie helped map out deadlines and project timelines, which made planning smoother. Most people contributed and responded well to feedback.
 
 ---
 
