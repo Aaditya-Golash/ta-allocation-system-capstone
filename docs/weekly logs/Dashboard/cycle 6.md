@@ -9,20 +9,22 @@
 
 ## Clockify Summary
 ### team Summary
-![clockify](image-8.png)
-
+![clockify](image-16.png)
 ---
 
+
+### Individual Summary: 
+
 ### Aaditya:
-![Aaditya](image.png)
+![Aaditya](image-13.png)
 ### Gabriel:
 ![gabriel](image-2.png)
 ### Jessica:
-![Jessica](image-1.png)
+![Jessica](image-15.png)
 ### Joshua:
-![Joshua](image-4.png)
+![Joshua](image-11.png)
 ### Joy:
-![Joy](image-3.png)
+![Joy](image-12.png)
 ### Sammie:
-![Sammie](image-7.png)
+![Sammie](image-14.png)
 

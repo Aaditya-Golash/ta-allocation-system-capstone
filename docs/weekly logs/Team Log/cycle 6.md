@@ -44,12 +44,12 @@ x
 
 | Team Member | Logged Hours |
 | ----------- | ------------ |
-| Aaditya      | 7h 14m |
+| Aaditya      | 8h 11m |
 | Gabriel    |  5h 48m |
-| Jessica     | 5h 10m    |
-| Joshua     |  7h 36m    |
-| Joy U     | 6h 28m   |
-| Sammie     | 10h 16m    |
+| Jessica     | 10h 49m    |
+| Joshua     |  10h 20m    |
+| Joy U     | 7h 30m   |
+| Sammie     | 9h 16m    |
 
 ## Completed Tasks:
 
