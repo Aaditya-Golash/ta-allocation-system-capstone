@@ -47,7 +47,7 @@ We also met Scott at Team meeting on the 30th and were suggested to make a few c
 | Team Member | Logged Hours |
 | ----------- | ------------ |
 | Aaditya      | 7h 14m |
-| Gabriel    |  5h 48m |
+| Gabriel    |  7h 52m |
 | Jessica     | 5h 10m    |
 | Joshua     |  7h 36m    |
 | Joy U     | 6h 28m   |
