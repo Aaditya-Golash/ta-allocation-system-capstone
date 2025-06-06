@@ -319,4 +319,46 @@ However, I wasn't able to start planning for the development phase as initially 
 - Identify and prioritize core system features to include in the initial development iteration.
 - Set up a preliminary development timeline and task breakdown, depending on design readiness.
 
+--- 
+
+## Tuesday (6/3)
+
+### Timesheet
+![Image](https://github.com/user-attachments/assets/9507129f-aced-495d-b7f1-ac1f36b8dde3)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with team members, Scott and the TA.
+* #2: Reviewed the System Architecture Design PR created by Joshua and Aaditya [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/20).
+* #3: Created mockups and wrote a description for the Admin portal on Jessica’s behalf.
+
+--- 
+
+## Wednesday (6/4)
+
+### Timesheet
+<img width="1337" alt="Image" src="https://github.com/user-attachments/assets/1576cf11-22c6-4663-a7be-438b1858b012" />
+### Current Tasks (Provide sufficient detail)
+* #1: Created slides for presentation and recorded the video for Use Case Model.
+
+--- 
+
+## Thursday (6/5)
+
+### Timesheet
+N/A
+
+### Current Tasks (Provide sufficient detail)
+N/A
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+This cycle, some aspects of the project progressed well, several components were completed on time, and collaborative reviews helped improve our deliverables. However, one key task was not completed by a team member as expected. I had assumed it would be done based on prior confirmation, but it wasn't followed through, which impacted our timeline and overall quality. Had it been handled earlier, even if by someone else, we could have completed and submitted a stronger version on time.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Get ready with the Docker set up.
+- Start discussing and making issues for development.
+- Begin basic development.
+
 
