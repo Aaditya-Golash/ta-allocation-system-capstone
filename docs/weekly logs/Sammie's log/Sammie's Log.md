@@ -263,8 +263,8 @@
 
 
 
-# Cycle 6
-  ## Tuesday (03/6)
+# Cycle 
+  ## Tuesday (/)
 
   ### Timesheet
   
@@ -273,7 +273,7 @@
     * #2: 
     
   ---
-  ## Wednesday (04/6)
+  ## Wednesday (/)
 
   ### Timesheet
 
@@ -282,16 +282,32 @@
     * #2: 
   ---
 
-  ## Sunday (05/6)
+  ## Thursday (/)
 
   ### Timesheet
 
 
   ### Current Tasks (Provide sufficient detail)
     * #1: 
+    * #2:
 
   ---
-  ## Monday (06/6)
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  
+
+  Retrospective
+
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * 
+    * 
+    * 
+
+# Cycle
+  ## Friday (/)
 
   ### Timesheet
 
@@ -301,6 +317,35 @@
     * #2: 
   ---
 
+  ## Saturday (/)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+  ## Sunday (/)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+  ## Monday (/)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
 
   ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
