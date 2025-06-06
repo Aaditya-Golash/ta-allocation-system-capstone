@@ -336,24 +336,29 @@ However, I wasn't able to start planning for the development phase as initially 
 ## Wednesday (6/4)
 
 ### Timesheet
-
+<img width="1337" alt="Image" src="https://github.com/user-attachments/assets/1576cf11-22c6-4663-a7be-438b1858b012" />
 ### Current Tasks (Provide sufficient detail)
+* #1: Created slides for presentation and recorded the video for Use Case Model.
 
 --- 
 
 ## Thursday (6/5)
 
 ### Timesheet
+<img width="1336" alt="Image" src="https://github.com/user-attachments/assets/8fb91511-77d6-4b1d-8559-0b45b3abeca0" />
 
 ### Current Tasks (Provide sufficient detail)
+* #1: Filled the personal log.
 
 --- 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+This cycle, some aspects of the project progressed well, several components were completed on time, and collaborative reviews helped improve our deliverables. However, one key task was not completed by a team member as expected. I had assumed it would be done based on prior confirmation, but it wasn't followed through, which impacted our timeline and overall quality. Had it been handled earlier, even if by someone else, we could have completed and submitted a stronger version on time.
 
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-
-
+- Get ready with the Docker set up.
+- Start discussing and making issues for development.
+- Begin basic development.
 
 
