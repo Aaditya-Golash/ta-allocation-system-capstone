@@ -9,7 +9,7 @@
 
 ## Clockify Summary
 ### Team Summary
-![clockify](image-16.png)
+![team summary](image-18.png)
 
 ### Summary:
 [View the PDF](cycle_6_dashboard.pdf)
@@ -21,7 +21,7 @@
 ### Aaditya:
 ![Aaditya](image-13.png)
 ### Gabriel:
-![gabriel](image-2.png)
+![gabriel](image-17.png)
 ### Jessica:
 ![Jessica](image-15.png)
 ### Joshua:

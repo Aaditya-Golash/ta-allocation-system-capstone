@@ -45,7 +45,7 @@ x
 | Team Member | Logged Hours |
 | ----------- | ------------ |
 | Aaditya      | 8h 11m |
-| Gabriel    |  5h 48m |
+| Gabriel    |  2h 35min |
 | Jessica     | 10h 49m    |
 | Joshua     |  10h 20m    |
 | Joy U     | 7h 30m   |
