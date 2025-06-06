@@ -8,8 +8,12 @@
 ![Tasks](image-9.png)
 
 ## Clockify Summary
-### team Summary
+### Team Summary
 ![clockify](image-16.png)
+
+### Summary:
+[View the PDF](docs/weekly%20logs/Dashboard/cycle_6_dashboard.pdf)
+
 ---
 
 
