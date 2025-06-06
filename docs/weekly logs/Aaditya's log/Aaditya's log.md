@@ -281,3 +281,55 @@ The team is becoming more cohesive. Communication is improving and everyone is g
 * Help finalize system architecture and ensure diagrams match use cases
 * Begin implementing GitHub workflow and issue resolution structure
 * Continue documenting logs and team progress clearly
+
+# Cycle 6 Tuesday(3/6) ~ Thursday(5/6)
+
+## Tuesday (3/6)
+
+### Timesheet  
+Clockify report  
+![tuesday june 3](image-3.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Completed and submitted team logs for the current cycle.  
+* #2: Attended team meeting and participated in TA meeting.  
+* #3: Worked on implementing feedback provided during the meeting.  
+* #4: Reviewed and commented on PRs submitted by teammates.
+
+---
+
+## Wednesday (4/6)
+
+### Timesheet  
+Clockify report  
+![wednesday june 4](image-4.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Worked on my individual video and created corresponding slides.  
+* #2: Conducted background research to support video content.
+
+---
+
+## Thursday (5/6)
+
+### Timesheet  
+Clockify report  
+![thursday june 5]
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Continued research related to my video topic.  
+* #2: Filmed and edited the video with final voiceover and transitions.  
+* #3: Updated and finalized team and personal logs.
+
+---
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+Took responsibility for team logs again and ensured everything was submitted on time. Helped Gabriel with details for his video portion. Joy was especially helpful with logging and coordination. Joshua did a great job managing GitHub and keeping everything clean. Sammie helped map out deadlines and project timelines, which made planning smoother. Everyone contributed and responded well to feedback.
+
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)  
+* Ensure smooth submission of the final team video  
+* Review and give feedback on peer video submissions   
+* Maintain regular Clockify logs and PR activity  
+* Participate in planning for next milestone and finalize outstanding docs
