@@ -163,10 +163,13 @@ export default function Register() {
                     <SelectValue placeholder="Select your program" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="cs">Computer Science</SelectItem>
-                    <SelectItem value="se">Software Engineering</SelectItem>
-                    <SelectItem value="ce">Computer Engineering</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
+                  <SelectItem value="Computer Science">Computer Science</SelectItem>
+                      <SelectItem value="Software Engineering">Software Engineering</SelectItem>
+                      <SelectItem value="Computer Engineering">Computer Engineering</SelectItem>
+                      <SelectItem value="Mathematics">Mathematics</SelectItem>
+                      <SelectItem value="Physics">Physics</SelectItem>
+                      <SelectItem value="Statistics">Statistics</SelectItem>
+                      <SelectItem value="Other">Other</SelectItem>
                   </SelectContent>
                 </Select>
                 {errors.program && (
@@ -188,6 +191,7 @@ export default function Register() {
                     <SelectItem value="3">Third Year</SelectItem>
                     <SelectItem value="4">Fourth Year</SelectItem>
                     <SelectItem value="5">Fifth Year</SelectItem>
+                    <SelectItem value="Graduate">Graduate</SelectItem>
                   </SelectContent>
                 </Select>
                 {errors.year && (
