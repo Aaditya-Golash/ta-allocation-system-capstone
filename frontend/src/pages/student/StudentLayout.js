@@ -7,7 +7,6 @@ export default function StudentLayout() {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    // TODO: Implement logout logic
     navigate('/login');
   };
 

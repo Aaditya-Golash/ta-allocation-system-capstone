@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Button } from '../../components/ui/button';
 import Modal from '../../components/ui/Modal';
-
+import { useNavigate } from 'react-router-dom';
 const mockRequests = [
   {
     id: 1,
@@ -12,6 +12,8 @@ const mockRequests = [
     status: 'Not Requested',
     assignedTAs: 0,
     assignedTAsTotal: 4,
+    requireCourse: true,
+    requireExperience: true,
     requirements: { minGPA: 3.0, minGrade: 'A-', requireExperience: true, howRecent: 'Within 2 years' },
   },
   {
@@ -23,6 +25,8 @@ const mockRequests = [
     status: 'In Progress',
     assignedTAs: 1,
     assignedTAsTotal: 3,
+    requireCourse: false,
+    requireExperience: false,
     requirements: { minGPA: 2.7, minGrade: 'B', requireExperience: false, howRecent: 'Anytime' },
   },
   {
@@ -34,10 +38,11 @@ const mockRequests = [
     status: 'Filled',
     assignedTAs: 2,
     assignedTAsTotal: 2,
+    requireCourse: true,
+    requireExperience: false,
     requirements: { minGPA: 2.5, minGrade: 'C+', requireExperience: false, howRecent: 'Within 3 years' },
   },
 ];
-
 const mockApplications = [
   { name: 'Alex Chen', id: '12345', courses: 'COSC 101', status: 'Pending' },
   { name: 'Sam Patel', id: '23456', courses: 'MATH 201', status: 'Unassigned' },
@@ -50,24 +55,24 @@ const mockApplications = [
   { name: 'Salem Boyd', id: '23875', courses: 'MATH 303', status: 'Pending' },
   { name: 'Olivia McKnight', id: '2742893', courses: 'PHYS 202', status: 'Pending' },
 ];
-
-const mockIssues = [
-  'CPSC 210: No eligible applicants',
-  'CPSC 110: Declined position offer',
-];
-
 export default function Dashboard() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedRequest, setSelectedRequest] = useState(null);
+  const navigate = useNavigate();
 
   const handleViewDetails = (request) => {
     setSelectedRequest(request);
     setModalOpen(true);
   };
 
+  const handleAssignTAs = () => {
+    if (selectedRequest) {
+      navigate('/coordinator/assign', { state: selectedRequest });
+      setModalOpen(false);
+    }
+  };
   return (
-    <div className="space-y-10">
-      {/* Requested TAs Table */}
+    <div className="space-y-10"> 
       <section>
         <h2 className="text-xl font-bold mb-4">Requested TA's</h2>
         <div className="overflow-x-auto">
@@ -112,8 +117,7 @@ export default function Dashboard() {
             </tbody>
           </table>
         </div>
-      </section>
-      {/* TA Applications Table */}
+      </section> 
       <section>
         <h2 className="text-xl font-bold mb-4">TA Applications</h2>
         <div className="overflow-x-auto">
@@ -146,9 +150,7 @@ export default function Dashboard() {
             Declined Applications: <span className="font-bold">7</span>
           </div>
         </div>
-      </section>
-      
-      {/* View Details Modal */}
+      </section>  
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} title={selectedRequest ? `TA Requirements for ${selectedRequest.course}` : ''}>
         {selectedRequest && (
           <div className="space-y-6">
@@ -156,7 +158,7 @@ export default function Dashboard() {
             <div>
               <div className="font-semibold mb-1">Responsibilities</div>
               <div className="text-gray-700 text-sm mb-2">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod, nisi eu consectetur consectetur, nisl nisi consectetur nisi, euismod euismod nisi nisi euismod. Etiam vitae nisi sit amet lorem accumsan porta. Suspendisse potenti. Integer euismod, nisi eu consectetur consectetur, nisl nisi consectetur nisi, euismod euismod nisi nisi euismod.
+                Blah blah blah
               </div>
             </div>
             <div>
@@ -173,7 +175,7 @@ export default function Dashboard() {
               <Button variant="destructive" className="w-40" onClick={() => alert('Delete request')}>Delete Request</Button>
               <Button variant="outline" className="w-40" onClick={() => alert('Contact Professor')}>Contact Professor</Button>
               <Button variant="secondary" className="w-40" onClick={() => alert('Edit Request')}>Edit Request</Button>
-              <Button className="w-40" onClick={() => alert('Assign TAs')}>Assign TA's</Button>
+              <Button className="w-40" onClick={handleAssignTAs}>Assign TA's</Button>
             </div>
           </div>
         )}

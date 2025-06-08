@@ -7,14 +7,14 @@ export default function Home() {
   const navigate = useNavigate();
   return (
     <div className="flex flex-col min-h-screen justify-between bg-white">
-      {/* Header */}
+  
       <header className="w-full py-4 shadow-sm bg-gray-50">
         <h1 className="text-2xl font-semibold text-center">TA Allocation system</h1>
       </header>
-      {/* Main Content */}
+     
       <main className="flex flex-1 flex-col items-center justify-center">
         <img
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/UBC_logo_crest.png/320px-UBC_logo_crest.png"
+          src=""
           alt="UBC Logo"
           className="w-32 h-32 mb-6"
         />

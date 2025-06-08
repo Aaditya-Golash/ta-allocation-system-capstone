@@ -8,36 +8,33 @@ import Help from './pages/Help';
 import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
 import { AuthProvider, useAuth } from './context/AuthContext';
-// Student
+import { ScheduleProvider } from './context/ScheduleContext';
 import StudentLayout from './pages/student/StudentLayout';
 import StudentDashboard from './pages/student/Dashboard';
-import StudentApplications from './pages/student/Applications';
-import StudentPositions from './pages/student/Positions';
-import StudentProfile from './pages/student/Profile';
 import CandidateHome from './pages/student/CandidateHome';
 import Timetable from './pages/student/Timetable';
 import Settings from './pages/student/Settings';
 import PositionDetail from './pages/student/PositionDetail';
-// Instructor
+import AssignmentView from './pages/student/AssignmentView';
 import InstructorLayout from './pages/instructor/InstructorLayout';
 import InstructorDashboard from './pages/instructor/Dashboard';
 import InstructorRequests from './pages/instructor/Requests';
 import Review from './pages/instructor/Review';
 import InstructorSettings from './pages/instructor/Settings';
-// Coordinator
 import CoordinatorLayout from './pages/coordinator/CoordinatorLayout';
 import CoordinatorDashboard from './pages/coordinator/Dashboard';
 import CoordinatorAssign from './pages/coordinator/Assign';
-import CoordinatorRequests from './pages/coordinator/Requests';
-import CoordinatorStudents from './pages/coordinator/Students';
-// Admin
+import StudentProfile from './pages/coordinator/StudentProfile';
+import IssueBoard from './pages/coordinator/IssueBoard';
+import CoordinatorSettings from './pages/coordinator/Settings';
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminDashboard from './pages/admin/Dashboard';
 import AdminUsers from './pages/admin/Users';
 import AdminCourses from './pages/admin/Courses';
-import AdminSettings from './pages/admin/Settings';
-import AdminWindow from './pages/admin/Window';
-// TODO: Import other role layouts/pages as you scaffold them
+import AdminApplications from './pages/admin/Applications';
+import AdminRequests from './pages/admin/Requests';
+import AdminAssignments from './pages/admin/Assignments';
+import AdminReviews from './pages/admin/Reviews';
 
 function ProtectedRoute({ allowedRoles }) {
   const { user } = useAuth();
@@ -49,7 +46,8 @@ function ProtectedRoute({ allowedRoles }) {
 function App() {
   return (
     <AuthProvider>
-      <Router>
+      <ScheduleProvider>
+        <Router>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
@@ -59,21 +57,16 @@ function App() {
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />
 
-          {/* Student Portal */}
           <Route element={<ProtectedRoute allowedRoles={["student"]} /> }>
             <Route path="/student" element={<StudentLayout />}>
               <Route path="dashboard" element={<StudentDashboard />} />
-              <Route path="applications" element={<StudentApplications />} />
-              <Route path="positions" element={<StudentPositions />} />
-              <Route path="profile" element={<StudentProfile />} />
               <Route path="candidate-home" element={<CandidateHome />} />
               <Route path="timetable" element={<Timetable />} />
               <Route path="settings" element={<Settings />} />
               <Route path="position-detail/:id" element={<PositionDetail />} />
+              <Route path="assignment-view/:id" element={<AssignmentView />} />
             </Route>
           </Route>
-
-          {/* Instructor Portal */}
           <Route element={<ProtectedRoute allowedRoles={["instructor"]} /> }>
             <Route path="/instructor" element={<InstructorLayout />}>
               <Route path="dashboard" element={<InstructorDashboard />} />
@@ -83,30 +76,32 @@ function App() {
             </Route>
           </Route>
 
-          {/* Coordinator Portal */}
           <Route element={<ProtectedRoute allowedRoles={["coordinator"]} /> }>
             <Route path="/coordinator" element={<CoordinatorLayout />}>
               <Route path="dashboard" element={<CoordinatorDashboard />} />
               <Route path="assign" element={<CoordinatorAssign />} />
-              <Route path="requests" element={<CoordinatorRequests />} />
-              <Route path="students" element={<CoordinatorStudents />} />
+              
+              <Route path="student/:studentId" element={<StudentProfile />} />
+              <Route path="issue-board" element={<IssueBoard />} />
+              <Route path="settings" element={<CoordinatorSettings />} />
             </Route>
           </Route>
 
-          {/* Admin Portal */}
           <Route element={<ProtectedRoute allowedRoles={["admin"]} /> }>
             <Route path="/admin" element={<AdminLayout />}>
               <Route path="dashboard" element={<AdminDashboard />} />
               <Route path="users" element={<AdminUsers />} />
               <Route path="courses" element={<AdminCourses />} />
-              <Route path="settings" element={<AdminSettings />} />
-              <Route path="window" element={<AdminWindow />} />
+              <Route path="applications" element={<AdminApplications />} />
+              <Route path="requests" element={<AdminRequests />} />
+              <Route path="assignments" element={<AdminAssignments />} />
+              <Route path="reviews" element={<AdminReviews />} />
             </Route>
           </Route>
 
-          {/* TODO: Add Coordinator, Admin portals */}
         </Routes>
       </Router>
+      </ScheduleProvider>
     </AuthProvider>
   );
 }

@@ -4,18 +4,18 @@ import { useParams, Link } from 'react-router-dom';
 const mockPositions = [
   {
     id: 1,
-    course: 'CPSC 110: Intro to Computer Science',
+    course: 'COSC 110: Intro to Computer Science',
     professor: 'Dr. Smith',
     responsibilities: 'Lead labs, grade assignments, hold office hours.',
     requirements: ['Computer Science 110: Intro to Programming', 'Mathematics 120: Intro to Calculus'],
-    description: 'As a TA for CPSC 110, you will help students in labs, grade assignments, and hold office hours. You will work closely with the instructor and other TAs to ensure students have a great learning experience.'
+    description: 'As a TA for COSC 110, you will help students in labs, grade assignments, and hold office hours. You will work closely with the instructor and other TAs to ensure students have a great learning experience.'
   },
   {
     id: 3,
-    course: 'CPSC 121: Models of Computation',
+    course: 'COSC 121: Models of Computation',
     professor: 'Dr. Lee',
     responsibilities: 'Support tutorials, assist with grading, answer student questions.',
-    requirements: ['CPSC 121'],
+    requirements: ['COSC 121'],
     description: 'TA will support tutorial sessions, help with grading, and answer student questions about course material.'
   }
 ];

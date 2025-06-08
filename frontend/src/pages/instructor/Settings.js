@@ -3,8 +3,6 @@ import { Input } from '../../components/ui/input';
 import { Button } from '../../components/ui/button';
 
 const gradeOptions = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F'];
-const academicLevels = ['Undergraduate', 'Graduate'];
-const preferredRoles = ['Lab', 'Tutorial', 'Grading', 'Office Hours'];
 const recentOptions = ['Within 1 year', 'Within 2 years', 'Within 3 years', 'Anytime'];
 
 export default function Settings() {

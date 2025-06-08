@@ -3,11 +3,11 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Button } from '../../components/ui/button';
 import Modal from '../../components/ui/Modal';
 
-// Mock student/course data
+
 const students = [
-  { id: 101, name: 'Alice Smith', course: 'CPSC 110', year: '3rd', program: 'Computer Science' },
-  { id: 102, name: 'Bob Lee', course: 'CPSC 110', year: '2nd', program: 'Software Engineering' },
-  { id: 103, name: 'Charlie Brown', course: 'CPSC 210', year: '4th', program: 'Computer Science' },
+  { id: 101, name: 'Alice Smith', course: 'COSC 110', year: '3rd', program: 'Computer Science' },
+  { id: 102, name: 'Bob Lee', course: 'COSC 110', year: '2nd', program: 'Software Engineering' },
+  { id: 103, name: 'Charlie Brown', course: 'COSC 210', year: '4th', program: 'Computer Science' },
 ];
 
 const previousReviews = {
@@ -43,7 +43,6 @@ export default function Review() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Save review logic here
     setModalOpen(false);
     alert('Review submitted!');
   };

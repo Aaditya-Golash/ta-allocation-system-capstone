@@ -9,23 +9,23 @@ export default function Dashboard() {
   const positions = [
     {
       id: 1,
-      course: 'CPSC 110',
+      course: 'COSC 110',
       description: 'Intro to Computer Science. Help with labs and grading.',
-      requirements: ['CPSC 110'],
+      requirements: ['COSC 110'],
       eligible: true,
     },
     {
       id: 2,
-      course: 'CPSC 210',
+      course: 'COSC 210',
       description: 'Software Construction. Assist with labs.',
-      requirements: ['CPSC 210'],
+      requirements: ['COSC 210'],
       eligible: false,
     },
     {
       id: 3,
-      course: 'CPSC 121',
+      course: 'COSC 121',
       description: 'Models of Computation. Support tutorials.',
-      requirements: ['CPSC 121'],
+      requirements: ['COSC 121'],
       eligible: true,
     },
   ];

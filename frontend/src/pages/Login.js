@@ -37,7 +37,7 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (validateForm()) {
-      // Mock login: just store user and redirect based on role
+   
       login({ email: formData.email, role: formData.role });
       if (formData.role === 'student') navigate('/student/dashboard');
       else if (formData.role === 'instructor') navigate('/instructor/dashboard');

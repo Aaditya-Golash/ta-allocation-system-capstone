@@ -16,7 +16,6 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Mock form submission
     console.log('Form submitted:', formData);
     alert('Thank you for your message. We will get back to you soon!');
     setFormData({ name: '', email: '', subject: '', message: '' });
@@ -109,16 +108,16 @@ export default function Contact() {
             <CardContent className="space-y-4">
               <div>
                 <h3 className="font-semibold">Email</h3>
-                <p className="text-gray-600">support@ta-portal.edu</p>
+                <p className="text-gray-600">ta-support@ubc.ca</p>
               </div>
               <div>
                 <h3 className="font-semibold">Phone</h3>
-                <p className="text-gray-600">(555) 123-4567</p>
+                <p className="text-gray-600">(604) 822-2211</p>
               </div>
               <div>
                 <h3 className="font-semibold">Hours</h3>
                 <p className="text-gray-600">Monday - Friday</p>
-                <p className="text-gray-600">9:00 AM - 5:00 PM EST</p>
+                <p className="text-gray-600">9:00 AM - 5:00 PM </p>
               </div>
             </CardContent>
           </Card>

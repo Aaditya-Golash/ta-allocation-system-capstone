@@ -79,10 +79,10 @@ export default function Help() {
               If you need further assistance, please contact our support team:
             </p>
             <div className="space-y-2">
-              <p className="text-gray-600">Email: support@ta-portal.edu</p>
-              <p className="text-gray-600">Phone: (555) 123-4567</p>
-              <p className="text-gray-600">Hours: Monday - Friday, 9:00 AM - 5:00 PM EST</p>
-            </div>
+              <p className="text-gray-600">Email: ta-support@ubc.ca</p>
+              <p className="text-gray-600">Phone: (604) 822-2211</p>
+              <p className="text-gray-600">Hours: Monday - Friday, 9:00 AM - 5:00 PM</p>
+              </div>
             <Button onClick={() => window.location.href = '/contact'}>
               Contact Support
             </Button>

@@ -1,11 +1,39 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
 
 const mockCourses = [
-  { id: 1, name: 'CPSC 110' },
-  { id: 2, name: 'CPSC 210' },
-  { id: 3, name: 'CPSC 121' },
+  { 
+    id: 1, 
+    name: 'COSC 110',
+    fullName: 'Computer Science 110: Intro to Programming',
+    department: 'Computer Science',
+    term: 'Fall 2024',
+    enrollment: 450,
+    suggestedTAs: 3,
+    instructor: 'Dr. Smith'
+  },
+  { 
+    id: 2, 
+    name: 'COSC 210',
+    fullName: 'Computer Science 210: Software Construction', 
+    department: 'Computer Science',
+    term: 'Fall 2024',
+    enrollment: 280,
+    suggestedTAs: 2,
+    instructor: 'Dr. Johnson'
+  },
+  { 
+    id: 3, 
+    name: 'COSC 121',
+    fullName: 'Computer Science 121: Models of Computation',
+    department: 'Computer Science', 
+    term: 'Fall 2024',
+    enrollment: 320,
+    suggestedTAs: 2,
+    instructor: 'Dr. Lee'
+  },
 ];
 
 const gradeOptions = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D', 'F'];
@@ -14,8 +42,10 @@ const academicLevels = ['Undergraduate', 'Graduate'];
 const preferredRoles = ['Lab', 'Tutorial', 'Grading', 'Office Hours'];
 
 export default function Requests() {
+  const [searchParams] = useSearchParams();
   const [form, setForm] = useState({
     course: '',
+    courseId: '',
     numTAs: 1,
     minGPA: '',
     mustHaveTaken: false,
@@ -26,6 +56,26 @@ export default function Requests() {
     minRating: '',
     roles: [],
   });
+  const [selectedCourseInfo, setSelectedCourseInfo] = useState(null);
+
+  useEffect(() => {
+   
+    const courseParam = searchParams.get('course');
+    if (courseParam) {
+      const courseId = parseInt(courseParam);
+      const courseInfo = mockCourses.find(c => c.id === courseId);
+      
+      if (courseInfo) {
+        setForm(prev => ({
+          ...prev,
+          course: courseInfo.name,
+          courseId: courseInfo.id,
+          numTAs: courseInfo.suggestedTAs 
+        }));
+        setSelectedCourseInfo(courseInfo);
+      }
+    }
+  }, [searchParams]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -33,6 +83,26 @@ export default function Requests() {
       ...prev,
       [name]: type === 'checkbox' ? checked : value
     }));
+
+ 
+    if (name === 'course') {
+      const courseInfo = mockCourses.find(c => c.name === value);
+      if (courseInfo) {
+        setSelectedCourseInfo(courseInfo);
+        setForm(prev => ({
+          ...prev,
+          courseId: courseInfo.id,
+          numTAs: courseInfo.suggestedTAs
+        }));
+      } else {
+        setSelectedCourseInfo(null);
+        setForm(prev => ({
+          ...prev,
+          courseId: '',
+          numTAs: 1
+        }));
+      }
+    }
   };
 
   const handleRoleChange = (role) => {
@@ -46,13 +116,28 @@ export default function Requests() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Submit logic here
+    console.log('TA Request submitted:', form);
     alert('TA Request submitted!');
   };
 
   return (
     <div className="max-w-2xl mx-auto bg-white p-8 rounded shadow">
       <h2 className="text-2xl font-bold mb-6">TA Request Form</h2>
+      
+      
+      {selectedCourseInfo && (
+        <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded">
+          <h3 className="font-semibold text-blue-800 mb-2">Course Information</h3>
+          <div className="text-sm space-y-1">
+            <p><span className="font-medium">Course:</span> {selectedCourseInfo.fullName}</p>
+            <p><span className="font-medium">Term:</span> {selectedCourseInfo.term}</p>
+            <p><span className="font-medium">Enrollment:</span> {selectedCourseInfo.enrollment} students</p>
+            <p><span className="font-medium">Instructor:</span> {selectedCourseInfo.instructor}</p>
+            <p><span className="font-medium">Suggested TAs:</span> {selectedCourseInfo.suggestedTAs}</p>
+          </div>
+        </div>
+      )}
+
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
           <label className="block font-medium mb-1">Course</label>
@@ -79,6 +164,11 @@ export default function Requests() {
             onChange={handleChange}
             required
           />
+          {selectedCourseInfo && (
+            <p className="text-sm text-gray-600 mt-1">
+              Suggested: {selectedCourseInfo.suggestedTAs} TAs (based on {selectedCourseInfo.enrollment} students)
+            </p>
+          )}
         </div>
         <div>
           <label className="block font-medium mb-1">Minimum GPA</label>

@@ -58,9 +58,8 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (validateForm()) {
-      // TODO: Implement actual registration logic here
+      
       console.log('Registration attempt with:', formData);
-      // For now, just redirect to login
       navigate('/login');
     }
   };

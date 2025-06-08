@@ -1,6 +1,5 @@
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
-
 export default function About() {
   return (
     <div className="max-w-4xl mx-auto py-8 px-4">
@@ -84,6 +83,57 @@ export default function About() {
               and maintain the overall functionality of the platform. Our comprehensive
               admin tools give you full control over the system.
             </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Developer Team</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-6 text-gray-600">
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-2">Aaditya Golash </h3>
+                <p>
+                  I'm a 5th-year Computer Science major with a Management minor. I've done my Co-op in IT support roles at UBCO and have built a few full-stack projects in Python, SQL, and JavaScript. Outside of school, I like going to the gym, cooking, swimming, and spending time with friends.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-2">Gabriel Matuoca </h3>
+                <p>
+                  I am a Computer Science student going into my 5th year, with a Data Science Minor. Outside of school I enjoy weightlifting and playing chess.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-2">Jessica Goel </h3>
+                <p>
+                  I'm a 4th year Computer Science student with a strong interest in technology both inside and outside the classroom. In my free time, I enjoy playing and exploring different types of video games and sports. I'm eager to expand my knowledge of programming languages and continue building skills that will strengthen my resume and prepare me for a career in tech. I am also a part of a few dance clubs as well.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-2">Joshua Ward </h3>
+                <p>
+                  I am a fourth year student in Computer Science with interests in a lot of other academic fields, such as earth sciences, anthropology, psychology, and history. I have attained a degree in psychology and have a half-finished degree in music. My other interests include outdoor activies, reading, video and tabletop gaming, and painting miniatures.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-2">Joy Umejiego</h3>
+                <p>
+                  I'm a 4th-year Computer Science student with hopes of becoming a nurse someday in the future. Outside of coding, I enjoy cooking, playing games, and catching up with friends.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-2">Sammie Scully </h3>
+                <p>
+                  I have just finished my 3rd year of my Compsci Degree with Economics Minor. I have 2 cats named Spooky and Salem who I love very much. Outside of school I like crafting and going outside.
+                </p>
+              </div>
+            </div>
           </CardContent>
         </Card>
       </div>

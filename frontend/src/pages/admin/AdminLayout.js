@@ -15,10 +15,12 @@ export default function AdminLayout() {
         <aside className="w-64 bg-gray-50 border-r p-6 space-y-4">
           <nav className="flex flex-col gap-4">
             <Button variant="ghost" onClick={() => navigate('/admin/dashboard')}>Dashboard</Button>
-            <Button variant="ghost" onClick={() => navigate('/admin/users')}>Users</Button>
+            <Button variant="ghost" onClick={() => navigate('/admin/users')}>User Accounts</Button>
             <Button variant="ghost" onClick={() => navigate('/admin/courses')}>Courses</Button>
-            <Button variant="ghost" onClick={() => navigate('/admin/settings')}>Settings</Button>
-            <Button variant="ghost" onClick={() => navigate('/admin/window')}>Window</Button>
+            <Button variant="ghost" onClick={() => navigate('/admin/applications')}>Applications</Button>
+            <Button variant="ghost" onClick={() => navigate('/admin/requests')}>Requests</Button>
+            <Button variant="ghost" onClick={() => navigate('/admin/assignments')}>Assignments</Button>
+            <Button variant="ghost" onClick={() => navigate('/admin/reviews')}>Reviews</Button>
           </nav>
         </aside>
         <main className="flex-1 p-8 bg-white">
