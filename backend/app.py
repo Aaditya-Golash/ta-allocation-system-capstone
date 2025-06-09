@@ -1,8 +1,13 @@
 from flask import Flask, jsonify
 import mysql.connector
 import os
+from blueprints.student.routes import students_bp
+from blueprints.auth.routes import auth_bp
 
 app = Flask(__name__)
+
+app.register_blueprint(auth_bp)
+app.register_blueprint(students_bp, url_prefix='/students')
 
 @app.route("/tas")
 def get_tas():
