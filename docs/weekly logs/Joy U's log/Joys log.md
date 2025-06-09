@@ -1,4 +1,4 @@
-# Cycle 2 Sun(5/18) ~ Mon(5/19)
+# Cycle 1 Sun(5/18) ~ Mon(5/19)
 ## Sunday (5/18)
 
 ### Timesheet
@@ -44,7 +44,7 @@ N/A
 
 --- 
 
-# Cycle 3 Tue(5/20) ~ Thu(5/22)
+# Cycle 2 Tue(5/20) ~ Thu(5/22)
 ## Tuesday (5/20)
 
 ### Timesheet
@@ -108,7 +108,7 @@ Successfully collaborated with teammates to complete the team charter. We began 
 
 --- 
 
-# Cycle 4 Fri(5/23) ~ Mon(5/26)
+# Cycle 3 Fri(5/23) ~ Mon(5/26)
 ## Friday (5/23)
 
 ### Timesheet
@@ -203,46 +203,162 @@ It seems the team was rushing the day before the submission, likely due to a lac
 
 ---
 
+# Cycle 4 Fri(5/27) ~ Mon(5/29)
+
 ## Tuesday (5/27)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/2a1edf43-5142-48df-bd29-9e729934c9c4)
 
 ### Current Tasks (Provide sufficient detail)
-
+* #1: Had a 1.5-hour meeting before the Team Meeting with Scott and devided the task for following cycle.
+* #2: Had a 20-minute meeting with Scott and reported on our project and how we’re working on it.
+  
+--- 
 
 ## Wednesday (5/28)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/a081323f-e510-41dc-acf3-7baebff78f30)
 
 ### Current Tasks (Provide sufficient detail)
+* #1: Worked on Use Case Model task (created a Use Case Diagram).
+   
+--- 
 
- 
 ## Thursday (5/29)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/d036abaa-d113-43b0-a102-47597c44e1fd)
 
 ### Current Tasks (Provide sufficient detail)
- 
+* #1: Documented the team log for Cycle 4 & 5 and made preparations for tomorrow’s team meeting.
+* #2: Wrote down the descriptions for some use cases.
+
+
+### Progress Update (since 5/24/2024) 
+<table>
+    <tr>
+        <td><strong>TASK/ISSUE #</strong>
+        </td>
+        <td><strong>STATUS</strong>
+        </td>
+    </tr>
+    <tr>
+        <!-- Task/Issue # -->
+        <td>Use Case Model #21
+        </td>
+        <!-- Status -->
+        <td>In Progress
+        </td>
+    </tr>
+</table>
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Since I didn’t record the log on time, it took much longer to recall what we had done, check the records, and format everything properly. I realized that keeping the log updated regularly is far more efficient which should only take around 5 minutes if done promptly.
+
+Maintaining the log in real time helps ensure clarity on what’s going well, what’s being accomplished, and what needs improvement. It also contributes to a smoother and more efficient workflow overall.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+  * Continue working on the Use Case Model and start planning for the development phase.
+
+  
+--- 
+
+# Cycle 5 Fri(5/30) ~ Mon(6/2)
 
 ## Friday (5/30)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/fefd4548-3897-495e-ae47-dedc86cdca2b)
 
 ### Current Tasks (Provide sufficient detail)
-
+* #1: Modify the project proposal so that the requirements becomes clearer(TA Coordinator and Admin.
+* #2: Created a Dashboard for Cycle 4.
+* #3: Did a PR review for Aaditya's log.
+  
+--- 
 
 ## Saturday (5/31)
 
 ### Timesheet
+![Image](https://github.com/user-attachments/assets/5f828be2-840e-4943-a014-17d780901b0f)
 
 ### Current Tasks (Provide sufficient detail)
-
+* #1: Completed a Use Case Model task(Use Case Diagram and descriptions). Currently under review.
  
- ---
+---
+## Sunday (6/1)
+
+### Timesheet
+![Image](https://github.com/user-attachments/assets/40e95bac-c91b-4f84-b611-feef0aaf2bc9)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Added a use case description for an admin and fixed some wording to align with the scope of the project (Use Case Model).
+* #2: Did a PR review for Josh's and Jessica's log.
+ 
+--- 
+## Monday (6/2)
+
+### Timesheet
+![Image](https://github.com/user-attachments/assets/f56b591b-f5df-4ac9-9a20-d3b0e8124693)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Wrote down the introduction of System Design Document and explanations for use cases (on my doc).
+* #2: Did a PR review for Gabriel's log and DFD.
+--- 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+This cycle, I completed the Use Case Model as planned, which helped clarify the system’s functional scope and user interactions. That part of the goal went well and provided a solid foundation for future development discussions.
+
+However, I wasn't able to start planning for the development phase as initially intended. This was mainly due to some parts of the design still being in progress, which made it difficult to make concrete development plans.
 
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Begin planning for the development phase after all the designs have been finalized.
+- Identify and prioritize core system features to include in the initial development iteration.
+- Set up a preliminary development timeline and task breakdown, depending on design readiness.
+
+--- 
+
+## Tuesday (6/3)
+
+### Timesheet
+![Image](https://github.com/user-attachments/assets/9507129f-aced-495d-b7f1-ac1f36b8dde3)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with team members, Scott and the TA.
+* #2: Reviewed the System Architecture Design PR created by Joshua and Aaditya [#20](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/20).
+* #3: Created mockups and wrote a description for the Admin portal on Jessica’s behalf.
+
+--- 
+
+## Wednesday (6/4)
+
+### Timesheet
+<img width="1337" alt="Image" src="https://github.com/user-attachments/assets/1576cf11-22c6-4663-a7be-438b1858b012" />
+### Current Tasks (Provide sufficient detail)
+* #1: Created slides for presentation and recorded the video for Use Case Model.
+
+--- 
+
+## Thursday (6/5)
+
+### Timesheet
+N/A
+
+### Current Tasks (Provide sufficient detail)
+N/A
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+This cycle, some aspects of the project progressed well, several components were completed on time, and collaborative reviews helped improve our deliverables. However, one key task was not completed by a team member as expected. I had assumed it would be done based on prior confirmation, but it wasn't followed through, which impacted our timeline and overall quality. Had it been handled earlier, even if by someone else, we could have completed and submitted a stronger version on time.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Get ready with the Docker set up.
+- Start discussing and making issues for development.
+- Begin basic development.
 
 

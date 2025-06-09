@@ -1,3 +1,53 @@
+# Cycle 6
+  ## Tuesday (03/6)
+
+  ### Timesheet
+  ![alt text](image-10.png)
+  
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Meetings both with Scott, Gaith, and the group 
+    * #2: PR's for our System Design document final submission
+    * #3: Personal Logs
+    * #4: Reviewed Jessica's UI Design document
+    * #5: PR's for groups logs
+    * #6: Implemented the requested redesign of Register and Coordinator wireframes on Jessica's behalf
+    * #7: Wrote up the description for Jessica's wireframes in the System design document
+    
+  ---
+  ## Wednesday (04/6)
+
+  ### Timesheet
+![alt text](image-11.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Reccorded my portion for the video submission
+  ---
+
+  ## Thursday (05/6)
+
+  ### Timesheet
+![alt text](image-12.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I worked on a peer performance review, focusing not just on this week’s cycle, but on identifying patterns in your teammate’s behavior over time. The task took longer than expected because I took the time to review the project as a whole to better understand how their actions this week reflect ongoing trends rather than isolated issues. This included looking at participation, communication, and consistency across multiple cycles to give a more fair, informed, and constructive review.
+    * #2: I also spent splicing together the video for review during Friday's meeting
+
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  For the most part the team is working more in unison. I'm finding this significantly less stressful as all but 1 team members seems fully engaged. Communication is getting better and therefore work is being submitted more smoothly. We had all of the submitted videos posted to the group in the agreed upon time and of appropriate quality. 
+  
+  Retrospective
+  I think the progress is going well. I think the team is eager to start coding. We are realizing that having the work submitted by the day before submission is going to be important since its important to be ready to start on the next cycles work.
+
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Keeping communication moving clearly
+    * Get a jump start on the coding of the system
+    * Try and get our submissions done the day before our group meetings
+
 # Cycle 2 and 3
   ## Sunday (18/5)
 
@@ -101,17 +151,6 @@
   ## Monday (26/5)
 
   ---
-
-  ## Tuesday (27/5)
-
-  ### Timesheet
- ![alt text](image-3.png)
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Team logs
-    * #2: Personal Logs
-    * #3: Meetings with scott and team
-  ---
   ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
   Reflection: Joy was really on it with following the team charter and being pro-active. While efforts were made my Aaditya in getting his work done early unfortunately we ddin't get him a PR quickly enough and he was away. The work did all get done in the end thanks to the team grouping together last minute to make sure things were taken care of. 
   
@@ -124,59 +163,155 @@
 
 
 # Cycle 5
+
+   ## Tuesday (27/5)
+
+  ### Timesheet
+ ![alt text](image-3.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Team logs
+    * #2: Personal Logs
+    * #3: Meetings with scott and team
+  ---
+
   ## Wednesday (28/5)
   
   ### Timesheet
-  Clockify report
+  ![alt text](image-4.png)
 
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: 
-    * #2: 
-    * #3: 
+    * #1: I fixed requested changes on the PRs I had submitted
+    * #2: I started work on the UI Design 
   ---
   ## Thursday (29/5)
 
   ### Timesheet
-  Clockify report
-
+  ![alt text](image-5.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: 
+    * #1: Reviewed and merged PR's for Joy and myself (merged my reviews not reviewed them lol)
+    * #2: Personal Logs
   ---
+
+# Cycle 5.5
   ## Friday (30/5)
 
   ### Timesheet
-  Clockify report
+  ![alt text](image-6.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: 
-    * #2: 
-    * #3: 
+    * #1: Finalized UI Design Documents for Student portal, instructor portal, and general pages such as About section and Help section
+    * #2: Submitted UI documents for review
+    * #3: Adjusted Kanban board
+    * #4: Filled out daily logs
+    * #5: Reviewed a PR
     
-
   ---
   ## Saturday (31/5)
 
   ### Timesheet
-  Clockify report
+![alt text](image-7.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I finished my portion of the UI work and submitted it for review
+    * #2: I responded to a PR for Joy
+    * #3: Filled out personal log
+    * #4: Meeting preperation
+  ---
+
+  ## Sunday (01/6)
+
+  ### Timesheet
+  ![alt text](image-8.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Handled Pr's for the team including Joy
+
+  ---
+  ## Monday (02/6)
+
+  ### Timesheet
+  ![alt text](image-9.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Responded to PR for Aaditya, Joshua, and Joy
+    * #2: Responded to PR from Gabe
+    * #3: UI Design integration to main document
+    * #4: Meeting preperation
+    * #5: Personal Logs
+  ---
+
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  Aaditya did relatively well with DB just needing some adjustments. Gabes Data flow diagrams looks great although submitted a bit late, Joshua and Aaditya also did quite well on the system architechture design and got that out of the way earlier, Joy killed it as usual by being proactive, I really appreciate her being on the team. My design work got a bit behind but I got changes up and the system document portion finished before the meeting. Jessica's pages have yet to be completed. I don't think we'll be able to have them done for the document submission tomorrow. It would have been better had we split the design mockups a bit more as they are a large part of the system that everyone should have a say in.
+
+  Retrospective
+  I think more of the team is starting to take on daily work which I'm finding absolutely essential to this project to operate. I think we still need to work towards being ahead of ourselves as we are beginning to fall behind with having our work deadlines also be the day were finishing these items. I think if everyone gets on board with a bit of daily work and communication becomes a bit better we will be rolling well. 
+
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Working on the video submission
+    * Hopefully starting on the intial coding
+    * GitHub redesign/management
+
+
+
+
+
+# Cycle 6
+  ## Tuesday (03/6)
+
+  ### Timesheet
+  
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+    
+  ---
+  ## Wednesday (04/6)
+
+  ### Timesheet
 
   ### Current Tasks (Provide sufficient detail)
     * #1: 
+    * #2: 
   ---
 
-  ### Misc. Tasks from the week (25/5-30/5)
+  ## Sunday (05/6)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+
+  ---
+  ## Monday (06/6)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
     * #1: 
     * #2: 
-    * #3: 
   ---
 
+
   ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  
+
+  Retrospective
+
 
 
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
     * 
     * 
     * 
-
-
