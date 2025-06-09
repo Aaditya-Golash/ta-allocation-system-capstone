@@ -226,7 +226,7 @@ export default function Users() {
         </table>
       </div>
 
-      {/* Add User Modal */}
+      
       <Modal open={showAddModal} onClose={() => setShowAddModal(false)} title="Add New User">
         <form onSubmit={handleAddUser} className="space-y-4">
           <div className="space-y-2">
@@ -372,7 +372,7 @@ export default function Users() {
             </>
           )}
 
-          {/* Instructor/Coordinator fields */}
+          
           {(newUser.userType === 'instructors' || newUser.userType === 'coordinators') && (
             <div className="space-y-2">
               <Label htmlFor="department">Department</Label>
