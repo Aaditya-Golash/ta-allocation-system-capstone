@@ -333,3 +333,66 @@ I took responsibility for team logs again and ensured everything was submitted o
 * Review and give feedback on peer video submissions   
 * Maintain regular Clockify logs and PR activity  
 * Participate in planning for next milestone and finalize outstanding docs
+
+# Cycle 7 Friday(6/6) ~ Monday(9/6)
+
+## Friday(6/6)
+
+### Timesheet  
+Clockify report  
+![friday june 6](image-6.png)
+
+### Current Tasks (Provide sufficient detail)  
+
+- Participated in a team meeting and contributed to discussions.  
+- Met with Scott.  
+- Reviewed PRs submitted by other members and provided feedback.  
+- Submitted team and personal logs for the current cycle.
+- Reviewed team video and did Peer review
+
+---
+
+## Saturday(7/6)
+
+### Timesheet  
+Clockify report  
+![saturday june 7](image-7.png)
+
+### Current Tasks (Provide sufficient detail)  
+- Attended a second team meeting to regroup after Friday's discussion.  
+- Conducted project-related research to support planning and work
+
+---
+
+## Sunday (8/6)
+
+### Timesheet  
+Clockify report  
+![sunday june 8](image-9.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Continued research related to docker and react
+* #2: Worked on making plan for basic features  
+* #3: Updated personal logs.
+
+---
+## Monday (9/6)
+
+### Timesheet  
+Clockify report  
+![monday june 9](image-8.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Worked on frontend for 404 error page
+* #2: Edited docker file and App.js  
+* #3: Updated and finalized personal logs.
+
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- Joshua, Sammie, and I participated in team meetings and contributed to pacing the project moving forward. Joshua helped mediate some internal team issues. Gabriel and I worked out our tasks for our cycle(s) moving forward.
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Maintain regular Clockify logs and PR activity  
+* Participate in planning for next milestone and finalize outstanding docs
