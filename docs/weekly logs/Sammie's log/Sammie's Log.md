@@ -1,3 +1,41 @@
+# Cycle 7
+  ## Friday (06/06)
+
+  ### Timesheet
+![alt text](image-13.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Video Work with team
+    * #2: General Team meeting
+    * #3: Personal Logs and docker setup
+    * #4: Meeting with Scott and team
+  ---
+
+  ## Saturday (07/06)
+  
+  ### Timesheet
+  ![alt text](image-14.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Working on a planning document that Joshua hated >:(
+    * #2: Call with Joshua and Aaditya to calrify work for this and upcoming cycle
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  We didn't have a clear outline of what we were meant to be doing this cycle and that slowed our momentum, we did some planning and started slowly implementing our code
+  
+
+  Retrospective
+  Slightly slowed progress but now with clear direction and planning we know where were going
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * 
+    * 
+    * 
+
 # Cycle 6
   ## Tuesday (03/6)
 
