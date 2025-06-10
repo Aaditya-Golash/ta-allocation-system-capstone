@@ -1,62 +1,7 @@
-navbar-container {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  .navbar-header {
-    display: flex;
-    align-items: center;
-    padding: 1rem;
-    background-color: #f0f0f0;
-    border-bottom: 1px solid #ddd;
-  }
-
-  .logo-placeholder {
-    width: 40px;
-    height: 40px;
-    background-color: #ccc;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    margin-right: 1rem;
-  }
-
-  .navbar-header h1 {
-    margin: 0;
-    font-size: 1.5rem;
-  }
-
-  .navbar-content {
-    flex-grow: 1;
-    padding: 1rem;
-  }
-
-  .navbar-footer {
-    padding: 1rem;
-    background-color: #f0f0f0;
-    border-top: 1px solid #ddd;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .logout-button {
-    background-color: #002145; /* UBC Blue */
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 5px;
-    border: none;
-    cursor: pointer;
-  }
-
-  .logout-button:hover {
-    background-color: #003366;
-  }
-
 .navbar {
+    height: 100vh;
+    position: sticky;
+    top: 0;
     width: 280px;
     background-color: #f3f4f6;
     border-right: 1px solid #e5e7eb;
@@ -73,6 +18,7 @@ navbar-container {
     padding-bottom: 1.5rem;
     margin-bottom: 1.5rem;
     border-bottom: 1px solid #e5e7eb;
+    flex-shrink: 0;
 }
 
 .navbar-logo img {
@@ -90,6 +36,7 @@ navbar-container {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    overflow-y: auto;
 }
 
 .nav-item {
@@ -126,6 +73,7 @@ navbar-container {
 .navbar-footer {
     padding-top: 1.5rem;
     margin-top: auto;
+    flex-shrink: 0;
 }
 
 .footer-links {
