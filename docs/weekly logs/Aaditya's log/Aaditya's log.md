@@ -360,7 +360,7 @@ Clockify report
 
 ### Current Tasks (Provide sufficient detail)  
 - Attended a second team meeting to regroup after Friday's discussion.  
-- Conducted project-related research to support planning and video work
+- Conducted project-related research to support planning and work
 
 ---
 
