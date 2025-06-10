@@ -1,8 +1,8 @@
 # Weekly Team Log
 
 We had a meeting on Friday the 6th, where we reviewed the finished video work, and discussed upcoming tasks for the cycle after discussing with Scott.
+<img width="1334" alt="Screenshot 2025-06-10 at 11 03 09" src="https://github.com/user-attachments/assets/c9591105-6ba7-4790-b55f-7cf75de38028" />
 
-<img width="1320" alt="Screenshot 2025-06-10 at 10 18 29" src="https://github.com/user-attachments/assets/1c075206-bb07-4e3a-a5db-ec61b2f6f5c6" />
 
 ## Date Range:
 
@@ -49,7 +49,7 @@ x
 | Jessica     | 18h 05m    |
 | Joshua     |  4h 15m    |
 | Joy U     | 5h 44m   |
-| Sammie     | 3h 27m    |
+| Sammie     | 4h 24m    |
 
 ## Completed Tasks:
 
