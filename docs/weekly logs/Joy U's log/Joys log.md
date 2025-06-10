@@ -406,7 +406,7 @@ N/A
 <img width="1335" alt="Image" src="https://github.com/user-attachments/assets/b1de6864-1f2e-43b4-9294-c3fb19b57abc" />
 
 ### Current Tasks (Provide sufficient detail)
-* #1: Research and Made Blueprints for all user groups.
+* #1: Research and Made Blueprints for all user groups. Awaiting PR review, as actual routing work will begin after Jessica's frontend PR is merged.
 * #2: Research how RBAC works and how to implement it.
 
 --- 
