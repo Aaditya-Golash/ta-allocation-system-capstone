@@ -368,29 +368,29 @@ Clockify report
 
 ### Timesheet  
 Clockify report  
-![sunday june 8](image-5.png)
+![sunday june 8](image-9.png)
 
 ### Current Tasks (Provide sufficient detail)  
-* #1: Continued research related to my video topic.  
-* #2: Filmed and edited the video with final voiceover and transitions.  
-* #3: Updated and finalized team and personal logs.
+* #1: Continued research related to docker and react
+* #2: Worked on making plan for basic features  
+* #3: Updated personal logs.
 
 ---
 ## Monday (9/6)
 
 ### Timesheet  
 Clockify report  
-![monday june 9](image-5.png)
+![monday june 9](image-8.png)
 
 ### Current Tasks (Provide sufficient detail)  
-* #1: Continued research related to my video topic.  
-* #2: Filmed and edited the video with final voiceover and transitions.  
-* #3: Updated and finalized team and personal logs.
+* #1: Worked on frontend for 404 error page
+* #2: Edited docker file and App.js  
+* #3: Updated and finalized personal logs.
 
 ---
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
 
-
+- Joshua, Sammie, and I participated in team meetings and contributed to pacing the project moving forward. Joshua helped mediate some internal team issues. Gabriel and I worked out our tasks for our cycle(s) moving forward.
 ---
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)   
