@@ -11,5 +11,5 @@ def login():
             return redirect(url_for('students.index'))
         else:
             return "Invalid credentials", 401
-    return render_template('login.html')
+    return "Could reach login page", 200
 
