@@ -48,7 +48,7 @@ const NavBar = ({ role }) => {
   const navItems = navConfig[role] || [];
 
   const handleLogout = () => {
-    // Add actual logout logic if needed
+
     navigate('/login');
   };
 
