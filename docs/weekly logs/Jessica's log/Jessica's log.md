@@ -197,6 +197,57 @@ Clockify logging was consistent. Progress from wireframes to implementation was 
 - Maintain consistent daily tracking in Clockify
 
 
+# **Cycle 7: Friday (6/6) ~ Monday (9/6)**
+
+### **Friday (6/6)**  
+**Timesheet**  
+**Clockify Report:** 10:58:00 – Logged via Clockify
+**Current Tasks**  
+- Attended team meeting with professor  
+- Discussed roadmap and expectations for next week and mini demos  
+- Worked on frontend: started adding pages for different user roles
+
+### **Saturday (7/6)**  
+**Timesheet**  
+**Clockify Report:** 04:00:00 – Logged via Clockify
+
+**Current Tasks**  
+- Continued frontend development: added pages for all role-based portals
+   
+<img width="217" alt="Screenshot 2025-06-09 at 23 34 29" src="https://github.com/user-attachments/assets/9cadff69-e8b7-4e1f-87c6-c4538b718527" />
+
+### **Sunday (8/6)**  
+**Timesheet**  
+**Clockify Report:** 03:07:19 – Logged via Clockify
+
+**Current Tasks**  
+- Pushed frontend work by making a separate branch on GitHub  
+- Made changes and refinements before pushing   
+
+### **Monday (9/6)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours
+
+<img width="197" alt="Screenshot 2025-06-09 at 23 34 36" src="https://github.com/user-attachments/assets/5174433f-54bd-414b-ba44-3a1a461240e6" />
+
+## **Cycle 7 – Goal Review**
+
+### **Reflection:**  
+This cycle focused on translating planning into tangible frontend output. Role-specific pages now scaffold the frontend experience. Early steps toward a presentable UI for upcoming mini demos are in motion.
+
+### **Retrospective:**  
+The team maintained momentum from previous cycles, and frontend structure is shaping up. Clockify logging for this cycle could be improved to maintain consistency.
+
+## **Next Cycle Goals (Cycle 8: 10/6 ~ 13/6)**  
+- Finalize styling and logic of role-specific pages  
+- Start wiring frontend with backend mock data or endpoints  
+- Prepare for mini demos with clean, testable screens  
+- Maintain detailed time tracking via Clockify  
+- Review and merge frontend branches into mainline as appropriate  
+- Support other teammates’ implementation efforts and PRs
+
+
+
 
 
  
