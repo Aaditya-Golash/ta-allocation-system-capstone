@@ -386,7 +386,8 @@ This cycle, some aspects of the project progressed well, several components were
 N/A
 
 ### Current Tasks (Provide sufficient detail)
-Took off from work (Sat and Sun)
+* Took off from work (Sat and Sun)
+
 --- 
 
 ## Sunday (6/8)
