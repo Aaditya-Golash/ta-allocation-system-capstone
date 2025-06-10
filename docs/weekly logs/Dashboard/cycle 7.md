@@ -11,12 +11,14 @@
 
 ## Clockify Summary
 ### Team Summary
-<img width="1320" alt="Screenshot 2025-06-10 at 10 18 29" src="https://github.com/user-attachments/assets/1c075206-bb07-4e3a-a5db-ec61b2f6f5c6" />
+<img width="1334" alt="Screenshot 2025-06-10 at 10 59 33" src="https://github.com/user-attachments/assets/ff2c82d5-348c-4b0e-bc5b-82bce7431405" />
+
 
 
 ### Summary:
 
-[Clockify_Time_Report_Summary_06_06_2025-06_09_2025.pdf](https://github.com/user-attachments/files/20677451/Clockify_Time_Report_Summary_06_06_2025-06_09_2025.pdf)
+[Clockify_Time_Report_Summary_06_06_2025-06_09_2025 (1).pdf](https://github.com/user-attachments/files/20677717/Clockify_Time_Report_Summary_06_06_2025-06_09_2025.1.pdf)
+
 ---
 
 ### Individual Summary: 
@@ -37,4 +39,5 @@
 <img width="1335" alt="Screenshot 2025-06-10 at 10 50 12" src="https://github.com/user-attachments/assets/ccf4d633-9c9e-44f0-9f14-49933af11087" />
 
 ### Sammie:
-<img width="1332" alt="Screenshot 2025-06-10 at 10 50 31" src="https://github.com/user-attachments/assets/0096c57d-b4ea-431f-bbc2-2d2aea4990a0" />
+<img width="1337" alt="Screenshot 2025-06-10 at 11 01 21" src="https://github.com/user-attachments/assets/97d1276f-c066-4b12-b786-80e4f790f40f" />
+
