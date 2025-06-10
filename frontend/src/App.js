@@ -20,7 +20,7 @@ function App() {
 
         {/* This wildcard route catches all unknown URLs and shows the 404 page */}
         <Route path="*" element={<PageNotFound />} />
-      </Routes>
+      </Routes> 
     </Router>
   );
 }
