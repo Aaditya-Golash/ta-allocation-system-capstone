@@ -61,8 +61,8 @@ x
 
 | Task ID | Description        | Estimated Time (hrs) | Assigned To |
 | ------- | ------------------ | -------------------- | ----------- |
-| [#105](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/105) | Error Page | Aaditya | 2hr 42min | 
-| [#117](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/117) | Style Guide | Gabriel | 3hr 30min | 
+| [#105](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/105) | Error Page | 2hr 42min | Aaditya | 
+| [#117](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/117) | Style Guide | 3hr 30min | Gabriel | 
 | [#116](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/116) | Flask Blueprints | 1hr 48min | Joy  |
 
 
