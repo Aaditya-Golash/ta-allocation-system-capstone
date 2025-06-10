@@ -262,7 +262,7 @@ Maintaining the log in real time helps ensure clarity on what’s going well, wh
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
   * Continue working on the Use Case Model and start planning for the development phase.
 
-  
+
 --- 
 
 # Cycle 5 Fri(5/30) ~ Mon(6/2)
@@ -306,7 +306,7 @@ Maintaining the log in real time helps ensure clarity on what’s going well, wh
 ### Current Tasks (Provide sufficient detail)
 * #1: Wrote down the introduction of System Design Document and explanations for use cases (on my doc).
 * #2: Did a PR review for Gabriel's log and DFD.
---- 
+
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 This cycle, I completed the Use Case Model as planned, which helped clarify the system’s functional scope and user interactions. That part of the goal went well and provided a solid foundation for future development discussions.
@@ -320,6 +320,8 @@ However, I wasn't able to start planning for the development phase as initially 
 - Set up a preliminary development timeline and task breakdown, depending on design readiness.
 
 --- 
+
+# Cycle 6 Tue(6/3) ~ Thu(6/6)
 
 ## Tuesday (6/3)
 
@@ -360,5 +362,66 @@ This cycle, some aspects of the project progressed well, several components were
 - Get ready with the Docker set up.
 - Start discussing and making issues for development.
 - Begin basic development.
+
+--- 
+
+# Cycle 7 Fri(6/6) ~ Mon(6/9)
+
+## Friday (6/6)
+
+### Timesheet
+<img width="1336" alt="Image" src="https://github.com/user-attachments/assets/d63aeda7-6d67-4420-a267-e1c6ec424584" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Had a Team Meeting with Scott.
+* #3: Made a personal Log.
+* #4: Did a peer review.
+
+--- 
+
+## Saturday (6/7)
+
+### Timesheet
+N/A
+
+### Current Tasks (Provide sufficient detail)
+* Took off from work (Sat and Sun)
+
+--- 
+
+## Sunday (6/8)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/df11681a-2771-418f-94a3-f3175b14055b" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Reviewed the list of common items my teammates compiled during the meeting (which I did not attend) and added my ideas.
+
+--- 
+
+## Monday (6/9)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/b1de6864-1f2e-43b4-9294-c3fb19b57abc" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Research and Made Blueprints for all user groups. Awaiting PR review, as actual routing work will begin after Jessica's frontend PR is merged.
+* #2: Research how RBAC works and how to implement it.
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Last cycle, we were unsure how to proceed with the development phase, so we spent time proposing ideas to each other. It was a good opportunity to think about common components in our project. However, since we didn’t have a solid plan for dividing the work, progress was limited in that area.
+
+The process helped surface valuable ideas, but it also showed that we need more structured discussion around task breakdown and planning. I hope we can collaborate more closely this cycle to clarify responsibilities and move forward with a more defined approach.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Finalize the list of core components and their responsibilities.
+- Assign implementation tasks based on each team member’s strengths and availability.
+- Begin actual development work on key shared components.
+- Improve coordination and communication to avoid confusion or overlap.
+
 
 
