@@ -16,7 +16,7 @@ export default function PageNotFound() {
       textAlign: "center",
       padding: "2rem"
     }}>
-      <h1 style={{ fontSize: "4rem", marginBottom: "1rem" }}>404</h1>
+      <h1 style={{ fontSize: "4rem", marginBottom: "1rem" }}> ERROR 404</h1>
       <h2 style={{ marginBottom: "1rem" }}>Page Not Found</h2>
       <p style={{ maxWidth: "400px", marginBottom: "2rem" }}>
         Sorry, the page you're looking for doesn't exist. It may have been moved or removed.
