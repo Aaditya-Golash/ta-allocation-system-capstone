@@ -3,7 +3,14 @@ CREATE TABLE IF NOT EXISTS users (
     cwl VARCHAR(100) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
     name VARCHAR(100) NOT NULL,
-    profile_picture_url VARCHAR(255) DEFAULT NULL
+    password_hash VARCHAR(255) NOT NULL,
+    student_number VARCHAR(20) DEFAULT NULL,
+    student_program VARCHAR(100) DEFAULT NULL,
+    student_year INT DEFAULT NULL,
+    student_academic_record_url VARCHAR(255) DEFAULT NULL,
+    student_schedule_url VARCHAR(255) DEFAULT NULL,
+    profile_picture_url VARCHAR(255) DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS courses (
@@ -28,9 +35,9 @@ CREATE TABLE IF NOT EXISTS ta_requests (
 CREATE TABLE IF NOT EXISTS requests_questions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     question_text TEXT NOT NULL,
-    question_type VARCHAR(50) NOT NULL,
-    is_required BOOLEAN DEFAULT TRUE,
-    order_index INT NOT NULL
+    question_type ENUM('radio', 'checkbox', 'text', 'dropdown', 'number') NOT NULL,    is_required BOOLEAN DEFAULT TRUE,
+    order_index INT NOT NULL,
+    choices TEXT DEFAULT NULL
 );
 
 CREATE TABLE IF NOT EXISTS requests_responses (
@@ -100,25 +107,38 @@ CREATE TABLE IF NOT EXISTS ta_reviews (
     FOREIGN KEY (course_id) REFERENCES courses(id)
 );
 
-CREATE TABLE IF NOT EXISTS application_questions (
+CREATE TABLE IF NOT EXISTS student_questions (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    course_id INT NOT NULL,
     question_text TEXT NOT NULL,
-    question_type VARCHAR(50) NOT NULL,
+    question_type ENUM('radio', 'checkbox', 'text', 'dropdown', 'number') NOT NULL,
     is_required BOOLEAN DEFAULT TRUE,
     order_index INT NOT NULL,
-    FOREIGN KEY (course_id) REFERENCES courses(id)
+    choices TEXT DEFAULT NULL,
 );
 
-CREATE TABLE IF NOT EXISTS application_responses (
+
+CREATE TABLE IF NOT EXISTS student_responses (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    application_id INT NOT NULL,
-    a_question_id INT NOT NULL,
-    response_text TEXT,
-    FOREIGN KEY (application_id) REFERENCES ta_applications(id),
-    FOREIGN KEY (a_question_id) REFERENCES application_questions(id)
+    s_question_id INT NOT NULL,
+    student_id INT NOT NULL,
+    employee_id INT DEFAULT NULL,
+    degree_program VARCHAR(100) DEFAULT NULL,
+    year_started INT DEFAULT NULL,
+    home_faculty VARCHAR(100) DEFAULT NULL,
+    position VARCHAR(100) DEFAULT NULL,
+    previous_acceptance BOOLEAN DEFAULT FALSE,
+    number_of_hours_per_week INT DEFAULT NULL,
+    residency_status VARCHAR(50) DEFAULT NULL,
+    reside_in_city BOOLEAN DEFAULT FALSE,
+    graduate_supervisor_name VARCHAR(100) DEFAULT NULL,
+    full_time_student BOOLEAN DEFAULT FALSE,
+    previous_ta_experience BOOLEAN DEFAULT FALSE,
+    first_choice_course_code VARCHAR(100) DEFAULT NULL,
+    second_choice_course_code VARCHAR(100) DEFAULT NULL,
+    third_choice_course_code VARCHAR(100) DEFAULT NULL,
+    FOREIGN KEY (student_id) REFERENCES users(id),
+    FOREIGN KEY (s_question_id) REFERENCES student_questions(id)
 );
-
 
 INSERT INTO roles (role_name) VALUES
 ('student'),
@@ -137,16 +157,29 @@ INSERT INTO courses (course_code, title, term, instructor_id, category) VALUES
 ('COSC222', 'Data Structures', '2025F', 2, 'Computer Science'),
 ('COSC304', 'Intro to Databases', '2025F', 2, 'Computer Science');
 
-INSERT INTO requests_questions (question_text, question_type, is_required, order_index) VALUES
-('Course', 'dropdown', TRUE, 1),
-('Number of Teaching Assistant Requested', 'text', TRUE, 2),
-('Minimum Grade Point Average', 'text', TRUE, 3),
-('Does the student need to have taken the course before', 'radio', TRUE, 4),
-('Minimum Grade in This Course', 'dropdown', TRUE, 5),
-('How recently should the TA have taken this course?', 'dropdown', TRUE, 6),
-('Required Academic Level:', 'dropdown', TRUE, 7),
-('Is previous TA Experience Preferred?', 'radio', TRUE, 8),
-('Specific students you would like to request:', 'text', TRUE, 9),
-('Minimum TA Rating:', 'dropdown', FALSE, 10),
-('Preferred TA Roles:', 'checkbox', TRUE, 11);
+INSERT INTO requests_questions (question_text, question_type, is_required, order_index, choices) VALUES
+('Course', 'dropdown', TRUE, 1, NULL), -- Choices will be populated dynamically based on courses the instructor teaches
+('Number of Teaching Assistant Requested', 'text', TRUE, 2, NULL),
+('Minimum Grade Point Average', 'text', TRUE, 3, NULL),
+('Does the student need to have taken the course before', 'radio', TRUE, 4, 'Yes, No'),
+('Minimum Grade in This Course', 'dropdown', TRUE, 5, '95%, 90%, 85%, 80%, 75%, 70%, 65%'),
+('How recently should the TA have taken this course?', 'dropdown', TRUE, 6, 'This term, Last term, Within the last year, More than a year ago'),
+('Required Academic Level:', 'dropdown', TRUE, 7, 'Undergraduate, Master''s, PhD'),
+('Is previous TA Experience Preferred?', 'radio', TRUE, 8, 'Yes, No'),
+('Specific students you would like to request:', 'text', TRUE, 9, NULL),
+('Minimum TA Rating:', 'dropdown', FALSE, 10, '5, 4, 3, 2, 1'),
+('Preferred TA Roles:', 'checkbox', TRUE, 11, 'Lab Support, Office Hours, Leading Tutorials,  Grading');
 
+
+INSERT INTO student_questions (question_text, question_type, is_required, order_index, choices) VALUES
+('Degree currently in progress', 'radio', TRUE, 1, 'BSc or BA, MSc, PhD, Other'),
+('Year of Degree start?', 'number', TRUE, 2, NULL),
+('What is your home faculty?', 'radio', TRUE, 3, 'Faculty of Science, Faculty of Arts, School of Engineering, Other'),
+('Which position are you applying for?', 'radio', TRUE, 4, 'Undergraduate Teaching Assistant (BA, BSc, etc.), Graduate Teaching Assistant 2 (Master''s student), Graduate Teaching Assistant 1 (PhD. student)'),
+('Have you applied, or accepted offers, for other student position?\n(i.e. Co-Op, Research Assistant, SL leader, Student Learning Hub Tutor, Workstudy, etc.)', 'radio', TRUE, 5, 'Yes, No'),
+('Please indicate the expected average number of hours per week you will be working ', 'radio', FALSE, 6),
+('Are you a Canadian citizen or permanent resident?', 'radio', TRUE, 7, 'Yes - Canadian Citizen, Yes - Permanent Resident, No - International Student'),
+('Will you be residing in Kelowna during the terms in which you are applying for a TAship?', 'radio', TRUE, 8, 'Yes, No'),
+('If you are a graduate student, please list your graduate supervisor.', 'text', FALSE, 9),
+('Will you be enrolled as a full time student in the terms you are applying for?', 'radio', TRUE, 10, 'Yes, No'),
+('Have you been a TA in our department before?', 'radio', TRUE, 11, 'Yes, No');
