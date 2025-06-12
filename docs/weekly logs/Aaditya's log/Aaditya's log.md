@@ -396,3 +396,55 @@ Clockify report
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)   
 * Maintain regular Clockify logs and PR activity  
 * Participate in planning for next milestone and finalize outstanding docs
+
+
+# Cycle 8 Tue(10/6) ~ Thurs(12/6)
+
+## Tuesday (10/6)
+
+### Timesheet  
+Clockify report  
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Error page 404 testing  
+* #2: PR reviews  
+* #3: Team meeting  
+* #4: Meeting with Scott  
+* #5: Personal logs
+
+---
+
+## Wednesday (11/6)
+
+### Timesheet  
+Clockify report  
+
+### Current Tasks (Provide sufficient detail)  
+* #1: PR reviews  
+* #2: Team meeting  
+* #3: Develop issue review
+
+---
+
+## Thursday (12/6)
+
+### Timesheet  
+Clockify report  
+
+### Current Tasks (Provide sufficient detail)  
+* #1:  
+* #2:  
+* #3:  
+
+
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- 
+
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Work on more deliverables and prepare for quiz
+* Maintain regular Clockify logs and PR activity  
+* Participate in planning for next milestone and finalize outstanding docs
