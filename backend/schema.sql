@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS requests_questions (
     question_text TEXT NOT NULL,
     question_type VARCHAR(50) NOT NULL,
     is_required BOOLEAN DEFAULT TRUE,
-    order_index INT NOT NULL,
+    order_index INT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS requests_responses (
@@ -118,3 +118,35 @@ CREATE TABLE IF NOT EXISTS application_responses (
     FOREIGN KEY (application_id) REFERENCES ta_applications(id),
     FOREIGN KEY (a_question_id) REFERENCES application_questions(id)
 );
+
+
+INSERT INTO roles (role_name) VALUES
+('student'),
+('instructor'),
+('scheduler'),
+('admin');
+
+INSERT INTO users (cwl, email, name, profile_picture_url) VALUES
+('student1', 'abc@gmail.com', 'Student One', NULL),
+('instructor1', 'def@gmail.com', 'Instructor One', NULL),
+('scheduler1', 'ghi@gmail.com', 'Scheduler One', NULL),
+('admin1', 'jkl@gmail.com', 'Admin One', NULL);
+
+INSERT INTO courses (course_code, title, term, instructor_id, category) VALUES
+('COSC101', 'Intro to Programming', '2025F', 2, 'Computer Science'),
+('COSC222', 'Data Structures', '2025F', 2, 'Computer Science'),
+('COSC304', 'Intro to Databases', '2025F', 2, 'Computer Science');
+
+INSERT INTO requests_questions (question_text, question_type, is_required, order_index) VALUES
+('Course', 'dropdown', TRUE, 1),
+('Number of Teaching Assistant Requested', 'text', TRUE, 2),
+('Minimum Grade Point Average', 'text', TRUE, 3),
+('Does the student need to have taken the course before', 'radio', TRUE, 4),
+('Minimum Grade in This Course', 'dropdown', TRUE, 5),
+('How recently should the TA have taken this course?', 'dropdown', TRUE, 6),
+('Required Academic Level:', 'dropdown', TRUE, 7),
+('Is previous TA Experience Preferred?', 'radio', TRUE, 8),
+('Specific students you would like to request:', 'text', TRUE, 9),
+('Minimum TA Rating:', 'dropdown', FALSE, 10),
+('Preferred TA Roles:', 'checkbox', TRUE, 11);
+
