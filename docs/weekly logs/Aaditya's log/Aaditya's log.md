@@ -396,3 +396,60 @@ Clockify report
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)   
 * Maintain regular Clockify logs and PR activity  
 * Participate in planning for next milestone and finalize outstanding docs
+
+
+# Cycle 8 Tue(10/6) ~ Thurs(12/6)
+
+## Tuesday (10/6)
+
+### Timesheet  
+![Clockify](image-12.png) 
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Error page 404 testing  
+* #2: PR reviews  
+* #3: Team meeting  
+* #4: Meeting with Scott  
+* #5: Personal logs
+
+---
+
+## Wednesday (11/6)
+
+### Timesheet  
+![clockify](image-11.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: PR reviews  
+* #2: Team meeting  
+* #3: Develop issue review
+
+---
+
+## Thursday (12/6)
+
+### Timesheet  
+![clockify](image-10.png) 
+
+### Current Tasks (Provide sufficient detail)  
+#1: Finalized and tested JWT authentication, including login and protected routes (/auth/login, /auth/me)
+
+#2: Reviewed teammate PRs and provided structured feedback; merged schema changes after review
+
+#3: Logged personal contributions on Clockify and ensured entries align with deliverables for reporting 
+
+
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+-  Significant progress was made across several fronts this cycle. Early in the week, team meetings and PR reviews helped refine expectations and align efforts, while meetings with the instructor (Scott) clarified deliverables.
+Work on the authentication system is actively ongoing. The login and token validation logic has been drafted and tested locally. However, it will require further refinement for full integration and database compatibility across environments.
+This week, Clockify usage has been more consistent and detailed, capturing a range of activities from development to documentation.
+One challenge this cycle has been setting up the test environment, especially with imports and Docker vs. local execution, which is being addressed through better structuring and helper scripts.
+
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Work on more deliverables and prepare for quiz
+* Maintain regular Clockify logs and PR activity  
+* Participate in planning for next milestone and finalize outstanding docs
