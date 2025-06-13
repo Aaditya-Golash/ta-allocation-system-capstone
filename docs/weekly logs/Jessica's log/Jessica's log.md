@@ -238,13 +238,58 @@ This cycle focused on translating planning into tangible frontend output. Role-s
 ### **Retrospective:**  
 The team maintained momentum from previous cycles, and frontend structure is shaping up. Clockify logging for this cycle could be improved to maintain consistency.
 
-## **Next Cycle Goals (Cycle 8: 10/6 ~ 13/6)**  
+## **Next Cycle Goals (Cycle 8: 10/6 ~ 12/6)**  
 - Finalize styling and logic of role-specific pages  
 - Start wiring frontend with backend mock data or endpoints  
 - Prepare for mini demos with clean, testable screens  
 - Maintain detailed time tracking via Clockify  
 - Review and merge frontend branches into mainline as appropriate  
 - Support other teammates’ implementation efforts and PRs
+
+# **Cycle 8: Tuesday (10/6) ~ Thursday (12/6)**
+
+### **Tuesday (10/6)**  
+**Timesheet**  
+**Clockify Report:** 04:42:39 – Logged via Clockify
+
+**Current Tasks**  
+- Participated in team meeting to recap weekend progress  
+- Attended TA meeting and presented frontend progress  
+- Reviewed 4 pull requests  
+- Created separate frontend branches for mini presentation components  
+
+### **Wednesday (11/6)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+  
+
+### **Thursday (12/6)**  
+**Timesheet**  
+**Clockify Report:** 05:33:18 – Logged via Clockify
+
+**Current Tasks**  
+- Resolved frontend errors and conflicts based on UI feedback and mockups  
+- Finalized components for upcoming presentation  
+- Updated personal log to reflect recent tasks and progress  
+<img width="315" alt="Screenshot 2025-06-12 at 23 37 11" src="https://github.com/user-attachments/assets/5b58e163-e290-4c99-a287-8a88cb48be52" />
+
+
+## **Cycle 8 – Goal Review**
+
+### **Reflection**  
+This cycle focused on preparing and finalizing frontend work for the mini presentation. PR review activity was high, and UI components were refined to meet design expectations. Updating the personal log helped consolidate contributions.
+
+### **Retrospective**  
+Team collaboration and task delivery were strong. Clockify tracking consistency needs improvement. Wednesday could have included some light documentation or asynchronous contributions.
+
+## **Next Cycle Goals (Cycle 9: Friday 13/6 ~ Monday 16/6)**
+
+- Maintain **daily time tracking via Clockify**  
+- Complete remaining **PR reviews** and support team merges  
+- Get personal frontend branches **approved and merged**  
+- Finalize and **prepare slide deck** for mini presentation  
+- Conduct **internal review or demo run** of the UI and features  
+- Begin integrating frontend with **backend data or API mocks**
 
 
 
