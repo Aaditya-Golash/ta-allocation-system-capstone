@@ -424,4 +424,60 @@ The process helped surface valuable ideas, but it also showed that we need more 
 - Improve coordination and communication to avoid confusion or overlap.
 
 
+# Cycle 8 Tue(6/10) ~ Thu(6/13)
+
+## Tuesday(6/10)
+
+### Timesheet
+<img width="1336" alt="Image" src="https://github.com/user-attachments/assets/484b99f3-292f-42b0-8d52-0d5b7ddd958a" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Had a Team Meeting with TA.
+
+--- 
+
+## Wednesday (6/11)
+
+### Timesheet
+<img width="1332" alt="Image" src="https://github.com/user-attachments/assets/b653a516-4395-4e56-b901-88d765ab0f58" />
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: Research and Made a DDL for the database.
+* #2: Did a PR review for Jessica's frontent (currently closed without merged).
+
+--- 
+
+## Thursday (6/12)
+
+### Timesheet
+<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/be740947-4290-4e65-8067-67b233c41905" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Continued making a DDL for the database after discussing a few things with team on discord.
+* #2: Modified the DDL after receiving reviews from my teammates.
+* #3: Wrote down my personal log.
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+During this cycle, the team continued to struggle with clarity on how to proceed with the project. While some progress was made, it became evident that we were not yet fully aligned in our understanding of the direction or next steps. As a result, we needed more focused discussion to get on the same page and allow everyone to share their perspectives.
+
+What was done:
+- Partial progress was made on some development and planning tasks.
+
+What didn’t go well:
+- Lack of clear direction caused delays and uncertainty in task execution.
+- Communication gaps led to misalignment and inefficiencies.
+
+The team process is still evolving. We’ve identified the need for more structured communication to maintain alignment and move forward effectively. I hope tomorrow’s meeting will help us reset as a team, clarify expectations, and bring everyone onto the same page for the next cycle.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Break down the work into phases with clear timelines and ownership.
+- Define roles and assign responsibilities for each major task.
+- Complete database schema finalization and implementation.
+- Improve coordination and communication to avoid confusion or overlap.
+
 
