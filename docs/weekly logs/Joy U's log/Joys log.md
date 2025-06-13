@@ -452,11 +452,12 @@ The process helped surface valuable ideas, but it also showed that we need more 
 ## Thursday (6/12)
 
 ### Timesheet
-<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/e96d745a-b167-43a4-b3e5-1930d03326f1" />
+<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/be740947-4290-4e65-8067-67b233c41905" />
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Continued making a DDL for the database after discussing a few things with team on discord.
-* #2: Modified the DDL after receiving a review from my teammates.
+* #2: Modified the DDL after receiving reviews from my teammates.
+* #3: Wrote down my personal log.
 
 --- 
 
