@@ -403,7 +403,7 @@ Clockify report
 ## Tuesday (10/6)
 
 ### Timesheet  
-Clockify report  
+![Clockify](image-12.png) 
 
 ### Current Tasks (Provide sufficient detail)  
 * #1: Error page 404 testing  
@@ -417,7 +417,7 @@ Clockify report
 ## Wednesday (11/6)
 
 ### Timesheet  
-Clockify report  
+![clockify](image-11.png)
 
 ### Current Tasks (Provide sufficient detail)  
 * #1: PR reviews  
@@ -429,12 +429,14 @@ Clockify report
 ## Thursday (12/6)
 
 ### Timesheet  
-Clockify report  
+![clockify](image-10.png) 
 
 ### Current Tasks (Provide sufficient detail)  
-* #1:  
-* #2:  
-* #3:  
+#1: Finalized and tested JWT authentication, including login and protected routes (/auth/login, /auth/me)
+
+#2: Reviewed teammate PRs and provided structured feedback; merged schema changes after review
+
+#3: Logged personal contributions on Clockify and ensured entries align with deliverables for reporting 
 
 
 ---
