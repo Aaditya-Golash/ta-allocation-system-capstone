@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS courses (
     term VARCHAR(50),
     instructor_id INT NOT NULL,
     category VARCHAR(50),
-    FOREIGN KEY (instructor_id) REFERENCES users(id)
+    FOREIGN KEY (instructor_id) REFERENCES users(id),
+    INDEX (instructor_id)
 );
 
 CREATE TABLE IF NOT EXISTS ta_requests (
@@ -28,14 +29,19 @@ CREATE TABLE IF NOT EXISTS ta_requests (
     instructor_id INT NOT NULL,
     course_id INT NOT NULL,
     status VARCHAR(20) DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (course_id) REFERENCES courses(id),
-    FOREIGN KEY (instructor_id) REFERENCES users(id)
+    FOREIGN KEY (instructor_id) REFERENCES users(id),
+    INDEX (course_id),
+    INDEX (instructor_id)
 );
 
 CREATE TABLE IF NOT EXISTS requests_questions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     question_text TEXT NOT NULL,
-    question_type ENUM('radio', 'checkbox', 'text', 'dropdown', 'number') NOT NULL,    is_required BOOLEAN DEFAULT TRUE,
+    question_type ENUM('radio', 'checkbox', 'text', 'dropdown', 'number') NOT NULL,
+    is_required BOOLEAN DEFAULT TRUE,
     order_index INT NOT NULL,
     choices TEXT DEFAULT NULL
 );
@@ -44,9 +50,13 @@ CREATE TABLE IF NOT EXISTS requests_responses (
     id INT AUTO_INCREMENT PRIMARY KEY,
     request_id INT NOT NULL,
     r_question_id INT NOT NULL,
-    response_text TEXT,
+    r_responses_details JSON DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (request_id) REFERENCES ta_requests(id),
-    FOREIGN KEY (r_question_id) REFERENCES requests_questions(id)
+    FOREIGN KEY (r_question_id) REFERENCES requests_questions(id),
+    INDEX (request_id),
+    INDEX (r_question_id)
 );
 
 CREATE TABLE IF NOT EXISTS roles (
@@ -59,7 +69,9 @@ CREATE TABLE IF NOT EXISTS user_roles (
     role_id INT NOT NULL,
     PRIMARY KEY (user_id, role_id),
     FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (role_id) REFERENCES roles(id)
+    FOREIGN KEY (role_id) REFERENCES roles(id),
+    INDEX (user_id),
+    INDEX (role_id)
 );
 
 CREATE TABLE IF NOT EXISTS ta_applications (
@@ -69,7 +81,9 @@ CREATE TABLE IF NOT EXISTS ta_applications (
     application_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status VARCHAR(20) DEFAULT 'pending',
     FOREIGN KEY (student_id) REFERENCES users(id),
-    FOREIGN KEY (course_id) REFERENCES courses(id)
+    FOREIGN KEY (course_id) REFERENCES courses(id),
+    INDEX (student_id),
+    INDEX (course_id)
 );
 
 CREATE TABLE IF NOT EXISTS ta_assignments (
@@ -88,7 +102,20 @@ CREATE TABLE IF NOT EXISTS ta_assignments (
     FOREIGN KEY (student_id) REFERENCES users(id),
     FOREIGN KEY (course_id) REFERENCES courses(id),
     FOREIGN KEY (scheduler_id) REFERENCES users(id),
-    FOREIGN KEY (admin_id) REFERENCES users(id)
+    FOREIGN KEY (admin_id) REFERENCES users(id),
+    INDEX (student_id),
+    INDEX (course_id),
+    INDEX (scheduler_id),
+    INDEX (admin_id)
+);
+
+CREATE TABLE IF NOT EXISTS reviews_questions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    question_text TEXT NOT NULL,
+    question_type ENUM('radio', 'checkbox', 'text', 'dropdown', 'number') NOT NULL,
+    is_required BOOLEAN DEFAULT TRUE,
+    order_index INT NOT NULL,
+    choices TEXT DEFAULT NULL
 );
 
 CREATE TABLE IF NOT EXISTS ta_reviews (
@@ -101,10 +128,15 @@ CREATE TABLE IF NOT EXISTS ta_reviews (
     content TEXT,
     review_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     rating INT CHECK (rating >= 1 AND rating <= 5),
+    review_details JSON DEFAULT NULL,
     FOREIGN KEY (ta_assignment_id) REFERENCES ta_assignments(id),
     FOREIGN KEY (reviewer_id) REFERENCES users(id),
     FOREIGN KEY (student_id) REFERENCES users(id),
-    FOREIGN KEY (course_id) REFERENCES courses(id)
+    FOREIGN KEY (course_id) REFERENCES courses(id),
+    INDEX (ta_assignment_id),
+    INDEX (reviewer_id),
+    INDEX (student_id),
+    INDEX (course_id)
 );
 
 CREATE TABLE IF NOT EXISTS student_questions (
@@ -113,7 +145,7 @@ CREATE TABLE IF NOT EXISTS student_questions (
     question_type ENUM('radio', 'checkbox', 'text', 'dropdown', 'number') NOT NULL,
     is_required BOOLEAN DEFAULT TRUE,
     order_index INT NOT NULL,
-    choices TEXT DEFAULT NULL,
+    choices TEXT DEFAULT NULL
 );
 
 
@@ -121,23 +153,11 @@ CREATE TABLE IF NOT EXISTS student_responses (
     id INT AUTO_INCREMENT PRIMARY KEY,
     s_question_id INT NOT NULL,
     student_id INT NOT NULL,
-    employee_id INT DEFAULT NULL,
-    degree_program VARCHAR(100) DEFAULT NULL,
-    year_started INT DEFAULT NULL,
-    home_faculty VARCHAR(100) DEFAULT NULL,
-    position VARCHAR(100) DEFAULT NULL,
-    previous_acceptance BOOLEAN DEFAULT FALSE,
-    number_of_hours_per_week INT DEFAULT NULL,
-    residency_status VARCHAR(50) DEFAULT NULL,
-    reside_in_city BOOLEAN DEFAULT FALSE,
-    graduate_supervisor_name VARCHAR(100) DEFAULT NULL,
-    full_time_student BOOLEAN DEFAULT FALSE,
-    previous_ta_experience BOOLEAN DEFAULT FALSE,
-    first_choice_course_code VARCHAR(100) DEFAULT NULL,
-    second_choice_course_code VARCHAR(100) DEFAULT NULL,
-    third_choice_course_code VARCHAR(100) DEFAULT NULL,
+    s_responses_details JSON DEFAULT NULL,
     FOREIGN KEY (student_id) REFERENCES users(id),
-    FOREIGN KEY (s_question_id) REFERENCES student_questions(id)
+    FOREIGN KEY (s_question_id) REFERENCES student_questions(id),
+    INDEX (s_question_id),
+    INDEX (student_id)
 );
 
 INSERT INTO roles (role_name) VALUES
@@ -172,14 +192,24 @@ INSERT INTO requests_questions (question_text, question_type, is_required, order
 
 
 INSERT INTO student_questions (question_text, question_type, is_required, order_index, choices) VALUES
-('Degree currently in progress', 'radio', TRUE, 1, 'BSc or BA, MSc, PhD, Other'),
-('Year of Degree start?', 'number', TRUE, 2, NULL),
-('What is your home faculty?', 'radio', TRUE, 3, 'Faculty of Science, Faculty of Arts, School of Engineering, Other'),
-('Which position are you applying for?', 'radio', TRUE, 4, 'Undergraduate Teaching Assistant (BA, BSc, etc.), Graduate Teaching Assistant 2 (Master''s student), Graduate Teaching Assistant 1 (PhD. student)'),
-('Have you applied, or accepted offers, for other student position?\n(i.e. Co-Op, Research Assistant, SL leader, Student Learning Hub Tutor, Workstudy, etc.)', 'radio', TRUE, 5, 'Yes, No'),
-('Please indicate the expected average number of hours per week you will be working ', 'radio', FALSE, 6),
-('Are you a Canadian citizen or permanent resident?', 'radio', TRUE, 7, 'Yes - Canadian Citizen, Yes - Permanent Resident, No - International Student'),
-('Will you be residing in Kelowna during the terms in which you are applying for a TAship?', 'radio', TRUE, 8, 'Yes, No'),
-('If you are a graduate student, please list your graduate supervisor.', 'text', FALSE, 9),
-('Will you be enrolled as a full time student in the terms you are applying for?', 'radio', TRUE, 10, 'Yes, No'),
-('Have you been a TA in our department before?', 'radio', TRUE, 11, 'Yes, No');
+('Student ID:', 'text', FALSE, 1, NULL),
+('Employee ID:', 'text', FALSE, 2, NULL),
+('Degree Program', 'text', TRUE, 3, NULL),
+('Degree currently in progress', 'radio', TRUE, 4, 'BSc or BA, MSc, PhD, Other'),
+('Year of Degree start?', 'number', TRUE, 5, NULL),
+('What is your home faculty?', 'radio', TRUE, 6, 'Faculty of Science, Faculty of Arts, School of Engineering, Other'),
+('Which position are you applying for?', 'radio', TRUE, 7, 'Undergraduate Teaching Assistant (BA, BSc, etc.), Graduate Teaching Assistant 2 (Master''s student), Graduate Teaching Assistant 1 (PhD. student)'),
+('Have you applied, or accepted offers, for other student position?\n(i.e. Co-Op, Research Assistant, SL leader, Student Learning Hub Tutor, Workstudy, etc.)', 'radio', TRUE, 8, 'Yes, No'),
+('Please indicate the expected average number of hours per week you will be working ', 'radio', FALSE, 9, '4-6 hours on average per week, 6-8 hours on average per week, 8-10 hours on average per week, 10-12 hours on average per week, 12 hours on average per week'),
+('Are you a Canadian citizen or permanent resident?', 'radio', TRUE, 10, 'Yes - Canadian Citizen, Yes - Permanent Resident, No - International Student'),
+('Will you be residing in Kelowna during the terms in which you are applying for a TAship?', 'radio', TRUE, 11, 'Yes, No'),
+('If you are a graduate student, please list your graduate supervisor.', 'text', FALSE, 12, NULL),
+('Will you be enrolled as a full time student in the terms you are applying for?', 'radio', TRUE, 13, 'Yes, No'),
+('Have you been a TA in our department before?', 'radio', TRUE, 14, 'Yes, No');
+
+INSERT INTO reviews_questions (question_text, question_type, is_required, order_index, choices) VALUES
+('The TA met their responsibilities in a timely manner.', 'radio', TRUE, 1, 'Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree'),
+('The TA demonstrated a strong understanding of the course material.', 'radio', TRUE, 2, 'Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree'),
+('The TA communicated professionally with both students and instructors.', 'radio', TRUE, 3, 'Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree'),
+('I would recommend this TA for future appointments.', 'radio', TRUE, 4, 'Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree'),
+('The TA handled student interactions appropriately.', 'radio', TRUE, 5, 'Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree');
