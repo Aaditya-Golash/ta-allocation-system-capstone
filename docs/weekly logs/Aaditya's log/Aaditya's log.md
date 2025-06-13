@@ -442,7 +442,10 @@ Clockify report
 ---
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
 
-- 
+-  Significant progress was made across several fronts this cycle. Early in the week, team meetings and PR reviews helped refine expectations and align efforts, while meetings with the instructor (Scott) clarified deliverables.
+Work on the authentication system is actively ongoing. The login and token validation logic has been drafted and tested locally. However, it will require further refinement for full integration and database compatibility across environments.
+This week, Clockify usage has been more consistent and detailed, capturing a range of activities from development to documentation.
+One challenge this cycle has been setting up the test environment, especially with imports and Docker vs. local execution, which is being addressed through better structuring and helper scripts.
 
 ---
 
