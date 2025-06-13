@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS ta_requests (
     INDEX (instructor_id)
 );
 
-CREATE TABLE IF NOT EXISTS requests_questions (
+CREATE TABLE IF NOT EXISTS instructor_request_questions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     question_text TEXT NOT NULL,
     question_type ENUM('radio', 'checkbox', 'text', 'dropdown', 'number') NOT NULL,
@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS requests_questions (
     choices TEXT DEFAULT NULL
 );
 
-CREATE TABLE IF NOT EXISTS requests_responses (
+CREATE TABLE IF NOT EXISTS instructor_request_responses (
     id INT AUTO_INCREMENT PRIMARY KEY,
     request_id INT NOT NULL,
     r_question_id INT NOT NULL,
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS requests_responses (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (request_id) REFERENCES ta_requests(id),
-    FOREIGN KEY (r_question_id) REFERENCES requests_questions(id),
+    FOREIGN KEY (r_question_id) REFERENCES instructor_request_questions(id),
     INDEX (request_id),
     INDEX (r_question_id)
 );
@@ -109,7 +109,7 @@ CREATE TABLE IF NOT EXISTS ta_assignments (
     INDEX (admin_id)
 );
 
-CREATE TABLE IF NOT EXISTS reviews_questions (
+CREATE TABLE IF NOT EXISTS instructor_review_questions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     question_text TEXT NOT NULL,
     question_type ENUM('radio', 'checkbox', 'text', 'dropdown', 'number') NOT NULL,
@@ -139,7 +139,7 @@ CREATE TABLE IF NOT EXISTS ta_reviews (
     INDEX (course_id)
 );
 
-CREATE TABLE IF NOT EXISTS student_questions (
+CREATE TABLE IF NOT EXISTS student_application_questions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     question_text TEXT NOT NULL,
     question_type ENUM('radio', 'checkbox', 'text', 'dropdown', 'number') NOT NULL,
@@ -149,13 +149,13 @@ CREATE TABLE IF NOT EXISTS student_questions (
 );
 
 
-CREATE TABLE IF NOT EXISTS student_responses (
+CREATE TABLE IF NOT EXISTS student_application_responses (
     id INT AUTO_INCREMENT PRIMARY KEY,
     s_question_id INT NOT NULL,
     student_id INT NOT NULL,
     s_responses_details JSON DEFAULT NULL,
     FOREIGN KEY (student_id) REFERENCES users(id),
-    FOREIGN KEY (s_question_id) REFERENCES student_questions(id),
+    FOREIGN KEY (s_question_id) REFERENCES student_application_questions(id),
     INDEX (s_question_id),
     INDEX (student_id)
 );
@@ -166,18 +166,18 @@ INSERT INTO roles (role_name) VALUES
 ('scheduler'),
 ('admin');
 
-INSERT INTO users (cwl, email, name, profile_picture_url) VALUES
-('student1', 'abc@gmail.com', 'Student One', NULL),
-('instructor1', 'def@gmail.com', 'Instructor One', NULL),
-('scheduler1', 'ghi@gmail.com', 'Scheduler One', NULL),
-('admin1', 'jkl@gmail.com', 'Admin One', NULL);
+INSERT INTO users (cwl, email, name, password_hash, profile_picture_url) VALUES
+('student1', 'abc@gmail.com', 'Student One', 'dummyhash1', NULL),
+('instructor1', 'def@gmail.com', 'Instructor One', 'dummyhash2', NULL),
+('scheduler1', 'ghi@gmail.com', 'Scheduler One', 'dummyhash3', NULL),
+('admin1', 'jkl@gmail.com', 'Admin One', 'dummyhash4', NULL);
 
 INSERT INTO courses (course_code, title, term, instructor_id, category) VALUES
 ('COSC101', 'Intro to Programming', '2025F', 2, 'Computer Science'),
 ('COSC222', 'Data Structures', '2025F', 2, 'Computer Science'),
 ('COSC304', 'Intro to Databases', '2025F', 2, 'Computer Science');
 
-INSERT INTO requests_questions (question_text, question_type, is_required, order_index, choices) VALUES
+INSERT INTO instructor_request_questions (question_text, question_type, is_required, order_index, choices) VALUES
 ('Course', 'dropdown', TRUE, 1, NULL), -- Choices will be populated dynamically based on courses the instructor teaches
 ('Number of Teaching Assistant Requested', 'text', TRUE, 2, NULL),
 ('Minimum Grade Point Average', 'text', TRUE, 3, NULL),
@@ -191,7 +191,7 @@ INSERT INTO requests_questions (question_text, question_type, is_required, order
 ('Preferred TA Roles:', 'checkbox', TRUE, 11, 'Lab Support, Office Hours, Leading Tutorials,  Grading');
 
 
-INSERT INTO student_questions (question_text, question_type, is_required, order_index, choices) VALUES
+INSERT INTO student_application_questions (question_text, question_type, is_required, order_index, choices) VALUES
 ('Student ID:', 'text', FALSE, 1, NULL),
 ('Employee ID:', 'text', FALSE, 2, NULL),
 ('Degree Program', 'text', TRUE, 3, NULL),
@@ -207,7 +207,7 @@ INSERT INTO student_questions (question_text, question_type, is_required, order_
 ('Will you be enrolled as a full time student in the terms you are applying for?', 'radio', TRUE, 13, 'Yes, No'),
 ('Have you been a TA in our department before?', 'radio', TRUE, 14, 'Yes, No');
 
-INSERT INTO reviews_questions (question_text, question_type, is_required, order_index, choices) VALUES
+INSERT INTO instructor_review_questions (question_text, question_type, is_required, order_index, choices) VALUES
 ('The TA met their responsibilities in a timely manner.', 'radio', TRUE, 1, 'Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree'),
 ('The TA demonstrated a strong understanding of the course material.', 'radio', TRUE, 2, 'Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree'),
 ('The TA communicated professionally with both students and instructors.', 'radio', TRUE, 3, 'Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree'),
