@@ -99,8 +99,6 @@ def signup():
             else:
                 allowed = "', '".join(ALLOWED_EXTENSIONS['student_profile_picture'])
                 error_messages.append(f"Invalid file type for profile picture. Allowed types: '{allowed}'.")
-        else:
-            error_messages.append("Profile picture file is missing.")
 
         db.session.commit()
 
