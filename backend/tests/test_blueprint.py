@@ -1,7 +1,7 @@
 import pytest
 from flask import Flask
-from backend.blueprints.auth.routes import auth_bp
-from backend.blueprints.students.routes import students_bp
+from backend.blueprints.auth.authentication import auth_bp
+from backend.blueprints.students.student import students_bp
 
 import werkzeug
 if not hasattr(werkzeug, "__version__"):

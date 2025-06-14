@@ -1,8 +1,8 @@
-from .auth.routes import auth_bp
-from .students.routes import students_bp
-from .instructors.routes import instructors_bp
-from .taCoordinators.routes import taCoordinator_bp
-from .admin.routes import admin_bp
+from .auth.authentication import auth_bp
+from .students.student import students_bp
+from .instructors.instructor import instructors_bp
+from .taCoordinators.coordinator import taCoordinator_bp
+from .admin.admin import admin_bp
 
 def register_blueprints(app):
     app.register_blueprint(auth_bp)
