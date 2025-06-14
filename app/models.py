@@ -1,4 +1,11 @@
 from app.extensions import db
+import enum
+
+class RoleEnum(enum.Enum):
+    student = "student"
+    instructor = "instructor"
+    scheduler = "scheduler"
+    admin = "admin"
 
 class User(db.Model):
     __tablename__ = 'users'
