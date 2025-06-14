@@ -7,6 +7,9 @@ class RoleEnum(enum.Enum):
     scheduler = "scheduler"
     admin = "admin"
 
+from app.extensions import db
+from sqlalchemy import Enum
+
 class User(db.Model):
     __tablename__ = 'users'
 
@@ -16,4 +19,4 @@ class User(db.Model):
     name = db.Column(db.String(100), nullable=True)
     password_hash = db.Column(db.String(255), nullable=False)
     student_number = db.Column(db.String(20), nullable=True)
-    role = db.Column(db.String(50), default='student', nullable=False)
+    role = db.Column(Enum(RoleEnum), default=RoleEnum.student, nullable=False)
