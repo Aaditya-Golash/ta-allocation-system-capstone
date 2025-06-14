@@ -1,52 +1,202 @@
-
-#  Weekly Report: 18/5 – 24/5 (May 18 – May 24)
-
-##  Timesheet
-
-### Clockify Report
-- **18/5 (Sunday):** Not yet using Clockify – Estimated 40 minutes
-- **19/5 (Monday):** Not yet using Clockify – Estimated 30 minutes
-- **20–23/5 (Tues–Fri):** Not yet using Clockify – Estimated 0 hours  
-- **24/5 (Saturday):** Began using Clockify – Logged over 1 hour
-<img width="1090" alt="Screenshot 2025-05-24 at 16 04 23" src="https://github.com/user-attachments/assets/a8ef1566-4c3d-41e0-b028-d7c775e61539" />
-
-
-##  Current Tasks (Provide sufficient detail)
-
-### #1: Attended the team meeting on Sunday  
+# **Cycle 1: Sun(18/5) ~ Monday(19/5)**
+### **Sunday (18/5)**  
+**Timesheet**  
+**Clockify Report:** Not yet using Clockify – Estimate: ~40 minutes
+**Current Tasks (Provide sufficient detail)**  
 - Participated in early discussions around the group charter and system objectives
-
-### #2: Reviewed and commented on the team charter (Monday)  
+### **Monday (19/5)**  
+**Timesheet**  
+**Clockify Report:** Not yet using Clockify – Estimated 30 minutes
+**Current Tasks (Provide sufficient detail)**  
 - Contributed feedback via github pull request review
-- made changes and refined the charter a bit more 
-
-### #3: Conducted initial research  
-- Investigated typical TA application processes and made a list of requirements that would ber suitable for our system
+- made changes and refined the charter a bit more
+- Investigated typical TA application processes and made a list of requirements that would be suitable for our system
 - Identified pain points from both admin and student perspectives
 
-### #4: Project proposal and log work (Saturday)  
+# **Cycle 2 :Tuesday(20/5) ~ thurs(22/5)**
+### **Tuesday (20/5)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+### **Wednesday (21/5)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+### **Thursday (22/5)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+
+# **Cycle 3 :Fri (23/5) ~ Monday (26/5)**
+### **Friday (23/5)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+### **Saturday (24/5)**  
+**Timesheet**  
+**Clockify Report:** First active use of Clockify – Logged over 1 hour  
+> Logged time for log creation and proposal review  
+<img width="1090" alt="Screenshot 2025-05-24 at 16 04 23" src="https://github.com/user-attachments/assets/a8ef1566-4c3d-41e0-b028-d7c775e61539" />
+**Current Tasks (Provide sufficient detail)**  
 - Spent over an hour drafting individual log entry and reviewing group project proposal  
-- Reviewed and suggested changes for two pull requests  
+- Reviewed and suggested changes for two pull requests
+  ### **Sunday (25/5)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+### **Monday (26/5)**  
+**Timesheet**  
+**Clockify Report:** 04:00:25 – Logged via Clockify  
+> Team strategy meeting and proposal work  
+
+**Current Tasks (Provide sufficient detail)**  
+- Contributed to strategic planning discussions on proposal direction, design feedback, and PR reviews
+- Proofread and refined the Project Purpose section  
+- Added User Requirements,High-Level Risks, Assumptions, and Constraints  
+
+
+## **Cycle Goal Review**  
+
+**Reflection:**  
+This cycle was primarily focused on getting grounded with documentation, team expectations, and basic research. Clockify tracking started late, but provided value in logging task effort.
+
+**Retrospective:**  
+Initial team communication has been strong, and reviewing others’ work gave insight into alignment. Improving consistency in time tracking and documenting work will be a priority for next cycle.
+
+
+## **Next Cycle Goals**  
+- Finalize early system design contributions  
+- Contribute to frontend planning or design mockups  
+- Continue consistent time tracking  
+- Engage more in team GitHub and PR activities
+  
+
+# **Cycle 4: Tuesday(27/5) ~ Thursday (29/5)**
+ 
+### **Tuesday (27/5)**  
+**Timesheet**  
+**Clockify Report:** 01:41:31 – Logged via Clockify  
+
+**Current Tasks (Provide sufficient detail)**  
+- Contributed to the Features section
+- Discussed team alignment and outstanding questions for the professor    
+- Supported PR feedback discussion  
+### **Wednesday (28/5)**  
+**Timesheet**  
+**Clockify Report:** 01:25:11 – Logged via Clockify  
+
+**Current Tasks (Provide sufficient detail)**  
+- Started drafting initial UI layout concepts  
+- Outlined navigation and feature placement based on user requirements
+- Updated personal section and reflected on the proposal's current state  
+
+### **Thursday (29/5)**  
+**Timesheet**  
+**Clockify Report:** 01:44:42 – Logged via Clockify  
+
+**Current Tasks (Provide sufficient detail)**  
+- Continued UI wireframe sketching and incorporated feedback  
+- Coordinated with teammates to sync visual elements and flow
+
+# **Cycle 5: Fri (30/5) ~ Monday (2/6)**
+### **Friday (30/5)**  
+**Timesheet**  
+**Clockify Report:** 01:53:27 – Logged via Clockify  
+
+**Current Tasks (Provide sufficient detail)**  
+- Participated in Friday team meeting - reviewed design direction  
+- Helped finalize personal log and reviewed several PRs  
+- Suggested design improvements and layout adjustments
+-  Iteratively refined the design and incorporated feedback from the meeting 
+
+### **Saturday (31/5)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+
+### **Sunday (1/6)**  
+**Timesheet**  
+**Clockify Report:** 01:00:07 – Logged via Clockify
+
+**Current Tasks**  
+- Updated personal log
+
+### **Monday (2/6)**  
+**Timesheet**  
+**Clockify Report:** 02:17:39 – Logged via Clockify
+
+**Current Tasks**  
+- Continued work on completing the UI design  
 
 
 
-## Progress Update (since 18/5/2025)
+<img width="819" alt="Screenshot 2025-05-30 at 20 49 32" src="https://github.com/user-attachments/assets/ed47626d-a1bc-4a23-a7e6-bad2427e312f" />
 
-| **TASK/ISSUE #**                                 | **STATUS**              |
+
+
+## **Progress Update (since 18/5/2025)**
+
+| **TASK/ISSUE #**                                | **STATUS**              |
 |--------------------------------------------------|-------------------------|
-| Reviewed and gave feedback on group charter      |  Completed (19/5)       |
-| Started using Clockify                           |  Completed (24/5)       |
-| Project proposal writing and log documentation   | Completed (24/5)        |
-| Reviewed and suggested changes for 2 PRs         | Completed (24/5)        |
+| Team Charter Review                              | Completed (19/5)        |
+| Initial Research on TA Requirements              | Completed (20/5)        |
+| Started using Clockify                           | Completed (24/5)        |
+| Project Proposal + Logs                          | Completed (24/5)        |
+| Reviewed 2 Pull Requests                         | Completed (24/5)        |
+| Project Proposal Final Edits                     | Completed (26–27/5)     |
+| Team Meetings (x3)                               | Completed (26, 27,30/5)|
+| UI Design Mockup Draft                           | In Progress             |
+| Pull Request Review (9 PRs)                      | Completed (30/5)        |
+| Weekly Log + Retrospective                       | Completed (30/5)        |
 
 
-## Cycle Goal Review
+## **Cycle Goal Review**  
 
-### Reflection:
-This week was focused on onboarding, planning, and foundational research. I participated in team setup activities and began contributing to the requirements stage. Starting to use Clockify helped structure my time on Saturday, though earlier adoption would have improved visibility.
-###  Retrospective:
-The project is off to a steady start. Early collaboration and charter feedback went smoothly. However, a more consistent time tracking and daily documentation habit will be critical moving forward.
+**Reflection:**  
+This was a productive cycle where focus shifted from planning to implementation preparation. Proposal updates were thorough and the initial UI drafts laid the groundwork for further development.
 
-## Next Cycle Goals
-- **Goal 1:** Continue using Clockify daily to ensure better accountability and workload distribution
-- **Goal 2:** Divide the tasks for next cycle evenly and start working on the MVP for the project 
+**Retrospective:**  
+Team is syncing well across GitHub and meetings. Clockify tracking became a consistent habit, and design iteration is now in motion. More frontend output expected in the upcoming week.
+
+
+## **Next Cycle Goals **  
+- Finalize and polish UI design mockups  
+- Begin frontend implementation with reusable components  
+- Maintain daily Clockify tracking  
+- Continue support with PR reviews and teammate collaboration
+
+# **Cycle 6: Tuesday (3/6) ~ Thursday (5/6)**
+
+### **Tuesday (3/6)**  
+**Timesheet**  
+**Clockify Report:** 05:23:56 – Logged via Clockify
+
+**Current Tasks**  
+- Continued development on UI design mockups  
+- Participated in team meeting  
+
+### **Wednesday (4/6)**  
+**Timesheet**  
+**Clockify Report:** 04:45:13 – Logged via Clockify
+
+**Current Tasks**  
+- Started frontend implementation  
+- Built initial reusable components  
+
+### **Thursday (5/6)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours
+<img width="631" alt="Screenshot 2025-06-06 at 10 38 17" src="https://github.com/user-attachments/assets/79e84abf-ad25-42c4-89c6-4b48969c51e2" />
+
+### **Cycle 6 – Goal Review**
+
+**Reflection**  
+This cycle marked the shift to hands-on development. Designs were translated into functional components, and team collaboration remained strong.
+
+**Retrospective**  
+Clockify logging was consistent. Progress from wireframes to implementation was smooth. Focus for the next cycle will be deeper frontend output and early integration planning.
+
+**Next Cycle Goals**  
+- Build more frontend screens and shared components  
+- Begin backend integration planning  
+- Continue PR reviews and team feedback  
+- Maintain consistent daily tracking in Clockify
+
+
+
+
+ 

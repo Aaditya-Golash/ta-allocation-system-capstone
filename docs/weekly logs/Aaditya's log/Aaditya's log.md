@@ -1,5 +1,5 @@
 
-
+# Cycle 2 Sun(18/5) ~ Tuesday(20/5)
 ## Sunday (18/5)
 
 ### Timesheet  
@@ -33,6 +33,7 @@ Not yet using Clockify. Estimated: ~2.5 hours
 * #3: Researched how other TA systems manage role assignments.  
 * #4: Participated in team log planning and milestone discussion.
 ---
+# Cycle 3 wed(21/5) ~ fri(23/5)
 ## Wednesday (21/5)
 
 ### Timesheet  
@@ -54,22 +55,6 @@ Estimate: 2 hours research
 ### Current Tasks (Provide sufficient detail)  
 * #1: Continued independent research into AI role-matching systems.  
 * #2: Began draft of non-functional requirements for proposal.
----
-## Friday (23/5)
-
-### Timesheet  
-Clockify report  
-Estimate:
-
-### Current Tasks (Provide sufficient detail)  
-
----
-## Saturday (24/5)
-
-### Timesheet  
-
-
-### Current Tasks (Provide sufficient detail)  
 
 ---
 
@@ -134,3 +119,217 @@ This week involved a lot of setup and exploration. I caught up on team dynamics 
 * Explore lightweight LLaMA implementations that can run on limited infrastructure  
 * Ensure time tracking continues daily via Clockify
 
+# Cycle 4 Fri(5/23) ~ Mon(5/26)
+
+## Friday(5/23)
+Timesheet
+Clockify not used. Estimate: ~1 hour.
+Current Tasks (Provide sufficient detail)
+#1: Researched resolutions to fix my PR for the non-functional requirements section.
+
+
+
+## Saturday (5/24)
+Timesheet
+Clockify not used. Estimate: ~1 hour.
+Current Tasks (Provide sufficient detail)
+#1: Conducted additional research related to TA matching system architecture.
+
+
+
+## Sunday (5/25)
+Timesheet
+Clockify not used. Estimate: ~2 hours.
+Current Tasks (Provide sufficient detail)
+#1: Helped merge other team members' PRs.
+
+
+#2: Completed personal logs for previous cycles.
+
+
+
+# Cycle 5 Mon(5/26) ~ Fri(5/29)
+## Monday (5/26)
+Timesheet
+Clockify not used. Estimate: ~2.5 hours.
+Current Tasks (Provide sufficient detail)
+#1: Worked on database design including ER diagrams and schema research.
+
+
+
+## Tuesday (5/27)
+Timesheet
+Clockify not used. Estimate: ~1.5 hours.
+Current Tasks (Provide sufficient detail)
+#1: Attended team strategy meeting before meeting with Scott.
+
+
+#2: Participated in discussion with Scott about team progress and direction.
+
+
+
+## Wednesday (5/28)
+Timesheet
+Clockify not used. Estimate: ~1 hour.
+Current Tasks (Provide sufficient detail)
+#1: Helped merge PRs.
+
+
+#2: Conducted further technical research on role-assignment systems.
+
+
+
+## Thursday (5/29)
+Timesheet
+Clockify not used. Estimate: ~3.5 hours.
+Current Tasks (Provide sufficient detail)
+#1: Updated and finalized personal logs.
+
+
+#2: Merged PRs and reviewed others’ updates.
+
+
+#3: Drafted system architecture and design documentation.
+
+
+#4: Continued research into system design and infrastructure constraints.
+
+
+
+Progress Update (since 5/23/2025)
+<table> <tr> <td><strong>TASK/ISSUE #</strong></td> <td><strong>STATUS</strong></td> </tr> <tr> <td>Non-functional Requirements #14</td> <td>Completed initial draft & revisions</td> </tr> <tr> <td>System Architecture #22</td> <td>In Progress</td> </tr> <tr> <td>Database Design #23</td> <td>In Progress</td> </tr> <tr> <td>Team Logs #20</td> <td>Updated</td> </tr> </table>
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+This week I transitioned from planning and proposal-writing to deeper technical design work. The PR merge process and architecture drafting were collaborative and insightful. However, I need to get more consistent with Clockify logging and syncing PR work with teammates more proactively to minimize overlapping efforts.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Finalize system architecture diagram and documentation.
+
+
+- Complete ERD and schema proposal.
+
+
+- Begin drafting Use Case documentation.
+
+
+- Commit to daily Clockify tracking and team GitHub activity reviews.
+
+
+Cycle 5.5 Fri (30/5) – Mon (2/6)
+
+## Friday (30/5)
+
+### Timesheet
+![clockify](image.png)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended team meeting to review progress before the meeting with Scott
+* #2: Participated in the meeting with Scott and noted suggestions for database and architecture design
+* #3: Discussed PR status and progress with teammates
+
+---
+
+## Saturday (31/5)
+
+### Timesheet
+(not tracked on clockify but 1 hr 20 mins)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Conducted research to revise database design based on Scott’s feedback
+* #2: Reviewed existing schema limitations and outlined improvements
+* #3: Planned dynamic question handling in schema (based on TA intake form discussion)
+
+---
+
+## Sunday (01/6)
+
+### Timesheet
+![clockify](image-1.png)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented revised database schema based on peer and instructor feedback
+* #2: Reviewed and responded to PRs
+* #3: Incorporated dynamic application questions and role-based access logic into database design
+
+---
+
+## Monday (02/6)
+
+### Timesheet
+![clockify](image-2.png)
+
+### Current Tasks (Provide sufficient detail)
+* #1: Completed and committed final version of the updated database design
+* #2: Gave feedback on Josh's system architecture design draft
+* #3: Compiled and updated team logs and personal logs
+* #4: Reviewed PRs and assisted with documentation
+
+---
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+**Reflection**  
+I took responsibility for team and personal logs this cycle and submitted all tasks on time. Finalized the database schema in alignment with Scott’s feedback and peer suggestions. Also helped Josh refine the system architecture. Gabe and Joy were proactive and delivered quality work. Sammie managed a lot with design and documentation. Jessica seemed a bit frazzled this week but contributed. Josh did well and responded positively to feedback.
+
+**Retrospective**  
+The team is becoming more cohesive. Communication is improving and everyone is gradually taking daily ownership. There’s a noticeable shift toward shared accountability. With more steady engagement, we’ll gain momentum and meet future deadlines more smoothly.
+
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+* Work on team video with Josh, Sammie, Jessica, Gabriel, and Joy
+* Help finalize system architecture and ensure diagrams match use cases
+* Begin implementing GitHub workflow and issue resolution structure
+* Continue documenting logs and team progress clearly
+
+# Cycle 6 Tuesday(3/6) ~ Thursday(5/6)
+
+## Tuesday (3/6)
+
+### Timesheet  
+Clockify report  
+![tuesday june 3](image-3.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Completed and submitted team logs for the current cycle.  
+* #2: Attended team meeting and participated in TA meeting.  
+* #3: Worked on implementing feedback provided during the meeting.  
+* #4: Reviewed and commented on PRs submitted by teammates.
+
+---
+
+## Wednesday (4/6)
+
+### Timesheet  
+Clockify report  
+![wednesday june 4](image-4.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Worked on my individual video and created corresponding slides.  
+* #2: Conducted background research to support video content.
+
+---
+
+## Thursday (5/6)
+
+### Timesheet  
+Clockify report  
+![thursday june 5](image-5.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Continued research related to my video topic.  
+* #2: Filmed and edited the video with final voiceover and transitions.  
+* #3: Updated and finalized team and personal logs.
+
+---
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+I took responsibility for team logs again and ensured everything was submitted on time. Helped Gabriel with details for his video portion. Joy was especially helpful with logging and coordination. Joshua did a great job managing GitHub and keeping everything clean. Sammie helped map out deadlines and project timelines, which made planning smoother. Most people contributed and responded well to feedback.
+
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)  
+* Ensure smooth submission of the final team video  
+* Review and give feedback on peer video submissions   
+* Maintain regular Clockify logs and PR activity  
+* Participate in planning for next milestone and finalize outstanding docs
