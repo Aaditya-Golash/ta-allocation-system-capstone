@@ -1,19 +1,17 @@
 from flask import Flask, jsonify
-import mysql.connector
 import os
-from backend.blueprints.students.routes import students_bp
-from backend.blueprints.instructors.routes import instructors_bp
-from backend.blueprints.taCoordinators.routes import taCoordinator_bp
-from backend.blueprints.admin.routes import admin_bp
-from backend.blueprints.auth.routes import auth_bp
+import mysql.connector
+
+db = SQLAlchemy()
+
+from backend.blueprints.routes import register_blueprints
 
 app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:password@localhost/ta_allocation'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-app.register_blueprint(auth_bp)
-app.register_blueprint(students_bp, url_prefix='/students')
-app.register_blueprint(instructors_bp, url_prefix='/instructors')
-app.register_blueprint(taCoordinator_bp, url_prefix='/coordinators')
-app.register_blueprint(admin_bp, url_prefix='/admin')
+db.init_app(app)
+register_blueprints(app)
 
 @app.route("/tas")
 def get_tas():
@@ -24,6 +22,7 @@ def get_tas():
         database=os.environ.get("DB_NAME", "yourdb"),
         port=int(os.environ.get("DB_PORT", 3306))
     )
+
     cursor = conn.cursor(dictionary=True)
     cursor.execute("SELECT * FROM tas")
     tas = cursor.fetchall()
