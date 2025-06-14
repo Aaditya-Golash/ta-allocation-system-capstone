@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template
 
-taCoordinator_bp = Blueprint('coordinators', __name__, template_folder='../templates')
+taCoordinator_bp = Blueprint('coordinators', __name__)
 
 @taCoordinator_bp.route('/')
 def index():

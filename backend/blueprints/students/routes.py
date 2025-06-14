@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template
 
-students_bp = Blueprint('students', __name__, template_folder='../templates')
+students_bp = Blueprint('students', __name__)
 @students_bp.route('/')
 def index():
     return render_template('student.html')
