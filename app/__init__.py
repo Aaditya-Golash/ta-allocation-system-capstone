@@ -1,6 +1,5 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, SQLAlchemy
 import os
-import mysql.connector
 
 db = SQLAlchemy()
 
