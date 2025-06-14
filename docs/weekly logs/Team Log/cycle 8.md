@@ -43,12 +43,13 @@ We had a meeting on Tuesday the 10th, where we shared work progress, and discuss
 | [#152](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/152) | Create/Edit/Delete User" Page (Admin) | TODO | Sammie |
 | [#150](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/150) | Sign Up Logic | TODO | Joy |
 | [#108](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/108) | Login Logic JWT | TODO | Aaditya |
-| [#111](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/111) | Header | TODO | Jessica |
-| [#112](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/112) | Footer | TODO | Jessica |
-| [#113](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/113) | Nav Menu | TODO | Sammie |
-| [#128](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/128) | Database Input Connection | TODO | Gabriel |
+| [#111](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/111) | Header | TODO | Gabriel |
+| [#112](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/112) | Footer | TODO | Gabriel |
+| [#113](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/113) | Nav Menu | TODO | Gabriel |
+| [#128](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/128) | Database Input Connection | TODO | Sammie |
 | [#123](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/123) | Presentation Slide Deck | TODO | Jessica, Joy |
-| [#106](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/106) | Nginx reverse proxy routing | TODO | Gabriel |
+| [#106](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/106) | Nginx reverse proxy routing | TODO | Joshua |
+| [#151](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/151) | Create/Edit/Delete User" Logic (Admin) | TODO | Joshua |
 
 
 ## Burn-up Chart (Velocity):
@@ -86,12 +87,13 @@ We had a meeting on Tuesday the 10th, where we shared work progress, and discuss
 | [#152](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/152) | Create/Edit/Delete User" Page (Admin) | TODO | Sammie |
 | [#150](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/150) | Sign Up Logic | TODO | Joy |
 | [#108](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/108) | Login Logic JWT | TODO | Aaditya |
-| [#111](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/111) | Header | TODO | Jessica |
-| [#112](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/112) | Footer | TODO | Jessica |
-| [#113](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/113) | Nav Menu | TODO | Sammie |
-| [#128](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/128) | Database Input Connection | TODO | Gabriel |
+| [#111](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/111) | Header | TODO | Gabriel |
+| [#112](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/112) | Footer | TODO | Gabriel |
+| [#113](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/113) | Nav Menu | TODO | Gabriel |
+| [#128](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/128) | Database Input Connection | TODO | Sammie |
 | [#123](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/123) | Presentation Slide Deck | TODO | Jessica, Joy |
-| [#106](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/106) | Nginx reverse proxy routing | TODO | Gabriel |
+| [#106](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/106) | Nginx reverse proxy routing | TODO | Joshua |
+| [#151](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/151) | Create/Edit/Delete User" Logic (Admin) | TODO | Joshua |
 
 
 
