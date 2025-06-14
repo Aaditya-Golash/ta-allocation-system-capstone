@@ -1,7 +1,9 @@
 from flask import Blueprint, render_template, request, redirect, url_for
 from werkzeug.security import generate_password_hash
+from werkzeug.utils import secure_filename
 from app.models import User
 from app.extensions import db
+import os
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -14,15 +16,21 @@ def signup():
     if request.method == 'POST':
         email = request.form['email']
         password = request.form['password']
-        password_hash = generate_password_hash(password)
+        confirm_password = request.form.get('confirm_password')
+        student_number = request.form.get('student_number')
+        program = request.form.get('program')
+        year = request.form.get('year')
+        resume = request.files.get('resume')
+        schedule = request.files.get('schedule')
+        profile_photo = request.files.get('profile_photo')
 
-        new_user = User(email=email, password_hash=password_hash, role='student')
-        db.session.add(new_user)
-        db.session.commit()
+        if password != confirm_password:
+            return "Passwords do not match", 400
 
         return redirect(url_for('auth.index'))
 
     return render_template('signup.html')
+
 
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
