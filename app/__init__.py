@@ -1,12 +1,9 @@
 from flask import Flask, jsonify
-from flask_sqlalchemy import SQLAlchemy  # type: ignore
+from flask_sqlalchemy import SQLAlchemy
 import os
 import mysql.connector 
 from backend.blueprints.routes import register_blueprints
 from app.extensions import db
-
-
-db = SQLAlchemy()
 
 def create_app():
     app = Flask(__name__)
