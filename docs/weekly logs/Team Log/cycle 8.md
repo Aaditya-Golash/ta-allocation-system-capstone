@@ -29,7 +29,7 @@ We had a meeting on Tuesday the 10th, where we shared work progress, and discuss
 |---------|--------------------------------------------------|---------|-------------|-------------|
 | [#109](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/109) | Database DDL | | Joy  | In Review |
 | [#116](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/116) | Flask Blueprints | | Joy  | Completed |
-| [#105](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/105) | Error Page | | Aaditya  | In Progress |
+| [#105](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/105) | Error Page | | Aaditya  | Completed |
 
 
 ## Tasks for Next Cycle:
