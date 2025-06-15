@@ -97,7 +97,7 @@ def signup():
         if student_profile_picture and student_profile_picture.filename != '':
             ext = student_profile_picture.filename.rsplit('.', 1)[-1].lower()
             if ext in ALLOWED_EXTENSIONS['student_profile_picture']:
-                new_user.student_profile_picture = student_profile_picture.read()
+                new_user.profile_picture = student_profile_picture.read()
                 # filename = f"{new_user.id}_profile.{ext}"
                 # filepath = os.path.join(UPLOAD_FOLDER, filename)
                 # student_profile_picture.save(filepath)
@@ -108,7 +108,7 @@ def signup():
                 error_messages.append(f"Invalid file type for profile picture. Allowed types: '{allowed}'.")
 
         db.session.commit()
-
+        
         if error_messages:
             for fpath in uploaded_files:
                 if os.path.exists(fpath):
