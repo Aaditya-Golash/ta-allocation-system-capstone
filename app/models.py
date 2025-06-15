@@ -1,4 +1,6 @@
+from sqlalchemy.dialects.mysql import MEDIUMBLOB
 from app.extensions import db
+from sqlalchemy import Enum
 import enum
 
 class RoleEnum(enum.Enum):
@@ -6,9 +8,6 @@ class RoleEnum(enum.Enum):
     instructor = "instructor"
     scheduler = "scheduler"
     admin = "admin"
-
-from app.extensions import db
-from sqlalchemy import Enum
 
 class User(db.Model):
     __tablename__ = 'users'
@@ -21,7 +20,7 @@ class User(db.Model):
     student_number = db.Column(db.String(20), nullable=True)
     student_program = db.Column(db.String(100), nullable=True)
     student_year = db.Column(db.String(10), nullable=True)
-    student_academic_record_url = db.Column(db.String(255), nullable=True)
-    student_schedule_url = db.Column(db.String(255), nullable=True)
-    profile_picture_url = db.Column(db.String(255), nullable=True)
+    student_academic_record = db.Column(MEDIUMBLOB, nullable=True)
+    student_schedule = db.Column(MEDIUMBLOB, nullable=True)
+    profile_picture = db.Column(MEDIUMBLOB, nullable=True)
     role = db.Column(Enum(RoleEnum), default=RoleEnum.student, nullable=False)
