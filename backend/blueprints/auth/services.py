@@ -95,7 +95,7 @@ def create_user(form, files):
             # new_user.student_profile_picture = filename
             # uploaded_files.append(filepath)
         else:
-            allowed = "', '".join(ALLOWED_EXTENSIONS['student_profile_picture'])
+            allowed = "', '".join(sorted(ALLOWED_EXTENSIONS['student_profile_picture']))
             error_messages.append(f"Invalid file type for profile picture. Allowed types: '{allowed}'.")
 
 

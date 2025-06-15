@@ -1,7 +1,5 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from backend.blueprints.auth.services import create_user
-from werkzeug.security import generate_password_hash
-from werkzeug.utils import secure_filename
 from app.models import User
 from app.extensions import db
 import os
@@ -11,15 +9,6 @@ auth_bp = Blueprint('auth', __name__)
 UPLOAD_FOLDER = 'app/static/uploads'
 # auth_bp.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 # Ensure the upload folder exists
-import os
-if not os.path.exists(UPLOAD_FOLDER):
-    os.makedirs(UPLOAD_FOLDER)
-
-ALLOWED_EXTENSIONS = {
-    'student_academic_record': {'pdf'},
-    'student_schedule': {'pdf'},
-    'student_profile_picture': {'png', 'jpg', 'jpeg'}
-}
 
 @auth_bp.route('/')
 def index():
@@ -34,16 +23,21 @@ def signup():
         # Check if the user already exists
         existing_user = User.query.filter_by(email=email).first()
         if existing_user:
-            return render_template('signup.html', error='User already exists') #Check Signup Form
+            flash('User already exists', 'danger')
+            return render_template('signup.html')
         
         try:
             user, errors = create_user(request.form, request.files)
             if errors:
-                return render_template('signup.html', error="\n".join(errors))
+                for error in errors:
+                    flash(error, 'danger')
+                return render_template('signup.html')
         except Exception as e:
             db.session.rollback()
-            return str(e), 500
-       
+            flash('An unexpected error occurred. Please try again.', 'danger')
+            return render_template('signup.html')
+        
+        flash('Signup successful!', 'success')
         return redirect(url_for('auth.index'))
 
     return render_template('signup.html')
