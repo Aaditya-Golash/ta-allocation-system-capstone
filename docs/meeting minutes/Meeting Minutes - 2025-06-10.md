@@ -7,7 +7,7 @@
 - **Note Taker:** Joshua
 
 ---
-
+ 
 ## Attendees
 - Sammie
 - Aaditya
