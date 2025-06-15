@@ -1,46 +1,58 @@
-# Cycle 8
-  ## Tuesday (10/06)
+# Cycle 9
+  ## Friday (13/06)
 
   ### Timesheet
-  ![alt text](image-15.png)
+  ![alt text](image-18.png)
+
   ### Current Tasks (Provide sufficient detail)
-    * #1: Team meeting
-    * #2: 3 cycle planning 
-    * #3: PR's
-    
+    * #1: We had our standard team meeting as well as an extra 1 hour meeting with Scott to discuss the issues the team has been facing
+    * #2: I started integrating the new stack, this took significant amount of time but I think I set up a fairly clean system overall
   ---
-  ## Wednesday (11/06)
+
+  ## Saturday (14/06)
 
   ### Timesheet
-  ![alt text](image-16.png)
+  ![alt text](image-19.png)
+
   ### Current Tasks (Provide sufficient detail)
-    * #1: Worked on understanding ORM/Flask/SQLAlchemy
-    * #2: Left PR for Jessica's work
-    * #3: We had some broken work hit our development branch so I spent time trying to understand what was going on and helped figure out how it made it to develop branch and approved PR for reverting it
+    * #1: I set up the database connection so that when someone signed up the info is actually saved to the db
+    * #2: I set up a basic admin html page so it can be easily adjusted with the css and for the logic portion of the admin page
   ---
 
-  ## Thursday (12/06)
+  ## Sunday (15/06)
 
   ### Timesheet
-  ![alt text](image-17.png)
-  ### Current Tasks (Provide sufficient detail)
-    * #1: PR work
-    * #2: More work on understanding ORM/Flask/SQLAlchemy
-    * #3: Worked on implementing ORM/Flask/SQLAlchemy to touch base with Scott, Joy and rest of team tomorrow
 
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
   ---
 
-    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+  ## Monday (16/06)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-  I feel like the team is struggling a bit to follow the plan we've set and we seem to be lacking some technical confidence/abilities. But its a good learning oppourtunity
+  
 
   Retrospective
-  The process is getting smoother but we are still encountering issues from not working cohesivley as a team
-  
+
+
+
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * Get the DB up and running
-    * Add in the ORM
+    * 
+    * 
+    * 
+
 
 # Cycle 2 and 3
   ## Sunday (18/5)
@@ -333,6 +345,50 @@
 
   Retrospective
   Slightly slowed progress but now with clear direction and planning we know where were going
+
+  # Cycle 8
+  ## Tuesday (10/06)
+
+  ### Timesheet
+  ![alt text](image-15.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Team meeting
+    * #2: 3 cycle planning 
+    * #3: PR's
+    
+  ---
+  ## Wednesday (11/06)
+
+  ### Timesheet
+  ![alt text](image-16.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Worked on understanding ORM/Flask/SQLAlchemy
+    * #2: Left PR for Jessica's work
+    * #3: We had some broken work hit our development branch so I spent time trying to understand what was going on and helped figure out how it made it to develop branch and approved PR for reverting it
+  ---
+
+  ## Thursday (12/06)
+
+  ### Timesheet
+  ![alt text](image-17.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PR work
+    * #2: More work on understanding ORM/Flask/SQLAlchemy
+    * #3: Worked on implementing ORM/Flask/SQLAlchemy to touch base with Scott, Joy and rest of team tomorrow
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  I feel like the team is struggling a bit to follow the plan we've set and we seem to be lacking some technical confidence/abilities. But its a good learning oppourtunity
+
+  Retrospective
+  The process is getting smoother but we are still encountering issues from not working cohesivley as a team
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Get the DB up and running
+    * Add in the ORM
 
 
 
