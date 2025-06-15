@@ -1,7 +1,10 @@
 from flask import Blueprint, render_template, request, redirect, url_for
+from backend.blueprints.auth.services import create_user
 from werkzeug.security import generate_password_hash
+from werkzeug.utils import secure_filename
 from app.models import User
 from app.extensions import db
+import os
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -13,16 +16,23 @@ def index():
 def signup():
     if request.method == 'POST':
         email = request.form['email']
-        password = request.form['password']
-        password_hash = generate_password_hash(password)
 
-        new_user = User(email=email, password_hash=password_hash, role='student')
-        db.session.add(new_user)
-        db.session.commit()
+        if User.query.filter_by(email=email).first():
+            return "Email already registered", 409
+
+        if request.form['password'] != request.form.get('confirm_password'):
+            return "Passwords do not match", 400
+
+        try:
+            create_user(request.form, request.files)
+        except Exception as e:
+            db.session.rollback()
+            return str(e), 500
 
         return redirect(url_for('auth.index'))
 
     return render_template('signup.html')
+
 
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():

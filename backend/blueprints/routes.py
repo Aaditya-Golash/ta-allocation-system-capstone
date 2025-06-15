@@ -1,12 +1,12 @@
-from .auth.routes import auth_bp
-from .students.routes import students_bp
-from .instructors.routes import instructors_bp
-from .taCoordinators.routes import taCoordinator_bp
-from .admin.routes import admin_bp
-
 def register_blueprints(app):
+    from backend.blueprints.auth.authentication import auth_bp
+    from backend.blueprints.students.student import students_bp
+    from backend.blueprints.instructors.instructor import instructors_bp
+    from backend.blueprints.taCoordinators.coordinator import ta_coordinators_bp
+    from backend.blueprints.admin.admin import admin_bp
+
     app.register_blueprint(auth_bp)
-    app.register_blueprint(students_bp, url_prefix='/students')
-    app.register_blueprint(instructors_bp, url_prefix='/instructors')
-    app.register_blueprint(taCoordinator_bp, url_prefix='/coordinators')
-    app.register_blueprint(admin_bp, url_prefix='/admin')
+    app.register_blueprint(students_bp)
+    app.register_blueprint(instructors_bp)
+    app.register_blueprint(ta_coordinators_bp)
+    app.register_blueprint(admin_bp)
