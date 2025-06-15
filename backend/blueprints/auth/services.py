@@ -1,7 +1,6 @@
 import os
 from werkzeug.security import generate_password_hash
 from werkzeug.utils import secure_filename
-
 from app.models import User, RoleEnum
 from app.extensions import db
 
