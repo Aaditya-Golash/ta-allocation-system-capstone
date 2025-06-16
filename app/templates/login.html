@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function() {
         let isValid = true;
         let errors = {};
 
-        // Email validation
+       
         if (!email.value) {
             errors.email = 'Email is required';
             isValid = false;
@@ -79,20 +79,20 @@ document.addEventListener('DOMContentLoaded', function() {
             isValid = false;
         }
 
-        // Password validation
+        
         if (!password.value) {
             errors.password = 'Password is required';
             isValid = false;
         }
 
-        // Remove existing error messages and styles
+        
         document.querySelectorAll('.error-message').forEach(el => el.remove());
         [email, password].forEach(input => {
             input.classList.remove('border-red-500');
             input.classList.remove('ring-red-500');
         });
 
-        // Display errors if any
+        
         if (!isValid) {
             Object.entries(errors).forEach(([field, message]) => {
                 const input = document.getElementById(field);

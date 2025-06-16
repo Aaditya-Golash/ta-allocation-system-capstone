@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function() {
         let isValid = true;
         let errors = {};
 
-        // Email validation
+      
         if (!email.value) {
             errors.email = 'Email is required';
             isValid = false;
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function() {
             isValid = false;
         }
 
-        // Password validation
+     
         if (!password.value) {
             errors.password = 'Password is required';
             isValid = false;
@@ -169,19 +169,34 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
 
-        // Confirm password validation
-        if (password.value !== confirmPassword.value) {
+     
+        if (!confirmPassword.value) {
+            errors.confirmPassword = 'Please confirm your password';
+            isValid = false;
+        } else if (password.value !== confirmPassword.value) {
             errors.confirmPassword = 'Passwords do not match';
             isValid = false;
         }
 
-        // Student number validation
+      
         if (!studentNumber.value) {
             errors.studentNumber = 'Student number is required';
             isValid = false;
+        } else {
+            const studentNum = studentNumber.value;
+            if (!/^\d+$/.test(studentNum)) {
+                errors.studentNumber = 'Student number must contain only digits';
+                isValid = false;
+            } else if (studentNum.length !== 8) {
+                errors.studentNumber = 'Student number must be exactly 8 digits';
+                isValid = false;
+            } else if (parseInt(studentNum) < 0) {
+                errors.studentNumber = 'Student number cannot be negative';
+                isValid = false;
+            }
         }
 
-        // Remove existing error messages and styles
+        
         document.querySelectorAll('.error-message').forEach(el => el.remove());
         [email, password, confirmPassword, studentNumber].forEach(input => {
             if (input) {
@@ -190,7 +205,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        // Display errors if any
+        
         if (!isValid) {
             Object.entries(errors).forEach(([field, message]) => {
                 const input = document.getElementById(field);
@@ -205,6 +220,7 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
+        
         form.submit();
     });
 });
