@@ -1,5 +1,5 @@
-from flask import Blueprint, render_template
-from app.models import RoleEnum
+from flask import Blueprint, render_template, request
+from app.models import RoleEnum, User
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
@@ -11,12 +11,6 @@ def index():
             'name': 'Jane Doe',
             'email': 'jane.doe@example.com',
             'role': RoleEnum.admin
-        },
-        {
-            'id': 2,
-            'name': 'John Smith',
-            'email': 'john.smith@ubc.ca',
-            'role': RoleEnum.student
         }
     ]
     return render_template('admin.html', users=fake_users)
@@ -29,11 +23,13 @@ def get_student_by_name(name):
 def create_user():
     return "Create User Page (coming soon)"
 
-
-@admin_bp.route('/edit/<int:user_id>')
-def edit_user(user_id):
-    return f"Edit page for user {user_id} (not implemented yet)"
-
 @admin_bp.route('/delete/<int:user_id>', methods=['POST'])
 def delete_user(user_id):
     return f"Delete for user {user_id}"
+
+@admin_bp.route('/user/<int:user_id>')
+def view_user(user_id):
+    user = User.query.get(user_id)
+    return render_template('profile.html', user=user, editable=False)
+
+
