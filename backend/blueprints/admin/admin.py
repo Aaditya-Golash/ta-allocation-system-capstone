@@ -30,3 +30,7 @@ def create_user():
     return "Create User Page (coming soon)"
 
 
+@admin_bp.route('/edit/<int:user_id>')
+def edit_user(user_id):
+    return f"Edit page for user {user_id} (not implemented yet)"
+
