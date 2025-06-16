@@ -481,3 +481,60 @@ The team process is still evolving. We’ve identified the need for more structu
 - Improve coordination and communication to avoid confusion or overlap.
 
 
+# Cycle 8 Fri(6/13) ~ Mon(6/16)
+
+## Friday (6/13)
+
+### Timesheet
+<img width="1336" alt="Image" src="https://github.com/user-attachments/assets/7e28c32d-f69c-4ab3-b729-866ee43bd439" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Had a meeting with Scott.
+* #3: Did a PR Review for [#153](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/153), [#154](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/154) and [#156](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/156)
+* #4: Did a Peer Evaluation.
+
+--- 
+
+## Saturday (6/14)
+
+### Timesheet
+<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/5703979b-9c5a-4e30-a7d2-4fdc73587373" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented Sign Up backend logic.
+* #2: Prepared some slides for Mini-presentation.
+* #3: Did a PR review for [#157](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/157).
+
+--- 
+
+## Sunday (6/15)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/d3417d75-e915-46d4-89bb-c6ae34664a10" />
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented Sign Up backend logic and tested it with database.
+* #2: Did a PR review for [#157](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/157) and [#159](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/159).
+* #3: Had a meeting with the team while working on Integration for Sign Up Page. Everyone else was working on their tasks.
+
+--- 
+## Monday (6/16)
+
+
+### Timesheet
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: 
+* #2: 
+* #3: 
+
+--- 
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+
