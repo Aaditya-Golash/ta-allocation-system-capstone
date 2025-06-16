@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 import os
 import mysql.connector 
@@ -6,14 +6,35 @@ from dotenv import load_dotenv
 from backend.blueprints.routes import register_blueprints
 from app.extensions import db
 
-load_dotenv()
+
+basedir = os.path.abspath(os.path.dirname(__file__))
+css_path = os.path.join(basedir, 'css')
+js_path = os.path.join(basedir, 'js')
+img_path = os.path.join(basedir, 'images')
+project_root = os.path.dirname(basedir)
+load_dotenv(os.path.join(project_root, '.env'))
 
 def create_app():
-    app = Flask(__name__)
-    app.secret_key = os.getenv('SECRET_KEY')
 
-    if not app.secret_key:
-        raise RuntimeError("SECRET_KEY environment variable not set")
+    app = Flask(
+         __name__,
+         static_folder=css_path,
+         static_url_path='/static'
+    )
+
+    @app.route('/static/css/<path:filename>')
+    def css_static(filename):
+        return send_from_directory(css_path, filename)
+
+    @app.route('/static/js/<path:filename>')
+    def js_static(filename):
+        return send_from_directory(js_path, filename)
+
+    @app.route('/static/images/<path:filename>')
+    def img_static(filename):
+        return send_from_directory(img_path, filename)
+
+    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_secret')
     app.config['SQLALCHEMY_DATABASE_URI'] = (
         f"mysql+pymysql://{os.environ.get('DB_USER', 'root')}:{os.environ.get('DB_PASSWORD', '')}"
         f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '3306')}/{os.environ.get('DB_NAME', 'ta_allocation')}"
