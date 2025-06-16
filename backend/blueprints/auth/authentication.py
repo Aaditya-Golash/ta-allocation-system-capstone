@@ -34,6 +34,7 @@ def signup():
                 return render_template('signup.html')
         except Exception as e:
             db.session.rollback()
+            # print(e)
             flash('An unexpected error occurred. Please try again.', 'danger')
             return render_template('signup.html')
         
