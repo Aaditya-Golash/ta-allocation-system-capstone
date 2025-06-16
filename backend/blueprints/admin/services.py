@@ -9,7 +9,7 @@ from app.models import RoleEnum, User
 def get_users():
    
     try:
-        users_data = User.query.with_entities(User.id, User.firstname, User.lastname, User.email).all()
+        users_data = User.query.with_entities(User.id, User.firstname, User.lastname, User.email, User.role).all()
 
         user_list = []
         for user in users_data:
@@ -19,7 +19,7 @@ def get_users():
                 'lastname': user.lastname,
                 'email': user.email,
                 # TODO User role goes here
-                'role' :  "",
+                'role' :  user.role,
             }
             user_list.append(user_data)
 
