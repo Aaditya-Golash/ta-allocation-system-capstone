@@ -1,6 +1,8 @@
 from app import create_app, db
 
 app = create_app()
+app.config["DEBUG"] = True
+
 
 with app.app_context():
     db.create_all()

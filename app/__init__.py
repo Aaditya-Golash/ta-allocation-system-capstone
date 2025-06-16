@@ -1,15 +1,22 @@
 from flask import Flask, jsonify
 from flask_sqlalchemy import SQLAlchemy
+from flask_jwt_extended import JWTManager
 import os
 import mysql.connector 
 from dotenv import load_dotenv
-from backend.blueprints.routes import register_blueprints
-from app.extensions import db
 
-load_dotenv()
+from backend.blueprints.routes import register_blueprints
+from app.extensions import db, jwt
+
+load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
+
+#jwt = JWTManager()  # NEW: Initialize JWT manager
 
 def create_app():
     app = Flask(__name__)
+
+    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_dev_key')
+    app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET', 'fallback_jwt_key')
     app.config['SQLALCHEMY_DATABASE_URI'] = (
         f"mysql+pymysql://{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}"
         f"@{os.getenv('DB_HOST')}:{os.getenv('DB_PORT')}/{os.getenv('DB_NAME')}"
@@ -17,6 +24,8 @@ def create_app():
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     db.init_app(app)
+    jwt.init_app(app)  # NEW: Register with Flask app
+
     register_blueprints(app)
 
     @app.route("/tas")
@@ -28,7 +37,6 @@ def create_app():
             database=os.environ.get("DB_NAME", "yourdb"),
             port=int(os.environ.get("DB_PORT", 3306))
         )
-
         cursor = conn.cursor(dictionary=True)
         cursor.execute("SELECT * FROM tas")
         tas = cursor.fetchall()
