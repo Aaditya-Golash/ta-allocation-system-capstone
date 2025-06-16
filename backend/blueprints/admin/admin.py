@@ -8,7 +8,8 @@ def index():
     fake_users = [
         {
             'id': 1,
-            'name': 'Jane Doe',
+            'firstname': 'Jane',
+            'lastname': 'Doe',
             'email': 'jane.doe@example.com',
             'role': RoleEnum.admin
         }

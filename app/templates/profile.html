@@ -10,7 +10,7 @@
              class="w-24 h-24 rounded-full border object-cover">
 
         <div>
-            <p><strong>Name:</strong> {{ user.name or 'N/A' }}</p>
+            <p><strong>Name:</strong> {{ user.firstname + " " + user.lastname or 'N/A' }}</p>
             <p><strong>Email:</strong> {{ user.email or 'N/A' }}</p>
             <p><strong>Role:</strong> {{ user.role.value | capitalize }}</p>
         </div>
