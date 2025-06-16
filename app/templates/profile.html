@@ -12,6 +12,7 @@
         <div>
             <p><strong>Name:</strong> {{ user.name or 'N/A' }}</p>
             <p><strong>Email:</strong> {{ user.email or 'N/A' }}</p>
+            <p><strong>Role:</strong> {{ user.role.value | capitalize }}</p>
         </div>
     </div>
 
