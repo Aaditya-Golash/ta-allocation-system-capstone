@@ -34,3 +34,6 @@ def create_user():
 def edit_user(user_id):
     return f"Edit page for user {user_id} (not implemented yet)"
 
+@admin_bp.route('/delete/<int:user_id>', methods=['POST'])
+def delete_user(user_id):
+    return f"Delete for user {user_id}"
