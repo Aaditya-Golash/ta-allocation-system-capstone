@@ -32,4 +32,10 @@ def view_user(user_id):
     user = User.query.get(user_id)
     return render_template('profile.html', user=user, editable=False)
 
+@admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
+def edit_user(user_id):
+    user = User.query.get(user_id)
+    if request.method == 'POST':
+        pass
+    return render_template('profile.html', user=user, editable=True)
 
