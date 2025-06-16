@@ -1,0 +1,71 @@
+<aside class="sidebar" id="sidebar">
+
+    <button id="sidebar-toggle" class="toggle-btn">☰</button>
+
+    <div class="logo">
+        <img src="{{ url_for('img_static', filename='ubc-logo-white.png') }}" alt="UBC Logo">
+    </div>
+
+
+    <div class="top-section">
+        <nav>
+            <ul>
+                <li>
+                    <a href="#">
+                        <span class="icon">🏠</span>
+                        <span class="label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span class="icon">👤</span>
+                        <span class="label">Candidate Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span class="icon">📅</span>
+                        <span class="label">Timetable</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span class="icon">⚙️</span>
+                        <span class="label">Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    
+    <div class="bottom-section">
+        <ul>
+            <li>
+                <a href="#">
+                    <span class="icon">↩️</span>
+                    <span class="label">Logout</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span class="icon">ℹ️</span>
+                    <span class="label">About</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <span class="icon">❓</span>
+                    <span class="label">Help</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+
+</aside>
+
+<script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+</script>
