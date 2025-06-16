@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request
 from app.models import RoleEnum, User
+from backend.blueprints.admin.services import get_users
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
@@ -12,9 +13,21 @@ def index():
             'lastname': 'Doe',
             'email': 'jane.doe@example.com',
             'role': RoleEnum.admin
-        }
+        }, 
+        {
+            'id': 2,
+            'firstname': 'John',
+            'lastname': 'Doe',
+            'email': 'john.doe@example.com',
+            'role': RoleEnum.student
+        }, 
     ]
-    return render_template('admin.html', users=fake_users)
+
+    users = get_users()
+
+
+    return render_template('admin.html', users=users)
+    #return render_template('admin.html', users=fake_users)
 
 @admin_bp.route('/name/<string:name>')
 def get_student_by_name(name):
