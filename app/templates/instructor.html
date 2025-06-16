@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blueprints</title>
+</head>
+<body>
+     <h1>Welcome to the Instructor Blueprint!</h1>
+
+    {% if name %}
+        <p>Hey {{ name }}!</p>
+    {% endif %}
+
+    {% if course_name %}
+        <p>Your Course is: {{ course_name }}</p>
+    {% endif %}
+
+    {% if not name and not course_name %}
+        <p>This is the default instructor page. Use the URL to pass a name or course.</p>
+    {% endif %}
+</body>
+</html>

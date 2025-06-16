@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Sign Up</h1>
+
+<form method="POST" action="/signup" enctype="multipart/form-data">
+    <label>Email:</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" name="password" required><br><br>
+
+    <label>Confirm Password:</label><br>
+    <input type="password" name="confirm_password" required><br><br>
+
+    <label>Student Number:</label><br>
+    <input type="text" name="student_number"><br><br>
+
+    <label>Program:</label><br>
+    <input type="text" name="student_program" placeholder="Program (e.g., BSc CS)">
+
+    <label>Year:</label><br>
+    <input type="number" name="year" min="1"><br><br>
+
+    <label>Resume (PDF):</label><br>
+    <input type="file" name="resume" accept=".pdf,.doc,.docx"><br><br>
+
+    <label>Schedule (PDF or Excel):</label><br>
+    <input type="file" name="schedule" accept=".pdf,.xls,.xlsx"><br><br>
+
+    <label>Profile Photo (optional):</label><br>
+    <input type="file" name="profile_photo" accept="image/*"><br><br>
+
+    <button type="submit">Sign Up</button>
+</form>
+{% endblock %}
