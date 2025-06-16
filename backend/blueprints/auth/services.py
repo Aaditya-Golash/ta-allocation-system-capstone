@@ -30,9 +30,9 @@ def create_user(form, files):
     last_name = form['lastName'] 
     email = form['email']
     password = form['password'] 
-    student_number = form['studentNumber'] 
-    student_program = form['program'] 
-    student_year = form['year'] 
+    student_number = form['student_number'] 
+    student_program = form['student_program'] 
+    student_year = form['student_year'] 
     password_hash = generate_password_hash(password)
 
     # Create a new user
@@ -53,8 +53,8 @@ def create_user(form, files):
 
     #TO DO: Check Signup Form for name of the fields
     student_academic_record = files.get('academic_record')
-    student_schedule = files.get('schedule')
-    student_profile_picture = files.get('profilePhoto')
+    student_schedule = files.get('student_schedule')
+    student_profile_picture = files.get('student_profile_picture')
 
     # Check extensions and save files
     if student_academic_record and student_academic_record.filename != '':
