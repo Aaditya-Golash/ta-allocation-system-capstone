@@ -1,5 +1,5 @@
 from app.extensions import db
-from flask import jsonify
+from flask import flash, abort
 from app.models import RoleEnum, User
 
 # service that returns a list of the users in the database.
@@ -28,3 +28,19 @@ def get_users():
         user_list = []
 
     return user_list
+
+def remove_user(user_id):
+
+    user_to_delete = User.query.get(user_id)
+
+    if user_to_delete is None:
+            abort(404)
+
+    try:
+        db.session.delete(user_to_delete)
+        db.session.commit()
+        #flash(f"User '{user_to_delete.firstname}' '{user_to_delete.lastname} was successfully deleted.", "success")
+    
+    except Exception as e:
+         db.session.rollback()
+         #flash(f"Error deleting user: {e}", "error")

@@ -1,6 +1,6 @@
-from flask import Blueprint, render_template, request
+from flask import Blueprint, render_template, request, redirect
 from app.models import RoleEnum, User
-from backend.blueprints.admin.services import get_users
+from backend.blueprints.admin.services import get_users, remove_user
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
@@ -39,7 +39,8 @@ def create_user():
 
 @admin_bp.route('/delete/<int:user_id>', methods=['POST'])
 def delete_user(user_id):
-    return f"Delete for user {user_id}"
+    remove_user(user_id)
+    return redirect('/admin')
 
 @admin_bp.route('/user/<int:user_id>')
 def view_user(user_id):
