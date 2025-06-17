@@ -72,7 +72,7 @@ def login():
             expires_delta=datetime.timedelta(days=1)
         )
 
-        response = redirect(url_for('auth.index'))
+        response = redirect(url_for('auth.login'))
         set_access_cookies(response, access_token)
         flash("Logged in successfully.", "success")
         return response
