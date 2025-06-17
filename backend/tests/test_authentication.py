@@ -55,7 +55,7 @@ def test_signup_existing_email(client):
     response = client.post("/signup", data={
         "email": "exists@example.com",
         "password": "pw",
-        "confirm_password": "pw"
+        "confirmPassword": "pw"
     }, follow_redirects=True)
 
     assert response.status_code == 200
@@ -65,7 +65,7 @@ def test_signup_password_mismatch(client):
     response = client.post("/signup", data={
         "email": "new@example.com",
         "password": "123",
-        "confirm_password": "321"
+        "confirmPassword": "321"
     }, follow_redirects=True)
 
     assert response.status_code == 200
@@ -77,7 +77,7 @@ def test_signup_success(client):
         "lastName": "ABC",
         "email": "newuser@example.com",
         "password": "QWERTY@10a",
-        "confirm_password": "QWERTY@10a",
+        "confirmPassword": "QWERTY@10a",
         "student_number": "12345678",
         "student_program": "Computer Science",
         "student_year": "4",
