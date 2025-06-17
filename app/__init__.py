@@ -12,9 +12,10 @@ load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
 #jwt = JWTManager()  # NEW: Initialize JWT manager
 
-def create_app():
+def create_app(test_config=None):
     app = Flask(__name__)
 
+    # Default config
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_dev_key')
     app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET', 'fallback_jwt_key')
     app.config['SQLALCHEMY_DATABASE_URI'] = (
@@ -23,9 +24,12 @@ def create_app():
     )
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-    db.init_app(app)
-    jwt.init_app(app)  # NEW: Register with Flask app
+    # Apply test config if provided
+    if test_config is not None:
+        app.config.update(test_config)
 
+    db.init_app(app)
+    jwt.init_app(app)
     register_blueprints(app)
 
     @app.route("/tas")
