@@ -11,6 +11,14 @@ import datetime
 # Blueprint for auth routes
 auth_bp = Blueprint('auth', __name__)
 
+UPLOAD_FOLDER = 'app/static/uploads'
+# auth_bp.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+# Ensure the upload folder exists
+
+UPLOAD_FOLDER = 'app/static/uploads'
+# auth_bp.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+# Ensure the upload folder exists
+
 # Home page
 @auth_bp.route('/')
 def index():
@@ -22,7 +30,8 @@ def index():
 @auth_bp.route('/signup', methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
-        email = request.form['email']
+        
+        email = request.form['email'] 
 
         # Check if email already exists
         if User.query.filter_by(email=email).first():

@@ -1,19 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blueprints</title>
-</head>
-<body>
-     <h1>Welcome to the Admin Blueprint!</h1>
+{% extends "layout.html" %}
 
-    {% if name %}
-        <p>Hey {{ name }}!</p>
-    {% endif %}
+{% block content %}
+<div class="max-w-5xl mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
+    <h2 class="text-2xl font-semibold mb-6">Admin Dashboard</h2>
 
-    {% if not name %}
-        <p>This is the default instructor page. Use the URL to pass a name.</p>
-    {% endif %}
-</body>
-</html>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="mb-4 p-4 rounded text-sm {% if category == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-100 text-gray-700 text-left text-sm">
+                <tr>
+                    <th class="px-4 py-2">ID</th>
+                    <th class="px-4 py-2">Name</th>
+                    <th class="px-4 py-2">Email</th>
+                    <th class="px-4 py-2">Role</th>
+                    <th class="px-4 py-2 text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 text-sm">
+                {% for user in users %}
+                <tr>
+                    <td class="px-4 py-2">{{ user.id }}</td>
+                    <td class="px-4 py-2">{{ user.name }}</td>
+                    <td class="px-4 py-2">{{ user.email }}</td>
+                    <td class="px-4 py-2">{{ user.role.value }}</td>
+                    <td class="px-4 py-2 text-center space-x-2">
+                        <a href="{{ url_for('admin.edit_user', user_id=user.id) }}" class="text-blue-600 hover:underline">Edit</a>
+                        <form method="POST" action="{{ url_for('admin.delete_user', user_id=user.id) }}" class="inline">
+                            <button type="submit" class="text-red-600 hover:underline">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-8">
+        <a href="{{ url_for('admin.create_user') }}" class="btn-primary">Add New User</a>
+    </div>
+</div>
+{% endblock %}
