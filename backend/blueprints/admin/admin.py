@@ -1,17 +1,19 @@
 from flask import Blueprint, render_template, request, redirect, flash
 from app.models import RoleEnum, User
-from backend.blueprints.admin.services import get_users, remove_user
+from backend.blueprints.admin.services import get_users, remove_user, edit_user_profile
 from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
+from app.extensions import db
+
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
 @admin_bp.route('/')
 def index():
-
     users = get_users()
 
     return render_template('admin.html', users=users)
+
 
 @admin_bp.route('/name/<string:name>')
 def get_student_by_name(name):
@@ -52,8 +54,8 @@ def view_user(user_id):
 
 @admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
 def edit_user(user_id):
-    user = User.query.get(user_id)
+    user = db.session.get(User, user_id)
     if request.method == 'POST':
-        pass
+        edit_user_profile(user_id, request.form)
+        return redirect(f'/admin/user/{user_id}')
     return render_template('profile.html', user=user, editable=True)
-

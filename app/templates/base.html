@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}UBC TA Portal{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('css_static', filename='common.css') }}">
+</head>
+<body>
+<div class="app-container">
+
+    {% include 'sidebar.html' %}
+
+    <div class="main-area">
+
+        {% include 'header.html' %}
+
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+
+        {% include 'footer.html' %}
+
+    </div>
+</div>
+</body>
+</html>

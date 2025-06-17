@@ -1,0 +1,151 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body, html { height: 100%; font-family: 'Roboto', sans-serif; color: #333; }
+a { text-decoration: none; color: inherit; }
+
+/* layout */
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* sidebar */
+.sidebar {
+    width: 240px;
+    background: #002145;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.sidebar .top-section {
+    padding: 1rem;
+    margin-top: -5.0rem;
+}
+.sidebar .logo {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.sidebar .logo img {
+    width: 120px;
+}
+.sidebar nav ul,
+.sidebar .bottom-section ul {
+    list-style: none;
+}
+.sidebar nav li,
+.sidebar .bottom-section li {
+    margin-bottom: 1rem;
+}
+.sidebar nav li a,
+.sidebar .bottom-section li a {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+.sidebar nav li a:hover,
+.sidebar .bottom-section li a:hover {
+    background: rgba(255,255,255,0.1);
+}
+.sidebar .icon {
+    width: 24px;
+    text-align: center;
+    margin-right: 0.75rem;
+    font-size: 1.1rem;
+}
+
+/* Main Content + Header/Footer */
+.main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.site-header,
+.site-footer {
+    background: #f5f5f5;
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: center;
+}
+.site-footer {
+    border-top: 1px solid #e0e0e0;
+    border-bottom: none;
+}
+.content {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+
+/* Toggle button */
+.toggle-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    padding: 0.5rem;
+    cursor: pointer;
+    width: 100%;
+    text-align: right;
+}
+
+/* Collapsed state */
+.sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s;
+}
+
+/* collapsed width */
+.sidebar.collapsed {
+    width: 60px;
+}
+
+/* hide nav and bottom links when collapsed */
+.sidebar.collapsed .top-section,
+.sidebar.collapsed .bottom-section {
+    display: none;
+}
+
+/* always show the logo container */
+.sidebar .logo {
+    display: block;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* shrink the logo image when collapsed */
+.sidebar.collapsed .logo img {
+    width: 40px;
+    height: auto;
+}
+
+/* move the logo to bottom center when collapsed */
+.sidebar.collapsed .logo {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0;
+    margin: 0;
+    z-index: 1;
+}
+
+/* toggle button stays at top */
+.sidebar .toggle-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    width: 100%;
+    text-align: right;
+    margin-bottom: 1rem;
+}
+
+/* center toggle icon when collapsed */
+.sidebar.collapsed .toggle-btn {
+    text-align: center;
+}

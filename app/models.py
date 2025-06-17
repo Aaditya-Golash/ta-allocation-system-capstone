@@ -1,4 +1,3 @@
-from sqlalchemy.dialects.mysql import MEDIUMBLOB
 from app.extensions import db
 from sqlalchemy import Enum
 import enum
@@ -17,11 +16,13 @@ class User(db.Model):
     firstname = db.Column(db.String(100), nullable=True)
     lastname = db.Column(db.String(100), nullable=True)
     email = db.Column(db.String(100), unique=True, nullable=False)
+    firstname = db.Column(db.String(100), nullable=True)
+    lastname = db.Column(db.String(100), nullable=True)
     password_hash = db.Column(db.String(255), nullable=False)
     student_number = db.Column(db.String(20), nullable=True)
     student_program = db.Column(db.String(100), nullable=True)
     student_year = db.Column(db.String(10), nullable=True)
-    student_academic_record = db.Column(MEDIUMBLOB, nullable=True)
-    student_schedule = db.Column(MEDIUMBLOB, nullable=True)
-    profile_picture = db.Column(MEDIUMBLOB, nullable=True)
+    student_academic_record = db.Column(db.LargeBinary)
+    student_schedule = db.Column(db.LargeBinary, nullable=True)       # <-- FIXED
+    profile_picture = db.Column(db.LargeBinary, nullable=True)        # <-- FIXED
     role = db.Column(Enum(RoleEnum), default=RoleEnum.student, nullable=False)
