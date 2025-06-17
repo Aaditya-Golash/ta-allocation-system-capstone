@@ -1,6 +1,8 @@
 from flask import Blueprint, render_template, request, redirect
 from app.models import RoleEnum, User
 from backend.blueprints.admin.services import get_users, remove_user
+from .forms import CreateUserForm
+from .services import create_new_user, UserCreationError
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
@@ -33,9 +35,31 @@ def index():
 def get_student_by_name(name):
     return render_template('admin.html', name=name)
 
-@admin_bp.route('/create')
+@admin_bp.route('/create', methods=['GET', 'POST'])
 def create_user():
-    return "Create User Page (coming soon)"
+    form = CreateUserForm()
+
+    if form.validate_on_submit():
+        try:
+            new_user = create_new_user(
+                firstname = form.firstname.data,
+                lastname = form.lastname.data,
+                email = form.email.data,
+                password = form.password.data,
+                role = form.role.data
+            )
+
+            # TODO uncomment and test when develop is merged into this branch. Currently, this branch does not have the proper setup for flashes,
+            # but the develop branch has that info.
+            # flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")
+            return redirect('/admin')
+        
+        except UserCreationError as e:
+            # TODO uncomment and test this flash when develop is merged into this branch. See above
+            # flash(str(e), "danger")
+            pass
+
+    return render_template('createuser.html', form=form)
 
 @admin_bp.route('/delete/<int:user_id>', methods=['POST'])
 def delete_user(user_id):
