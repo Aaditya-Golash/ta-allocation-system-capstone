@@ -1,11 +1,14 @@
 from flask import Flask, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
+from flask_jwt_extended import JWTManager
 import os
 import mysql.connector 
 from dotenv import load_dotenv
-from backend.blueprints.routes import register_blueprints
-from app.extensions import db
 
+from backend.blueprints.routes import register_blueprints
+from app.extensions import db, jwt
+
+load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
 basedir = os.path.abspath(os.path.dirname(__file__))
 css_path = os.path.join(basedir, 'css')
@@ -35,13 +38,19 @@ def create_app():
         return send_from_directory(img_path, filename)
 
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_secret')
+
     app.config['SQLALCHEMY_DATABASE_URI'] = (
         f"mysql+pymysql://{os.environ.get('DB_USER', 'root')}:{os.environ.get('DB_PASSWORD', '')}"
         f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '3306')}/{os.environ.get('DB_NAME', 'ta_allocation')}"
     )
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
+    # Apply test config if provided
+    if test_config is not None:
+        app.config.update(test_config)
+
     db.init_app(app)
+    jwt.init_app(app)
     register_blueprints(app)
 
     @app.route("/tas")
@@ -53,7 +62,6 @@ def create_app():
             database=os.environ.get("DB_NAME", "ta_allocation"),
             port=int(os.environ.get("DB_PORT", 3306))
         )
-
         cursor = conn.cursor(dictionary=True)
         cursor.execute("SELECT * FROM tas")
         tas = cursor.fetchall()
