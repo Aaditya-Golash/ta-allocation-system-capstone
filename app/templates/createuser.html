@@ -8,7 +8,6 @@
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
             {% for category, message in messages %}
-                <!-- Make sure you have styles for 'flash' and 'flash-success'/'flash-danger' -->
                 <div class="flash flash-{{ category }} mb-4 p-4 rounded-md bg-green-100 text-green-800 border border-green-200">
                     {{ message }}
                 </div>
@@ -17,7 +16,7 @@
     {% endwith %}
 
     <form method="POST" action="" class="space-y-6">
-        {{ form.hidden_tag() }} <!-- CSRF Protection Token - DO NOT FORGET THIS -->
+        {{ form.hidden_tag() }} <!-- CSRF Protection Token -->
 
         <!-- Grid for side-by-side fields -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

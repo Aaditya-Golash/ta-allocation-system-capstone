@@ -19,7 +19,7 @@ def get_users():
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
-                # TODO User role goes here
+                # TODO Update user role when full db schema implemented
                 'role' :  user.role,
             }
             user_list.append(user_data)

@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect
+from flask import Blueprint, render_template, request, redirect, flash
 from app.models import RoleEnum, User
 from backend.blueprints.admin.services import get_users, remove_user
 from .forms import CreateUserForm
@@ -8,28 +8,10 @@ admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
 @admin_bp.route('/')
 def index():
-    fake_users = [
-        {
-            'id': 1,
-            'firstname': 'Jane',
-            'lastname': 'Doe',
-            'email': 'jane.doe@example.com',
-            'role': RoleEnum.admin
-        }, 
-        {
-            'id': 2,
-            'firstname': 'John',
-            'lastname': 'Doe',
-            'email': 'john.doe@example.com',
-            'role': RoleEnum.student
-        }, 
-    ]
 
     users = get_users()
 
-
     return render_template('admin.html', users=users)
-    #return render_template('admin.html', users=fake_users)
 
 @admin_bp.route('/name/<string:name>')
 def get_student_by_name(name):
@@ -49,14 +31,11 @@ def create_user():
                 role = form.role.data
             )
 
-            # TODO uncomment and test when develop is merged into this branch. Currently, this branch does not have the proper setup for flashes,
-            # but the develop branch has that info.
-            # flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")
+            flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")
             return redirect('/admin')
         
         except UserCreationError as e:
-            # TODO uncomment and test this flash when develop is merged into this branch. See above
-            # flash(str(e), "danger")
+            flash(str(e), "danger")
             pass
 
     return render_template('createuser.html', form=form)
