@@ -42,7 +42,7 @@
                     </div>
                     <div>
                         <label for="studentNumber" class="block text-xs font-medium text-gray-700">Student Number</label>
-                        <input type="text" id="studentNumber" name="studentNumber" required
+                        <input type="text" id="studentNumber" name="student_number" required
                             class="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                     </div>
                 </div>
@@ -61,7 +61,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label for="program" class="block text-xs font-medium text-gray-700">Program</label>
-                        <select id="program" name="program" required
+                        <select id="program" name="student_program" required
                             class="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                             <option value="">Select your program</option>
                             <option value="Computer Science">Computer Science</option>
@@ -75,7 +75,7 @@
                     </div>
                     <div>
                         <label for="year" class="block text-xs font-medium text-gray-700">Year</label>
-                        <select id="year" name="year" required
+                        <select id="year" name="student_year" required
                             class="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                             <option value="">Select your year</option>
                             <option value="1">First Year</option>
@@ -89,19 +89,19 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label for="resume" class="block text-xs font-medium text-gray-700">Resume</label>
-                        <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required
+                        <label for="academic_record" class="block text-xs font-medium text-gray-700">Academic Record (PDF)</label>
+                        <input type="file" id="academic_record" name="academic_record" accept=".pdf" required
                             class="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                     </div>
                     <div>
-                        <label for="schedule" class="block text-xs font-medium text-gray-700">Schedule</label>
-                        <input type="file" id="schedule" name="schedule" accept=".pdf,.doc,.docx,.xls,.xlsx" required
+                        <label for="student_schedule" class="block text-xs font-medium text-gray-700">Schedule (PDF or Excel)</label>
+                        <input type="file" id="student_schedule" name="student_schedule" accept=".pdf,.xls,.xlsx" required
                             class="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                     </div>
                 </div>
                 <div>
-                    <label for="profilePhoto" class="block text-xs font-medium text-gray-700">Profile Photo (Optional)</label>
-                    <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*"
+                    <label for="student_profile_picture" class="block text-xs font-medium text-gray-700">Profile Photo (Optional)</label>
+                    <input type="file" id="student_profile_picture" name="student_profile_picture" accept="image/*"
                         class="block w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
                 </div>
                 <div class="pt-1">
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function() {
         let isValid = true;
         let errors = {};
 
-      
+        // Email validation
         if (!email.value) {
             errors.email = 'Email is required';
             isValid = false;
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function() {
             isValid = false;
         }
 
-     
+        // Password validation
         if (!password.value) {
             errors.password = 'Password is required';
             isValid = false;
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', function() {
             isValid = false;
         }
 
-      
+        // Student number validation
         if (!studentNumber.value) {
             errors.studentNumber = 'Student number is required';
             isValid = false;
@@ -195,8 +195,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 isValid = false;
             }
         }
-
-        
         document.querySelectorAll('.error-message').forEach(el => el.remove());
         [email, password, confirmPassword, studentNumber].forEach(input => {
             if (input) {
@@ -205,7 +203,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        
+        // Display errors if any
         if (!isValid) {
             Object.entries(errors).forEach(([field, message]) => {
                 const input = document.getElementById(field);
@@ -220,7 +218,6 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        
         form.submit();
     });
 });

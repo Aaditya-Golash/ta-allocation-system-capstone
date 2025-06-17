@@ -3,6 +3,7 @@
 .idea/
 .env
 .env.*
+.vscode/
 
 # Python backend
 __pycache__/
