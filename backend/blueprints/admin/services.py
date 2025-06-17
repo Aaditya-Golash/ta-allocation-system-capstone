@@ -19,7 +19,7 @@ def get_users():
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
-                # TODO User role goes here
+                # TODO Update user role when full db schema implemented
                 'role' :  user.role,
             }
             user_list.append(user_data)
@@ -44,6 +44,33 @@ def remove_user(user_id):
     except Exception as e:
          db.session.rollback()
 
+class UserCreationError(Exception):
+     pass
+
+def create_new_user(firstname, lastname, email, password, role):
+     
+    if User.query.filter_by(email=email).first():
+         raise UserCreationError(f"A user with the email '{email}' already exists")
+    
+    try:
+        new_user = User(
+            firstname=firstname,
+            lastname=lastname,
+            email=email,
+            password_hash = generate_password_hash(password),
+            role=RoleEnum[role]
+        )
+
+        db.session.add(new_user)
+        db.session.commit()
+
+        return new_user
+    
+    except Exception as e:
+         db.session.rollback()
+         raise UserCreationError(f"Could not create user due to error: {e}")
+
+          
 def edit_user_profile(user_id, form):
     user_to_edit = db.session.get(User, user_id)
     if user_to_edit is None:
