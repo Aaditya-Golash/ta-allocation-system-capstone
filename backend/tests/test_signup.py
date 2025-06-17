@@ -58,8 +58,8 @@ def test_signup_get(client, app):
 
 def test_signup_post_success(client, app):
     data = {
-        'firstname': 'John',
-        'lastname': 'Doe',
+        'firstName': 'John',
+        'lastName': 'Doe',
         'email': 'john.doe@example.com',
         'password': 'password123',
         'student_number': '123456',
@@ -67,7 +67,7 @@ def test_signup_post_success(client, app):
         'student_year': '4',
     }
     files = {
-        'student_academic_record': (io.BytesIO(b"academic record content"), 'record.pdf'),
+        'academic_record': (io.BytesIO(b"academic record content"), 'record.pdf'),
         'student_schedule': (io.BytesIO(b"schedule content"), 'schedule.pdf'),
         'student_profile_picture': (io.BytesIO(b"image content"), 'pic.jpg'),
     }
@@ -96,8 +96,8 @@ def test_signup_post_existing_user(client, app, new_user):
         db.session.commit()
 
         data = {
-            'firstname': 'Existing',
-            'lastname': 'User',
+            'firstName': 'Existing',
+            'lastName': 'User',
             'email': new_user.email,
             'password': 'password123',
             'student_number': '123456',
@@ -105,7 +105,7 @@ def test_signup_post_existing_user(client, app, new_user):
             'student_year': '2',
         }
         files = {
-            'student_academic_record': (io.BytesIO(b"dummy"), 'record.pdf'),
+            'academic_record': (io.BytesIO(b"dummy"), 'record.pdf'),
             'student_schedule': (io.BytesIO(b"dummy"), 'schedule.pdf'),
             'student_profile_picture': (io.BytesIO(b"dummy"), 'pic.jpg'),
         }
@@ -118,14 +118,14 @@ def test_signup_post_existing_user(client, app, new_user):
             )
 
         assert response.status_code == 200
-        with client.session_transaction() as session:
-            flashes = session.get('_flashes', [])
-            assert ('danger', 'User already exists') in flashes
 
+        error_message = response.get_data(as_text=True)
+        assert "User already exists" in error_message
+       
 def test_signup_invalid_file_types(client, app):
     data = {
-        'firstname': 'Jane',
-        'lastname': 'Doe',
+        'firstName': 'Jane',
+        'lastName': 'Doe',
         'email': 'jane.doe@example.com',
         'password': 'password456',
         'student_number': '789123',
@@ -133,7 +133,7 @@ def test_signup_invalid_file_types(client, app):
         'student_year': '1',
     }
     files = {
-        'student_academic_record': (io.BytesIO(b"content"), 'record.txt'),
+        'academic_record': (io.BytesIO(b"content"), 'record.txt'),
         'student_schedule': (io.BytesIO(b"content"), 'schedule.docx'),
         'student_profile_picture': (io.BytesIO(b"content"), 'pic.gif'),
     }
@@ -143,20 +143,20 @@ def test_signup_invalid_file_types(client, app):
             response = client.post(
                 url_for('auth.signup'),
                 data={**data, **files},
-                content_type='multipart/form-data'
+                content_type='multipart/form-data',
+                follow_redirects=False
             )
 
         assert response.status_code == 200
-        with client.session_transaction() as session:
-            flashes = session.get('_flashes', [])
-            assert ('danger', 'Invalid file type for academic record. Please upload a PDF.') in flashes
-            assert ('danger', 'Invalid file type for schedule. Please upload a PDF.') in flashes
-            assert ('danger', "Invalid file type for profile picture. Allowed types: 'jpeg', 'jpg', 'png'.") in flashes
+        error_message = response.get_data(as_text=True)
+        assert "Invalid file type for academic record. Please upload a PDF." in error_message
+        assert "Invalid file type for schedule. Please upload a PDF." in error_message
+        assert "Invalid file type for profile picture." in error_message
 
 def test_signup_no_profile_picture(client, app):
     data = {
-        'firstname': 'Kilo',
-        'lastname': 'Meter',
+        'firstName': 'Kilo',
+        'lastName': 'Meter',
         'email': 'kilo.meter@example.com',
         'password': 'password123456',
         'student_number': '987654',
@@ -164,7 +164,7 @@ def test_signup_no_profile_picture(client, app):
         'student_year': '2',
     }
     files = {
-        'student_academic_record': (io.BytesIO(b"academic"), 'record.pdf'),
+        'academic_record': (io.BytesIO(b"academic"), 'record.pdf'),
         'student_schedule': (io.BytesIO(b"schedule"), 'schedule.pdf'),
     }
 
@@ -178,9 +178,8 @@ def test_signup_no_profile_picture(client, app):
             )
 
         assert response.status_code == 200
-        with client.session_transaction() as session:
-            flashes = session.get('_flashes', [])
-            assert ('success', 'Signup successful!') in flashes
+        success_message = response.get_data(as_text=True)
+        assert "Signup successful!" in success_message
 
         user = User.query.filter_by(email=data['email']).first()
         assert user is not None

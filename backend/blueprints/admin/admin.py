@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, request, redirect
 from app.models import RoleEnum, User
-from backend.blueprints.admin.services import get_users, remove_user
+from backend.blueprints.admin.services import get_users, remove_user, edit_user_profile
+from app.extensions import db
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
@@ -44,13 +45,14 @@ def delete_user(user_id):
 
 @admin_bp.route('/user/<int:user_id>')
 def view_user(user_id):
-    user = User.query.get(user_id)
+    user = db.session.get(User, user_id)
     return render_template('profile.html', user=user, editable=False)
 
 @admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
 def edit_user(user_id):
-    user = User.query.get(user_id)
+    user = db.session.get(User, user_id)
     if request.method == 'POST':
-        pass
+        edit_user_profile(user_id, request.form)
+        return redirect(f'/admin/user/{user_id}')
     return render_template('profile.html', user=user, editable=True)
 
