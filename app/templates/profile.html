@@ -1,0 +1,99 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-10 p-6 bg-white rounded-lg shadow">
+    <h2 class="text-2xl font-semibold mb-6">Settings</h2>
+
+    <div class="flex items-center gap-6 mb-6">
+        <img src="{{ url_for('static', filename='images/default-profile.png') }}"
+             alt="Profile Photo"
+             class="w-24 h-24 rounded-full border object-cover">
+
+        <div>
+            <p><strong>Name:</strong> {{ user.firstname + " " + user.lastname or 'N/A' }}</p>
+            <p><strong>Email:</strong> {{ user.email or 'N/A' }}</p>
+            <p><strong>Role:</strong> {{ user.role.value | capitalize }}</p>
+        </div>
+    </div>
+
+    {% if editable %}
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+
+        <div>
+            <label class="block text-sm font-medium mb-1">Change Profile Photo</label>
+            <input type="file" name="profile_photo" accept="image/*" class="text-sm">
+        </div>
+    {% endif %}
+
+    {% if user.role.value == 'student' %}
+        <div class="mb-6">
+            <p class="font-semibold">Notification Preferences:</p>
+            <label><input type="checkbox" {% if user.notify_ta_offer %}checked{% endif %}>
+                Email me when I've been offered a TA Position</label><br>
+            <label><input type="checkbox" {% if user.notify_proctor_assignment %}checked{% endif %}>
+                Email me when I've been assigned a proctor assignment</label>
+        </div>
+
+        {% if editable %}
+        <div class="flex gap-4">
+            <div>
+                <label class="block text-sm">Upload Resume</label>
+                <input type="file" name="resume" class="text-xs">
+            </div>
+            <div>
+                <label class="block text-sm">Upload Schedule</label>
+                <input type="file" name="schedule" class="text-xs">
+            </div>
+        </div>
+        {% endif %}
+    {% elif user.role.value == 'instructor' %}
+        <div class="mb-6">
+            <p class="font-semibold">Notification Preferences:</p>
+            <label><input type="checkbox" {% if user.notify_approved %}checked{% endif %}>
+                Email me when my TA request is approved</label><br>
+            <label><input type="checkbox" {% if user.notify_assigned %}checked{% endif %}>
+                Email me when TAs are assigned to my course</label>
+        </div>
+
+        <div class="mb-6">
+            <p class="font-semibold">Set default TA requirements for new requests:</p>
+            <label><input type="checkbox" name="require_grade_avg"> Minimum Grade Average:
+                <input type="text" name="grade_avg" class="border px-1 py-0.5 text-sm w-24 ml-2" placeholder="e.g. 75">
+            </label><br>
+            <label><input type="checkbox" name="require_course_grade"> Course Grade Minimum:
+                <input type="text" name="course_grade_min" class="border px-1 py-0.5 text-sm w-24 ml-2" placeholder="e.g. B+">
+            </label><br>
+            <label><input type="checkbox" name="require_experience"> Require Prior TA Experience</label>
+        </div>
+    {% endif %}
+
+    {% if editable %}
+        <div>
+            <label class="block font-medium text-sm mb-1">Reset Password</label>
+            <input type="password" name="password" placeholder="Password" class="form-input"><br>
+            <input type="password" name="confirm_password" placeholder="Confirm Password" class="form-input">
+            <p class="text-xs text-gray-500 mt-1">
+                ✖ At least 8 characters &nbsp; ✖ One uppercase letter &nbsp; ✖ One lowercase letter &nbsp;
+                ✖ One number &nbsp; ✖ One special character (@$!%*?&^#_~)
+            </p>
+        </div>
+
+        <div>
+            <label class="block font-medium text-sm mb-1">Change Email</label>
+            <input type="email" name="new_email" placeholder="New Email" class="form-input"><br>
+            <input type="email" name="confirm_email" placeholder="Confirm Email" class="form-input">
+        </div>
+
+        <div>
+            <button type="submit" class="btn-primary">Update Settings</button>
+        </div>
+    </form>
+    {% else %}
+        {% if user.role.value in ['admin', 'scheduler'] %}
+            <a href="{{ url_for('admin.edit_user', user_id=user.id) }}" class="btn-primary mt-4 inline-block">Edit Profile</a>
+        {% elif current_user.id == user.id %}
+            <a href="{{ url_for('profile.edit_self') }}" class="btn-primary mt-4 inline-block">Edit Your Profile</a>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
