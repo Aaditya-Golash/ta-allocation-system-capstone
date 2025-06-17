@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_jwt_extended import JWTManager
 import os
@@ -10,14 +10,35 @@ from app.extensions import db, jwt
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
-#jwt = JWTManager()  # NEW: Initialize JWT manager
+basedir = os.path.abspath(os.path.dirname(__file__))
+css_path = os.path.join(basedir, 'static', 'css')
+js_path = os.path.join(basedir, 'static', 'js')
+img_path = os.path.join(basedir, 'images')
+project_root = os.path.dirname(basedir)
+load_dotenv(os.path.join(project_root, '.env'))
 
 def create_app(test_config=None):
-    app = Flask(__name__)
 
-    # Default config
-    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_dev_key')
-    app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET', 'fallback_jwt_key')
+    app = Flask(
+         __name__,
+         static_folder=css_path,
+         static_url_path='/static'
+    )
+
+    @app.route('/static/css/<path:filename>')
+    def css_static(filename):
+        return send_from_directory(css_path, filename)
+
+    @app.route('/static/js/<path:filename>')
+    def js_static(filename):
+        return send_from_directory(js_path, filename)
+
+    @app.route('/static/images/<path:filename>')
+    def img_static(filename):
+        return send_from_directory(img_path, filename)
+
+    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_secret')
+
     app.config['SQLALCHEMY_DATABASE_URI'] = (
         f"mysql+pymysql://{os.environ.get('DB_USER', 'root')}:{os.environ.get('DB_PASSWORD', '')}"
         f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '3306')}/{os.environ.get('DB_NAME', 'ta_allocation')}"
