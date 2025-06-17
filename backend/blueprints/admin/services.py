@@ -39,8 +39,6 @@ def remove_user(user_id):
     try:
         db.session.delete(user_to_delete)
         db.session.commit()
-        #flash(f"User '{user_to_delete.firstname}' '{user_to_delete.lastname} was successfully deleted.", "success")
     
     except Exception as e:
          db.session.rollback()
-         #flash(f"Error deleting user: {e}", "error")
