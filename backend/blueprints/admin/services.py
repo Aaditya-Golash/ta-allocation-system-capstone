@@ -49,7 +49,7 @@ class UserCreationError(Exception):
 
 def create_new_user(firstname, lastname, email, password, role):
      
-    if User.query.filter_by(email.email).first():
+    if User.query.filter_by(email=email).first():
          raise UserCreationError(f"A user with the email '{email}' already exists")
     
     try:
