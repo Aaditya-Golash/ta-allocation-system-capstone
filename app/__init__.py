@@ -11,13 +11,13 @@ from app.extensions import db, jwt
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
 basedir = os.path.abspath(os.path.dirname(__file__))
-css_path = os.path.join(basedir, 'css')
-js_path = os.path.join(basedir, 'js')
+css_path = os.path.join(basedir, 'static', 'css')
+js_path = os.path.join(basedir, 'static', 'js')
 img_path = os.path.join(basedir, 'images')
 project_root = os.path.dirname(basedir)
 load_dotenv(os.path.join(project_root, '.env'))
 
-def create_app():
+def create_app(test_config=None):
 
     app = Flask(
          __name__,
