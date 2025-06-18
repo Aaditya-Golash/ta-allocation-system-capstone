@@ -453,3 +453,72 @@ One challenge this cycle has been setting up the test environment, especially wi
 * Work on more deliverables and prepare for quiz
 * Maintain regular Clockify logs and PR activity  
 * Participate in planning for next milestone and finalize outstanding docs
+
+
+ # Cycle 9 Friday(13/6) ~ Monday(16/6)
+
+ ## Friday (13/6)
+
+### Timesheet  
+![Clockify](image-13.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Team meeting
+* #2: Meeting with Scott 
+* #3: Reviewing Personal logs of teammates
+* #4: Personal logs
+
+---
+
+## Saturday (14/6)
+
+### Timesheet  
+![Clockify](image-14.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Research on jwt-auth and jinja-flask
+* #2: PR reviews (Sammie & Joshua) 
+* #3: Personal logs 
+---
+
+## Sunday (15/6)
+
+### Timesheet  
+![clockify](image-16.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: PR reviews (jinja flask + feature signup logic) 
+* #2: Research on jwt-auth and jinja-flask
+* #3: Team meeting
+* #4: Personal logs
+* #5: development
+
+---
+
+## Monday (16/6)
+
+### Timesheet  
+![clockify](image-15.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Finalized and tested JWT authentication, including login and protected routes (/auth/login, /auth/me)
+* #2: Reviewed teammate PRs (Joy feature-signup-logic) and provided structured feedback; merged schema changes after review
+* #3: Logged personal contributions on Clockify and ensured entries align with deliverables for reporting 
+* #4: Personal logs
+* #5: Research jwt-auth testing
+
+
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+-  This cycle saw meaningful progress despite some personal and technical challenges. I was sick and sleep-deprived for most of the cycle but still actively participated in team meetings and code reviews. While development moved slower this week, I prioritized staying engaged and contributing where possible, especially with backend discussions and task tracking.
+A significant focus was on understanding Jinja and Flask's templating better. Since this was new territory, I researched the architecture, security, and syntax patterns. That effort paid off, and I now have a more precise and confident understanding of structuring pages, passing data, and managing user sessions cleanly.
+Technically, our team finalized basic JWT login/token logic and tested it locally. We're still working through environment compatibility issues (Docker vs local), especially around imports and test setup. This is improving through PR refinements and shared helper scripts.
+This week, Clockify logs were more consistent and detailed, which should help with accurate documentation and time tracking in the future.
+
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Work on more deliverables and prepare for quiz
+* Maintain regular Clockify logs and PR activity  
+* Participate in planning for next milestone and finalize outstanding docs
