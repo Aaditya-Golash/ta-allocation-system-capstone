@@ -455,7 +455,7 @@ One challenge this cycle has been setting up the test environment, especially wi
 * Participate in planning for next milestone and finalize outstanding docs
 
 
- Cycle 9 Friday(13/6) ~ Monday(16/6)
+ # Cycle 9 Friday(13/6) ~ Monday(16/6)
 
  ## Friday (13/6)
 
