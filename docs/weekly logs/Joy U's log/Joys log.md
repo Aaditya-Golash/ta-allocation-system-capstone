@@ -524,17 +524,30 @@ The team process is still evolving. We’ve identified the need for more structu
 
 
 ### Timesheet
-
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/8ef207e2-8e60-40aa-9e46-e6fefde71008" />
 
 ### Current Tasks (Provide sufficient detail)
-* #1: 
-* #2: 
-* #3: 
+* #1: Did a PR review for [#163](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/163), [#164](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/164), [#166](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/166) and [#168](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/168)
+* #2: Wrote down personal logs for this cycle.
+* #3: Implemented the automated testing(haven't made a PR yet).
+* #4: Implemented Admin's edit logic for admin users.
 
 --- 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+This past cycle was quite busy as the team focused on developing two key features in preparation for our mini-presentation. Despite the tight schedule, the team made significant progress on both tasks.
 
+What went well:
+- Prioritized development tasks effectively to meet the demo deadline.
+- Collaborated with team members to ensure integration of the features.
 
+What didn’t go as planned:
+- Limited time for testing and polish due to the workload.
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Complete the implementation of automated testing.
+- Break down MVP tasks into clear, actionable items and begin working through them systematically.
+- Finalize and polish the features developed in the last cycle.
+- Address any feedback or issues raised during the mini-presentation.
+
 
