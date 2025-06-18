@@ -524,7 +524,7 @@ The team process is still evolving. We’ve identified the need for more structu
 
 
 ### Timesheet
-<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/8ef207e2-8e60-40aa-9e46-e6fefde71008" />
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/86808f76-9d46-4f29-8867-63b373ee429c" />
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Did a PR review for [#163](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/163), [#164](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/164), [#166](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/166) and [#168](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/168)
@@ -537,11 +537,11 @@ The team process is still evolving. We’ve identified the need for more structu
 Reflection:
 This past cycle was quite busy as the team focused on developing two key features in preparation for our mini-presentation. Despite the tight schedule, the team made significant progress on both tasks.
 
-What went well:
+**What went well:**
 - Prioritized development tasks effectively to meet the demo deadline.
 - Collaborated with team members to ensure integration of the features.
 
-What didn’t go as planned:
+**What didn’t go as planned:**
 - Limited time for testing and polish due to the workload.
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
