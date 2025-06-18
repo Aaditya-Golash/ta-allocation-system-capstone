@@ -292,6 +292,59 @@ Team collaboration and task delivery were strong. Clockify tracking consistency 
 - Begin integrating frontend with **backend data or API mocks**
 
 
+# **Cycle 9: Friday (13/6) ~ Monday (16/6)**
+
+### **Friday (13/6)**
+**Timesheet**  
+**Clockify Report:** 04:20:00 – Logged via Clockify  
+
+**Current Tasks**
+- Participated in team meeting with the professor  
+- Discussed and tackled communication issues within the team  
+- Participated in discussions about possibly changing the frontend framework  
+- Reviewed 4 pull requests  
+
+### **Saturday (14/6)**
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours 
+
+<img width="200" alt="Screenshot 2025-06-16 at 18 00 40" src="https://github.com/user-attachments/assets/baebfded-b16e-425e-8a1f-060d5520a342" />
+
+### **Sunday (15/6)**
+**Timesheet**  
+**Clockify Report:** 09:18:33 – Logged via Clockify  
+
+**Current Tasks**
+- Reviewed one pull request  
+- Developed and added frontend components for Login, Signup, and Home pages  
+- Participated in team meeting where members updated each other on current work progress and Tuesday's presentation plans  
+
+### **Monday (16/6)**
+**Timesheet**  
+**Clockify Report:** 00:55:26 – Logged via Clockify  
+
+**Current Tasks**
+- Made frontend changes based on feedback received during review  
+- Reviewed one pull request
+- added my personal weekly log
+   
+<img width="213" alt="Screenshot 2025-06-16 at 18 25 48" src="https://github.com/user-attachments/assets/908084ef-ce57-4986-b989-e439406a88e3" />
+
+## Cycle 9 – Goal Review
+
+### Reflection
+This cycle focused on refining frontend functionality and syncing up for the upcoming presentation. Communication issues were actively addressed, and components like login, signup, and home screens were finalized.
+
+### Retrospective
+Team collaboration was strong, especially during meetings. PR review activity was consistent, and personal frontend contributions were integrated. Time tracking improved, though Saturday could have been used for light review or documentation.
+
+## Next Cycle Goals (Cycle 10: Tuesday 17/6 ~ Thursday 19/6)
+- Present the mini demo effectively     
+- Continue PR reviews and provide teammate support  
+- Maintain consistent daily logging on Clockify  
+
+
+
 
 
 
