@@ -23,33 +23,32 @@
 
   ### Timesheet
 
-
+  ![alt text](image-20.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: 
-    * #2: 
+    * #1: I joined for a team meeting to discuss progress and help team understand changes to our system
+    * #2: I then spent time getting the admin pages going
   ---
 
   ## Monday (16/06)
 
   ### Timesheet
-
+  ![alt text](image-21.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: 
-    * #2: 
+    * #1: More work on admin pages before handing them off to rest of the team
   ---
 
   ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-  
+    What went well: we had something to present and it even looks semi-resonable. We got a lot of work done in a small amount of time. 
 
   Retrospective
-
+    I'm very happy with the progress we've made in such a short amount of time. I'm looking forward to continued work and feel very positive about the project as a whole whereas I think previously everyone seemed kind of lost or just not sure what was going on.
 
 
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * 
+    * Work work work! We gotta get this site up and going 
     * 
     * 
 
