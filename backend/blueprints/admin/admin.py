@@ -49,7 +49,7 @@ def delete_user(user_id):
 
 @admin_bp.route('/user/<int:user_id>')
 def view_user(user_id):
-    user = User.query.get(user_id)
+    user = db.session.get(User, user_id)
     return render_template('profile.html', user=user, editable=False)
 
 @admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
