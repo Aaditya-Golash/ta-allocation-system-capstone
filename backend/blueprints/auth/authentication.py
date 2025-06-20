@@ -42,7 +42,7 @@ def signup():
             return render_template('signup.html')
         
         flash('Signup successful!', 'success')
-        return redirect(url_for('auth.login'))
+        return redirect(url_for('student_dashboard.html'))
 
     return render_template('signup.html')
 
