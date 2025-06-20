@@ -596,5 +596,5 @@ Task delegation and role clarity are still being refined within the team. While 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
 - Complete automated testing implementation
 - Database remodelling
-- Complete Edit function for Admin (if there is time)
+- Complete Edit function refactoring for Admin (if there is time)
 
