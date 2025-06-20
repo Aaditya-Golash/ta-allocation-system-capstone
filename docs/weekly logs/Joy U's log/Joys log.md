@@ -555,12 +555,13 @@ This past cycle was quite busy as the team focused on developing two key feature
 ## Tuesday(6/17)
 
 ### Timesheet
-<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/1820953a-9e1a-408b-b7cc-c84034a6f5bb" />
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/cbf5fa0b-2c57-45e7-bc27-c09ac765517c" />
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Had a meeting with the team on discord.
 * #2: Did a bug fix for testing ([#181](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/181)).
 * #3: Did a PR review for [#173](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/173), [#174](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/174), [#175](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/175), [#176](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/176), [#178](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/178) and [#179](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/179)
+* #4: Took a quiz and participated Mini-presentation.
 
 --- 
 
@@ -578,15 +579,22 @@ This past cycle was quite busy as the team focused on developing two key feature
 ## Thursday (6/19)
 
 ### Timesheet
-
+<img width="1333" alt="Image" src="https://github.com/user-attachments/assets/00a5525e-d4f0-4602-b551-f784de30746e" />
 
 ### Current Tasks (Provide sufficient detail)
-* #1: 
+* #1: Refactored database model for MVP(In Progress)
 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+The Mini-presentation went well and provided a good opportunity to share progress with the team. My main focus during this cycle was on reviewing pull requests, particularly those related to Personal Logs. I researched automated testing tools, learned a lot throughout the process, and implemented an initial version, which is currently under review. I also began refactoring the database model for the MVP, although this work is still in progress. Task breakdown and planning are ongoing.
+
+Retrospective:
+Task delegation and role clarity are still being refined within the team. While we are making progress, improving how we scope and divide larger tasks could help streamline the process and improve overall efficiency.
 
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-
+- Complete automated testing implementation
+- Database remodelling
+- Complete Edit function for Admin (if there is time)
 
