@@ -1,4 +1,4 @@
-![image](https://github.com/user-attachments/assets/733bf742-6962-477e-8ebd-556efc377e49)# Weekly Team Log
+# Weekly Team Log
 
 This cycle's focus was on cleanup from the crunch of last cycle and getting our workflow in order.
 
