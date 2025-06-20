@@ -481,7 +481,7 @@ The team process is still evolving. We’ve identified the need for more structu
 - Improve coordination and communication to avoid confusion or overlap.
 
 
-# Cycle 8 Fri(6/13) ~ Mon(6/16)
+# Cycle 9 Fri(6/13) ~ Mon(6/16)
 
 ## Friday (6/13)
 
@@ -549,5 +549,44 @@ This past cycle was quite busy as the team focused on developing two key feature
 - Break down MVP tasks into clear, actionable items and begin working through them systematically.
 - Finalize and polish the features developed in the last cycle.
 - Address any feedback or issues raised during the mini-presentation.
+
+# Cycle 10 Tue(6/17) ~ Thu(6/19)
+
+## Tuesday(6/17)
+
+### Timesheet
+<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/1820953a-9e1a-408b-b7cc-c84034a6f5bb" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team on discord.
+* #2: Did a bug fix for testing ([#181](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/181)).
+* #3: Did a PR review for [#173](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/173), [#174](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/174), [#175](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/175), [#176](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/176), [#178](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/178) and [#179](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/179)
+
+--- 
+
+## Wednesday (6/18)
+
+### Timesheet
+<img width="1337" alt="Image" src="https://github.com/user-attachments/assets/9a250f70-f757-4bd4-833a-6a567447a7af" />
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: Research on automated testing and implemented it ([#200](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/200)).
+
+--- 
+
+## Thursday (6/19)
+
+### Timesheet
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: 
+
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
 
 
