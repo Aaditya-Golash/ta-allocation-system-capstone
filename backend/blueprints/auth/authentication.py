@@ -90,3 +90,8 @@ def logout():
     unset_jwt_cookies(response)
     flash("You have been logged out.", "info")
     return response
+
+
+def role_redirect_url(role):
+    if role == 'student':
+        return url_for('students.index')
