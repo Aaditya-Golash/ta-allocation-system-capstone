@@ -1,8 +1,26 @@
-{% extends "layout.html" %}
+{% extends "base.html" %}
 
 {% block content %}
-<div class="container">
-    <h1>Student Dashboard</h1>
-    <p>Welcome to your dashboard!</p>
+<div class="dashboard-container">
+    <h1 class="page-title">Available TA Positions</h1>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <input type="text" placeholder="Search for subject">
+        <button>Search</button>
+    </div>
+
+    <!-- Outer Container Card -->
+    <div class="course-container">
+        <!-- Inner Container -->
+        <div class="course-card">
+            <h2>Computer Science 101: Intro to Programming</h2>
+            <p><strong>Professor:</strong> Sarah Foss</p>
+            <p>Short description of the TA position goes here.</p>
+            <button>Apply Now</button>
+        </div>
+
+        <div class="divider"></div>
+    </div>
 </div>
 {% endblock %}
