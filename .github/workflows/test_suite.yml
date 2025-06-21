@@ -13,10 +13,11 @@ jobs:
       mysql:
         image: mysql:8.0
         env:
-          MYSQL_ROOT_PASSWORD: rootpassword
-          MYSQL_DATABASE: test_db
-          MYSQL_USER: test_user
-          MYSQL_PASSWORD: test_password
+          MYSQL_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_DATABASE: ${{ secrets.DB_TEST_NAME }}
+          MYSQL_USER: ${{ secrets.DB_USER }}
+          MYSQL_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_ROOT_HOST: '%'
         ports:
           - 3306:3306
         options: >-
@@ -26,11 +27,11 @@ jobs:
           --health-retries=3
 
     env:
-      DB_USER: test_user
-      DB_PASSWORD: test_password
+      DB_USER: ${{ secrets.DB_USER }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
       DB_HOST: 127.0.0.1
       DB_PORT: 3306
-      DB_TEST_NAME: test_db
+      DB_TEST_NAME: ${{ secrets.DB_TEST_NAME }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -49,6 +50,8 @@ jobs:
         run: |
           export MYSQL_PWD=$DB_PASSWORD
           mysql -h $DB_HOST -u $DB_USER -e "SELECT 1;" $DB_TEST_NAME
+          echo "DATABASE_URL=mysql+pymysql://$DB_USER:$DB_PASSWORD@$DB_HOST:$DB_PORT/$DB_TEST_NAME" >> $GITHUB_ENV
+
 
       - name: Wait for MySQL to be ready
         run: |
