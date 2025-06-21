@@ -26,11 +26,11 @@ jobs:
           --health-retries=3
 
     env:
-      DB_USER: ${{ vars.DB_USER }}
-      DB_PASSWORD: ${{ vars.DB_PASSWORD }}
+      DB_USER: test_user
+      DB_PASSWORD: test_password
       DB_HOST: 127.0.0.1
-      DB_PORT: 3306
-      DB_TEST_NAME: ${{ vars.DB_TEST_NAME }}
+      DB_PORT: mysql
+      DB_TEST_NAME: test_db
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
