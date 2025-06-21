@@ -1,6 +1,6 @@
 import { FlatCompat } from "@eslint/eslintrc";
 
-const compat = new FlatCompat();
+const compat = new FlatCompat({ recommendedConfig: "eslint:recommended" }); 
 
 export default [
     ...compat.extends("eslint:recommended"),
