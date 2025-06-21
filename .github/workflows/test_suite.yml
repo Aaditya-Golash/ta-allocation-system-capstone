@@ -60,11 +60,6 @@ jobs:
             sleep 2
           done
 
-          if ! mysqladmin --silent --host=$DB_HOST --user=$DB_USER ping; then
-            echo "MySQL failed to start within the expected time." >&2
-            exit 1
-          fi
-
       - name: Run database migrations
         run: flask db upgrade
 
