@@ -53,7 +53,7 @@ jobs:
         run: |
           export MYSQL_PWD=$DB_PASSWORD
           for i in {1..30}; do
-            if mysqladmin ping -h mysql -u ${{ secrets.DB_USER }} --silent; then
+            if mysqladmin ping -h $DB_HOST -u ${{ secrets.DB_USER }} --silent; then
               echo "MySQL is up"
               break
             fi
