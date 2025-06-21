@@ -365,15 +365,15 @@ Team collaboration was strong, especially during meetings. PR review activity wa
 
 <img width="316" alt="Screenshot 2025-06-20 at 21 36 31" src="https://github.com/user-attachments/assets/d0829c2f-a807-4321-88e2-9f1ab9f5d5ba" />
 
-### Cycle 10 – Goal Review
+## **Cycle 10 – Goal Review**
 
-**Reflection**  
+### **Reflection**  
 This cycle focused on presenting the project’s progress and solidifying direction for the MVP. Team discussions after the demo helped align expectations and prioritize upcoming work.
 
-**Retrospective**  
+### **Retrospective**  
 The mini presentation was a key milestone, and the team showed effective coordination in delivering features. Although Clockify tracking was limited to Tuesday, the day was packed with essential activities. Next step is to carry that momentum into development tasks.
 
-**Next Cycle Goals (Cycle 11: Fri 20/6 ~ Mon 23/6)**
+## **Next Cycle Goals (Cycle 11: Fri 20/6 ~ Mon 23/6)**
 - Implement feedback from the mini demo.  
 - Push frontend changes for  MVP components.  
 - Resume daily Clockify tracking.  
