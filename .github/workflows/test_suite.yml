@@ -47,8 +47,9 @@ jobs:
 
       - name: Wait for MySQL to be ready
         run: |
+          export MYSQL_PWD=$DB_PASSWORD
           for i in {1..30}; do
-            if mysqladmin ping -h mysql -u $DB_USER -p$DB_PASSWORD --silent; then
+            if mysqladmin ping -h mysql -u $DB_USER --silent; then
               echo "MySQL is up"
               break
             fi
