@@ -13,12 +13,8 @@ jobs:
       mysql:
         image: mysql:8.0
         env:
-          MYSQL_ROOT_PASSWORD: rootpassword
-          MYSQL_DATABASE: ${{ secrets.DB_TEST_NAME }}
-          MYSQL_USER: ${{ secrets.DB_USER }}
-          MYSQL_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          MYSQL_ROOT_HOST: '%'
-
+          MYSQL_DATABASE: testdb
+          MYSQL_ROOT_PASSWORD: testrootpass
         ports:
           - 3306:3306
         options: >-
@@ -29,10 +25,9 @@ jobs:
     env:
       DB_HOST: mysql
       DB_PORT: 3306
-      DB_USER: ${{ secrets.DB_USER }}
-      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-      DB_TEST_NAME: ${{ secrets.DB_TEST_NAME }}
-      DATABASE_URL: mysql+pymysql://${{ secrets.DB_USER }}:${{ secrets.DB_PASSWORD }}@mysql/${{ secrets.DB_TEST_NAME }}
+      DB_USER: root
+      DB_PASSWORD: testrootpass
+      DB_DATABASE: testdb
       FLASK_APP: app:create_app
       FLASK_ENV: testing
 
