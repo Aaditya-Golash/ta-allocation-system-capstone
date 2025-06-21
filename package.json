@@ -8,5 +8,6 @@
   "scripts": {
     "test:vitest": "vitest",
     "lint": "eslint ."
-  }
+  },
+  "type": "module"
 }
