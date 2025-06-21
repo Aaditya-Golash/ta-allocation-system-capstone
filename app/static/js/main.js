@@ -3,10 +3,10 @@ async function handleFormSubmit(form, endpoint) {
     try {
         const formData = new FormData(form);
         const response = await fetch(endpoint, {
-            method: 'POST',
+            method: "POST",
             body: formData,
             headers: {
-                'X-Requested-With': 'XMLHttpRequest'
+                "X-Requested-With": "XMLHttpRequest"
             }
         });
 
@@ -18,31 +18,31 @@ async function handleFormSubmit(form, endpoint) {
             }
         } else {
        
-            const errorDiv = document.createElement('div');
-            errorDiv.className = 'mb-4 p-4 rounded bg-red-100 text-red-700';
-            errorDiv.textContent = data.message || 'An error occurred';
+            const errorDiv = document.createElement("div");
+            errorDiv.className = "mb-4 p-4 rounded bg-red-100 text-red-700";
+            errorDiv.textContent = data.message || "An error occurred";
             form.insertBefore(errorDiv, form.firstChild);
         }
     } catch (error) {
-        console.error('Error:', error);
+        console.error("Error:", error);
     }
 }
 
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener("DOMContentLoaded", function() {
 
-    const loginForm = document.querySelector('form[action*="login"]');
+    const loginForm = document.querySelector("form[action*=\"login\"]");
     if (loginForm) {
-        loginForm.addEventListener('submit', function(e) {
+        loginForm.addEventListener("submit", function(e) {
             e.preventDefault();
             handleFormSubmit(this, this.action);
         });
     }
 
    
-    const registerForm = document.querySelector('form[action*="register"]');
+    const registerForm = document.querySelector("form[action*=\"register\"]");
     if (registerForm) {
-        registerForm.addEventListener('submit', function(e) {
+        registerForm.addEventListener("submit", function(e) {
             e.preventDefault();
             handleFormSubmit(this, this.action);
         });
@@ -51,6 +51,6 @@ document.addEventListener('DOMContentLoaded', function() {
    
 });
 
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { handleFormSubmit };
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { handleFormSubmit };
 }

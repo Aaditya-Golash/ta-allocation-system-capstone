@@ -1,18 +1,12 @@
-import { FlatCompat } from "@eslint/eslintrc";
-
-const compat = new FlatCompat({ recommendedConfig: "eslint:recommended" }); 
-
 export default [
-    ...compat.extends("eslint:recommended"),
     {
         languageOptions: {
-            env: {
-                browser: true,
-                es2021: true,
-            },
-            parserOptions: {
-                ecmaVersion: "latest",
-                sourceType: "module",
+            ecmaVersion: "latest",
+            sourceType: "module",
+            globals: {
+                window: "readonly",
+                document: "readonly",
+                console: "readonly",
             },
         },
         rules: {
