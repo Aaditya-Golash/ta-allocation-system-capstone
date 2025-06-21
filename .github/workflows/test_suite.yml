@@ -29,6 +29,9 @@ jobs:
     env:
       DB_HOST: 127.0.0.1
       DB_PORT: 3306
+      DB_USER: ${{ secrets.DB_USER }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+      DB_TEST_NAME: ${{ secrets.DB_TEST_NAME }}    
       DATABASE_URL: mysql+pymysql://${{ secrets.DB_USER }}:${{ secrets.DB_PASSWORD }}@127.0.0.1/${{ secrets.DB_TEST_NAME }}
       FLASK_APP: app:create_app
       FLASK_ENV: testing
@@ -53,13 +56,18 @@ jobs:
         run: |
           export MYSQL_PWD=$DB_PASSWORD
           for i in {1..30}; do
-            if mysqladmin ping -h $DB_HOST -u ${{ secrets.DB_USER }} --silent; then
+            if mysqladmin --silent --host=$DB_HOST --user=$DB_USER ping; then
               echo "MySQL is up"
               break
             fi
             echo "Waiting for MySQL..."
             sleep 2
           done
+
+          if ! mysqladmin --silent --host=$DB_HOST --user=$DB_USER ping; then
+            echo "MySQL failed to start within the expected time." >&2
+            exit 1
+          fi
 
       - name: Run database migrations
         run: flask db upgrade
