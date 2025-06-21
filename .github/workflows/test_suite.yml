@@ -56,8 +56,19 @@ jobs:
             sleep 2
           done
 
-      - name: Run Pytest
-        run: pytest
+      - name: Set Flask environment variables
+        run: |
+          echo "FLASK_APP=app:create_app" >> $GITHUB_ENV
+          echo "FLASK_ENV=testing" >> $GITHUB_ENV
+
+      - name: Run database migrations
+        run: flask db upgrade
+
+      - name: Run Python linting
+        run: flake8 .
+
+      - name: Run Pytest with coverage
+        run: pytest --cov=your_module tests/
 
   node-tests:
     name: Jest + Vitest (JS / TS)
@@ -72,8 +83,14 @@ jobs:
         with:
           node-version: '18'
 
+      - name: Run ESLint
+        run: npx eslint .
+
+      - name: Run Vitest with coverage
+        run: npx vitest run --coverage
+
       - name: Install Node dependencies
         run: npm install
 
       - name: Run Vitest tests
-        run: npm run test:vitest || echo "No Vitest tests found"
+        run: npm run test:vitest

@@ -4,6 +4,7 @@ from flask_jwt_extended import JWTManager
 import os
 import mysql.connector 
 from dotenv import load_dotenv
+from app.extensions import migrate
 
 from backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt
@@ -50,6 +51,7 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
     db.init_app(app)
+    migrate.init_app(app, db)
     jwt.init_app(app)
     register_blueprints(app)
 
