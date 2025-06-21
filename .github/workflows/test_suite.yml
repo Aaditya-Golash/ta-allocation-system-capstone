@@ -13,11 +13,12 @@ jobs:
       mysql:
         image: mysql:8.0
         env:
-          MYSQL_ROOT_PASSWORD: root
+          MYSQL_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD }}
           MYSQL_DATABASE: ${{ secrets.DB_TEST_NAME }}
           MYSQL_USER: ${{ secrets.DB_USER }}
           MYSQL_PASSWORD: ${{ secrets.DB_PASSWORD }}
           MYSQL_ROOT_HOST: '%'
+
         ports:
           - 3306:3306
         options: >-
@@ -25,13 +26,12 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=3
-
     env:
-      DB_USER: ${{ secrets.DB_USER }}
-      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-      DB_HOST: 127.0.0.1
+      DB_HOST: localhost
       DB_PORT: 3306
-      DB_TEST_NAME: ${{ secrets.DB_TEST_NAME }}
+      DATABASE_URL: mysql+pymysql://${{ secrets.DB_USER }}:${{ secrets.DB_PASSWORD }}@localhost/${{ secrets.DB_TEST_NAME }}
+      FLASK_APP: app:create_app
+      FLASK_ENV: testing
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -46,29 +46,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Debug MySQL connection
-        run: |
-          export MYSQL_PWD=$DB_PASSWORD
-          mysql -h $DB_HOST -u $DB_USER -e "SELECT 1;" $DB_TEST_NAME
-          echo "DATABASE_URL=mysql+pymysql://$DB_USER:$DB_PASSWORD@$DB_HOST:$DB_PORT/$DB_TEST_NAME" >> $GITHUB_ENV
-
+      - name: Install MySQL client
+        run: sudo apt-get update && sudo apt-get install -y mysql-client
 
       - name: Wait for MySQL to be ready
         run: |
           export MYSQL_PWD=$DB_PASSWORD
           for i in {1..30}; do
-            if mysqladmin ping -h mysql -u $DB_USER --silent; then
+            if mysqladmin ping -h mysql -u ${{ secrets.DB_USER }} --silent; then
               echo "MySQL is up"
               break
             fi
             echo "Waiting for MySQL..."
             sleep 2
           done
-
-      - name: Set Flask environment variables
-        run: |
-          echo "FLASK_APP=app:create_app" >> $GITHUB_ENV
-          echo "FLASK_ENV=testing" >> $GITHUB_ENV
 
       - name: Run database migrations
         run: flask db upgrade
@@ -77,7 +68,7 @@ jobs:
         run: flake8 .
 
       - name: Run Pytest with coverage
-        run: pytest --cov=your_module tests/
+        run: pytest --cov=backend backend/tests/
 
   node-tests:
     name: Jest + Vitest (JS / TS)
