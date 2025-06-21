@@ -361,8 +361,9 @@ Team collaboration was strong, especially during meetings. PR review activity wa
 ### Thursday (19/6)
 **Timesheet**  
 **Clockify Report:** No activity – 0 hours
-<img width="316" alt="Screenshot 2025-06-20 at 21 36 31" src="https://github.com/user-attachments/assets/d0829c2f-a807-4321-88e2-9f1ab9f5d5ba" />
 
+
+<img width="316" alt="Screenshot 2025-06-20 at 21 36 31" src="https://github.com/user-attachments/assets/d0829c2f-a807-4321-88e2-9f1ab9f5d5ba" />
 
 ### Cycle 10 – Goal Review
 
