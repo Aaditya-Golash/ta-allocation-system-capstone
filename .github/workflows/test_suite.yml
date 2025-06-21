@@ -10,7 +10,7 @@ jobs:
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
     env:
-      DB_DATABASE: test_db
+      DB_DATABASE: ta_allocation
       DB_USER: root
       DB_PASSWORD: root
 
