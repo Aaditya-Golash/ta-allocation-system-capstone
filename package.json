@@ -6,6 +6,7 @@
     "jsdom": "^26.1.0"
   },
   "scripts": {
-    "test:vitest": "vitest"
+    "test:vitest": "vitest",
+    "lint": "eslint ."
   }
 }
