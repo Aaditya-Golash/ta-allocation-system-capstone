@@ -13,10 +13,10 @@ jobs:
       mysql:
         image: mysql:8.0
         env:
-          MYSQL_ROOT_PASSWORD: ${{ vars.DB_PASSWORD }}
-          MYSQL_DATABASE: ta_allocations_test
-          MYSQL_USER: ${{ vars.DB_USER }}
-          MYSQL_PASSWORD: ${{ vars.DB_PASSWORD }}
+          MYSQL_ROOT_PASSWORD: rootpassword
+          MYSQL_DATABASE: test_db
+          MYSQL_USER: test_user
+          MYSQL_PASSWORD: test_password
         ports:
           - 3306:3306
         options: >-
