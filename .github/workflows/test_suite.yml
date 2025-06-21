@@ -44,6 +44,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          
+      - name: Debug MySQL connection
+        run: |
+          export MYSQL_PWD=$DB_PASSWORD
+          mysql -h mysql -u $DB_USER -e "SELECT 1;" $DB_TEST_NAME
 
       - name: Wait for MySQL to be ready
         run: |
@@ -61,10 +66,6 @@ jobs:
         run: |
           echo "FLASK_APP=app:create_app" >> $GITHUB_ENV
           echo "FLASK_ENV=testing" >> $GITHUB_ENV
-      - name: Debug MySQL connection
-        run: |
-          export MYSQL_PWD=$DB_PASSWORD
-          mysql -h mysql -u $DB_USER -e "SELECT 1;" $DB_TEST_NAME
 
       - name: Run database migrations
         run: flask db upgrade
