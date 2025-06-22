@@ -22,9 +22,9 @@ def app():
 
     user = os.getenv('DB_USER')
     pwd = os.getenv('DB_PASSWORD')
-    host = os.getenv('DB_HOST')
+    host = os.getenv('DB_HOST') or 'localhost'
     port = os.getenv('DB_PORT') or '3306'
-    db_name = os.getenv('DB_TEST_NAME')
+    db_name = os.getenv('DB_DATABASE', 'ta_allocation')
 
     app.config['SQLALCHEMY_DATABASE_URI'] = (
         f"mysql+pymysql://{user}:{pwd}@{host}:{port}/{db_name}"
