@@ -555,8 +555,9 @@ This week, Clockify logs were more consistent and detailed, which should help wi
 
 ### Current Tasks (Provide sufficient detail)  
 * #1: PR reviews (bug fix testing + CI/cd automation both by Joy) 
+#### * [PR #181 - Bugfix testing](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/181)
+#### * [PR #200 - Add Automated Testing Setup (Vitest + Pytest)](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/200)
 * #2: Research on CI/CD automation and route protection
-
 
 ---
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
