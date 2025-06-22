@@ -26,7 +26,7 @@ def app():
             f"@{os.getenv('DB_HOST')}:"
             f"{os.getenv('DB_PORT')}/"
             f"{os.getenv('DB_TEST_NAME')}"
-        )    
+        )
     )
 
     app.register_blueprint(admin_bp, url_prefix='/admin')

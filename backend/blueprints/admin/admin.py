@@ -43,8 +43,8 @@ def create_user():
                 f"User '{new_user.firstname} {new_user.lastname}' "
                 "created successfully.",
                 "success"
-            )            
-            return redirect('/admin')       
+            )
+            return redirect('/admin')
         except UserCreationError as e:
             flash(str(e), "danger")
             pass

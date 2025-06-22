@@ -25,12 +25,12 @@ def get_file_bytes(file):
 def create_user(form, files):
     # TO DO: Check Signup Form for name of the fields
     first_name = form['firstName']
-    last_name = form['lastName'] 
+    last_name = form['lastName']
     email = form['email']
-    password = form['password'] 
-    student_number = form['student_number'] 
-    student_program = form['student_program'] 
-    student_year = form['student_year'] 
+    password = form['password']
+    student_number = form['student_number']
+    student_program = form['student_program']
+    student_year = form['student_year']
     password_hash = generate_password_hash(password)
     # Create a new user
     new_user = User(
@@ -98,9 +98,12 @@ def create_user(form, files):
             # new_user.student_profile_picture = filename
             # uploaded_files.append(filepath)
         else:
-            allowed = "', '".join(sorted(ALLOWED_EXTENSIONS['student_profile_picture']))
+            allowed = "', '".join(
+                sorted(ALLOWED_EXTENSIONS['student_profile_picture'])
+            )
             error_messages.append(
-                f"Invalid file type for profile picture. Allowed types: '{allowed}'."
+                f"Invalid file type for profile picture. "
+                f"Allowed types: '{allowed}'."
             )
     if error_messages:
         for fpath in uploaded_files:

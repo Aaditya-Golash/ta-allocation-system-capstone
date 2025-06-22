@@ -27,11 +27,9 @@ def app():
 
     app.config['SQLALCHEMY_DATABASE_URI'] = (
         f"mysql+pymysql://{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}"
-        (
-            f"@{os.getenv('DB_HOST')}:"
-            f"{os.getenv('DB_PORT')}/"
-            f"{os.getenv('DB_TEST_NAME')}"
-        )    
+        f"@{os.getenv('DB_HOST')}:"
+        f"{os.getenv('DB_PORT')}/"
+        f"{os.getenv('DB_TEST_NAME')}"
     )
 
     app.register_blueprint(auth_bp, url_prefix='/auth')
@@ -137,7 +135,6 @@ def test_signup_post_existing_user(client, app, new_user):
         error_message = response.get_data(as_text=True)
         assert "User already exists" in error_message
        
-
 def test_signup_invalid_file_types(client, app):
     data = {
         'firstName': 'Jane',

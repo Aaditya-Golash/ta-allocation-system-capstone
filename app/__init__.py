@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, send_from_directory
 import os
-import mysql.connector 
+import mysql.connector
 from dotenv import load_dotenv
 from app.extensions import migrate
 from backend.blueprints.routes import register_blueprints
@@ -14,6 +14,7 @@ js_path = os.path.join(basedir, 'static', 'js')
 img_path = os.path.join(basedir, 'images')
 project_root = os.path.dirname(basedir)
 load_dotenv(os.path.join(project_root, '.env'))
+
 
 def create_app(test_config=None):
 

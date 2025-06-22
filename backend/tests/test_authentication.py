@@ -40,7 +40,7 @@ def test_login_valid_credentials(client):
 
 def test_login_invalid_password(client):
     hashed_pw = generate_password_hash("correct", method="pbkdf2:sha256")
-    user = User(email="wrongpass@example.com", 
+    user = User(email="wrongpass@example.com",
                 password_hash=hashed_pw,
                 role=RoleEnum.student)
     db.session.add(user)
@@ -56,7 +56,7 @@ def test_login_invalid_password(client):
 
 
 def test_signup_existing_email(client):
-    user = User(email="exists@example.com", 
+    user = User(email="exists@example.com",
                 password_hash=generate_password_hash("pw"),
                 role=RoleEnum.student)
     db.session.add(user)
@@ -69,7 +69,7 @@ def test_signup_existing_email(client):
     }, follow_redirects=True)
 
     assert response.status_code == 200
-    # ⚠️ Disabled content check due to JS form handling / 
+    # ⚠️ Disabled content check due to JS form handling /
     # no server-rendered flash output
 
 
@@ -98,7 +98,7 @@ def test_signup_success(client):
         "student_schedule": (
             io.BytesIO(b"dummy schedule content"),
             "schedule.pdf",
-        ),        
+        ),
         "student_profile_picture": (io.BytesIO(b"fake image"), "photo.png"),
     }
 

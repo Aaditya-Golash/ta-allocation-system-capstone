@@ -30,7 +30,12 @@ class User(db.Model):
     student_academic_record = db.Column(
         db.LargeBinary
     )
-    student_schedule = db.Column(db.LargeBinary, nullable=True)       # <-- FIXED
-    profile_picture = db.Column(db.LargeBinary, nullable=True)        # <-- FIXED
+    student_schedule = db.Column(
+        db.LargeBinary,
+        nullable=True
+    )
+    profile_picture = db.Column(
+        db.LargeBinary,
+        nullable=True
+    )
     role = db.Column(Enum(RoleEnum), default=RoleEnum.student, nullable=False)
-    

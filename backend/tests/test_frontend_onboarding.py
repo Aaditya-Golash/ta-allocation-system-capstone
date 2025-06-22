@@ -11,14 +11,14 @@ def app():
             "..",
             ".."
         )
-    )   
+    )
     app = Flask(__name__,
                 template_folder=os.path.join(project_root, 'app', 'templates'),
                 static_folder=os.path.join(project_root, 'app', 'static'))
     app.config['SERVER_NAME'] = 'localhost'
     app.config['APPLICATION_ROOT'] = '/'
     app.config['PREFERRED_URL_SCHEME'] = 'http'
-   
+
     @app.route('/login', methods=['GET', 'POST'])
     def login():
         return 'login page'
@@ -32,11 +32,18 @@ def app():
     return app
 
 
-def test_login_template(app):
+def test_login_template(app: Flask):
     with app.test_request_context():
         rendered = render_template_string('''
-            <div 
-                class="flex items-start justify-center min-h-screen bg-gray-50 pt-4"
+            <div
+                class="
+                    flex
+                    items-start
+                    justify-center
+                    min-h-screen
+                    bg-gray-50
+                    pt-4
+                "
             >
                 <div class="w-full max-w-md bg-white rounded-lg shadow-md">
                     <div class="p-6 space-y-1">
@@ -45,15 +52,15 @@ def test_login_template(app):
                             Enter your credentials to access your account
                         </p>
                     </div>
-                    <form 
+                    <form
                         method="POST" action="{{ url_for('auth.login') }}"
                         class="space-y-4 p-6"
                     >
                         {% with
-                            messages = get_flashed_messages(with_categories=true)
+                            m = get_flashed_messages(with_categories=true)
                         %}
-                            {% if messages %}
-                                {% for category, message in messages %}
+                            {% if m %}
+                                {% for category, message in m %}
                                 <div
                                 class="mb-4 p-4 rounded
                                 {% if category == 'error' %}
@@ -61,7 +68,7 @@ def test_login_template(app):
                                 {% else %}
                                     bg-green-100 text-green-700
                                 {% endif %}"
-                                >                                        
+                                >                        
                                 {{ message }}
                                     </div>
                                 {% endfor %}
@@ -76,38 +83,39 @@ def test_login_template(app):
         assert "form" in rendered.lower()
 
 
-def test_signup_template(app):
+def test_signup_template(app: Flask):
     with app.test_request_context():
         rendered = render_template_string('''
-            <div 
-                class="flex items-start justify-center 
+            <div
+                class="flex items-start justify-center
                 min-h-screen bg-gray-50 pt-4"
             >
                 <div class="w-full max-w-2xl bg-white rounded-lg shadow-md">
                     <div class="p-6 space-y-1 pb-2">
-                        <h2 
-                            class="text-xl font-bold text-center">Create an Account
+                        <h2
+                            class="text-xl font-bold text-center">
+                            Create an Account
                         </h2>
                         <p class="text-center text-sm text-gray-500">
-                            Fill in your details to register as a 
+                            Fill in your details to register as a
                             Teaching Assistant
                         </p>
                     </div>
-                    <form 
-                        method="POST" action="{{ url_for('auth.signup') }}" 
+                    <form
+                        method="POST" action="{{ url_for('auth.signup') }}"
                         enctype="multipart/form-data" class="space-y-3 p-6"
                     >
-                                {% with 
-                                    messages = get_flashed_messages(with_categories=true) 
-                                %}                            
-                                {% if messages %}
-                                {% for category, message in messages %}
-                                <div class="mb-4 p-4 rounded 
+                        {% with
+                            m = get_flashed_messages(with_categories=true)
+                        %}
+                            {% if m %}
+                                {% for category, message in m %}
+                                <div class="mb-4 p-4 rounded
                                     {% if category == 'error' %}
                                         bg-red-100 text-red-700
                                     {% else %}
                                         bg-green-100 text-green-700
-                                    {% endif %}">              
+                                    {% endif %}">
                                     {{ message }}
                                     </div>
                                 {% endfor %}
@@ -125,7 +133,7 @@ def test_signup_template(app):
         assert "form" in rendered.lower()
 
 
-def test_layout_template(app):
+def test_layout_template(app: Flask):
     with app.app_context():
         rendered = render_template_string('''
             <!DOCTYPE html>
@@ -139,13 +147,14 @@ def test_layout_template(app):
                     {% block title %}TA Allocation System{% endblock %}
                 </title>
                 <link
-                    href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"
+                    href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+                    rel="stylesheet"
                 >
                 <link
                     rel="stylesheet"
                     href="{{ url_for('static', filename='css/main.css') }}"
                 >
-                {% block head %}{% endblock %}  
+                {% block head %}{% endblock %}
                 {% block extra_css %}{% endblock %}
             </head>
             <body class="min-h-screen flex flex-col bg-white">
@@ -174,7 +183,7 @@ def test_layout_template(app):
         assert "main.js" in rendered
 
 
-def test_home_template(app):
+def test_home_template(app: Flask):
     with app.test_request_context():
         rendered = render_template('index.html')
         assert "Streamlining TA assignments for UBCO" in rendered
@@ -182,4 +191,4 @@ def test_home_template(app):
         assert "SIGN UP" in rendered
         assert "ubc-logo.png" in rendered
         assert "/login" in rendered or "auth.login" in rendered
-        assert "/signup" in rendered or "auth.signup" in rendered 
+        assert "/signup" in rendered or "auth.signup" in rendered
