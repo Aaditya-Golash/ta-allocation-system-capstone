@@ -1,57 +1,39 @@
-# Cycle 9
-  ## Friday (13/06)
+# Cycle 10
+  ## Tuesday (17/06)
 
   ### Timesheet
-  ![alt text](image-18.png)
-
+  ![alt text](image-22.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: We had our standard team meeting as well as an extra 1 hour meeting with Scott to discuss the issues the team has been facing
-    * #2: I started integrating the new stack, this took significant amount of time but I think I set up a fairly clean system overall
+    * #1: Presentation
+    * #2: Test
+    * #3: Team meeting and kanban board adjustments
+    * #4: PR [#171](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/171), [#174](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/174#pullrequestreview-2937604809), [#177](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/177#pullrequestreview-2937605929), 
+    
   ---
 
-  ## Saturday (14/06)
+  ## Thursday (19/06)
 
   ### Timesheet
-  ![alt text](image-19.png)
-
+  ![alt text](image-23.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: I set up the database connection so that when someone signed up the info is actually saved to the db
-    * #2: I set up a basic admin html page so it can be easily adjusted with the css and for the logic portion of the admin page
+    * #1: Kanban board organization for MVP
+    * #2: PRs for [#181](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/181)
+    * #3: Front end work
+
   ---
 
-  ## Sunday (15/06)
-
-  ### Timesheet
-
-  ![alt text](image-20.png)
-  ### Current Tasks (Provide sufficient detail)
-    * #1: I joined for a team meeting to discuss progress and help team understand changes to our system
-    * #2: I then spent time getting the admin pages going
-  ---
-
-  ## Monday (16/06)
-
-  ### Timesheet
-  ![alt text](image-21.png)
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: More work on admin pages before handing them off to rest of the team
-  ---
-
-  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-    What went well: we had something to present and it even looks semi-resonable. We got a lot of work done in a small amount of time. 
+  This week I focused on preparing for our presentation and test, refining our Kanban board, and reviewing some PRs. The PR process went smoothly, and the Kanban adjustments helped clarify our upcoming tasks. Coordination could have been faster earlier in the week had we not had to pivot so suddenly but hey eggs is eggs.
 
   Retrospective
-    I'm very happy with the progress we've made in such a short amount of time. I'm looking forward to continued work and feel very positive about the project as a whole whereas I think previously everyone seemed kind of lost or just not sure what was going on.
-
-
+  The process is starting to shift into full development mode. Our Friday planning session will help break down the remaining work into actionable steps. Communication and task breakdown will be key as we move into the larger build phase.
+  
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * Work work work! We gotta get this site up and going 
+    * Break down our tasks and responsabilities
+    * Lots and lots of front end work
     * 
-    * 
-
 
 # Cycle 2 and 3
   ## Sunday (18/5)
@@ -388,6 +370,62 @@
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
     * Get the DB up and running
     * Add in the ORM
+
+
+
+# Cycle 9
+  ## Friday (13/06)
+
+  ### Timesheet
+  ![alt text](image-18.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: We had our standard team meeting as well as an extra 1 hour meeting with Scott to discuss the issues the team has been facing
+    * #2: I started integrating the new stack, this took significant amount of time but I think I set up a fairly clean system overall
+  ---
+
+  ## Saturday (14/06)
+
+  ### Timesheet
+  ![alt text](image-19.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I set up the database connection so that when someone signed up the info is actually saved to the db
+    * #2: I set up a basic admin html page so it can be easily adjusted with the css and for the logic portion of the admin page
+  ---
+
+  ## Sunday (15/06)
+
+  ### Timesheet
+
+  ![alt text](image-20.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I joined for a team meeting to discuss progress and help team understand changes to our system
+    * #2: I then spent time getting the admin pages going
+  ---
+
+  ## Monday (16/06)
+
+  ### Timesheet
+  ![alt text](image-21.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: More work on admin pages before handing them off to rest of the team
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+    What went well: we had something to present and it even looks semi-resonable. We got a lot of work done in a small amount of time. 
+
+  Retrospective
+    I'm very happy with the progress we've made in such a short amount of time. I'm looking forward to continued work and feel very positive about the project as a whole whereas I think previously everyone seemed kind of lost or just not sure what was going on.
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Work work work! We gotta get this site up and going 
+    * 
+    * 
 
 
 
