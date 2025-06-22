@@ -102,6 +102,19 @@ def delete_application(application_id):
 
     return redirect(url_for('ta_coordinator.view_application', application_id=request.args.get("return_to")))
 
+@ta_coordinators_bp.route('/request/course/<int:course_id>/delete', methods=['POST'])
+def delete_full_request(course_id):
+    applications = TAApplication.query.filter_by(course_id=course_id).all()
+    for app in applications:
+        db.session.delete(app)
+    db.session.commit() 
+
+    course_record = Course.query.get_or_404(course_id)
+    db.session.delete(course_record)
+    db.session.commit()
+
+    return redirect(url_for('ta_coordinator.dashboard'))
+
 
 @ta_coordinators_bp.route('/issue_board')
 def issue_board():
