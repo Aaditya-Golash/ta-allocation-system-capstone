@@ -26,3 +26,11 @@ class User(db.Model):
     student_schedule = db.Column(db.LargeBinary, nullable=True)       # <-- FIXED
     profile_picture = db.Column(db.LargeBinary, nullable=True)        # <-- FIXED
     role = db.Column(Enum(RoleEnum), default=RoleEnum.student, nullable=False)
+class Course(db.Model):
+    __tablename__ = 'courses'
+    id = db.Column(db.Integer, primary_key=True)
+    course_code = db.Column(db.String(100), nullable=False)
+    title = db.Column(db.String(255))
+    term = db.Column(db.String(50))
+    instructor_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    category = db.Column(db.String(50))
