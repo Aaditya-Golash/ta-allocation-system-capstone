@@ -20,10 +20,18 @@ def dashboard():
         .all()
     )
 
+    no_applications_count = (
+        db.session.query(Course)
+        .outerjoin(TAApplication, TAApplication.course_id == Course.id)
+        .filter(TAApplication.id.is_(None))
+        .count()
+    )
+
     return render_template(
         'ta_coordinator_dashboard.html',
         courses=courses,
-        applications=applications
+        applications=applications,
+        no_applications_count=no_applications_count
     )
 
 
