@@ -41,6 +41,14 @@ class TARequest(db.Model):
     instructor_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
     course_id = db.Column(db.Integer, db.ForeignKey('courses.id'), nullable=False)
     status = db.Column(db.Enum('Pending', 'In Progress', 'Filled'), default='Pending')
+    num_requested_tas = db.Column(db.Integer)
+    prior_course_taken = db.Column(db.Boolean)
+    minimum_grade = db.Column(db.String(10))
+    course_taken_within = db.Column(db.String(50))
+    academic_level = db.Column(db.String(50))
+    ta_experience_preferred = db.Column(db.Boolean)
+    preferred_students = db.Column(db.String(255))
+    minimum_ta_rating = db.Column(db.String(50))
 
 class TAApplication(db.Model):
     __tablename__ = 'ta_applications'
