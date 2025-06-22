@@ -23,7 +23,11 @@
             <tbody>
                 {% for course, instructor, request in courses %}
                 <tr>
-                    <td>{{ course.title }}</td>
+                    <td>
+                        <a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}">
+                            {{ course.title }}
+                        </a>
+                    </td>
                     <td>{{ course.course_code }}</td>
                     <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
                     <td>{{ course.category }}</td>
