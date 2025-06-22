@@ -35,5 +35,29 @@
             </tbody>
         </table>
     </div>
+
+    <div class="table-container">
+        <h2>TA Applications</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>ID</th>
+                    <th>Applied for</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for application, student, course in applications %}
+                <tr>
+                    <td>{{ student.firstname }} {{ student.lastname }}</td>
+                    <td>{{ student.student_number }}</td>
+                    <td>{{ course.course_code }}</td>
+                    <td>{{ application.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}
