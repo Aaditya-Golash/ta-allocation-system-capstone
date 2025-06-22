@@ -33,7 +33,10 @@
                     <td>{{ course.category }}</td>
                     <td>{{ request.status if request else 'Not Requested' }}</td>
                     <td>{{ request.assigned_tas if request and request.assigned_tas else 0 }}</td>
-                    <td><button class="btn-primary">View Details</button></td>
+                    <td><a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">
+                            View Details
+                        </a>
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
