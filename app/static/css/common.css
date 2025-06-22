@@ -277,6 +277,8 @@ a { text-decoration: none; color: inherit; }
     color: white;
     cursor: pointer;
     transition: background-color 0.2s;
+    white-space: nowrap;
+
 }
 
 .btn-primary:hover {
