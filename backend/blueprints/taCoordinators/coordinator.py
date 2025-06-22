@@ -1,11 +1,13 @@
 from flask import Blueprint, render_template
+from app.extensions import db
+from app.models import User, Course, TARequest, TAApplication
 
-ta_coordinators_bp = Blueprint('coordinators', __name__)
+ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordinator')
 
-@ta_coordinators_bp.route('/coordinator')
-def index():
-    return render_template('taCoordinator.html')
-
-@ta_coordinators_bp.route('/name/<string:name>')
-def get_student_by_name(name):
-    return render_template('taCoordinator.html', name=name)
+@ta_coordinators_bp.route('/')
+def dashboard():
+    return render_template(
+        'ta_coordinator_dashboard.html',
+        courses=courses,
+        applications=applications
+    )
