@@ -35,3 +35,7 @@ def view_assignment(course_id):
 def request_details(course_id):
     return render_template('coordinator/request_details.html', course_id=course_id)
 
+@ta_coordinators_bp.route('/applications/<int:application_id>')
+def view_application(application_id):
+    return render_template('coordinator/application_details.html', application_id=application_id)
+
