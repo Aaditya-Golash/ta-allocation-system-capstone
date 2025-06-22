@@ -28,7 +28,7 @@ def app():
     user = os.getenv('DB_USER')
     pwd = os.getenv('DB_PASSWORD')
     host = os.getenv('DB_HOST')
-    port = os.getenv('DB_PORT')
+    port = os.getenv('DB_PORT') or '3306'
     db_name = os.getenv('DB_TEST_NAME')
 
     app.config['SQLALCHEMY_DATABASE_URI'] = (
