@@ -6,6 +6,13 @@ ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordina
 
 @ta_coordinators_bp.route('/')
 def dashboard():
+    courses = (
+        db.session.query(Course, User, TARequest)
+        .join(User, Course.instructor_id == User.id)
+        .outerjoin(TARequest, TARequest.course_id == Course.id)
+        .all()
+    )
+
     return render_template(
         'ta_coordinator_dashboard.html',
         courses=courses,
