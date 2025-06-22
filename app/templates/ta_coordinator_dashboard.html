@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Coordinator Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 class="page-title">Coordinator Dashboard</h1>
+
+    <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+        <h2>Requested TA's</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Section</th>
+                    <th>Instructor</th>
+                    <th>Number of Labs</th>
+                    <th>Status</th>
+                    <th>Number of assigned TAs</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course, instructor, request in courses %}
+                <tr>
+                    <td>{{ course.title }}</td>
+                    <td>{{ course.course_code }}</td>
+                    <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
+                    <td>{{ course.category }}</td>
+                    <td>{{ request.status if request else 'Not Requested' }}</td>
+                    <td>{{ request.assigned_tas if request and request.assigned_tas else 0 }}</td>
+                    <td><button class="btn-primary">View Details</button></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
