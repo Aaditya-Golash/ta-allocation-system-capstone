@@ -25,3 +25,9 @@ def dashboard():
         courses=courses,
         applications=applications
     )
+
+
+@ta_coordinators_bp.route('/assignments/<int:course_id>')
+def view_assignment(course_id):
+    return render_template('coordinator/assignment_details.html', course_id=course_id)
+
