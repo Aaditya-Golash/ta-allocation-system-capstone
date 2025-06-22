@@ -13,6 +13,15 @@
             <p><strong>Program:</strong> {{ applicant.student_program }}</p>
             <p><strong>Year:</strong> {{ applicant.student_year }}</p>
         </div>
+
+        <div class="course-container" style="flex: 1;">
+            <h2>Selected Application</h2>
+            <p><strong>Course Applied For:</strong> {{ course.course_code }} - {{ course.title }}</p>
+            <p><strong>Status:</strong> {{ application.status }}</p>
+            <p><strong>Application Date:</strong> {{ application.application_date }}</p>
+        </div>
     </div>
+
+    
 </div>
 {% endblock %}
