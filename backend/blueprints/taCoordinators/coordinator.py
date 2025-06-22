@@ -48,7 +48,17 @@ def view_assignment(course_id):
 
 @ta_coordinators_bp.route('/request/<int:course_id>')
 def request_details(course_id):
-    return render_template('coordinator/request_details.html', course_id=course_id)
+    course = Course.query.get_or_404(course_id)
+    instructor = User.query.get(course.instructor_id)
+    request_record = TARequest.query.filter_by(course_id=course_id).first()
+
+    return render_template(
+        'coordinator/request_details.html',
+        course=course,
+        instructor=instructor,
+        request=request_record
+    )
+
 
 @ta_coordinators_bp.route('/applications/<int:application_id>')
 def view_application(application_id):
