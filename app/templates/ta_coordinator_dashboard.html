@@ -69,8 +69,11 @@
 
     <div style="display: flex; gap: 2rem; justify-content: center;">
         <div class="summary-box">
-            <strong>Positions with no applications:</strong> 1
+            <a href="{{ url_for('ta_coordinator.issue_board') }}">
+                <strong>Positions with no applications:</strong> 1
+            </a>
         </div>
+
         <div class="summary-box">
             <strong>Declined Applications:</strong> 7
         </div>
