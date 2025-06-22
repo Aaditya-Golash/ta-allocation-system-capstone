@@ -455,9 +455,9 @@ One challenge this cycle has been setting up the test environment, especially wi
 * Participate in planning for next milestone and finalize outstanding docs
 
 
- # Cycle 9 Friday(13/6) ~ Monday(16/6)
+# Cycle 9 Friday(13/6) ~ Monday(16/6)
 
- ## Friday (13/6)
+## Friday (13/6)
 
 ### Timesheet  
 ![Clockify](image-13.png)
@@ -520,5 +520,53 @@ This week, Clockify logs were more consistent and detailed, which should help wi
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)   
 * Work on more deliverables and prepare for quiz
+* Maintain regular Clockify logs and PR activity  
+* Participate in planning for next milestone and finalize outstanding docs
+
+
+# Cycle 10 Tuesday(17/6) ~ Thursday(19/6)
+
+## Tuesday (17/6)
+
+### Timesheet  
+![Clockify](image-17.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Research after team presentations
+* #2: Participated in quiz + team mini presentation 
+* #3: Reviewing Personal logs of teammates
+* #4: Personal logs
+
+---
+
+## Wednesday (18/6)
+
+### Timesheet  
+(NO TIME NOTED ON CLOCKIFY)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Research on route protection, CI/CD automation and jinja-flask
+---
+
+## Thursday (19/6)
+
+### Timesheet  
+![clockify](image-18.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: PR reviews (bug fix testing + CI/cd automation both by Joy) 
+#### * [PR #181 - Bugfix testing](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/181)
+#### * [PR #200 - Add Automated Testing Setup (Vitest + Pytest)](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/200)
+* #2: Research on CI/CD automation and route protection
+
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- Initially, there was some concern that our team might be behind on deliverables, especially compared to other groups. However, after attending the team presentations this week and reviewing everyone's progress, it became clear that we are mainly on track — and in some areas, even ahead. This was a helpful reality check that boosted team morale and clarified priorities.
+In this cycle, team cohesion noticeably improved. We've been working more collaboratively, especially in reviewing each other's PRs, giving and receiving feedback, and aligning on technical direction (e.g., CI/CD and route protection strategies). More focused research was done into specific tools and implementation details, which should accelerate progress in the upcoming cycle. While Wednesday lacked a formal Clockify entry, the quality and depth of the work — especially in research and review — was strong.
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Work on more deliverables 
 * Maintain regular Clockify logs and PR activity  
 * Participate in planning for next milestone and finalize outstanding docs
