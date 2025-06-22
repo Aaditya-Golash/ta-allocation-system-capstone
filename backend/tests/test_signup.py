@@ -134,7 +134,8 @@ def test_signup_post_existing_user(client, app, new_user):
 
         error_message = response.get_data(as_text=True)
         assert "User already exists" in error_message
-       
+
+
 def test_signup_invalid_file_types(client, app):
     data = {
         'firstName': 'Jane',

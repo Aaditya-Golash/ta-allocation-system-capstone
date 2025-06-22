@@ -44,10 +44,12 @@ class CreateUserForm(FlaskForm):
         DataRequired(),
         EqualTo('password', message='Passwords must match.')
     ])
-    role = SelectField('Role', choices=[(role.name, role.value)
-    for role in RoleEnum], validators=[DataRequired()])
+    role = SelectField(
+        'Role',
+        choices=[(role.name, role.value) for role in RoleEnum],
+        validators=[DataRequired()]
+    )
     submit = SubmitField('Create User')
-
     def validate_email(self, email):
         user = User.query.filter_by(email=email.data).first()
         if user:

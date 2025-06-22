@@ -57,6 +57,7 @@ def remove_user(user_id):
         db.session.rollback()
         print(f"Error occurred: {e}")
 
+
 class UserCreationError(Exception):
     pass
 
