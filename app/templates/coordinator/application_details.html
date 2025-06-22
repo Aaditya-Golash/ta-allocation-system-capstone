@@ -1,1 +1,18 @@
-<h1>Application</h1>
+{% extends "base.html" %}
+{% block title %}Application Details{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 class="page-title">TA Application Details</h1>
+
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+        <div class="course-container" style="flex: 1;">
+            <h2>Applicant Information</h2>
+            <p><strong>Name:</strong> {{ applicant.firstname }} {{ applicant.lastname }}</p>
+            <p><strong>Student Number:</strong> {{ applicant.student_number }}</p>
+            <p><strong>Program:</strong> {{ applicant.student_program }}</p>
+            <p><strong>Year:</strong> {{ applicant.student_year }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
