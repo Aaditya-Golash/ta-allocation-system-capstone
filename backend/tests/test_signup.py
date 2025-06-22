@@ -25,11 +25,14 @@ def app():
     app.config['SERVER_NAME'] = 'localhost.localdomain'
     app.config['WTF_CSRF_ENABLED'] = False
 
+    user = os.getenv('DB_USER')
+    pwd = os.getenv('DB_PASSWORD')
+    host = os.getenv('DB_HOST')
+    port = os.getenv('DB_PORT')
+    db = os.getenv('DB_TEST_NAME')
+
     app.config['SQLALCHEMY_DATABASE_URI'] = (
-        f"mysql+pymysql://{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}"
-        f"@{os.getenv('DB_HOST')}:"
-        f"{os.getenv('DB_PORT')}/"
-        f"{os.getenv('DB_TEST_NAME')}"
+        f"mysql+pymysql://{user}:{pwd}@{host}:{port}/{db}"
     )
 
     app.register_blueprint(auth_bp, url_prefix='/auth')
