@@ -13,6 +13,13 @@ def dashboard():
         .all()
     )
 
+    applications = (
+        db.session.query(TAApplication, User, Course)
+        .join(User, TAApplication.student_id == User.id)
+        .join(Course, TAApplication.course_id == Course.id)
+        .all()
+    )
+
     return render_template(
         'ta_coordinator_dashboard.html',
         courses=courses,
