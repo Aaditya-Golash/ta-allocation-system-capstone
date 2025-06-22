@@ -57,7 +57,10 @@
             <tbody>
                 {% for application, student, course in applications %}
                 <tr>
-                    <td>{{ student.firstname }} {{ student.lastname }}</td>
+                    <td><a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}">
+                            {{ student.firstname }} {{ student.lastname }}
+                        </a>
+                    </td>
                     <td>{{ student.student_number }}</td>
                     <td>{{ course.course_code }}</td>
                     <td>{{ application.status }}</td>
