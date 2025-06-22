@@ -4,9 +4,9 @@ from flask_jwt_extended import JWTManager
 import os
 import mysql.connector 
 from dotenv import load_dotenv
-
+from flask_migrate import Migrate
 from backend.blueprints.routes import register_blueprints
-from app.extensions import db, jwt
+from app.extensions import db, jwt, migrate
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
@@ -51,7 +51,9 @@ def create_app(test_config=None):
 
     db.init_app(app)
     jwt.init_app(app)
+    migrate = Migrate(app, db)
     register_blueprints(app)
+    migrate.init_app(app, db)
 
     @app.route("/tas")
     def get_tas():

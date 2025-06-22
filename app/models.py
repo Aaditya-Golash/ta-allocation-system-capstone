@@ -1,6 +1,7 @@
 from app.extensions import db
 from sqlalchemy import Enum
 import enum
+from datetime import date
 
 class RoleEnum(enum.Enum):
     student = "student"
@@ -25,4 +26,7 @@ class User(db.Model):
     student_academic_record = db.Column(db.LargeBinary)
     student_schedule = db.Column(db.LargeBinary, nullable=True)       # <-- FIXED
     profile_picture = db.Column(db.LargeBinary, nullable=True)        # <-- FIXED
+    profile_picture_url = db.Column(db.String(255), nullable=True)
     role = db.Column(Enum(RoleEnum), default=RoleEnum.student, nullable=False)
+    theme = db.Column(db.String(10), default='light')  # Add this to User class
+    dob = db.Column(db.Date, nullable=True)
