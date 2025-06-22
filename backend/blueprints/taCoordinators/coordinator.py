@@ -39,3 +39,6 @@ def request_details(course_id):
 def view_application(application_id):
     return render_template('coordinator/application_details.html', application_id=application_id)
 
+@ta_coordinators_bp.route('/issue_board')
+def issue_board():
+    return render_template('coordinator/issue_board.html')
