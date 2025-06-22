@@ -24,10 +24,10 @@ def app():
     pwd = os.getenv('DB_PASSWORD')
     host = os.getenv('DB_HOST')
     port = os.getenv('DB_PORT')
-    db = os.getenv('DB_TEST_NAME')
+    db_name = os.getenv('DB_TEST_NAME')
 
     app.config['SQLALCHEMY_DATABASE_URI'] = (
-        f"mysql+pymysql://{user}:{pwd}@{host}:{port}/{db}"
+        f"mysql+pymysql://{user}:{pwd}@{host}:{port}/{db_name}"
     )
 
     app.register_blueprint(admin_bp, url_prefix='/admin')
