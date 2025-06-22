@@ -244,3 +244,19 @@ a { text-decoration: none; color: inherit; }
     background: #fff;
     margin-bottom: 1.5rem;
 }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead {
+    background-color: #f0f4f8;
+}
+
+.data-table th, .data-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
