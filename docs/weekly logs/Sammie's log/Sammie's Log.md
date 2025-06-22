@@ -1,39 +1,60 @@
-# Cycle 10
-  ## Tuesday (17/06)
+
+# Cycle
+  ## Friday (20/06)
 
   ### Timesheet
-  ![alt text](image-22.png)
+  ![alt text](image-24.png)
+
   ### Current Tasks (Provide sufficient detail)
-    * #1: Presentation
-    * #2: Test
-    * #3: Team meeting and kanban board adjustments
-    * #4: PR [#171](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/171), [#174](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/174#pullrequestreview-2937604809), [#177](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/177#pullrequestreview-2937605929), 
-    
+    * #1: Group meeting to break up tasks
+    * #2: Starting front end work on the coordinator pages
   ---
 
-  ## Thursday (19/06)
+  ## Saturday (21/06)
 
   ### Timesheet
-  ![alt text](image-23.png)
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Kanban board organization for MVP
-    * #2: PRs for [#181](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/181)
-    * #3: Front end work
+  ![alt text](image-26.png)
 
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Frontend work on the coordinator portal
+    * #2: Personal logs
+    * #3: Discussed PR with Joy as she was having some issues getting auto testing up and I encountered issues trying to review it
   ---
 
-    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+  ## Sunday (22/06)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+  ## Monday (/)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-  This week I focused on preparing for our presentation and test, refining our Kanban board, and reviewing some PRs. The PR process went smoothly, and the Kanban adjustments helped clarify our upcoming tasks. Coordination could have been faster earlier in the week had we not had to pivot so suddenly but hey eggs is eggs.
+  
 
   Retrospective
-  The process is starting to shift into full development mode. Our Friday planning session will help break down the remaining work into actionable steps. Communication and task breakdown will be key as we move into the larger build phase.
-  
+
+
+
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * Break down our tasks and responsabilities
-    * Lots and lots of front end work
     * 
+    * 
+    * 
+
 
 # Cycle 2 and 3
   ## Sunday (18/5)
@@ -427,6 +448,42 @@
     * 
     * 
 
+# Cycle 10
+  ## Tuesday (17/06)
+
+  ### Timesheet
+  ![alt text](image-22.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Presentation
+    * #2: Test
+    * #3: Team meeting and kanban board adjustments
+    * #4: PR [#171](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/171), [#174](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/174#pullrequestreview-2937604809), [#177](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/177#pullrequestreview-2937605929), 
+    
+  ---
+
+  ## Thursday (19/06)
+
+  ### Timesheet
+  ![alt text](image-23.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Kanban board organization for MVP
+    * #2: PRs for [#181](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/181)
+    * #3: Front end work
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This week I focused on preparing for our presentation and test, refining our Kanban board, and reviewing some PRs. The PR process went smoothly, and the Kanban adjustments helped clarify our upcoming tasks. Coordination could have been faster earlier in the week had we not had to pivot so suddenly but hey eggs is eggs.
+
+  Retrospective
+  The process is starting to shift into full development mode. Our Friday planning session will help break down the remaining work into actionable steps. Communication and task breakdown will be key as we move into the larger build phase.
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Break down our tasks and responsabilities
+    * Lots and lots of front end work
+    * 
 
 
 ___________________________________________________________________________________________________
