@@ -80,6 +80,18 @@ def view_application(application_id):
         student_applications=student_applications
     )
 
+@ta_coordinators_bp.route('/applications/<int:application_id>/delete', methods=['POST'])
+def delete_application(application_id):
+    application = TAApplication.query.get_or_404(application_id)
+
+    db.session.delete(application)
+    db.session.commit()
+
+    if request.args.get("current") == "true":
+        return redirect(url_for('ta_coordinator.dashboard'))
+
+    return redirect(url_for('ta_coordinator.view_application', application_id=request.args.get("return_to")))
+
 
 @ta_coordinators_bp.route('/issue_board')
 def issue_board():
