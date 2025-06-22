@@ -1,15 +1,11 @@
-import os
 from werkzeug.security import generate_password_hash
-from werkzeug.utils import secure_filename
-from app.models import User, RoleEnum
+from app.models import User
 from app.extensions import db
+import os
 
 UPLOAD_FOLDER = 'backend/uploads'
-
-UPLOAD_FOLDER = 'app/static/uploads'
 # auth_bp.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 # Ensure the upload folder exists
-import os
 if not os.path.exists(UPLOAD_FOLDER):
     os.makedirs(UPLOAD_FOLDER)
 
@@ -19,13 +15,15 @@ ALLOWED_EXTENSIONS = {
     'student_profile_picture': {'png', 'jpg', 'jpeg'}
 }
 
+
 def get_file_bytes(file):
     if file and file.filename:
         return file.read()
     return None
 
+
 def create_user(form, files):
-    #TO DO: Check Signup Form for name of the fields
+    # TO DO: Check Signup Form for name of the fields
     first_name = form['firstName']
     last_name = form['lastName'] 
     email = form['email']
@@ -34,7 +32,6 @@ def create_user(form, files):
     student_program = form['student_program'] 
     student_year = form['student_year'] 
     password_hash = generate_password_hash(password)
-
     # Create a new user
     new_user = User(
                     firstname=first_name,
@@ -51,7 +48,7 @@ def create_user(form, files):
     error_messages = []
     uploaded_files = []
 
-    #TO DO: Check Signup Form for name of the fields
+    # TO DO: Check Signup Form for name of the fields
     student_academic_record = files.get('academic_record')
     student_schedule = files.get('student_schedule')
     student_profile_picture = files.get('student_profile_picture')
@@ -60,14 +57,18 @@ def create_user(form, files):
     if student_academic_record and student_academic_record.filename != '':
         ext = student_academic_record.filename.rsplit('.', 1)[-1].lower()
         if ext in ALLOWED_EXTENSIONS['student_academic_record']:
-            new_user.student_academic_record = get_file_bytes(student_academic_record)
+            new_user.student_academic_record = get_file_bytes(
+                student_academic_record
+            )
             # filename = f"{new_user.id}_record.{ext}"
             # filepath = os.path.join(UPLOAD_FOLDER, filename)
             # student_academic_record.save(filepath)
             # new_user.student_academic_record = filename
             # uploaded_files.append(filepath)
         else:
-            error_messages.append("Invalid file type for academic record. Please upload a PDF.")
+            error_messages.append(
+                "Invalid file type for academic record. Please upload a PDF."
+            )
     else:
         error_messages.append("Academic record file is missing.")
 
@@ -81,7 +82,9 @@ def create_user(form, files):
             # new_user.student_schedule = filename
             # uploaded_files.append(filepath)
         else:
-            error_messages.append("Invalid file type for schedule. Please upload a PDF.")
+            error_messages.append(
+                "Invalid file type for schedule. Please upload a PDF."
+            )
     else:
         error_messages.append("Schedule file is missing.")
 
@@ -96,17 +99,15 @@ def create_user(form, files):
             # uploaded_files.append(filepath)
         else:
             allowed = "', '".join(sorted(ALLOWED_EXTENSIONS['student_profile_picture']))
-            error_messages.append(f"Invalid file type for profile picture. Allowed types: '{allowed}'.")
-
-
+            error_messages.append(
+                f"Invalid file type for profile picture. Allowed types: '{allowed}'."
+            )
     if error_messages:
-            for fpath in uploaded_files:
-                if os.path.exists(fpath):
-                    os.remove(fpath)
-                
-            db.session.delete(new_user)  # rollback
-            db.session.commit()
-            return None, error_messages
-    
+        for fpath in uploaded_files:
+            if os.path.exists(fpath):
+                os.remove(fpath)
+        db.session.delete(new_user)  # rollback
+        db.session.commit()
+        return None, error_messages
     db.session.commit()
     return new_user, None

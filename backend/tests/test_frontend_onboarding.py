@@ -1,19 +1,23 @@
 import pytest
-from flask import Flask, render_template_string, url_for, render_template
-from jinja2 import TemplateNotFound
+from flask import Flask, render_template_string, render_template
 import os
+
 
 @pytest.fixture
 def app():
-   
-    project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+    project_root = os.path.abspath(
+        os.path.join(
+            os.path.dirname(__file__),
+            "..",
+            ".."
+        )
+    )   
     app = Flask(__name__,
                 template_folder=os.path.join(project_root, 'app', 'templates'),
                 static_folder=os.path.join(project_root, 'app', 'static'))
     app.config['SERVER_NAME'] = 'localhost'
     app.config['APPLICATION_ROOT'] = '/'
     app.config['PREFERRED_URL_SCHEME'] = 'http'
-
    
     @app.route('/login', methods=['GET', 'POST'])
     def login():
@@ -27,10 +31,13 @@ def app():
 
     return app
 
+
 def test_login_template(app):
     with app.test_request_context():
         rendered = render_template_string('''
-            <div class="flex items-start justify-center min-h-screen bg-gray-50 pt-4">
+            <div 
+                class="flex items-start justify-center min-h-screen bg-gray-50 pt-4"
+            >
                 <div class="w-full max-w-md bg-white rounded-lg shadow-md">
                     <div class="p-6 space-y-1">
                         <h2 class="text-2xl font-bold text-center">Login</h2>
@@ -38,12 +45,24 @@ def test_login_template(app):
                             Enter your credentials to access your account
                         </p>
                     </div>
-                    <form method="POST" action="{{ url_for('auth.login') }}" class="space-y-4 p-6">
-                        {% with messages = get_flashed_messages(with_categories=true) %}
+                    <form 
+                        method="POST" action="{{ url_for('auth.login') }}"
+                        class="space-y-4 p-6"
+                    >
+                        {% with
+                            messages = get_flashed_messages(with_categories=true)
+                        %}
                             {% if messages %}
                                 {% for category, message in messages %}
-                                    <div class="mb-4 p-4 rounded {% if category == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
-                                        {{ message }}
+                                <div
+                                class="mb-4 p-4 rounded
+                                {% if category == 'error' %}
+                                    bg-red-100 text-red-700
+                                {% else %}
+                                    bg-green-100 text-green-700
+                                {% endif %}"
+                                >                                        
+                                {{ message }}
                                     </div>
                                 {% endfor %}
                             {% endif %}
@@ -56,23 +75,40 @@ def test_login_template(app):
         assert "Enter your credentials to access your account" in rendered
         assert "form" in rendered.lower()
 
+
 def test_signup_template(app):
     with app.test_request_context():
         rendered = render_template_string('''
-            <div class="flex items-start justify-center min-h-screen bg-gray-50 pt-4">
+            <div 
+                class="flex items-start justify-center 
+                min-h-screen bg-gray-50 pt-4"
+            >
                 <div class="w-full max-w-2xl bg-white rounded-lg shadow-md">
                     <div class="p-6 space-y-1 pb-2">
-                        <h2 class="text-xl font-bold text-center">Create an Account</h2>
+                        <h2 
+                            class="text-xl font-bold text-center">Create an Account
+                        </h2>
                         <p class="text-center text-sm text-gray-500">
-                            Fill in your details to register as a Teaching Assistant
+                            Fill in your details to register as a 
+                            Teaching Assistant
                         </p>
                     </div>
-                    <form method="POST" action="{{ url_for('auth.signup') }}" enctype="multipart/form-data" class="space-y-3 p-6">
-                        {% with messages = get_flashed_messages(with_categories=true) %}
-                            {% if messages %}
+                    <form 
+                        method="POST" action="{{ url_for('auth.signup') }}" 
+                        enctype="multipart/form-data" class="space-y-3 p-6"
+                    >
+                                {% with 
+                                    messages = get_flashed_messages(with_categories=true) 
+                                %}                            
+                                {% if messages %}
                                 {% for category, message in messages %}
-                                    <div class="mb-4 p-4 rounded {% if category == 'error' %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %}">
-                                        {{ message }}
+                                <div class="mb-4 p-4 rounded 
+                                    {% if category == 'error' %}
+                                        bg-red-100 text-red-700
+                                    {% else %}
+                                        bg-green-100 text-green-700
+                                    {% endif %}">              
+                                    {{ message }}
                                     </div>
                                 {% endfor %}
                             {% endif %}
@@ -82,8 +118,12 @@ def test_signup_template(app):
             </div>
         ''')
         assert "Create an Account" in rendered
-        assert "Fill in your details to register as a Teaching Assistant" in rendered
+        assert (
+            "Fill in your details to register as a Teaching Assistant"
+            in rendered
+        )
         assert "form" in rendered.lower()
+
 
 def test_layout_template(app):
     with app.app_context():
@@ -92,16 +132,28 @@ def test_layout_template(app):
             <html lang="en">
             <head>
                 <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>{% block title %}TA Allocation System{% endblock %}</title>
-                <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-                <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+                <meta name="viewport" content="width=device-width,
+                 initial-scale=1.0"
+                >
+                <title>
+                    {% block title %}TA Allocation System{% endblock %}
+                </title>
+                <link
+                    href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"
+                >
+                <link
+                    rel="stylesheet"
+                    href="{{ url_for('static', filename='css/main.css') }}"
+                >
+                {% block head %}{% endblock %}  
                 {% block extra_css %}{% endblock %}
             </head>
             <body class="min-h-screen flex flex-col bg-white">
                 {% block header %}
                 <header class="w-full py-4 shadow-sm bg-gray-50">
-                    <h1 class="text-2xl font-semibold text-center">TA Allocation system</h1>
+                    <h1 class="text-2xl font-semibold text-center">
+                        TA Allocation system
+                    </h1>
                 </header>
                 {% endblock %}
 
@@ -109,7 +161,8 @@ def test_layout_template(app):
                     {% block content %}{% endblock %}
                 </main>
 
-                <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+                <script src="{{ url_for('static', filename='js/main.js') }}">
+                </script>
                 {% block extra_js %}{% endblock %}
             </body>
             </html>
@@ -119,6 +172,7 @@ def test_layout_template(app):
         assert "tailwindcss" in rendered
         assert "main.css" in rendered
         assert "main.js" in rendered
+
 
 def test_home_template(app):
     with app.test_request_context():

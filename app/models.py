@@ -2,11 +2,13 @@ from app.extensions import db
 from sqlalchemy import Enum
 import enum
 
+
 class RoleEnum(enum.Enum):
     student = "student"
     instructor = "instructor"
     scheduler = "scheduler"
     admin = "admin"
+
 
 class User(db.Model):
     __tablename__ = 'users'
@@ -21,8 +23,14 @@ class User(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     student_number = db.Column(db.String(20), nullable=True)
     student_program = db.Column(db.String(100), nullable=True)
-    student_year = db.Column(db.String(10), nullable=True)
-    student_academic_record = db.Column(db.LargeBinary)
+    student_year = db.Column(
+        db.String(10),
+        nullable=True
+    )
+    student_academic_record = db.Column(
+        db.LargeBinary
+    )
     student_schedule = db.Column(db.LargeBinary, nullable=True)       # <-- FIXED
     profile_picture = db.Column(db.LargeBinary, nullable=True)        # <-- FIXED
     role = db.Column(Enum(RoleEnum), default=RoleEnum.student, nullable=False)
+    

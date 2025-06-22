@@ -1,11 +1,8 @@
 from flask import Flask, jsonify, send_from_directory
-from flask_sqlalchemy import SQLAlchemy
-from flask_jwt_extended import JWTManager
 import os
 import mysql.connector 
 from dotenv import load_dotenv
 from app.extensions import migrate
-
 from backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt
 
@@ -21,9 +18,9 @@ load_dotenv(os.path.join(project_root, '.env'))
 def create_app(test_config=None):
 
     app = Flask(
-         __name__,
-         static_folder=css_path,
-         static_url_path='/static'
+        __name__,
+        static_folder=css_path,
+        static_url_path='/static'
     )
 
     @app.route('/static/css/<path:filename>')
@@ -41,9 +38,14 @@ def create_app(test_config=None):
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_secret')
 
     app.config['SQLALCHEMY_DATABASE_URI'] = (
-        f"mysql+pymysql://{os.environ.get('DB_USER', 'root')}:{os.environ.get('DB_PASSWORD', '')}"
-        f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '3306')}/{os.environ.get('DB_NAME', 'ta_allocation')}"
+        "mysql+pymysql://"
+        f"{os.environ.get('DB_USER', 'root')}:"
+        f"{os.environ.get('DB_PASSWORD', '')}@"
+        f"{os.environ.get('DB_HOST', 'localhost')}:"
+        f"{os.environ.get('DB_PORT', '3306')}/"
+        f"{os.environ.get('DB_NAME', 'ta_allocation')}"
     )
+
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     # Apply test config if provided

@@ -57,7 +57,7 @@ def create_new_user(firstname, lastname, email, password, role):
             firstname=firstname,
             lastname=lastname,
             email=email,
-            password_hash = generate_password_hash(password),
+            password_hash=generate_password_hash(password),
             role=RoleEnum[role]
         )
 
@@ -65,12 +65,10 @@ def create_new_user(firstname, lastname, email, password, role):
         db.session.commit()
 
         return new_user
-    
     except Exception as e:
-         db.session.rollback()
-         raise UserCreationError(f"Could not create user due to error: {e}")
+        db.session.rollback()
+        raise UserCreationError(f"Could not create user due to error: {e}")
 
-          
 def edit_user_profile(user_id, form):
     user_to_edit = db.session.get(User, user_id)
     if user_to_edit is None:
@@ -82,18 +80,14 @@ def edit_user_profile(user_id, form):
         if new_email != confirm_email:
             flash("Emails do not match", "error")
             return None
-        
         password = form.get('password')
         confirm_password = form.get('confirm_password')
         if password != confirm_password:
             flash("Passwords do not match", "error")
             return None
-        
         user_to_edit.email = new_email
         user_to_edit.password_hash = generate_password_hash(password)
-        
         db.session.commit()
-    
     except Exception as e:
         db.session.rollback()
         flash(f"Error updating user: {e}", "error")

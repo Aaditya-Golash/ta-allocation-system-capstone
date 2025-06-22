@@ -4,18 +4,21 @@ from app.models import User
 from app.extensions import db
 from backend.blueprints.auth.authentication import auth_bp
 from werkzeug.security import check_password_hash
-import io, os
+import io
+import os
 import werkzeug
 
 # Patch werkzeug version if needed (for older environments)
 if not hasattr(werkzeug, "__version__"):
     werkzeug.__version__ = "3.1.3"
 
+
 @pytest.fixture
 def app():
     base_dir = os.path.abspath(os.path.dirname(__file__))
-    template_path = os.path.abspath(os.path.join(base_dir, '../../app/templates'))
-
+    template_path = os.path.abspath(
+        os.path.join(base_dir, "../../app/templates")
+    )
     app = Flask(__name__, template_folder=template_path)
     app.secret_key = 'test_secret_key'
     app.config['TESTING'] = True
@@ -24,7 +27,11 @@ def app():
 
     app.config['SQLALCHEMY_DATABASE_URI'] = (
         f"mysql+pymysql://{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}"
-        f"@{os.getenv('DB_HOST')}:{os.getenv('DB_PORT')}/{os.getenv('DB_TEST_NAME')}"
+        (
+            f"@{os.getenv('DB_HOST')}:"
+            f"{os.getenv('DB_PORT')}/"
+            f"{os.getenv('DB_TEST_NAME')}"
+        )    
     )
 
     app.register_blueprint(auth_bp, url_prefix='/auth')
@@ -36,9 +43,11 @@ def app():
         db.session.remove()
         db.drop_all()
 
+
 @pytest.fixture
 def client(app):
     return app.test_client()
+
 
 @pytest.fixture
 def new_user():
@@ -50,11 +59,13 @@ def new_user():
         role='student'
     )
 
+
 def test_signup_get(client, app):
     with app.test_request_context():
         response = client.get(url_for('auth.signup'))
     assert response.status_code == 200
     assert b"signup" in response.data.lower()
+
 
 def test_signup_post_success(client, app):
     data = {
@@ -67,7 +78,10 @@ def test_signup_post_success(client, app):
         'student_year': '4',
     }
     files = {
-        'academic_record': (io.BytesIO(b"academic record content"), 'record.pdf'),
+        'academic_record': (
+            io.BytesIO(b"academic record content"),
+            'record.pdf',
+        ),
         'student_schedule': (io.BytesIO(b"schedule content"), 'schedule.pdf'),
         'student_profile_picture': (io.BytesIO(b"image content"), 'pic.jpg'),
     }
@@ -89,6 +103,7 @@ def test_signup_post_success(client, app):
         assert user.firstname == 'John'
         assert user.password_hash != 'password123'
         assert check_password_hash(user.password_hash, 'password123')
+
 
 def test_signup_post_existing_user(client, app, new_user):
     with app.app_context():
@@ -122,6 +137,7 @@ def test_signup_post_existing_user(client, app, new_user):
         error_message = response.get_data(as_text=True)
         assert "User already exists" in error_message
        
+
 def test_signup_invalid_file_types(client, app):
     data = {
         'firstName': 'Jane',
@@ -149,9 +165,16 @@ def test_signup_invalid_file_types(client, app):
 
         assert response.status_code == 200
         error_message = response.get_data(as_text=True)
-        assert "Invalid file type for academic record. Please upload a PDF." in error_message
-        assert "Invalid file type for schedule. Please upload a PDF." in error_message
+        assert (
+            "Invalid file type for academic record."
+            " Please upload a PDF."
+        ) in error_message
+        assert (
+            "Invalid file type for schedule. "
+            "Please upload a PDF."
+        ) in error_message
         assert "Invalid file type for profile picture." in error_message
+
 
 def test_signup_no_profile_picture(client, app):
     data = {
