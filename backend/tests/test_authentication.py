@@ -31,7 +31,7 @@ def test_login_valid_credentials(client):
 
     assert response.status_code == 200
     # ✅ Look for unique marker on index page to confirm successful login
-    assert b"Streamlining TA assignments for UBCO" in response.data
+    assert b"Logged in successfully." in response.data
 
 def test_login_invalid_password(client):
     hashed_pw = generate_password_hash("correct", method="pbkdf2:sha256")

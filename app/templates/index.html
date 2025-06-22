@@ -2,7 +2,7 @@
 
 {% block content %}
 <div class="flex flex-col items-center justify-center w-full pt-12">
-    <img src="{{ url_for('img_static', filename='ubc-logo.png') }}" alt="UBC Logo" class="w-32 h-32 mb-6" />
+    <img src="{{ url_for('static', filename='ubc-logo.png') }}" alt="UBC Logo" class="w-32 h-32 mb-6" />
     <div class="mb-8 text-center">
         <!-- Test anchor: used in unit tests to confirm successful login or signup -->
         <h2 class="text-lg font-medium mb-2">Streamlining TA assignments for UBCO</h2>
@@ -42,7 +42,7 @@
         <span class="text-xs">Help center</span>
     </a>
     
-    <a href="{{ url_for('blank.blank') }}" class="flex flex-col items-center focus:outline-none">
+    <a href="{{ url_for('auth.login') }}" class="flex flex-col items-center focus:outline-none">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
