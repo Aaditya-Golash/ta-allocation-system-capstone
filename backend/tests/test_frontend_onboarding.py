@@ -68,7 +68,7 @@ def test_login_template(app: Flask):
                                 {% else %}
                                     bg-green-100 text-green-700
                                 {% endif %}"
-                                >         
+                                >
                                 {{ message }}
                                     </div>
                                 {% endfor %}
