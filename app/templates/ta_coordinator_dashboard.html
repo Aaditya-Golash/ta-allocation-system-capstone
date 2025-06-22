@@ -70,7 +70,7 @@
     <div style="display: flex; gap: 2rem; justify-content: center;">
         <div class="summary-box">
             <a href="{{ url_for('ta_coordinator.issue_board') }}">
-                <strong>Positions with no applications:</strong> 1
+                <strong>Positions with no applications:</strong> {{ no_applications_count }}
             </a>
         </div>
         <div class="summary-box">
