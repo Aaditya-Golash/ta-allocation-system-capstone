@@ -27,11 +27,18 @@ def dashboard():
         .count()
     )
 
+    declined_applications_count = (
+        db.session.query(TAApplication)
+        .filter(TAApplication.status == 'Rejected')
+        .count()
+    )
+
     return render_template(
         'ta_coordinator_dashboard.html',
         courses=courses,
         applications=applications,
-        no_applications_count=no_applications_count
+        no_applications_count=no_applications_count,
+        declined_applications_count=declined_applications_count
     )
 
 
