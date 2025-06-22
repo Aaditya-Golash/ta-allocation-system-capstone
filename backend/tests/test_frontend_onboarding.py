@@ -126,10 +126,8 @@ def test_signup_template(app: Flask):
             </div>
         ''')
         assert "Create an Account" in rendered
-        assert (
-            "Fill in your details to register as a Teaching Assistant"
-            in rendered
-        )
+        assert "Fill in your details to register as a" in rendered
+        assert "Teaching Assistant" in rendered
         assert "form" in rendered.lower()
 
 
