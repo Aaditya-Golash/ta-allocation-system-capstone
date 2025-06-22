@@ -34,3 +34,12 @@ class Course(db.Model):
     term = db.Column(db.String(50))
     instructor_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
     category = db.Column(db.String(50))
+
+class TARequest(db.Model):
+    __tablename__ = 'ta_requests'
+    id = db.Column(db.Integer, primary_key=True)
+    instructor_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    course_id = db.Column(db.Integer, db.ForeignKey('courses.id'), nullable=False)
+    status = db.Column(db.Enum('Pending', 'In Progress', 'Filled'), default='Pending')
+
+
