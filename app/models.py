@@ -42,4 +42,11 @@ class TARequest(db.Model):
     course_id = db.Column(db.Integer, db.ForeignKey('courses.id'), nullable=False)
     status = db.Column(db.Enum('Pending', 'In Progress', 'Filled'), default='Pending')
 
+class TAApplication(db.Model):
+    __tablename__ = 'ta_applications'
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    course_id = db.Column(db.Integer, db.ForeignKey('courses.id'), nullable=False)
+    application_date = db.Column(db.DateTime)
+    status = db.Column(db.Enum('Pending', 'Rejected', 'Hired'), default='Pending')
 
