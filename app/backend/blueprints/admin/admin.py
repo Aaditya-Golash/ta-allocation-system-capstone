@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, flash
 from app.models import RoleEnum, User
-from backend.blueprints.admin.services import get_users, remove_user, edit_user_profile
+from app.backend.blueprints.admin.services import get_users, remove_user, edit_user_profile
 from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
 from app.extensions import db

@@ -5,7 +5,7 @@ import os
 import mysql.connector 
 from dotenv import load_dotenv
 
-from backend.blueprints.routes import register_blueprints
+from app.backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
