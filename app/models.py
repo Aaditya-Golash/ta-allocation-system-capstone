@@ -338,14 +338,3 @@ class ExportLog(Base):
 
     generated_by_user = relationship("User", back_populates="export_logs")
 
-class RoleEnum(enum.Enum):
-    student = "student"
-    instructor = "instructor"
-    scheduler = "scheduler"
-    admin = "admin"
-
-class User(db.Model):
-    __tablename__ = 'users'
-
-    id = db.Column(db.Integer, primary_key=True)
-    cwl = db.Column(db.String(100), unique=True, nullable=True)
