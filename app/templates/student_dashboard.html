@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 class="page-title">Available TA Positions</h1>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <input type="text" placeholder="Search for subject">
+        <button>Search</button>
+    </div>
+
+    <!-- Outer Container Card -->
+    <div class="course-container">
+        <!-- Inner Container -->
+        <div class="course-card">
+            <h2>Computer Science 101: Intro to Programming</h2>
+            <p><strong>Professor:</strong> Sarah Foss</p>
+            <p>Short description of the TA position goes here.</p>
+            <button>Apply Now</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Course 2 -->
+        <div class="course-card">
+            <h2>Computer Science 222: Data Structures</h2>
+            <p><strong>Professor:</strong> Yves Lucet</p>
+            <p>Short description of the TA position goes here.</p>
+            <button>Apply Now</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Course 3 -->
+        <div class="course-card">
+            <h2>Computer Science 304: Intro to Databases</h2>
+            <p><strong>Professor:</strong> Ramon Lawrence</p>
+            <p>Short description of the TA position goes here.</p>
+            <button disabled>Ineligible</button>
+        </div>
+
+        <!-- Course 4 -->
+        <div class="course-card">
+            <h2>Computer Science 121: Intro to Programming II</h2>
+            <p><strong>Professor:</strong> Ken Chidlow</p>
+            <p>Short description of the TA position goes here.</p>
+            <button disabled>Ineligible</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

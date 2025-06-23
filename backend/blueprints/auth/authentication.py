@@ -42,7 +42,7 @@ def signup():
             return render_template('signup.html')
         
         flash('Signup successful!', 'success')
-        return redirect(url_for('auth.login'))
+        return redirect(url_for('student_dashboard.html'))
 
     return render_template('signup.html')
 
@@ -90,3 +90,8 @@ def logout():
     unset_jwt_cookies(response)
     flash("You have been logged out.", "info")
     return response
+
+
+def role_redirect_url(role):
+    if role == 'student':
+        return url_for('students.index')

@@ -60,6 +60,7 @@ a { text-decoration: none; color: inherit; }
     flex: 1;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 .site-header,
 .site-footer {
@@ -74,8 +75,10 @@ a { text-decoration: none; color: inherit; }
 }
 .content {
     flex: 1;
-    padding: 1.5rem;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    justify-content: space-between;
 }
 
 /* Toggle button */
@@ -148,4 +151,85 @@ a { text-decoration: none; color: inherit; }
 /* center toggle icon when collapsed */
 .sidebar.collapsed .toggle-btn {
     text-align: center;
+}
+
+/* Student Dashboard Layout */
+
+.dashboard-container {
+    padding: 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.search-bar {
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.search-bar button {
+    padding: 0.5rem 1rem;
+    background-color: #0055a5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.course-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.course-card {
+    padding: 0.75rem 0;
+}
+
+.divider {
+    border-top: 1px solid #eee;
+    margin: 0.75rem 0;
+}
+
+.course-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.course-card p {
+    margin-bottom: 0.25rem;
+}
+
+.course-card button {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: #0055a5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.course-card button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
 }
