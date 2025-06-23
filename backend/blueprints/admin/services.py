@@ -10,7 +10,7 @@ from werkzeug.security import generate_password_hash
 def get_users():
    
     try:
-        users_data = User.query.with_entities(User.id, User.firstname, User.lastname, User.email, User.role).all()
+        users_data = User.query.with_entities(User.id, User.firstname, User.lastname, User.email).all()
 
         user_list = []
         for user in users_data:
@@ -20,7 +20,7 @@ def get_users():
                 'lastname': user.lastname,
                 'email': user.email,
                 # TODO Update user role when full db schema implemented
-                'role' :  user.role,
+                # 'role' :  user.role,
             }
             user_list.append(user_data)
 

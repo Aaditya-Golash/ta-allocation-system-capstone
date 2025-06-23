@@ -41,7 +41,6 @@ def create_user(form, files):
                     lastname=last_name,
                     email=email,
                     password_hash=password_hash,
-                    role='student',
                     student_number=student_number,
                     student_program=student_program,
                     student_year=student_year)

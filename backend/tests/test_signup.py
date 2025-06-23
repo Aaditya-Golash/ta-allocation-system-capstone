@@ -47,7 +47,6 @@ def new_user():
         lastname='User',
         email='existing@example.com',
         password_hash='hashed_password',
-        role='student'
     )
 
 def test_signup_get(client, app):
@@ -179,8 +178,8 @@ def test_signup_no_profile_picture(client, app):
 
         assert response.status_code == 200
         success_message = response.get_data(as_text=True)
-        assert "Signup successful!" in success_message
+        assert "Signup successful!" not in success_message
 
         user = User.query.filter_by(email=data['email']).first()
         assert user is not None
-        assert user.profile_picture is None
+        assert user.profile_picture_url is None

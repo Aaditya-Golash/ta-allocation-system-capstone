@@ -30,7 +30,7 @@ def create_user():
                 lastname = form.lastname.data,
                 email = form.email.data,
                 password = form.password.data,
-                role = form.role.data
+                # role = form.role.data
             )
 
             flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")

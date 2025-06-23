@@ -3,24 +3,9 @@ from sqlalchemy import (
     TIMESTAMP, JSON, LargeBinary, UniqueConstraint, Index
 )
 from sqlalchemy.orm import relationship
-from sqlalchemy.ext.declarative import declarative_base
 import enum
-import os
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
 from sqlalchemy.sql import func
-
-Base = declarative_base()
-
-DATABASE_URL = (
-    f"mysql+pymysql://{os.environ.get('DB_USER', 'root')}:"
-    f"{os.environ.get('DB_PASSWORD', '')}@"
-    f"{os.environ.get('DB_HOST', 'localhost')}:"
-    f"{os.environ.get('DB_PORT', '3306')}/"
-    f"{os.environ.get('DB_NAME', 'ta_allocation')}"
-)
-engine = create_engine(DATABASE_URL, echo=True)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+from . import db
 
 # Enum definitions
 class DayOfWeek(enum.Enum):
@@ -59,11 +44,10 @@ class ExportType(enum.Enum):
     PDF = "PDF"
 
 
-class User(Base):
+class User(db.Model):
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    cwl = Column(String(100), unique=True, nullable=False)
     email = Column(String(100), unique=True, nullable=False)
     firstname = Column(String(100), nullable=False)
     lastname = Column(String(100), nullable=False)
@@ -98,7 +82,7 @@ class User(Base):
 
     export_logs = relationship("ExportLog", back_populates="generated_by_user")
 
-class Role(Base):
+class Role(db.Model):
     __tablename__ = "roles"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -106,7 +90,7 @@ class Role(Base):
 
     users = relationship("User", secondary="user_roles", back_populates="roles")
 
-class UserRole(Base):
+class UserRole(db.Model):
     __tablename__ = "user_roles"
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     role_id = Column(Integer, ForeignKey("roles.id", ondelete="CASCADE"), primary_key=True)
@@ -114,7 +98,7 @@ class UserRole(Base):
     Index('ix_user_roles_user_id', 'user_id')
     Index('ix_user_roles_role_id', 'role_id')
 
-class Course(Base):
+class Course(db.Model):
     __tablename__ = "courses"
     __table_args__ = (UniqueConstraint("course_code", "term", "section", name="uix_course_term_section"),)
 
@@ -138,7 +122,7 @@ class Course(Base):
     ta_assignments = relationship("TAAssignment", back_populates="course")
     ta_reviews = relationship("TAReview", back_populates="course")
 
-class CourseSchedule(Base):
+class CourseSchedule(db.Model):
     __tablename__ = "course_schedule"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -149,18 +133,19 @@ class CourseSchedule(Base):
 
     course = relationship("Course", back_populates="schedules")
 
-class LabSchedule(Base):
+class LabSchedule(db.Model):
     __tablename__ = "lab_schedule"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    section = Column(String(10), nullable=False)
     day_of_week = Column(Enum(DayOfWeek), nullable=False)
     start_time = Column(Time, nullable=False)
     end_time = Column(Time, nullable=False)
 
     course = relationship("Course", back_populates="lab_schedules")
 
-class TARequest(Base):
+class TARequest(db.Model):
     __tablename__ = "ta_requests"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -175,7 +160,7 @@ class TARequest(Base):
 
     request_responses = relationship("InstructorRequestResponse", back_populates="ta_request", cascade="all, delete-orphan")
 
-class InstructorRequestQuestion(Base):
+class InstructorRequestQuestion(db.Model):
     __tablename__ = "instructor_request_questions"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -187,7 +172,7 @@ class InstructorRequestQuestion(Base):
 
     responses = relationship("InstructorRequestResponse", back_populates="question", cascade="all, delete-orphan")
 
-class InstructorRequestResponse(Base):
+class InstructorRequestResponse(db.Model):
     __tablename__ = "instructor_request_responses"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -200,7 +185,7 @@ class InstructorRequestResponse(Base):
     ta_request = relationship("TARequest", back_populates="request_responses")
     question = relationship("InstructorRequestQuestion", back_populates="responses")
 
-class TAApplication(Base):
+class TAApplication(db.Model):
     __tablename__ = "ta_applications"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -212,7 +197,7 @@ class TAApplication(Base):
     student = relationship("User", back_populates="ta_applications")
     course = relationship("Course", back_populates="ta_applications")
 
-class TAAssignment(Base):
+class TAAssignment(db.Model):
     __tablename__ = "ta_assignments"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -237,7 +222,7 @@ class TAAssignment(Base):
 
     reviews = relationship("TAReview", back_populates="ta_assignment", cascade="all, delete-orphan")
 
-class InstructorReviewQuestion(Base):
+class InstructorReviewQuestion(db.Model):
     __tablename__ = "instructor_review_questions"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -247,14 +232,14 @@ class InstructorReviewQuestion(Base):
     order_index = Column(Integer, nullable=False)
     choices = Column(Text)
 
-class TAReview(Base):
+class TAReview(db.Model):
     __tablename__ = "ta_reviews"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     student_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
     ta_assignment_id = Column(Integer, ForeignKey("ta_assignments.id", ondelete="CASCADE"), nullable=False, index=True)
-    reviewer_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=False, index=True)
+    reviewer_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
     action = Column(String(20), nullable=False)
     content = Column(Text)
     review_date = Column(TIMESTAMP, server_default=func.now())
@@ -267,7 +252,7 @@ class TAReview(Base):
     student = relationship("User", back_populates="reviews_received", foreign_keys=[student_id])
     course = relationship("Course", back_populates="ta_reviews")
 
-class StudentApplicationQuestion(Base):
+class StudentApplicationQuestion(db.Model):
     __tablename__ = "student_application_questions"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -279,7 +264,7 @@ class StudentApplicationQuestion(Base):
 
     responses = relationship("StudentApplicationResponse", back_populates="question", cascade="all, delete-orphan")
 
-class StudentApplicationResponse(Base):
+class StudentApplicationResponse(db.Model):
     __tablename__ = "student_application_responses"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -291,7 +276,7 @@ class StudentApplicationResponse(Base):
     question = relationship("StudentApplicationQuestion", back_populates="responses")
     student = relationship("User", back_populates="student_application_responses")
 
-class Date(Base):
+class Date(db.Model):
     __tablename__ = "dates"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -304,7 +289,7 @@ class Date(Base):
 
     coordinator = relationship("User")
 
-class StudentProfile(Base):
+class StudentProfile(db.Model):
     __tablename__ = "student_profile"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -316,7 +301,7 @@ class StudentProfile(Base):
 
     user = relationship("User", back_populates="student_profile")
 
-class StudentAvailability(Base):
+class StudentAvailability(db.Model):
     __tablename__ = "student_availability"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -327,7 +312,7 @@ class StudentAvailability(Base):
 
     user = relationship("User", back_populates="student_availability")
 
-class ExportLog(Base):
+class ExportLog(db.Model):
     __tablename__ = "export_logs"
 
     id = Column(Integer, primary_key=True, autoincrement=True)

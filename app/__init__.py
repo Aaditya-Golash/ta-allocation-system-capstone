@@ -6,6 +6,7 @@ import mysql.connector
 from dotenv import load_dotenv
 from backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt
+from app.seed import seed
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
@@ -67,5 +68,15 @@ def create_app(test_config=None):
         cursor.close()
         conn.close()
         return jsonify(tas)
+    
+    create_database(app)
 
     return app
+
+def create_database(app):
+    with app.app_context():
+            db.drop_all()
+            print("Database dropped!")
+            db.create_all()
+            seed()
+    print("Database created!")

@@ -1,8 +1,14 @@
-from sqlalchemy.orm import Session
-from app.models import SessionLocal, Role, User, UserRole, Course, InstructorRequestQuestion, StudentApplicationQuestion, InstructorReviewQuestion
+from app.models import db 
+from datetime import time, date
+from app.models import (
+    User, Role, UserRole, Course, CourseSchedule, LabSchedule, TARequest,
+    InstructorRequestQuestion, InstructorRequestResponse, TAApplication,
+    TAAssignment, InstructorReviewQuestion, TAReview, StudentApplicationQuestion,
+    StudentApplicationResponse, Date, StudentProfile, StudentAvailability,
+    ExportLog, DayOfWeek, TARequestStatus, ApplicationStatus, AssignmentStatus, QuestionType, ExportType
+)
 
 def seed():
-    session = SessionLocal()
 
     try:
 
@@ -12,24 +18,24 @@ def seed():
             Role(role_name='scheduler'),
             Role(role_name='admin'),
         ]
-        session.add_all(roles)
-        session.commit()  # Commit so roles get IDs assigned
+        db.session.add_all(roles)
+        db.session.commit()  # Commit so roles get IDs assigned
 
         # 2. Insert users
         users = [
-            User(cwl='student1', email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', profile_picture_url=None),
-            User(cwl='instructor1', email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_url=None),
-            User(cwl='scheduler1', email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_url=None),
-            User(cwl='admin1', email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_url=None),
+            User(email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', profile_picture_url=None),
+            User(email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_url=None),
+            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_url=None),
+            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_url=None),
         ]
-        session.add_all(users)
-        session.commit()
+        db.session.add_all(users)
+        db.session.commit()
 
         # Map role_name -> role_id
-        role_map = {role.role_name: role.id for role in session.query(Role).all()}
+        role_map = {role.role_name: role.id for role in db.session.query(Role).all()}
 
         # Map users
-        users = session.query(User).all()
+        users = db.session.query(User).all()
 
         # Create UserRole entries
         user_roles = [
@@ -38,19 +44,88 @@ def seed():
             UserRole(user_id=users[2].id, role_id=role_map['scheduler']),
             UserRole(user_id=users[3].id, role_id=role_map['admin']),
         ]
-        session.add_all(user_roles)
-        session.commit()
+        db.session.add_all(user_roles)
+        db.session.commit()
 
         # 4. Insert courses
         courses = [
-            Course(course_code='COSC101', title='Intro to Programming', term='2025F', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC222', title='Data Structures', term='2025F', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC304', title='Intro to Databases', term='2025F', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC101', title='Intro to Programming', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC222', title='Data Structures', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC304', title='Intro to Databases', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
         ]
-        session.add_all(courses)
-        session.commit()
+        db.session.add_all(courses)
+        db.session.commit()
 
-        # 5. Insert instructor_request_questions
+        course_schedules = [
+            CourseSchedule(
+                course_id=1,
+                day_of_week=DayOfWeek.Monday,
+                start_time=time(9, 0),
+                end_time=time(10, 30)
+            ),
+            CourseSchedule(
+                course_id=2,
+                day_of_week=DayOfWeek.Wednesday,
+                start_time=time(9, 0),
+                end_time=time(10, 30)
+            ),
+            CourseSchedule(
+                course_id=3,
+                day_of_week=DayOfWeek.Friday,
+                start_time=time(9, 0),
+                end_time=time(10, 30)
+            ),
+        ]
+        db.session.add_all(course_schedules)
+        db.session.commit()
+
+        lab_schedules = [
+            LabSchedule(
+                course_id=1,
+                section='Lab1',
+                day_of_week=DayOfWeek.Tuesday,
+                start_time=time(14, 0),
+                end_time=time(15, 30)
+            ),
+            LabSchedule(
+                course_id=2,
+                section='Lab2',
+                day_of_week=DayOfWeek.Thursday,
+                start_time=time(16, 0),
+                end_time=time(17, 30)
+            ),
+            LabSchedule(
+                course_id=3,
+                section='Lab3',
+                day_of_week=DayOfWeek.Wednesday,
+                start_time=time(9, 0),
+                end_time=time(10, 30)
+            ),
+        ]
+        db.session.add_all(lab_schedules)
+        db.session.commit()
+
+        ta_requests = [
+            TARequest(
+                instructor_id=1,
+                course_id=1,
+                status=TARequestStatus.Pending
+            ),
+            TARequest(
+                instructor_id=2,
+                course_id=2,
+                status=TARequestStatus.Filled
+            ),
+            TARequest(
+                instructor_id=3,
+                course_id=3,
+                status=TARequestStatus.InProgress
+            ),
+        ]
+        db.session.add_all(ta_requests)
+        db.session.commit()
+
+        
         instr_questions_data = [
             ('Course', 'dropdown', True, 1, None),
             ('Number of Teaching Assistant Requested', 'text', True, 2, None),
@@ -64,7 +139,7 @@ def seed():
             ('Minimum TA Rating:', 'dropdown', False, 10, '5, 4, 3, 2, 1'),
             ('Preferred TA Roles:', 'checkbox', True, 11, 'Lab Support, Office Hours, Leading Tutorials,  Grading'),
         ]
-        instr_questions = [
+        instructor_request_questions = [
             InstructorRequestQuestion(
                 question_text=q[0],
                 question_type=q[1],
@@ -73,8 +148,75 @@ def seed():
                 choices=q[4],
             ) for q in instr_questions_data
         ]
-        session.add_all(instr_questions)
-        session.commit()
+        db.session.add_all(instructor_request_questions)
+        db.session.commit()
+
+        ta_applications = [
+            TAApplication(
+                student_id=1,
+                course_id=1,
+                status=ApplicationStatus.Pending
+            ),
+            TAApplication(
+                student_id=1,
+                course_id=2,
+                status=ApplicationStatus.Hired
+            ),
+            TAApplication(
+                student_id=1,
+                course_id=3,
+                status=ApplicationStatus.Rejected
+            ),
+        ]
+        db.session.add_all(ta_applications)
+        db.session.commit()
+
+        ta_assignments = [
+            TAAssignment(
+                student_id=1,
+                course_id=1,
+                scheduler_id=3,
+                admin_id=4,
+                staff_email="student101@example.com",
+                assignment_start_date=date(2025, 9, 1),
+                assignment_end_date=date(2025, 12, 15),
+                lab_section="Lab1",
+                is_active=True,
+                auto_expire=True,
+                expired_by_admin=False,
+                status=AssignmentStatus.Pending
+            ),
+            TAAssignment(
+                student_id=1,
+                course_id=2,
+                scheduler_id=3,
+                admin_id=4,
+                staff_email="student102@example.com",
+                assignment_start_date=date(2025, 9, 1),
+                assignment_end_date=date(2025, 12, 15),
+                lab_section="Lab2",
+                is_active=True,
+                auto_expire=False,
+                expired_by_admin=False,
+                status=AssignmentStatus.Accepted
+            ),
+            TAAssignment(
+                student_id=1,
+                course_id=3,
+                scheduler_id=3,
+                admin_id=4,
+                staff_email="student103@example.com",
+                assignment_start_date=date(2025, 9, 1),
+                assignment_end_date=date(2025, 12, 15),
+                lab_section="Lab3",
+                is_active=False,
+                auto_expire=True,
+                expired_by_admin=True,
+                status=AssignmentStatus.Declined
+            ),
+        ]
+        db.session.add_all(ta_assignments)
+        db.session.commit()
 
         # 6. Insert student_application_questions
         student_app_questions_data = [
@@ -102,8 +244,8 @@ def seed():
                 choices=q[4],
             ) for q in student_app_questions_data
         ]
-        session.add_all(student_app_questions)
-        session.commit()
+        db.session.add_all(student_app_questions)
+        db.session.commit()
 
         # 7. Insert instructor_review_questions
         instr_review_questions_data = [
@@ -122,11 +264,33 @@ def seed():
                 choices=q[4],
             ) for q in instr_review_questions_data
         ]
-        session.add_all(instr_review_questions)
-        session.commit()
+        db.session.add_all(instr_review_questions)
+        db.session.commit()
+
+        dates = [
+            Date(
+                name="Fall 2025 Semester",
+                academic_start=date(2025, 9, 1),
+                academic_end=date(2025, 12, 15),
+                application_start=date(2025, 7, 1),
+                application_end=date(2025, 8, 15),
+                coordinator_id=3
+            ),
+            Date(
+                name="Winter 2026 Semester",
+                academic_start=date(2026, 1, 5),
+                academic_end=date(2026, 4, 20),
+                application_start=date(2025, 11, 1),
+                application_end=date(2025, 12, 15),
+                coordinator_id=3
+            ),
+        ]
+        db.session.add_all(dates)
+        db.session.commit()
+
         print("Seeding completed successfully.")
     except Exception as e:
-        session.rollback()
+        db.session.rollback()
         print(f"Error during seeding: {e}")
     finally:
-        session.close()
+        db.session.close()
