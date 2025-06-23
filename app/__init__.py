@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 from flask_migrate import Migrate
 from backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt, migrate
+from backend.blueprints.auth.routes import auth_bp
+
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
