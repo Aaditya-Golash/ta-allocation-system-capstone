@@ -1,6 +1,6 @@
 from app.extensions import db
 from flask import flash, abort
-from app.models import RoleEnum, User
+from app.models import User
 from werkzeug.security import generate_password_hash
 
 # service that returns a list of the users in the database.
@@ -58,7 +58,7 @@ def create_new_user(firstname, lastname, email, password, role):
             lastname=lastname,
             email=email,
             password_hash = generate_password_hash(password),
-            role=RoleEnum[role]
+            # role=RoleEnum[role]
         )
 
         db.session.add(new_user)

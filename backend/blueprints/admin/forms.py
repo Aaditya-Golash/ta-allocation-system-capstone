@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField
 from wtforms.validators import DataRequired, Email, EqualTo, ValidationError, Length, Regexp
-from app.models import User, RoleEnum
+from app.models import User
 
 class CreateUserForm(FlaskForm):
     firstname = StringField('First Name', validators=[DataRequired()])
@@ -23,7 +23,7 @@ class CreateUserForm(FlaskForm):
         EqualTo('password', message='Passwords must match.')
     ])
     
-    role = SelectField('Role', choices=[(role.name, role.value) for role in RoleEnum], validators=[DataRequired()])
+    # role = SelectField('Role', choices=[(role.name, role.value) for role in RoleEnum], validators=[DataRequired()])
     
     submit = SubmitField('Create User')
 
