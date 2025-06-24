@@ -1,7 +1,7 @@
 import os
 from werkzeug.security import generate_password_hash
 from werkzeug.utils import secure_filename
-from app.models import User, RoleEnum
+from app.models import User
 from app.extensions import db
 
 UPLOAD_FOLDER = 'backend/uploads'
@@ -41,7 +41,6 @@ def create_user(form, files):
                     lastname=last_name,
                     email=email,
                     password_hash=password_hash,
-                    role='student',
                     student_number=student_number,
                     student_program=student_program,
                     student_year=student_year)
