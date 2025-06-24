@@ -240,6 +240,12 @@ a { text-decoration: none; color: inherit; }
     cursor: pointer;
 }
 
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+
 .course-card button:disabled {
     background-color: #aaa;
     cursor: not-allowed;
