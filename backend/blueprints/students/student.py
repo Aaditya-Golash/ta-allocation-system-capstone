@@ -1,6 +1,6 @@
 from flask import Blueprint, redirect, render_template, url_for
 from flask_login import login_required, current_user
-from app.models import Course, TAApplication, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
+from app.models import Course, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
 from datetime import datetime
 
@@ -102,11 +102,7 @@ def view_position(course_id):
 
 @students_bp.route('/home')
 def candidate_home():
-    from app.models import TAApplication, Course, User
-    from app.extensions import db
-
-    #TEMPORARY WHILE WE DONT HAVE RBCA
-    student_id = 1
+    student_id = 1  # TEMPORARY
 
     applications = (
         db.session.query(TAApplication, Course, User)
@@ -127,7 +123,28 @@ def candidate_home():
             'date': app.application_date.strftime('%Y-%m-%d')
         })
 
-    return render_template('student/candidate_home.html', applications=application_data)
+    assignments = (
+        db.session.query(TAAssignment, Course, User)
+        .join(Course, TAAssignment.course_id == Course.id)
+        .join(User, Course.instructor_id == User.id)
+        .filter(TAAssignment.student_id == student_id)
+        .filter(TAAssignment.status.in_(['Pending', 'Accepted', 'Confirmed']))
+        .all()
+    )
+
+    task_data = []
+    for assignment, course, instructor in assignments:
+        task_data.append({
+            'course_code': course.course_code,
+            'title': course.title,
+            'lab_section': assignment.lab_section,
+            'instructor': f"{instructor.firstname} {instructor.lastname}",
+            'start_date': assignment.assignment_start_date.strftime('%Y-%m-%d'),
+            'end_date': assignment.assignment_end_date.strftime('%Y-%m-%d'),
+            'status': assignment.status.name
+        })
+
+    return render_template('student/candidate_home.html', applications=application_data, tasks=task_data)
 
 @students_bp.route('/withdraw/<int:application_id>', methods=['POST'])
 def withdraw_application(application_id):
@@ -140,8 +157,6 @@ def withdraw_application(application_id):
     db.session.commit()
 
     return redirect(url_for('students.candidate_home'))
-
-
 
 
 
