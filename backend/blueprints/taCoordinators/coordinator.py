@@ -110,3 +110,34 @@ def view_assignment(course_id):
         selected_course_id=course.id,
         selected_section=course.section
     )
+
+@ta_coordinators_bp.route('/assignments/<int:course_id>/assign/<lab_section>', methods=['POST'])
+def assign_ta(course_id, lab_section):
+    student_id = request.form.get('student_id')
+
+    assignment = TAAssignment.query.filter_by(course_id=course_id, lab_section=lab_section).first()
+
+    if student_id:
+        if assignment:
+            assignment.student_id = student_id
+        else:
+            assignment = TAAssignment(
+                course_id=course_id,
+                lab_section=lab_section,
+                student_id=student_id,
+                scheduler_id=current_user.id,
+                staff_email=current_user.email,
+                assignment_start_date=date.today(),
+                assignment_end_date=date(2025, 12, 31),
+                is_active=True,
+                auto_expire=False,
+                expired_by_admin=False,
+                status='Pending'
+            )
+            db.session.add(assignment)
+    else:
+        if assignment:
+            db.session.delete(assignment)
+
+    db.session.commit()
+    return redirect(url_for('ta_coordinator.view_assignment', course_id=course_id))
