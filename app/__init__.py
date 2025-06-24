@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from flask_migrate import Migrate
 from backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt, migrate
-from backend.blueprints.auth.routes import auth_bp
+# from backend.blueprints.auth.routes import auth_bp
 
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
@@ -56,6 +56,12 @@ def create_app(test_config=None):
     migrate = Migrate(app, db)
     register_blueprints(app)
     migrate.init_app(app, db)
+    
+   #     app.register_blueprint(auth_bp, url_prefix="/auth")
+    print("Routes loaded:")
+    with app.app_context():
+        for rule in app.url_map.iter_rules():
+            print(rule)
 
     @app.route("/tas")
     def get_tas():

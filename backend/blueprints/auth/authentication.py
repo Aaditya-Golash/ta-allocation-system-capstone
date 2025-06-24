@@ -14,7 +14,8 @@ import datetime
 import os
 from werkzeug.utils import secure_filename
 
-auth_bp = Blueprint('auth', __name__)
+auth_bp = Blueprint('auth', __name__, template_folder='app/templates')
+
 
 # Home Page
 @auth_bp.route('/')
@@ -104,8 +105,17 @@ def logout():
 # @jwt_required()
 def settings():
     # TEMP: Manually set user ID for testing
-    user_id = 1
-    user = User.query.get(user_id)
+    try:
+        user_id = 1
+        user = User.query.get(user_id)
+        print("User object:", user)
+
+        if user is None:
+            return "❌ No user found with id=1", 404
+
+    except Exception as e:
+        print("🔥 Error in /settings route:", e)
+        return f"Error: {e}", 500
 
     if request.method == 'POST':
         # ==============================

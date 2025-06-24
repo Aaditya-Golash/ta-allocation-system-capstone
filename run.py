@@ -18,6 +18,7 @@ from werkzeug.security import generate_password_hash
 
 app = create_app()
 app.config["DEBUG"] = True
+print("DB:", app.config["SQLALCHEMY_DATABASE_URI"])
 
 with app.app_context():
     db.create_all()
@@ -27,6 +28,7 @@ with app.app_context():
     existing_user = User.query.filter_by(email=dev_email).first()
     if not existing_user:
         dev_user = User(
+            id =1,
             cwl="devadmin",
             firstname="Dev",
             lastname="Admin",
