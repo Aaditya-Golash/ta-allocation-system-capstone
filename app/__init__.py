@@ -2,7 +2,12 @@ from flask import Flask, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_jwt_extended import JWTManager
 import os
-import mysql.connector 
+import mysql.connector
+
+import json as _json
+import flask.json
+flask.json.JSONEncoder = _json.JSONEncoder
+
 from dotenv import load_dotenv
 from app.backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt
