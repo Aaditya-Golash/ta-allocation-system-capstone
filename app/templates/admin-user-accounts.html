@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}User Accounts{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <h2 class="page-title">User Accounts</h2>
+  <div class="search-bar">
+    <select>
+      <option>Student</option>
+      <option>Instructor</option>
+      <option>TA Coordinator</option>
+    </select>
+    <input type="text" placeholder="Search by name…">
+    <button>Search</button>
+  </div>
+
+  <div class="course-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Resume</th><th>Availability</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="#">Gabriel Matuoca</a></td>
+          <td>gabematu03@gmail.com</td>
+          <td><input type="checkbox"></td>
+          <td><input type="checkbox"></td>
+          <td>
+            <button>Edit</button>
+            <button>Deactivate</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2 class="page-title">Recent Activities</h2>
+
+    <div class="search-bar">
+        <select>
+            <option>All Actions</option>
+            <option>Application Submitted</option>
+            <option>TA Request Submitted</option>
+            <option>TA Allocated</option>
+        </select>
+        <input type="text" placeholder="Search by name…">
+        <input type="date">
+        <input type="date">
+        <button>Apply</button>
+    </div>
+
+    <div class="course-container">
+        <table>
+            <thead>
+            <tr><th>Timestamp</th><th>Action Type</th><th>Performed By</th></tr>
+            </thead>
+            <tbody>
+            <!-- example rows -->
+            <tr><td>2025-06-03 14:12</td><td>Application Submitted</td><td>Bob Smith</td></tr>
+            <tr><td>2025-06-01 09:45</td><td>TA Request Submitted</td><td>James Ducharme</td></tr>
+            <tr><td>2025-05-30 16:20</td><td>TA Allocated</td><td>Sophie Lee</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="date-row" style="margin-top:1rem;">
+        <label>Application Start Date:</label>
+        <input type="date">
+        <label>Application End Date:</label>
+        <input type="date">
+        <button>Save Changes</button>
+    </div>
+
+    <div class="toggle-row" style="margin-top:1rem;">
+        <label>Application Period</label>
+
+        <label class="switch">
+            <input type="checkbox" id="app-period-toggle" checked>
+            <span class="slider"></span>
+        </label>
+
+        <div class="download-container">
+            <button class="blue-btn">Download</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
