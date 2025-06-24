@@ -28,10 +28,41 @@ def student_dashboard():
 
     return render_template('student_dashboard.html', courses=course_data)
 
-
 @students_bp.route('/apply/<int:course_id>', methods=['POST'])
 def apply_to_course(course_id):
     return render_template('student_dashboard.html')
+
+@students_bp.route('/position/<int:course_id>')
+def view_position(course_id):
+    from app.models import Course, User
+    from app.extensions import db
+
+    course = (
+        db.session.query(Course, User)
+        .join(User, Course.instructor_id == User.id)
+        .filter(Course.id == course_id)
+        .first()
+    )
+
+    if not course:
+        return "Course not found", 404
+
+    course_obj, instructor = course
+
+    course_data = {
+        'course_code': course_obj.course_code,
+        'title': course_obj.title,
+        'instructor': f"{instructor.firstname} {instructor.lastname}",
+        'description': 'This is where we can display TA duties, requirements, etc.'
+    }
+
+    return render_template('student/view_position.html', course=course_data)
+
+
+
+
+
+
 
 @students_bp.route('/name/<string:name>')
 def get_student_by_name(name):
