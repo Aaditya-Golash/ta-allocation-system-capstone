@@ -261,4 +261,15 @@ def apply_request(course_id):
 # Issue board view for coordinators (not implemented yet)
 @ta_coordinators_bp.route('/issue_board')
 def issue_board():
-    return render_template('coordinator/issue_board.html')
+    no_applicants = (
+        db.session.query(Course)
+        .outerjoin(TAApplication, TAApplication.course_id == Course.id)
+        .filter(TAApplication.id.is_(None))
+        .all()
+    )
+
+    return render_template(
+        'coordinator/issue_board.html',
+        no_applicants=no_applicants
+    )
+
