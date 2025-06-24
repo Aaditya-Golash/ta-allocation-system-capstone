@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, flash
-from app.models import RoleEnum, User
+from app.models import User
 from backend.blueprints.admin.services import get_users, remove_user, edit_user_profile
 from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
@@ -30,7 +30,7 @@ def create_user():
                 lastname = form.lastname.data,
                 email = form.email.data,
                 password = form.password.data,
-                role = form.role.data
+                # role = form.role.data
             )
 
             flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")
