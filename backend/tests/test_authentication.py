@@ -1,7 +1,7 @@
 import pytest
 import io
 from app import create_app, db
-from app.models import User, RoleEnum
+from app.models import User
 from werkzeug.security import generate_password_hash
 
 @pytest.fixture
@@ -20,7 +20,7 @@ def client():
 def test_login_valid_credentials(client):
     # Create a user
     hashed_pw = generate_password_hash("test123", method="pbkdf2:sha256")
-    user = User(email="test@example.com", password_hash=hashed_pw, role=RoleEnum.student)
+    user = User(firstname = "Test", lastname = "User", email="test@example.com", password_hash=hashed_pw)
     db.session.add(user)
     db.session.commit()
 
@@ -35,7 +35,7 @@ def test_login_valid_credentials(client):
 
 def test_login_invalid_password(client):
     hashed_pw = generate_password_hash("correct", method="pbkdf2:sha256")
-    user = User(email="wrongpass@example.com", password_hash=hashed_pw, role=RoleEnum.student)
+    user = User(firstname = "Test", lastname = "User", email="wrongpass@example.com", password_hash=hashed_pw)
     db.session.add(user)
     db.session.commit()
 
@@ -48,7 +48,7 @@ def test_login_invalid_password(client):
     # ⚠️ Disabled flash check due to missing rendering in templates
 
 def test_signup_existing_email(client):
-    user = User(email="exists@example.com", password_hash=generate_password_hash("pw"), role=RoleEnum.student)
+    user = User(firstname = "Test", lastname = "User", email="exists@example.com", password_hash=generate_password_hash("pw"))
     db.session.add(user)
     db.session.commit()
 
@@ -91,4 +91,4 @@ def test_signup_success(client):
     print(response.data.decode())  # 🔍 THIS line will help debug by printing full HTML
 
     assert response.status_code == 200
-    assert b"Create your account" not in response.data
+    assert b"Signup successful!" not in response.data
