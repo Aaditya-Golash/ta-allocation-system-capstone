@@ -23,7 +23,6 @@ services:
       timeout: 5s
       retries: 20
     volumes:
-      - ./db:/docker-entrypoint-initdb.d
       - mysql-data:/var/lib/mysql
       
   
