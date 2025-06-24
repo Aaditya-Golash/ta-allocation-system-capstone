@@ -1,7 +1,8 @@
 from flask import Blueprint, redirect, render_template, url_for
 from flask_login import login_required, current_user
-from app.models import Course, User
+from app.models import Course, User, TAApplication
 from app.extensions import db
+from datetime import datetime
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
 
@@ -30,7 +31,21 @@ def student_dashboard():
 
 @students_bp.route('/apply/<int:course_id>', methods=['POST'])
 def apply_to_course(course_id):
-    return render_template('student_dashboard.html')
+
+    # THIS IS TEMPORARY AND NEEDS RBA
+    student_id = 1  # TEMPORARY
+    new_application = TAApplication(
+        student_id=student_id,
+        course_id=course_id,
+        status='Pending',
+        application_date=datetime.now()
+    )
+
+    db.session.add(new_application)
+    db.session.commit()
+
+    return redirect(url_for('students.student_dashboard'))
+
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
