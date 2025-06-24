@@ -1,6 +1,6 @@
 from flask import Blueprint, redirect, render_template, url_for
 from flask_login import login_required, current_user
-from app.models import Course, User, TAApplication
+from app.models import Course, TAApplication, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
 from datetime import datetime
 
@@ -46,12 +46,9 @@ def apply_to_course(course_id):
 
     return redirect(url_for('students.student_dashboard'))
 
-
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
-    from app.models import Course, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
-    from app.extensions import db
-
+    
     course = (
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
@@ -102,6 +99,41 @@ def view_position(course_id):
     }
 
     return render_template('student/view_position.html', course=course_data)
+
+
+@students_bp.route('/home')
+def candidate_home():
+    from app.models import TAApplication, Course, User
+    from app.extensions import db
+
+    #TEMPORARY WHILE WE DONT HAVE RBCA
+    student_id = 1
+
+    applications = (
+        db.session.query(TAApplication, Course, User)
+        .join(Course, TAApplication.course_id == Course.id)
+        .join(User, Course.instructor_id == User.id)
+        .filter(TAApplication.student_id == student_id)
+        .all()
+    )
+
+    application_data = []
+    for app, course, instructor in applications:
+        application_data.append({
+            'course_code': course.course_code,
+            'title': course.title,
+            'instructor': f"{instructor.firstname} {instructor.lastname}",
+            'status': app.status.name,
+            'date': app.application_date.strftime('%Y-%m-%d')
+        })
+
+    return render_template('student/candidate_home.html', applications=application_data)
+
+
+
+
+
+
 
 
 @students_bp.route('/name/<string:name>')
