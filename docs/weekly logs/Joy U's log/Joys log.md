@@ -654,4 +654,5 @@ Retrospective:
 In hindsight, we probably should have set up automated testing earlier in the project. Doing it mid-development caused a lot of disruption and delayed progress. That said, the process is improving — we’re slowly moving toward a more robust and test-driven workflow. It’s been a tough but necessary learning curve.
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-- 
+- Organize routing based on Joshua’s merge(Docker integration and file structure organization).
+- Develop the backend for the admin pages.
