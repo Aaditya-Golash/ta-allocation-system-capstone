@@ -100,7 +100,6 @@ def view_position(course_id):
 
     return render_template('student/view_position.html', course=course_data)
 
-
 @students_bp.route('/home')
 def candidate_home():
     from app.models import TAApplication, Course, User
@@ -120,6 +119,7 @@ def candidate_home():
     application_data = []
     for app, course, instructor in applications:
         application_data.append({
+            'id': app.id,
             'course_code': course.course_code,
             'title': course.title,
             'instructor': f"{instructor.firstname} {instructor.lastname}",
@@ -129,6 +129,17 @@ def candidate_home():
 
     return render_template('student/candidate_home.html', applications=application_data)
 
+@students_bp.route('/withdraw/<int:application_id>', methods=['POST'])
+def withdraw_application(application_id):
+    from app.models import TAApplication
+    from app.extensions import db
+
+    application = TAApplication.query.get_or_404(application_id)
+
+    db.session.delete(application)
+    db.session.commit()
+
+    return redirect(url_for('students.candidate_home'))
 
 
 
