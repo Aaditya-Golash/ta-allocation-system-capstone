@@ -1,1 +1,38 @@
-<h1>Assignment</h1>
+{% extends "base.html" %}
+
+{% block title %}Assignment Details{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 class="page-title">Assignment Details</h1>
+
+    <div class="assignment-form-container">
+        <div class="form-section">
+            <form id="assignment-form" method="POST" action="{{ url_for('ta_coordinator.apply_request', course_id=selected_course_id) }}">
+    
+                <div class="field">
+                    <label for="course">Course:</label>
+                    <select id="course" name="course" class="form-input">
+                        <option value="">-- Select Course --</option>
+                        {% for course in courses %}
+                            <option value="{{ course.id }}" {% if course.id == selected_course_id %}selected{% endif %}>{{ course.course_code }} - {{ course.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="section">Section:</label>
+                    <select id="section" name="section" class="form-input">
+                        <option value="">-- Select Section --</option>
+                        {% if sections %}
+                            {% for section in sections %}
+                                <option value="{{ section }}" {% if section == selected_section %}selected{% endif %}>{{ section }}</option>
+                            {% endfor %}
+                        {% endif %}
+                    </select>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
