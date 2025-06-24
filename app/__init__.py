@@ -53,7 +53,6 @@ def create_app(test_config=None):
 
     db.init_app(app)
     jwt.init_app(app)
-    migrate = Migrate(app, db)
     register_blueprints(app)
     migrate.init_app(app, db)
     
