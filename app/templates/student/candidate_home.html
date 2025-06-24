@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 class="page-title">My Applications</h1>
+
+    <div class="form-section">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Instructor</th>
+                    <th>Status</th>
+                    <th>Applied On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ app.course_code }}: {{ app.title }}</td>
+                    <td>{{ app.instructor }}</td>
+                    <td>{{ app.status }}</td>
+                    <td>{{ app.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
