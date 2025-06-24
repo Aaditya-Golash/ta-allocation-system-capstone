@@ -12,7 +12,7 @@
         <div>
             <p><strong>Name:</strong> {{ user.firstname + " " + user.lastname or 'N/A' }}</p>
             <p><strong>Email:</strong> {{ user.email or 'N/A' }}</p>
-            <p><strong>Role:</strong> {{ user.role.value | capitalize }}</p>
+            <!-- Show role -->
         </div>
     </div>
 
@@ -25,8 +25,8 @@
         </div>
     {% endif %}
 
-    {% if user.role.value == 'student' %}
-        <div class="mb-6">
+    <!-- Condition for students -->
+    <div class="mb-6">
             <p class="font-semibold">Notification Preferences:</p>
             <label><input type="checkbox" {% if user.notify_ta_offer %}checked{% endif %}>
                 Email me when I've been offered a TA Position</label><br>
@@ -46,7 +46,7 @@
             </div>
         </div>
         {% endif %}
-    {% elif user.role.value == 'instructor' %}
+    <!-- Condition for instructor -->
         <div class="mb-6">
             <p class="font-semibold">Notification Preferences:</p>
             <label><input type="checkbox" {% if user.notify_approved %}checked{% endif %}>
@@ -65,7 +65,7 @@
             </label><br>
             <label><input type="checkbox" name="require_experience"> Require Prior TA Experience</label>
         </div>
-    {% endif %}
+
 
     {% if editable %}
         <div>
@@ -89,11 +89,11 @@
         </div>
     </form>
     {% else %}
-        {% if user.role.value in ['admin', 'scheduler'] %}
+        <!-- Condition for Admin and Scheduler -->
             <a href="{{ url_for('admin.edit_user', user_id=user.id) }}" class="btn-primary mt-4 inline-block">Edit Profile</a>
-        {% elif current_user.id == user.id %}
-            <a href="{{ url_for('profile.edit_self') }}" class="btn-primary mt-4 inline-block">Edit Your Profile</a>
-        {% endif %}
+        <!-- if current_user.id == user.id  -->
+            <!-- !!!LINK!!!" class="btn-primary mt-4 inline-block">Edit Your Profile</a> -->
+        <!-- endif -->
     {% endif %}
 </div>
 {% endblock %}

@@ -47,7 +47,6 @@ def editable_user(app):
             lastname='Target',
             email='edit@example.com',
             password_hash=generate_password_hash('oldpass123'),
-            role='admin'
         )
         db.session.add(user)
         db.session.commit()
@@ -55,7 +54,7 @@ def editable_user(app):
         user = db.session.get(User,user.id)
         return user
 
-def test_admin_edit_user_post(client, app, editable_user):
+def test_admin_edit_user_post(client, editable_user):
 
         # Use Flask test client to simulate POST
         new_data = {
