@@ -258,7 +258,7 @@ def delete_full_request(course_id):
 def apply_request(course_id):
     return redirect(url_for('ta_coordinator.view_assignment', course_id=course_id))
 
-# Issue board view for coordinators (not implemented yet)
+# Issue board view for coordinators
 @ta_coordinators_bp.route('/issue_board')
 def issue_board():
     no_applicants = (
