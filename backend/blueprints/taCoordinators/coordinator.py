@@ -184,3 +184,34 @@ def request_details(course_id):
         instructor=instructor,
         request=request_data
     )
+
+@ta_coordinators_bp.route('/applications/<int:application_id>')
+def view_application(application_id):
+    result = (
+        db.session.query(TAApplication, User, Course)
+        .join(User, TAApplication.student_id == User.id)
+        .join(Course, TAApplication.course_id == Course.id)
+        .filter(TAApplication.id == application_id)
+        .first()
+    )
+
+    if not result:
+        return "Application not found", 404
+
+    application, applicant, course = result
+
+    student_applications = (
+        db.session.query(TAApplication, Course)
+        .join(Course, TAApplication.course_id == Course.id)
+        .filter(TAApplication.student_id == applicant.id)
+        .all()
+    )
+
+    return render_template(
+        'coordinator/application_details.html',
+        application=application,
+        applicant=applicant,
+        course=course,
+        student_applications=student_applications,
+        ApplicationStatus=ApplicationStatus 
+    )
