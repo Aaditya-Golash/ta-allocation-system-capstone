@@ -7,6 +7,7 @@ from datetime import date
 
 ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordinator')
 
+# Coordinator Dashboard showing course requests and applications summary
 @ta_coordinators_bp.route('/')
 def dashboard():
     courses = (
@@ -44,6 +45,7 @@ def dashboard():
         declined_applications_count=declined_applications_count
     )
 
+# View assignment details for a specific course, including instructor request and candidates
 @ta_coordinators_bp.route('/assignments/<int:course_id>')
 def view_assignment(course_id):
     course = Course.query.get_or_404(course_id)
@@ -111,6 +113,7 @@ def view_assignment(course_id):
         selected_section=course.section
     )
 
+# View full instructor request details (only delete functions currently)
 @ta_coordinators_bp.route('/assignments/<int:course_id>/assign/<lab_section>', methods=['POST'])
 def assign_ta(course_id, lab_section):
     student_id = request.form.get('student_id')
@@ -142,6 +145,7 @@ def assign_ta(course_id, lab_section):
     db.session.commit()
     return redirect(url_for('ta_coordinator.view_assignment', course_id=course_id))
 
+# View full student TA application details
 @ta_coordinators_bp.route('/request/<int:course_id>')
 def request_details(course_id):
     course = Course.query.get_or_404(course_id)
@@ -185,6 +189,7 @@ def request_details(course_id):
         request=request_data
     )
 
+# Delete a student TA application
 @ta_coordinators_bp.route('/applications/<int:application_id>')
 def view_application(application_id):
     result = (
@@ -216,6 +221,7 @@ def view_application(application_id):
         ApplicationStatus=ApplicationStatus 
     )
 
+# Delete full TA request and associated records for a course
 @ta_coordinators_bp.route('/applications/<int:application_id>/delete', methods=['POST'])
 def delete_application(application_id):
     application = TAApplication.query.get_or_404(application_id)
@@ -223,6 +229,7 @@ def delete_application(application_id):
     db.session.commit()
     return redirect(url_for('ta_coordinator.dashboard'))
 
+# Delete full TA request and associated records for a course
 @ta_coordinators_bp.route('/request/course/<int:course_id>/delete', methods=['POST'])
 def delete_full_request(course_id):
     applications = TAApplication.query.filter_by(course_id=course_id).all()
@@ -246,10 +253,12 @@ def delete_full_request(course_id):
     db.session.commit()
     return redirect(url_for('ta_coordinator.dashboard'))
 
+# Submit new assignment filters (placeholder endpoint for now)
 @ta_coordinators_bp.route('/assignments/<int:course_id>/apply_request', methods=['POST'])
 def apply_request(course_id):
     return redirect(url_for('ta_coordinator.view_assignment', course_id=course_id))
 
+# Issue board view for coordinators (not implemented yet)
 @ta_coordinators_bp.route('/issue_board')
 def issue_board():
     return render_template('coordinator/issue_board.html')
