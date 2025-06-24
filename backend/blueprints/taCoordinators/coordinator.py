@@ -223,3 +223,33 @@ def delete_application(application_id):
     db.session.commit()
     return redirect(url_for('ta_coordinator.dashboard'))
 
+@ta_coordinators_bp.route('/request/course/<int:course_id>/delete', methods=['POST'])
+def delete_full_request(course_id):
+    applications = TAApplication.query.filter_by(course_id=course_id).all()
+    for app in applications:
+        db.session.delete(app)
+
+    assignments = TAAssignment.query.filter_by(course_id=course_id).all()
+    for assignment in assignments:
+        db.session.delete(assignment)
+
+    ta_request = TARequest.query.filter_by(course_id=course_id).first()
+    if ta_request:
+        responses = InstructorRequestResponse.query.filter_by(request_id=ta_request.id).all()
+        for response in responses:
+            db.session.delete(response)
+        db.session.delete(ta_request)
+
+    course_record = Course.query.get_or_404(course_id)
+    db.session.delete(course_record)
+
+    db.session.commit()
+    return redirect(url_for('ta_coordinator.dashboard'))
+
+@ta_coordinators_bp.route('/assignments/<int:course_id>/apply_request', methods=['POST'])
+def apply_request(course_id):
+    return redirect(url_for('ta_coordinator.view_assignment', course_id=course_id))
+
+@ta_coordinators_bp.route('/issue_board')
+def issue_board():
+    return render_template('coordinator/issue_board.html')
