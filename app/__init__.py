@@ -69,7 +69,7 @@ def create_app(test_config=None):
         conn.close()
         return jsonify(tas)
     
-    create_database(app)
+    # create_database(app)
 
     return app
 
