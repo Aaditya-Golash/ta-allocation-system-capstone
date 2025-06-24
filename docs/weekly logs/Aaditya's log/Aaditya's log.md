@@ -570,3 +570,68 @@ In this cycle, team cohesion noticeably improved. We've been working more collab
 * Work on more deliverables 
 * Maintain regular Clockify logs and PR activity  
 * Participate in planning for next milestone and finalize outstanding docs
+
+---
+
+
+# Cycle 11 Friday(20/6) ~ Monday(23/6)
+
+## Friday(20/6)
+
+### Timesheet  
+![Clockify](image-19.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Team meeting
+* #2: Planned tasks for the rest of cycle
+* #3: Did Peer Review
+* #4: Personal logs
+* #5: [Reviewed PR #221](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/221)
+
+---
+
+## Saturday(21/6)
+
+### Timesheet  
+![clockify](image-20.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Did Dev work on settings page
+
+## Sunday(22/6)
+
+### Timesheet  
+No clockify used
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Just research on frontend dev work
+
+## Monday(23/6)
+
+### Timesheet  
+![clockify](image-21.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Settings page dev+ testing
+* #2: Personal logs
+
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- This cycle marked a significant technical milestone: the /settings route was fully implemented, including password change, theme toggle, email update, and profile picture support. Frontend behavior was verified through dynamic UI feedback, and persistent updates were confirmed via database validation. Unit tests were written for both backend routes (test_settings.py) and frontend JavaScript (main.test.js), all of which passed locally and in CI.
+
+- Minor slowdowns occurred during the debugging of migrations and test flakiness due to SQLite/MySQL mismatches — these were resolved through deeper understanding of Flask-Migrate and SQLAlchemy.
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Begin integration of JWT identity-based protection for dynamic routes
+
+* Merge the settings PR after final feedback
+
+* Review and prioritize remaining coordinator/student PRs
+
+* Finish documentation for settings feature and environment setup
+
+* Ensure cross-browser styling consistency on settings and login pages
+
+* Continue maintaining thorough Clockify logs and regular PR review cadence
