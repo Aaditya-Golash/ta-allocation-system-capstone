@@ -42,7 +42,7 @@ def signup():
             return render_template('signup.html')
         
         flash('Signup successful!', 'success')
-        return redirect(url_for('student_dashboard.html'))
+        return redirect(url_for('auth.index'))
 
     return render_template('signup.html')
 
@@ -66,7 +66,6 @@ def login():
         access_token = create_access_token(
             identity=str(user.id),
             additional_claims={
-                "role": user.role.value,
                 "email": user.email
             },
             expires_delta=datetime.timedelta(days=1)
