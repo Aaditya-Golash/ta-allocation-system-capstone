@@ -7,6 +7,7 @@
     <h1 class="page-title">My Applications</h1>
 
     <div class="form-section">
+        <h2>Current Applications</h2>
         <table class="data-table">
             <thead>
                 <tr>
@@ -14,6 +15,7 @@
                     <th>Instructor</th>
                     <th>Status</th>
                     <th>Applied On</th>
+                    <th>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -23,10 +25,18 @@
                     <td>{{ app.instructor }}</td>
                     <td>{{ app.status }}</td>
                     <td>{{ app.date }}</td>
+                    <td>
+                        {% if app.status == 'Pending' %}
+                        <form method="POST" action="{{ url_for('students.withdraw_application', application_id=app.id) }}">
+                            <button type="submit" class="btn-primary">Withdraw</button>
+                        </form>
+                        {% endif %}
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
+
 </div>
 {% endblock %}
