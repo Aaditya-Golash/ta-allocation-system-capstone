@@ -55,9 +55,7 @@ class User(db.Model):
     student_number = Column(String(20))
     student_program = Column(String(100))
     student_year = Column(Integer)
-    student_academic_record_url = Column(String(255))
-    student_schedule_url = Column(String(255))
-    profile_picture_url = Column(String(255))
+    profile_picture_data = Column(LargeBinary, nullable=True)
     created_at = Column(TIMESTAMP, server_default=func.now())
     is_active = Column(Boolean, default=True)
 

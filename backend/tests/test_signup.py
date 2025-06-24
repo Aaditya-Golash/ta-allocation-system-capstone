@@ -182,4 +182,4 @@ def test_signup_no_profile_picture(client, app):
 
         user = User.query.filter_by(email=data['email']).first()
         assert user is not None
-        assert user.profile_picture_url is None
+        assert user.profile_picture_data is None
