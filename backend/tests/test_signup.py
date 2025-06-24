@@ -179,7 +179,7 @@ def test_signup_no_profile_picture(client, app):
 
         assert response.status_code == 200
         success_message = response.get_data(as_text=True)
-        assert "Signup successful!" in success_message
+        assert b"Signup successful!" in success_message
 
         user = User.query.filter_by(email=data['email']).first()
         assert user is not None

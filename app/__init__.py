@@ -7,8 +7,7 @@ from dotenv import load_dotenv
 from flask_migrate import Migrate
 from backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt, migrate
-# from backend.blueprints.auth.routes import auth_bp
-
+from app.models import User  # ✅ Add this
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
@@ -20,12 +19,20 @@ project_root = os.path.dirname(basedir)
 load_dotenv(os.path.join(project_root, '.env'))
 
 def create_app(test_config=None):
-
     app = Flask(
-         __name__,
-         static_folder=css_path,
-         static_url_path='/static'
+        __name__,
+        static_folder=css_path,
+        static_url_path='/static'
     )
+
+    # ✅ Make `user` available to all templates
+    @app.context_processor
+    def inject_user():
+        try:
+            user = User.query.get(1)  # TEMP: Replace with get_jwt_identity() later
+            return dict(user=user)
+        except:
+            return dict(user=None)
 
     @app.route('/static/css/<path:filename>')
     def css_static(filename):
@@ -47,7 +54,6 @@ def create_app(test_config=None):
     )
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-    # Apply test config if provided
     if test_config is not None:
         app.config.update(test_config)
 
@@ -55,8 +61,7 @@ def create_app(test_config=None):
     jwt.init_app(app)
     register_blueprints(app)
     migrate.init_app(app, db)
-    
-   #     app.register_blueprint(auth_bp, url_prefix="/auth")
+
     print("Routes loaded:")
     with app.app_context():
         for rule in app.url_map.iter_rules():

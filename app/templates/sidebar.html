@@ -29,7 +29,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="{{ url_for('auth.settings') }}">
                         <span class="icon">⚙️</span>
                         <span class="label">Settings</span>
                     </a>
@@ -41,7 +41,7 @@
     <div class="bottom-section">
         <ul>
             <li>
-                <a href="#">
+                <a href="{{ url_for('auth.logout') }}">
                     <span class="icon">↩️</span>
                     <span class="label">Logout</span>
                 </a>

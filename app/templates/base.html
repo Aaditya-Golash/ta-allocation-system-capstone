@@ -8,12 +8,13 @@
 
     <link rel="stylesheet" href="{{ url_for('css_static', filename='common.css') }}">
 </head>
-<body>
+<body class="{{ user.theme if user and user.theme else 'light' }}">
+
 <div class="app-container">
 
     {% include 'sidebar.html' %}
 
-    <div class="main-area">
+    <div class="main-area"> 
 
         {% include 'header.html' %}
 

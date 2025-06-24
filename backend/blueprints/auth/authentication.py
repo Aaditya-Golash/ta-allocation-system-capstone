@@ -73,7 +73,8 @@ def login():
         access_token = create_access_token(
             identity=str(user.id),
             additional_claims={
-                "role": user.role.value,
+                # "role": user.role.value,
+                "role": user.roles[0].role_name if user.roles else "unknown",
                 "email": user.email
             },
             expires_delta=datetime.timedelta(days=1)
