@@ -34,7 +34,7 @@ def apply_to_course(course_id):
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
-    from app.models import Course, User
+    from app.models import Course, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
     from app.extensions import db
 
     course = (
@@ -49,19 +49,44 @@ def view_position(course_id):
 
     course_obj, instructor = course
 
+    request_record = TARequest.query.filter_by(course_id=course_id).first()
+    request_data = {}
+
+    if request_record:
+        responses = (
+            db.session.query(InstructorRequestResponse, InstructorRequestQuestion)
+            .join(InstructorRequestQuestion, InstructorRequestResponse.r_question_id == InstructorRequestQuestion.id)
+            .filter(InstructorRequestResponse.request_id == request_record.id)
+            .all()
+        )
+
+        question_map = {
+            "Number of Teaching Assistant Requested": "num_requested_tas",
+            "Minimum Grade Point Average": "minimum_grade",
+            "Required Academic Level": "academic_level",
+            "Is previous TA Experience Preferred?": "ta_experience_preferred",
+            "Specific students you would like to request:": "preferred_students",
+            "How recently should the TA have taken this course?": "course_taken_within",
+            "Minimum TA Rating": "minimum_ta_rating",
+            "Does the student need to have taken the course before": "prior_course_taken"
+        }
+
+        for response, question in responses:
+            answer = response.r_responses_details.get("answer", "")
+            mapped_key = question_map.get(question.question_text)
+            if mapped_key:
+                request_data[mapped_key] = answer
+
     course_data = {
+        'id': course_obj.id,
         'course_code': course_obj.course_code,
         'title': course_obj.title,
         'instructor': f"{instructor.firstname} {instructor.lastname}",
-        'description': 'This is where we can display TA duties, requirements, etc.'
+        'description': 'We can change this later if we put this in',
+        **request_data  
     }
 
     return render_template('student/view_position.html', course=course_data)
-
-
-
-
-
 
 
 @students_bp.route('/name/<string:name>')
