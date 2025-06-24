@@ -586,6 +586,7 @@ In this cycle, team cohesion noticeably improved. We've been working more collab
 * #2: Planned tasks for the rest of cycle
 * #3: Did Peer Review
 * #4: Personal logs
+* #5: [Reviewed PR #221](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/221)
 
 ---
 
