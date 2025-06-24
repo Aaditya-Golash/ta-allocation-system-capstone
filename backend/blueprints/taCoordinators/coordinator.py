@@ -268,8 +268,15 @@ def issue_board():
         .all()
     )
 
+    declined_assignments = (
+        db.session.query(TAAssignment)
+        .filter(TAApplication.status == ApplicationStatus.Rejected)
+        .all()
+    )
+
     return render_template(
         'coordinator/issue_board.html',
-        no_applicants=no_applicants
+        no_applicants=no_applicants,
+        declined_assignments=declined_assignments
     )
 
