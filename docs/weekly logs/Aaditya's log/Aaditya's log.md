@@ -620,9 +620,7 @@ No clockify used
 
 - This cycle marked a significant technical milestone: the /settings route was fully implemented, including password change, theme toggle, email update, and profile picture support. Frontend behavior was verified through dynamic UI feedback, and persistent updates were confirmed via database validation. Unit tests were written for both backend routes (test_settings.py) and frontend JavaScript (main.test.js), all of which passed locally and in CI.
 
-Additionally, CI/CD integration was finalized through GitHub Actions, automatically running Pytest, Vitest, and Flake8 for every push and PR. This allowed the team to identify flaky or misconfigured tests early, boosting confidence in code quality moving forward. Team velocity was high, with responsive PR reviews and strong intra-team collaboration.
-
-Minor slowdowns occurred during the debugging of migrations and test flakiness due to SQLite/MySQL mismatches — these were resolved through deeper understanding of Flask-Migrate and SQLAlchemy.
+- Minor slowdowns occurred during the debugging of migrations and test flakiness due to SQLite/MySQL mismatches — these were resolved through deeper understanding of Flask-Migrate and SQLAlchemy.
 ---
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)   
