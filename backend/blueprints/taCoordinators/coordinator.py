@@ -215,3 +215,11 @@ def view_application(application_id):
         student_applications=student_applications,
         ApplicationStatus=ApplicationStatus 
     )
+
+@ta_coordinators_bp.route('/applications/<int:application_id>/delete', methods=['POST'])
+def delete_application(application_id):
+    application = TAApplication.query.get_or_404(application_id)
+    db.session.delete(application)
+    db.session.commit()
+    return redirect(url_for('ta_coordinator.dashboard'))
+
