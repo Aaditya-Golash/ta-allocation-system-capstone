@@ -1,11 +1,59 @@
 from flask import Blueprint, render_template
+from app.extensions import db
+from app.models import User, Course, TARequest, TAApplication
 
-ta_coordinators_bp = Blueprint('coordinators', __name__)
+ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordinator')
 
-@ta_coordinators_bp.route('/coordinator')
-def index():
-    return render_template('taCoordinator.html')
+@ta_coordinators_bp.route('/')
+def dashboard():
+    courses = (
+        db.session.query(Course, User, TARequest)
+        .join(User, Course.instructor_id == User.id)
+        .outerjoin(TARequest, TARequest.course_id == Course.id)
+        .all()
+    )
 
-@ta_coordinators_bp.route('/name/<string:name>')
-def get_student_by_name(name):
-    return render_template('taCoordinator.html', name=name)
+    applications = (
+        db.session.query(TAApplication, User, Course)
+        .join(User, TAApplication.student_id == User.id)
+        .join(Course, TAApplication.course_id == Course.id)
+        .all()
+    )
+
+    no_applications_count = (
+        db.session.query(Course)
+        .outerjoin(TAApplication, TAApplication.course_id == Course.id)
+        .filter(TAApplication.id.is_(None))
+        .count()
+    )
+
+    declined_applications_count = (
+        db.session.query(TAApplication)
+        .filter(TAApplication.status == 'Rejected')
+        .count()
+    )
+
+    return render_template(
+        'ta_coordinator_dashboard.html',
+        courses=courses,
+        applications=applications,
+        no_applications_count=no_applications_count,
+        declined_applications_count=declined_applications_count
+    )
+
+
+@ta_coordinators_bp.route('/assignments/<int:course_id>')
+def view_assignment(course_id):
+    return render_template('coordinator/assignment_details.html', course_id=course_id)
+
+@ta_coordinators_bp.route('/request/<int:course_id>')
+def request_details(course_id):
+    return render_template('coordinator/request_details.html', course_id=course_id)
+
+@ta_coordinators_bp.route('/applications/<int:application_id>')
+def view_application(application_id):
+    return render_template('coordinator/application_details.html', application_id=application_id)
+
+@ta_coordinators_bp.route('/issue_board')
+def issue_board():
+    return render_template('coordinator/issue_board.html')

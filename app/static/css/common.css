@@ -493,4 +493,64 @@ button {           /* Fallback for any button */
 .blue-btn:hover,
 button:hover {
     background-color: #003366; /* Lighter blue on hover */
+=======
+
+.table-container {
+    height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    background: #fff;
+    margin-bottom: 1.5rem;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead {
+    background-color: #f0f4f8;
+}
+
+.data-table th, .data-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f1f7ff;
+    cursor: pointer;
+}
+
+.btn-primary {
+    padding: 0.4rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #0055a5;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+
+}
+
+.btn-primary:hover {
+    background-color: #003e80;
+}
+
+.summary-box {
+    padding: 1rem 2rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    font-size: 1.1rem;
+
 }
