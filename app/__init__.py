@@ -4,7 +4,7 @@ from flask_jwt_extended import JWTManager
 import os
 import mysql.connector 
 from dotenv import load_dotenv
-from backend.blueprints.routes import register_blueprints
+from app.backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt
 from app.seed import seed
 
@@ -39,10 +39,17 @@ def create_app(test_config=None):
 
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_secret')
 
-    app.config['SQLALCHEMY_DATABASE_URI'] = (
-        f"mysql+pymysql://{os.environ.get('DB_USER', 'root')}:{os.environ.get('DB_PASSWORD', '')}"
-        f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '3306')}/{os.environ.get('DB_NAME', 'ta_allocation')}"
-    )
+    user = os.environ.get('MYSQL_USER')
+    password = os.environ.get('MYSQL_PASSWORD')
+    db_name = os.environ.get('MYSQL_DATABASE')
+    db_host = 'mysql-server'
+
+    app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
+
+    #app.config['SQLALCHEMY_DATABASE_URI'] = (
+    #    f"mysql+pymysql://{os.environ.get('DB_USER', 'root')}:{os.environ.get('DB_PASSWORD', '')}"
+    #    f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '3306')}/{os.environ.get('DB_NAME', 'ta_allocation')}"
+    #)
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     # Apply test config if provided
@@ -69,7 +76,7 @@ def create_app(test_config=None):
         conn.close()
         return jsonify(tas)
     
-    # create_database(app)
+    create_database(app)
 
     return app
 
