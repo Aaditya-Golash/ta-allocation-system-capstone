@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, request, redirect, url_for
 from app.extensions import db
 from app.models import User, Course, TARequest, TAApplication
 
@@ -52,7 +52,45 @@ def request_details(course_id):
 
 @ta_coordinators_bp.route('/applications/<int:application_id>')
 def view_application(application_id):
-    return render_template('coordinator/application_details.html', application_id=application_id)
+    result = (
+        db.session.query(TAApplication, User, Course)
+        .join(User, TAApplication.student_id == User.id)
+        .join(Course, TAApplication.course_id == Course.id)
+        .filter(TAApplication.id == application_id)
+        .first()
+    )
+
+    if not result:
+        return "Application not found", 404
+
+    application, applicant, course = result
+
+    student_applications = (
+        db.session.query(TAApplication, Course)
+        .join(Course, TAApplication.course_id == Course.id)
+        .filter(TAApplication.student_id == applicant.id)
+        .all()
+    )
+
+    return render_template(
+        'coordinator/application_details.html',
+        application=application,
+        applicant=applicant,
+        course=course,
+        student_applications=student_applications
+    )
+
+@ta_coordinators_bp.route('/applications/<int:application_id>/delete', methods=['POST'])
+def delete_application(application_id):
+    application = TAApplication.query.get_or_404(application_id)
+
+    db.session.delete(application)
+    db.session.commit()
+
+    if request.args.get("current") == "true":
+        return redirect(url_for('ta_coordinator.dashboard'))
+
+    return redirect(url_for('ta_coordinator.view_application', application_id=request.args.get("return_to")))
 
 @ta_coordinators_bp.route('/issue_board')
 def issue_board():
