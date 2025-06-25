@@ -17,7 +17,7 @@
         <div class="course-container" style="flex: 1;">
             <h2>Selected Application</h2>
             <p><strong>Course Applied For:</strong> {{ course.course_code }} - {{ course.title }}</p>
-            <p><strong>Status:</strong> {{ application.status }}</p>
+            <p><strong>Status:</strong> {{ application.status.value }}</p>
             <p><strong>Application Date:</strong> {{ application.application_date }}</p>
         </div>
     </div>
@@ -41,10 +41,10 @@
                             {{ course.course_code }} - {{ course.title }}
                         </a>
                     </td>
-                    <td>{{ app.status }}</td>
+                    <td>{{ app.status.value }}</td>
                     <td>{{ app.application_date }}</td>
                     <td>
-                        {% if app.status == 'Rejected' %}
+                        {% if app.status.value == 'Rejected' %}
                             <form method="POST" action="{{ url_for('ta_coordinator.delete_application', application_id=app.id, return_to=application.id) }}" class="delete-form" style="display:inline;">
                                 <button type="submit" class="btn-primary">Delete</button>
                             </form>
