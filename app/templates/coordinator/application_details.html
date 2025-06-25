@@ -44,7 +44,7 @@
                     <td>{{ app.status.value }}</td>
                     <td>{{ app.application_date }}</td>
                     <td>
-                        {% if app.status == ApplicationStatus.Rejected %}
+                        {% if app.status.value == 'Rejected' %}
                             <form method="POST" action="{{ url_for('ta_coordinator.delete_application', application_id=app.id, return_to=application.id) }}" class="delete-form" style="display:inline;">
                                 <button type="submit" class="btn-primary">Delete</button>
                             </form>
@@ -57,3 +57,4 @@
     </div>
 </div>
 {% endblock %}
+

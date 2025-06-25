@@ -188,7 +188,7 @@ def request_details(course_id):
         instructor=instructor,
         request=request_data
     )
-
+  
 # Delete a student TA application
 @ta_coordinators_bp.route('/applications/<int:application_id>')
 def view_application(application_id):
