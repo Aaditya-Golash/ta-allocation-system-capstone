@@ -16,7 +16,7 @@ def dashboard():
         .outerjoin(TARequest, TARequest.course_id == Course.id)
         .all()
     )
-
+    
     applications = (
         db.session.query(TAApplication, User, Course)
         .join(User, TAApplication.student_id == User.id)
@@ -279,4 +279,3 @@ def issue_board():
         no_applicants=no_applicants,
         declined_assignments=declined_assignments
     )
-
