@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for
 from app.extensions import db
-from app.models import InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment
+from app.models import AssignmentStatus, InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, TAAssignment
 from flask_login import current_user
 from datetime import date
 
@@ -32,8 +32,8 @@ def dashboard():
     )
 
     declined_applications_count = (
-        db.session.query(TAApplication)
-        .filter(TAApplication.status == ApplicationStatus.Rejected)
+        db.session.query(TAAssignment)
+        .filter(TAAssignment.status == AssignmentStatus.Declined)
         .count()
     )
 
@@ -270,7 +270,7 @@ def issue_board():
 
     declined_assignments = (
         db.session.query(TAAssignment)
-        .filter(TAApplication.status == ApplicationStatus.Rejected)
+        .filter(TAAssignment.status == AssignmentStatus.Declined)
         .all()
     )
 
