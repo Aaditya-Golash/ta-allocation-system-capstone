@@ -274,6 +274,19 @@ a { text-decoration: none; color: inherit; }
     cursor: pointer;
 }
 
+.clickable-link {
+    color: #0055a5;
+    font-weight: 500;
+    transition: color 0.2s, text-decoration 0.2s;
+    text-decoration: underline;
+}
+
+.clickable-link:hover {
+    color: #003e80;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
 .btn-primary {
     padding: 0.4rem 1rem;
     border: none;

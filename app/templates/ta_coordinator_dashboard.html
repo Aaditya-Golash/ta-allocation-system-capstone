@@ -24,7 +24,7 @@
                 {% for course, instructor, request in courses %}
                 <tr>
                     <td>
-                        <a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}">
+                        <a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}" class="clickable-link">
                             {{ course.title }}
                         </a>
                     </td>
@@ -64,7 +64,7 @@
                 {% for application, student, course in applications %}
                 <tr>
                     <td>
-                        <a href="{{ url_for('ta_coordinator.view_application', application_id=application.id) }}">
+                        <a href="{{ url_for('ta_coordinator.view_application', application_id=application.id) }}" class="clickable-link">
                             {{ student.firstname }} {{ student.lastname }}
                         </a>
                     </td>
