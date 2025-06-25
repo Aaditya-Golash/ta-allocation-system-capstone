@@ -23,10 +23,10 @@ def seed():
 
         # 2. Insert users
         users = [
-            User(email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', profile_picture_url=None),
-            User(email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_url=None),
-            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_url=None),
-            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_url=None),
+            User(email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', profile_picture_data=None),
+            User(email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_data=None),
+            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_data=None),
+            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_data=None),
         ]
         db.session.add_all(users)
         db.session.commit()
