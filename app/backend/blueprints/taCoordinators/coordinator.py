@@ -60,6 +60,7 @@ def request_details(course_id):
     )
 
 
+
 @ta_coordinators_bp.route('/applications/<int:application_id>')
 def view_application(application_id):
     result = (
@@ -114,7 +115,6 @@ def delete_full_request(course_id):
     db.session.commit()
 
     return redirect(url_for('ta_coordinator.dashboard'))
-
 
 @ta_coordinators_bp.route('/issue_board')
 def issue_board():
