@@ -389,7 +389,7 @@ The mini presentation was a key milestone, and the team showed effective coordin
 - Attended team meeting briefly (6 mins)  
 - Got assigned new tasks related to the Instructor Portal  
 - Uploaded personal log for Cycle 10  
-- Reviewed 1 pull request  
+- Reviewed 1 pull request [#224](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/224)
 
 ### Saturday (21/6)  
 **Timesheet**  
@@ -402,7 +402,7 @@ The mini presentation was a key milestone, and the team showed effective coordin
 **Clockify Report:** 04:59:44 – Logged via Clockify  
 
 **Current Tasks**  
-- Reviewed 2 pull requests  
+- Reviewed 2 pull requests[#200](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/200) ,[#218](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/218)  
 - Began development on Instructor Portal pages  
 - Worked on layout and component structure for Instructor Dashboard  
 
