@@ -202,6 +202,10 @@ a { text-decoration: none; color: inherit; }
     box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
+.course-container.compact {
+    max-height: fit-content;
+}
+
 .no-scroll {
     overflow: visible !important;
 }
@@ -301,6 +305,12 @@ a { text-decoration: none; color: inherit; }
 
 .btn-primary:hover {
     background-color: #003e80;
+}
+
+.button-group{
+    display: flex; 
+    justify-content: center; 
+    gap: 1rem
 }
 
 .summary-box {
