@@ -92,7 +92,6 @@ def delete_application(application_id):
 
     return redirect(url_for('ta_coordinator.view_application', application_id=request.args.get("return_to")))
 
-
 @ta_coordinators_bp.route('/issue_board')
 def issue_board():
     return render_template('coordinator/issue_board.html')
