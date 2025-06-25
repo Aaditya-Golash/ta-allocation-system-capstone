@@ -31,7 +31,7 @@
                     <td>{{ course.course_code }}</td>
                     <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
                     <td>{{ course.category }}</td>
-                    <td>{{ request.status.value if request else 'Not Requested' }}</td>\
+                    <td>{{ request.status.value if request else 'Not Requested' }}</td>
                     <td>{{ request.assigned_tas if request and request.assigned_tas else 0 }}</td>
                     <td>
                         <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">
