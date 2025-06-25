@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
-from backend.blueprints.auth.services import create_user
+from app.backend.blueprints.auth.services import create_user
 from werkzeug.security import check_password_hash
 from flask_jwt_extended import create_access_token, jwt_required, unset_jwt_cookies, set_access_cookies
 from app.models import User
