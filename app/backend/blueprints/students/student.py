@@ -1,6 +1,6 @@
 from flask import Blueprint, redirect, render_template, url_for
 from flask_login import login_required, current_user
-from app.models import Course, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
+from app.models import ApplicationStatus, Course, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
 from datetime import datetime
 
@@ -109,6 +109,7 @@ def candidate_home():
         .join(Course, TAApplication.course_id == Course.id)
         .join(User, Course.instructor_id == User.id)
         .filter(TAApplication.student_id == student_id)
+        .filter(TAApplication.status == ApplicationStatus.Pending)
         .all()
     )
 

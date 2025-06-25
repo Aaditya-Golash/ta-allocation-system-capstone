@@ -59,7 +59,13 @@
                     <td>{{ task.lab_section }}</td>
                     <td>{{ task.start_date }}</td>
                     <td>{{ task.end_date }}</td>
-                    <td>{{ task.status }}</td>
+                    <td>
+                        {% if task.status == 'Pending' %}
+                            Offered
+                        {% else %}
+                            {{ task.status }}
+                        {% endif %}
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
