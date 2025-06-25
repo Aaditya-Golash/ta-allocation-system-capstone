@@ -379,6 +379,60 @@ The mini presentation was a key milestone, and the team showed effective coordin
 - Resume daily Clockify tracking.  
 - Continue reviewing PRs and collaborating on merges.
 
+ # **Cycle 11: Friday (20/6) ~ Monday (23/6)**
+
+### Friday (20/6)  
+**Timesheet**  
+**Clockify Report:** 00:17:43 –  logged via Clockify  
+
+**Current Tasks**  
+- Attended team meeting briefly (6 mins)  
+- Got assigned new tasks related to the Instructor Portal  
+- Uploaded personal log for Cycle 10  
+- Reviewed 1 pull request  
+
+### Saturday (21/6)  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours
+
+<img width="217" alt="Screenshot 2025-06-24 at 19 52 10" src="https://github.com/user-attachments/assets/175a679f-3c2b-4902-8521-596c151217bf" />
+
+### Sunday (22/6)  
+**Timesheet**  
+**Clockify Report:** 04:59:44 – Logged via Clockify  
+
+**Current Tasks**  
+- Reviewed 2 pull requests  
+- Began development on Instructor Portal pages  
+- Worked on layout and component structure for Instructor Dashboard  
+
+### Monday (23/6) 
+**Timesheet**  
+**Clockify Report:** 07:58:45 – Logged via Clockify  
+
+**Current Tasks**  
+- Continued work on Instructor Portal  
+- Completed and pushed frontend pages for Instructor view  
+- Created pull requests for each component/page
+   
+<img width="221" alt="Screenshot 2025-06-24 at 19 52 15" src="https://github.com/user-attachments/assets/596f21fe-7e07-49e5-84bf-8a0ffd62ec76" />
+
+## **Cycle 11 – Goal Review**
+
+### **Reflection**  
+This cycle marked the transition from planning post-demo into hands-on development again. Key contributions focused on the Instructor Portal, ensuring structure and content were aligned with the app’s goals.
+
+### **Retrospective**  
+Despite a slower start to the cycle, significant frontend progress was made on Sunday and Monday. Clockify logging improved but can still be more consistent on low-activity days. Collaboration through PR reviews remained steady.
+
+## **Next Cycle Goals (Cycle 12: Tuesday 24/6 ~ Thursday 26/6)**  
+- Finalize Instructor Portal styling and integrate with backend mock data  
+- Review teammates' PRs and assist with merging efforts  
+- Maintain daily time logging via Clockify  
+- Begin working on additional components for MVP  
+- Continue internal testing and refinement of frontend logic  
+
+
 
 
 
