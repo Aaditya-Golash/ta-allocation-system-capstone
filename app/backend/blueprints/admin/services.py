@@ -1,6 +1,6 @@
 from app.extensions import db
 from flask import flash, abort
-from app.models import User, Course, TAApplication, TARequest
+from app.models import User, Course, TAApplication, TARequest, TAAssignment
 from werkzeug.security import generate_password_hash
 from sqlalchemy.orm import aliased
 
@@ -209,3 +209,38 @@ def get_requests():
         request_list = []
 
     return request_list
+
+def get_assignments():
+
+    try:
+        assignment_data = (
+            db.session.query(
+                TAAssignment.id,
+                TAAssignment.student_id,
+                TAAssignment.course_id,
+                User.firstname,
+                User.lastname,
+                Course.course_code,
+                Course.title,
+                Course.section
+            )
+            .join(User, TAAssignment.student_id == User.id)
+            .join(Course, TAAssignment.course_id == Course.id)
+            .all()
+        )
+
+        assignment_list = []
+        for assignment in assignment_data:
+            assignment_info = {
+                'id': assignment.id,
+                'course_code': assignment.course_code,
+                'title': assignment.title,
+                'section': assignment.section,
+                'student_name': f"{assignment.firstname} {assignment.lastname}"
+            }
+            assignment_list.append(assignment_info)
+    except Exception as e:
+        print(f"Error querying database: {e}")
+        assignment_list = []
+
+    return assignment_list

@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, flash
 from app.models import User
-from app.backend.blueprints.admin.services import get_users, remove_user, edit_user_profile, get_courses, get_applications, get_requests
+from app.backend.blueprints.admin.services import get_users, remove_user, edit_user_profile, get_courses, get_applications, get_requests, get_assignments
 from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
 from app.extensions import db
@@ -108,11 +108,15 @@ def admin_requests():
         ta_requests = ta_requests
     )
 
+# ==============Assignments==============
+
 @admin_bp.route('/admin-assignments')
 def admin_assignments():
+    assignments = get_assignments()
     return render_template(
         'admin-assignments.html',
-        current_year=datetime.utcnow().year
+        current_year=datetime.utcnow().year,
+        assignments = assignments
     )
 
 @admin_bp.route('/admin-reviews')
