@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for
 from app.extensions import db
-from app.models import AssignmentStatus, InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, TAAssignment
+from app.models import InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment
 from flask_login import current_user
 from datetime import date
 
@@ -16,7 +16,7 @@ def dashboard():
         .outerjoin(TARequest, TARequest.course_id == Course.id)
         .all()
     )
-    
+
     applications = (
         db.session.query(TAApplication, User, Course)
         .join(User, TAApplication.student_id == User.id)
@@ -32,8 +32,8 @@ def dashboard():
     )
 
     declined_applications_count = (
-        db.session.query(TAAssignment)
-        .filter(TAAssignment.status == AssignmentStatus.Declined)
+        db.session.query(TAApplication)
+        .filter(TAApplication.status == ApplicationStatus.Rejected)
         .count()
     )
 
@@ -188,6 +188,7 @@ def request_details(course_id):
         instructor=instructor,
         request=request_data
     )
+  
 
 # Delete a student TA application
 @ta_coordinators_bp.route('/applications/<int:application_id>')
@@ -258,7 +259,7 @@ def delete_full_request(course_id):
 def apply_request(course_id):
     return redirect(url_for('ta_coordinator.view_assignment', course_id=course_id))
 
-# Issue board view for coordinators (not implemented yet)
+# Issue board view for coordinators
 @ta_coordinators_bp.route('/issue_board')
 def issue_board():
     no_applicants = (
@@ -270,7 +271,7 @@ def issue_board():
 
     declined_assignments = (
         db.session.query(TAAssignment)
-        .filter(TAAssignment.status == AssignmentStatus.Declined)
+        .filter(TAApplication.status == ApplicationStatus.Rejected)
         .all()
     )
 
@@ -279,3 +280,4 @@ def issue_board():
         no_applicants=no_applicants,
         declined_assignments=declined_assignments
     )
+

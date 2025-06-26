@@ -16,7 +16,7 @@
                     <th>Instructor</th>
                     <th>Discipline</th>
                     <th>Status</th>
-                    <th>Number of assigned TAs</th>
+                    <th>Assigned TAs</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -63,7 +63,7 @@
                             {{ student.firstname }} {{ student.lastname }}
                         </a>
                     </td>
-                    <td>{{ student.student_number }}</td>
+                    <td>{{ student.student_number or 'None' }}</td>
                     <td>{{ course.course_code }}</td>
                     <td>{{ application.status.value }}</td>
                 </tr>
