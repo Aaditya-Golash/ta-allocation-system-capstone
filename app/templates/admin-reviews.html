@@ -16,10 +16,12 @@
             <tr><th>Student Name</th><th>Instructor Name</th><th>Course</th><th>Actions</th></tr>
             </thead>
             <tbody>
+            {% for review in reviews %}
             <tr>
-                <td>Gabriel Matuoca</td><td>Ramon Lawrence</td><td>COSC 304: Intro to Databases</td>
+                <td>{{ review.student_name }}</td><td>{{ review.instructor_name }}</td><td>{{ review.course_code }}: {{ review.title }}</td>
                 <td><button>Edit</button><button>Delete</button></td>
             </tr>
+            {% endfor %}
             </tbody>
         </table>
     </div>

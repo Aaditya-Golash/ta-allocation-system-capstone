@@ -1,6 +1,6 @@
 from app.extensions import db
 from flask import flash, abort
-from app.models import User, Course, TAApplication, TARequest, TAAssignment
+from app.models import User, Course, TAApplication, TARequest, TAAssignment, TAReview
 from werkzeug.security import generate_password_hash
 from sqlalchemy.orm import aliased
 
@@ -210,6 +210,8 @@ def get_requests():
 
     return request_list
 
+# ==========Assignments==========
+
 def get_assignments():
 
     try:
@@ -244,3 +246,46 @@ def get_assignments():
         assignment_list = []
 
     return assignment_list
+
+# ==========Reviews==========
+
+def get_reviews():
+    try:
+        Student = aliased(User)
+        Instructor = aliased(User)
+
+        review_data = (
+            db.session.query(
+                TAReview.id,
+                TAReview.student_id,
+                TAReview.course_id,
+                Course.course_code,
+                Course.title,
+                Course.section,
+                Student.firstname.label('student_firstname'),
+                Student.lastname.label('student_lastname'),
+                Instructor.firstname.label('instructor_firstname'),
+                Instructor.lastname.label('instructor_lastname')
+            )
+            .join(Student, TAReview.student_id == Student.id)
+            .join(Course, TAReview.course_id == Course.id)
+            .join(Instructor, TAReview.reviewer_id == Instructor.id)
+            .all()
+        )
+
+        review_list = []
+        for review in review_data:
+            review_info = {
+                'id': review.id,
+                'student_name': f"{review.student_firstname} {review.student_lastname}",
+                'course_code': review.course_code,
+                'title': review.title,
+                'section': review.section,
+                'instructor_name': f"{review.instructor_firstname} {review.instructor_lastname}"
+            }
+            review_list.append(review_info)
+    except Exception as e:
+        print(f"Error querying database: {e}")
+        review_list = []
+
+    return review_list

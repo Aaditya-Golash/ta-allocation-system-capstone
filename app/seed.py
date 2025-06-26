@@ -1,5 +1,5 @@
 from app.models import db 
-from datetime import time, date
+from datetime import time, date, datetime
 from app.models import (
     User, Role, UserRole, Course, CourseSchedule, LabSchedule, TARequest,
     InstructorRequestQuestion, InstructorRequestResponse, TAApplication,
@@ -265,6 +265,65 @@ def seed():
             ) for q in instr_review_questions_data
         ]
         db.session.add_all(instr_review_questions)
+        db.session.commit()
+
+        reviews = [
+            TAReview(
+                student_id=1,
+                course_id=1,
+                ta_assignment_id=1,
+                reviewer_id=2,
+                action="",
+                content="Great performance throughout the semester.",
+                review_date=datetime.utcnow(),
+                rating=5,
+                review_details={
+                    "timeliness": "Strongly Agree",
+                    "understanding": "Agree",
+                    "communication": "Neutral",
+                    "recommendation": "Strongly Agree",
+                    "interaction": "Agree"
+                },
+                created_at=datetime.utcnow()
+            ),
+            TAReview(
+                student_id=1,
+                course_id=2,
+                ta_assignment_id=2,
+                reviewer_id=2,
+                action="",
+                content="Student needs to improve grading speed.",
+                review_date=datetime.utcnow(),
+                rating=3,
+                review_details={
+                    "timeliness": "Neutral",
+                    "understanding": "Neutral",
+                    "communication": "Disagree",
+                    "recommendation": "Neutral",
+                    "interaction": "Disagree"
+                },
+                created_at=datetime.utcnow()
+            ),
+            TAReview(
+                student_id=1,
+                course_id=3,
+                ta_assignment_id=3,
+                reviewer_id=2,
+                action="",
+                content="Student did not fulfill responsibilities.",
+                review_date=datetime.utcnow(),
+                rating=1,
+                review_details={
+                    "timeliness": "Strongly Disagree",
+                    "understanding": "Disagree",
+                    "communication": "Disagree",
+                    "recommendation": "Strongly Disagree",
+                    "interaction": "Disagree"
+                },
+                created_at=datetime.utcnow()
+            )
+        ]
+        db.session.add_all(reviews)
         db.session.commit()
 
         dates = [
