@@ -26,15 +26,18 @@ def admin_dashboard():
 
 # ==============Users==============
 
-@admin_bp.route('/admin-user-accounts')
+@admin_bp.route('/admin-user-accounts', methods=['GET', 'POST'])
 def admin_user_accounts():
-    users = get_users()
+    role = request.args.get("role")
+    name = request.args.get("query")
+
+    users = get_users(role=role, name=name)
+
     return render_template(
         'admin-user-accounts.html',
         current_year=datetime.utcnow().year,
         users=users
     )
-
 @admin_bp.route('/create', methods=['GET', 'POST'])
 def create_user():
     form = CreateUserForm()

@@ -1,8 +1,10 @@
 from app.extensions import db
 from flask import flash, abort
-from app.models import User, Course, TAApplication, TARequest, TAAssignment, TAReview
+from app.models import (User, UserRole, Role, Course, TAApplication, 
+                        TARequest, TAAssignment, TAReview)
 from werkzeug.security import generate_password_hash
 from sqlalchemy.orm import aliased
+from sqlalchemy import or_
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
@@ -10,24 +12,52 @@ from sqlalchemy.orm import aliased
 
 # ==========User==========
 
-def get_users():
-   
+def get_users(role=None, name=None):
     try:
-        users_data = User.query.with_entities(User.id, User.firstname, User.lastname, User.email).all()
-        user_list = []
-        for user in users_data:
-            user_data = {
+        query = (
+            db.session.query(
+                User.id,
+                User.firstname,
+                User.lastname,
+                User.email,
+                Role.role_name
+            )
+            .join(UserRole, User.id == UserRole.user_id)
+            .join(Role, UserRole.role_id == Role.id)
+            .filter(UserRole.user_id == User.id)
+        )
+
+        if role:
+            query = query.filter(Role.role_name == role)
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    User.firstname.ilike(name_like),
+                    User.lastname.ilike(name_like)
+                )
+            )
+
+        users_data = query.all()
+
+        user_list = [
+            {
                 'id': user.id,
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
+                'role': user.role_name
             }
-            user_list.append(user_data)
+            for user in users_data
+        ]
+
     except Exception as e:
         print(f"Error querying database: {e}")
         user_list = []
 
     return user_list
+
 
 def remove_user(user_id):
 

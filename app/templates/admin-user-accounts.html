@@ -5,21 +5,25 @@
 {% block content %}
 <div class="dashboard-container">
   <h2 class="page-title">User Accounts</h2>
-  <div class="search-bar">
-    <select>
-      <option>Student</option>
-      <option>Instructor</option>
-      <option>TA Coordinator</option>
-    </select>
-    <input type="text" placeholder="Search by name…">
-    <button>Search</button>
-  </div>
+  <form method="GET" action="{{ url_for('admin.admin_user_accounts') }}">
+    <div class="search-bar">
+      <select name="role">
+        <option value="" {% if request.args.get('role') == '' %}selected{% endif %}>All Users</option>
+        <option value="student" {% if request.args.get('role') == 'student' %}selected{% endif %}>Student</option>
+        <option value="instructor" {% if request.args.get('role') == 'instructor' %}selected{% endif %}>Instructor</option>
+        <option value="scheduler" {% if request.args.get('role') == 'scheduler' %}selected{% endif %}>TA Coordinator</option>
+        <option value="admin" {% if request.args.get('role') == 'admin' %}selected{% endif %}>Admin</option>
+      </select>
+      <input type="text" name="query" placeholder="Search by name…">
+      <button>Search</button>
+    </div>
+  </form>
 
   <div class="course-container">
     <table>
       <thead>
         <tr>
-          <th>Name</th><th>Email</th><th>Resume</th><th>Availability</th><th>Actions</th>
+          <th>Name</th><th>Email</th><th>Role</th><th>Availability</th><th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -27,7 +31,7 @@
         <tr>
           <td><a href="{{ url_for('admin.view_user', user_id=info.id) }}">{{ info.firstname }} {{ info.lastname }}</a></td>
           <td>{{ info.email }}</td>
-          <td><input type="checkbox"></td>
+          <td>{{ info.role }}</td>
           <td><input type="checkbox"></td>
           <td>
             <button>Edit</button>
