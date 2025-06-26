@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, flash
 from app.models import User
-from app.backend.blueprints.admin.services import get_users, remove_user, edit_user_profile
+from app.backend.blueprints.admin.services import get_users, remove_user, edit_user_profile, get_courses, get_applications, get_requests
 from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
 from app.extensions import db
@@ -9,16 +9,29 @@ from datetime import datetime
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
+
 @admin_bp.route('/')
 def index():
+    return
+
+
+@admin_bp.route('/admin-dashboard')
+def admin_dashboard():
+    return render_template(
+        'admin-dashboard.html',
+        current_year=datetime.utcnow().year
+    )
+
+# ==============Users==============
+
+@admin_bp.route('/admin-user-accounts')
+def admin_user_accounts():
     users = get_users()
-
-    return render_template('admin.html', users=users)
-
-
-@admin_bp.route('/name/<string:name>')
-def get_student_by_name(name):
-    return render_template('admin.html', name=name)
+    return render_template(
+        'admin-user-accounts.html',
+        current_year=datetime.utcnow().year,
+        users=users
+    )
 
 @admin_bp.route('/create', methods=['GET', 'POST'])
 def create_user():
@@ -33,25 +46,25 @@ def create_user():
                 password = form.password.data,
                 # role = form.role.data
             )
-
             flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")
             return redirect('/admin')
-        
         except UserCreationError as e:
             flash(str(e), "danger")
             pass
-
     return render_template('createuser.html', form=form)
+
 
 @admin_bp.route('/delete/<int:user_id>', methods=['POST'])
 def delete_user(user_id):
     remove_user(user_id)
     return redirect('/admin')
 
+
 @admin_bp.route('/user/<int:user_id>')
 def view_user(user_id):
     user = db.session.get(User, user_id)
     return render_template('profile.html', user=user, editable=False)
+
 
 @admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
 def edit_user(user_id):
@@ -61,39 +74,38 @@ def edit_user(user_id):
         return redirect(f'/admin/user/{user_id}')
     return render_template('profile.html', user=user, editable=True)
 
-@admin_bp.route('/admin-dashboard')
-def admin_dashboard():
-    return render_template(
-        'admin-dashboard.html',
-        current_year=datetime.utcnow().year
-    )
-
-@admin_bp.route('/admin-user-accounts')
-def admin_user_accounts():
-    return render_template(
-        'admin-user-accounts.html',
-        current_year=datetime.utcnow().year
-    )
+# ==========Courses==========
 
 @admin_bp.route('/admin-courses')
 def admin_courses():
+    courses = get_courses()
+    print("Courses:", courses)
     return render_template(
         'admin-courses.html',
-        current_year=datetime.utcnow().year
+        current_year=datetime.utcnow().year,
+        courses=courses
     )
+
+# ==============Applications==============
 
 @admin_bp.route('/admin-applications')
 def admin_applications():
+    applications = get_applications()
     return render_template(
         'admin-applications.html',
-        current_year=datetime.utcnow().year
+        current_year=datetime.utcnow().year,
+        applications = applications
     )
+
+# ==============Requests==============
 
 @admin_bp.route('/admin-requests')
 def admin_requests():
+    ta_requests = get_requests()
     return render_template(
         'admin-requests.html',
-        current_year=datetime.utcnow().year
+        current_year=datetime.utcnow().year,
+        ta_requests = ta_requests
     )
 
 @admin_bp.route('/admin-assignments')

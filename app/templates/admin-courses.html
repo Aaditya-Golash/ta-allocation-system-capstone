@@ -16,14 +16,16 @@
             <tr><th>Name</th><th>Instructor</th><th>Actions</th></tr>
             </thead>
             <tbody>
+            {% for course in courses %}
             <tr>
-                <td>COSC 304: Intro to Databases</td>
-                <td>Ramon Lawrence</td>
+                <td>{{ course.course_code }}: {{ course.title }}</td>
+                <td>{{ course.instructor_name }}</td>
                 <td>
                     <button>Edit</button>
                     <button>Remove</button>
                 </td>
             </tr>
+            {% endfor %}
             </tbody>
         </table>
     </div>

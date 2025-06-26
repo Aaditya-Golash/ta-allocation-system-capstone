@@ -1,29 +1,28 @@
 from app.extensions import db
 from flask import flash, abort
-from app.models import User
+from app.models import User, Course, TAApplication, TARequest
 from werkzeug.security import generate_password_hash
+from sqlalchemy.orm import aliased
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
 # get the user role as a part of the query
 
+# ==========User==========
+
 def get_users():
    
     try:
         users_data = User.query.with_entities(User.id, User.firstname, User.lastname, User.email).all()
-
         user_list = []
         for user in users_data:
             user_data = {
-                'id' : user.id,
+                'id': user.id,
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
-                # TODO Update user role when full db schema implemented
-                # 'role' :  user.role,
             }
             user_list.append(user_data)
-
     except Exception as e:
         print(f"Error querying database: {e}")
         user_list = []
@@ -33,14 +32,11 @@ def get_users():
 def remove_user(user_id):
 
     user_to_delete = db.session.get(User, user_id)
-
     if user_to_delete is None:
             abort(404)
-
     try:
         db.session.delete(user_to_delete)
         db.session.commit()
-    
     except Exception as e:
          db.session.rollback()
 
@@ -60,7 +56,6 @@ def create_new_user(firstname, lastname, email, password, role):
             password_hash = generate_password_hash(password),
             # role=RoleEnum[role]
         )
-
         db.session.add(new_user)
         db.session.commit()
 
@@ -70,7 +65,7 @@ def create_new_user(firstname, lastname, email, password, role):
          db.session.rollback()
          raise UserCreationError(f"Could not create user due to error: {e}")
 
-          
+
 def edit_user_profile(user_id, form):
     user_to_edit = db.session.get(User, user_id)
     if user_to_edit is None:
@@ -99,3 +94,118 @@ def edit_user_profile(user_id, form):
         flash(f"Error updating user: {e}", "error")
 
     return True
+
+# ==========Courses==========
+
+def get_courses():
+
+    try:
+        course_data = (
+            db.session.query(
+                Course.id,
+                Course.course_code,
+                Course.title,
+                Course.section,
+                User.firstname,
+                User.lastname
+            )
+            .join(User, Course.instructor_id == User.id)
+            .all()
+        )
+        course_list = []
+        for course in course_data:
+            course_info = {
+                'id': course.id,
+                'course_code': course.course_code,
+                'title': course.title,
+                'section': course.section,
+                'instructor_name': f"{course.firstname} {course.lastname}"
+            }
+            course_list.append(course_info)
+    except Exception as e:
+        print(f"Error querying database: {e}")
+        course_list = []
+
+    return course_list
+
+# ==========Applications==========
+
+def get_applications():
+    try:
+        Student = aliased(User)
+        Instructor = aliased(User)
+
+        application_data = (
+            db.session.query(
+                TAApplication.id,
+                TAApplication.student_id,
+                TAApplication.course_id,
+                Student.firstname.label('student_firstname'),
+                Student.lastname.label('student_lastname'),
+                Course.course_code,
+                Course.title,
+                Course.section,
+                Instructor.firstname.label('instructor_firstname'),
+                Instructor.lastname.label('instructor_lastname')
+            )
+            .join(Student, TAApplication.student_id == Student.id)
+            .join(Course, TAApplication.course_id == Course.id)
+            .join(Instructor, Course.instructor_id == Instructor.id)
+            .all()
+        )
+
+        application_list = []
+        for app in application_data:
+            application_info = {
+                'id': app.id,
+                'student_name': f"{app.student_firstname} {app.student_lastname}",
+                'course_code': app.course_code,
+                'title': app.title,
+                'section': app.section,
+                'instructor_name': f"{app.instructor_firstname} {app.instructor_lastname}"
+            }
+            application_list.append(application_info)
+
+    except Exception as e:
+        print(f"Error querying database: {e}")
+        application_list = []
+
+    return application_list
+
+# ==========Requests==========
+
+def get_requests():
+
+    try:
+        request_data = (
+            db.session.query(
+                TARequest.id,
+                TARequest.instructor_id,
+                TARequest.course_id,
+                User.firstname,
+                User.lastname,
+                Course.course_code,
+                Course.title,
+                Course.section
+            )
+            .join(User, TARequest.instructor_id == User.id)
+            .join(Course, TARequest.course_id == Course.id)
+            .all()
+        )
+
+        request_list = []
+        for request in request_data:
+            request_info = {
+                'id': request.id,
+                'course_code': request.course_code,
+                'title': request.title,
+                'section': request.section,
+                'instructor_name': f"{request.firstname} {request.lastname}"
+            }
+            request_list.append(request_info)
+
+    except Exception as e:
+        print(f"Error querying database: {e}")
+        request_list = []
+
+    return request_list

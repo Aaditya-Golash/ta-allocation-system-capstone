@@ -107,7 +107,7 @@ def seed():
 
         ta_requests = [
             TARequest(
-                instructor_id=1,
+                instructor_id=2,
                 course_id=1,
                 status=TARequestStatus.Pending
             ),
@@ -117,7 +117,7 @@ def seed():
                 status=TARequestStatus.Filled
             ),
             TARequest(
-                instructor_id=3,
+                instructor_id=2,
                 course_id=3,
                 status=TARequestStatus.InProgress
             ),

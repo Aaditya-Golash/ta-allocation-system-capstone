@@ -13,13 +13,15 @@
     <div class="course-container">
         <table>
             <thead>
-            <tr><th>ID</th><th>Instructor Name</th><th>Course</th><th>Actions</th></tr>
+                <tr><th>ID</th><th>Instructor Name</th><th>Course</th><th>Actions</th></tr>
             </thead>
             <tbody>
+            {% for request in ta_requests %}
             <tr>
-                <td>5</td><td>Ramon Lawrence</td><td>COSC 304: Intro to Databases</td>
+                <td>{{ request.id }}</td><td>{{ request.instructor_name }}</td><td>{{ request.course_code }}: {{ request.title }}</td>
                 <td><button>Edit</button><button>Delete</button></td>
             </tr>
+            {% endfor %}
             </tbody>
         </table>
     </div>
