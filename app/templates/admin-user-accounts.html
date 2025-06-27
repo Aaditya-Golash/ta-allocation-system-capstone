@@ -14,7 +14,12 @@
         <option value="scheduler" {% if request.args.get('role') == 'scheduler' %}selected{% endif %}>TA Coordinator</option>
         <option value="admin" {% if request.args.get('role') == 'admin' %}selected{% endif %}>Admin</option>
       </select>
-      <input type="text" name="query" placeholder="Search by name…">
+      <input
+      type="text"
+      name="query"
+      placeholder="Search by user or email…"
+      value="{{ request.args.get('query', '') }}"
+      >     
       <button>Search</button>
     </div>
   </form>

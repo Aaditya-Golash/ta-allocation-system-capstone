@@ -81,10 +81,10 @@ def edit_user(user_id):
 
 # ==========Courses==========
 
-@admin_bp.route('/admin-courses')
+@admin_bp.route('/admin-courses', methods=['GET', 'POST'])
 def admin_courses():
-    courses = get_courses()
-    print("Courses:", courses)
+    name = request.args.get("query")
+    courses = get_courses(name=name)
     return render_template(
         'admin-courses.html',
         current_year=datetime.utcnow().year,
@@ -93,9 +93,10 @@ def admin_courses():
 
 # ==============Applications==============
 
-@admin_bp.route('/admin-applications')
+@admin_bp.route('/admin-applications', methods=['GET', 'POST'])
 def admin_applications():
-    applications = get_applications()
+    name = request.args.get("query")
+    applications = get_applications(name=name)
     return render_template(
         'admin-applications.html',
         current_year=datetime.utcnow().year,
@@ -104,9 +105,10 @@ def admin_applications():
 
 # ==============Requests==============
 
-@admin_bp.route('/admin-requests')
+@admin_bp.route('/admin-requests', methods=['GET', 'POST'])
 def admin_requests():
-    ta_requests = get_requests()
+    name = request.args.get("query")
+    ta_requests = get_requests(name=name)
     return render_template(
         'admin-requests.html',
         current_year=datetime.utcnow().year,

@@ -27,6 +27,10 @@ def seed():
             User(email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_data=None),
             User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_data=None),
             User(email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_data=None),
+            User(email='mno@gmail.com', firstname='Student', lastname='Two', password_hash='dummyhash5', profile_picture_data=None),
+            User(email='pqr@gmail.com', firstname='Instructor', lastname='Two', password_hash='dummyhash6', profile_picture_data=None),
+            User(email='stu@gmail.com', firstname='Scheduler', lastname='Two', password_hash='dummyhash7', profile_picture_data=None),
+            User(email='vwx@gmail.com', firstname='Admin', lastname='Two', password_hash='dummyhash8', profile_picture_data=None)
         ]
         db.session.add_all(users)
         db.session.commit()
@@ -43,6 +47,7 @@ def seed():
             UserRole(user_id=users[1].id, role_id=role_map['instructor']),
             UserRole(user_id=users[2].id, role_id=role_map['scheduler']),
             UserRole(user_id=users[3].id, role_id=role_map['admin']),
+            UserRole(user_id=users[4].id, role_id=role_map['student']),
         ]
         db.session.add_all(user_roles)
         db.session.commit()
@@ -121,6 +126,11 @@ def seed():
                 course_id=3,
                 status=TARequestStatus.InProgress
             ),
+            TARequest(
+                instructor_id=6,
+                course_id=2,
+                status=TARequestStatus.Pending
+            )
         ]
         db.session.add_all(ta_requests)
         db.session.commit()
@@ -166,6 +176,11 @@ def seed():
                 student_id=1,
                 course_id=3,
                 status=ApplicationStatus.Rejected
+            ),
+            TAApplication(
+                student_id=5,
+                course_id=3,
+                status=ApplicationStatus.Pending
             ),
         ]
         db.session.add_all(ta_applications)

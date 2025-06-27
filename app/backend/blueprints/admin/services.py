@@ -35,7 +35,8 @@ def get_users(role=None, name=None):
             query = query.filter(
                 or_(
                     User.firstname.ilike(name_like),
-                    User.lastname.ilike(name_like)
+                    User.lastname.ilike(name_like),
+                    User.email.ilike(name_like)
                 )
             )
 
@@ -127,10 +128,11 @@ def edit_user_profile(user_id, form):
 
 # ==========Courses==========
 
-def get_courses():
+def get_courses(name=None):
 
     try:
-        course_data = (
+
+        query = (
             db.session.query(
                 Course.id,
                 Course.course_code,
@@ -140,8 +142,19 @@ def get_courses():
                 User.lastname
             )
             .join(User, Course.instructor_id == User.id)
-            .all()
         )
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    Course.course_code.ilike(name_like),
+                    Course.title.ilike(name_like),
+                )
+            )
+
+        course_data = query.all()
+
         course_list = []
         for course in course_data:
             course_info = {
@@ -160,12 +173,12 @@ def get_courses():
 
 # ==========Applications==========
 
-def get_applications():
+def get_applications(name=None):
     try:
         Student = aliased(User)
         Instructor = aliased(User)
 
-        application_data = (
+        query = (
             db.session.query(
                 TAApplication.id,
                 TAApplication.student_id,
@@ -181,8 +194,20 @@ def get_applications():
             .join(Student, TAApplication.student_id == Student.id)
             .join(Course, TAApplication.course_id == Course.id)
             .join(Instructor, Course.instructor_id == Instructor.id)
-            .all()
         )
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    Student.firstname.ilike(name_like),
+                    Student.lastname.ilike(name_like),
+                    Course.course_code.ilike(name_like),
+                    Course.title.ilike(name_like),
+                )
+            )
+
+        application_data = query.all()
 
         application_list = []
         for app in application_data:
@@ -204,10 +229,10 @@ def get_applications():
 
 # ==========Requests==========
 
-def get_requests():
+def get_requests(name=None):
 
     try:
-        request_data = (
+        query = (
             db.session.query(
                 TARequest.id,
                 TARequest.instructor_id,
@@ -220,8 +245,20 @@ def get_requests():
             )
             .join(User, TARequest.instructor_id == User.id)
             .join(Course, TARequest.course_id == Course.id)
-            .all()
         )
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    User.firstname.ilike(name_like),
+                    User.lastname.ilike(name_like),
+                    Course.course_code.ilike(name_like),
+                    Course.title.ilike(name_like),
+                )
+            )
+
+        request_data = query.all()
 
         request_list = []
         for request in request_data:
