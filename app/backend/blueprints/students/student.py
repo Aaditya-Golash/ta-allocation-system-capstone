@@ -2,7 +2,7 @@ from flask import Blueprint, jsonify, redirect, render_template, request, url_fo
 from flask_login import login_required, current_user
 from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
-from datetime import datetime
+from datetime import datetime, timedelta
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
 
@@ -174,9 +174,6 @@ def candidate_home():
 
 @students_bp.route('/withdraw/<int:application_id>', methods=['POST'])
 def withdraw_application(application_id):
-    from app.models import TAApplication
-    from app.extensions import db
-
     application = TAApplication.query.get_or_404(application_id)
 
     db.session.delete(application)
@@ -200,6 +197,30 @@ def decline_offer(course_id):
         assignment.status = 'Declined'
         db.session.commit()
     return redirect(url_for('students.candidate_home'))
+
+@students_bp.route('/availability', methods=['GET', 'POST'])
+def availability():
+    user_id = 1  # TEMPORARY
+
+    if request.method == 'POST':
+        selected = request.form.getlist('availability')
+
+        StudentAvailability.query.filter_by(user_id=user_id).delete()
+
+        for entry in selected:
+            day, time = entry.split('_')
+            new_slot = StudentAvailability(
+                user_id=user_id,
+                day_of_week=day, 
+                start_time=time,
+                end_time=(datetime.strptime(time, "%H:%M") + timedelta(hours=1)).time()
+            )
+            db.session.add(new_slot)
+
+        db.session.commit()
+        return redirect(url_for('students.availability'))
+
+    return render_template('student/timetable.html')
 
 
 
