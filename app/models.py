@@ -26,6 +26,7 @@ class ApplicationStatus(enum.Enum):
     Pending = "Pending"
     Rejected = "Rejected"
     Hired = "Hired"
+    Withdrawn = 'Withdrawn'
 
 class AssignmentStatus(enum.Enum):
     Pending = "Pending"
