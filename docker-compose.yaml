@@ -1,6 +1,7 @@
 services:
   web:
-    build: .
+    build: 
+      context: .
     restart: always
     volumes:
       - .:/app
@@ -9,7 +10,7 @@ services:
     depends_on:
       mysql-server:
         condition: service_healthy
-  
+
   mysql-server:
     image: mysql:8.0
     restart: always
@@ -24,8 +25,7 @@ services:
       retries: 20
     volumes:
       - mysql-data:/var/lib/mysql
-      
-  
+
   phpmyadmin:
     image: phpmyadmin/phpmyadmin:latest
     restart: always
@@ -38,7 +38,7 @@ services:
     depends_on:
       mysql-server:
         condition: service_healthy
-  
+
   nginx: 
     build: ./nginx
     restart: always
@@ -47,6 +47,6 @@ services:
     depends_on:
       - web
       - phpmyadmin
-  
+
 volumes:
   mysql-data: {}
