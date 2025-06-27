@@ -5,10 +5,17 @@
 {% block content %}
 <div class="dashboard-container">
     <h2 class="page-title">Assignments</h2>
-    <div class="search-bar">
-        <input type="text" placeholder="Search by course name…">
+    <form method="GET" action="{{ url_for('admin.admin_assignments') }}">
+        <div class="search-bar">
+            <input
+            type="text"
+            name="query"
+            placeholder="Search by student or course…"
+            value="{{ request.args.get('query', '') }}"
+        >        
         <button>Search</button>
-    </div>
+        </div>
+    </form>
 
     <div class="course-container">
         <table>

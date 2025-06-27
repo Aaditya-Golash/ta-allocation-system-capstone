@@ -117,9 +117,10 @@ def admin_requests():
 
 # ==============Assignments==============
 
-@admin_bp.route('/admin-assignments')
+@admin_bp.route('/admin-assignments', methods=['GET', 'POST'])
 def admin_assignments():
-    assignments = get_assignments()
+    name = request.args.get("query")
+    assignments = get_assignments(name=name)
     return render_template(
         'admin-assignments.html',
         current_year=datetime.utcnow().year,

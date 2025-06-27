@@ -279,10 +279,10 @@ def get_requests(name=None):
 
 # ==========Assignments==========
 
-def get_assignments():
+def get_assignments(name=None):
 
     try:
-        assignment_data = (
+        query = (
             db.session.query(
                 TAAssignment.id,
                 TAAssignment.student_id,
@@ -295,8 +295,20 @@ def get_assignments():
             )
             .join(User, TAAssignment.student_id == User.id)
             .join(Course, TAAssignment.course_id == Course.id)
-            .all()
         )
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    User.firstname.ilike(name_like),
+                    User.lastname.ilike(name_like),
+                    Course.course_code.ilike(name_like),
+                    Course.title.ilike(name_like),
+                )
+            )
+
+        assignment_data = query.all()
 
         assignment_list = []
         for assignment in assignment_data:
