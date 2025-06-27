@@ -1,11 +1,7 @@
 import pytest
 import io
 from app import create_app, db
-<<<<<<< HEAD:backend/tests/test_authentication.py
 from app.models import User, Role, RoleEnum
-=======
-from app.models import User
->>>>>>> origin/develop:app/backend/tests/test_authentication.py
 from werkzeug.security import generate_password_hash
 
 @pytest.fixture
@@ -28,18 +24,11 @@ def client():
         db.session.remove()
         db.drop_all()
 
-<<<<<<< HEAD:backend/tests/test_authentication.py
 def create_user_with_role(email, password, role_name="student"):
     hashed_pw = generate_password_hash(password, method="pbkdf2:sha256")
-    user = User(email=email, password_hash=hashed_pw)
+    user = User(email=email, password_hash=hashed_pw, firstname="Test", lastname="User")
     role = Role.query.filter_by(role_name=role_name).first()
     user.roles.append(role)
-=======
-def test_login_valid_credentials(client):
-    # Create a user
-    hashed_pw = generate_password_hash("test123", method="pbkdf2:sha256")
-    user = User(firstname = "Test", lastname = "User", email="test@example.com", password_hash=hashed_pw)
->>>>>>> origin/develop:app/backend/tests/test_authentication.py
     db.session.add(user)
     db.session.commit()
     return user
@@ -56,14 +45,7 @@ def test_login_valid_credentials(client):
     assert b"Logged in successfully." in response.data
 
 def test_login_invalid_password(client):
-<<<<<<< HEAD:backend/tests/test_authentication.py
     create_user_with_role("wrongpass@example.com", "correct")
-=======
-    hashed_pw = generate_password_hash("correct", method="pbkdf2:sha256")
-    user = User(firstname = "Test", lastname = "User", email="wrongpass@example.com", password_hash=hashed_pw)
-    db.session.add(user)
-    db.session.commit()
->>>>>>> origin/develop:app/backend/tests/test_authentication.py
 
     response = client.post("/login", data={
         "email": "wrongpass@example.com",
@@ -74,13 +56,7 @@ def test_login_invalid_password(client):
     assert b"Invalid email or password." in response.data
 
 def test_signup_existing_email(client):
-<<<<<<< HEAD:backend/tests/test_authentication.py
     create_user_with_role("exists@example.com", "pw")
-=======
-    user = User(firstname = "Test", lastname = "User", email="exists@example.com", password_hash=generate_password_hash("pw"))
-    db.session.add(user)
-    db.session.commit()
->>>>>>> origin/develop:app/backend/tests/test_authentication.py
 
     response = client.post("/signup", data={
         "email": "exists@example.com",
@@ -119,8 +95,4 @@ def test_signup_success(client):
     response = client.post("/signup", data=data, content_type="multipart/form-data", follow_redirects=True)
 
     assert response.status_code == 200
-<<<<<<< HEAD:backend/tests/test_authentication.py
     assert b"Signup successful!" in response.data
-=======
-    assert b"Signup successful!" not in response.data
->>>>>>> origin/develop:app/backend/tests/test_authentication.py
