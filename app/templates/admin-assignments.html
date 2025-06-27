@@ -20,12 +20,12 @@
     <div class="course-container">
         <table>
             <thead>
-            <tr><th>Student Name</th><th>Course</th><th>Actions</th></tr>
+            <tr><th>ID</th><th>Student Name</th><th>Course</th><th>Actions</th></tr>
             </thead>
             <tbody>
             {% for assignment in assignments %}
             <tr>
-                <td>{{ assignment.student_name }}</td><td>{{ assignment.course_code }}: {{ assignment.title }}</td>
+                <td>{{ assignment.id }}</td><td>{{ assignment.student_name }}</td><td>{{ assignment.course_code }}: {{ assignment.title }}</td>
                 <td><button>Edit</button><button>Delete</button></td>
             </tr>
             {% endfor %}
