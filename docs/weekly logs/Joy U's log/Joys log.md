@@ -700,13 +700,15 @@ In hindsight, we probably should have set up automated testing earlier in the pr
 Reflection:
 This cycle was relatively slow. Since the frontend work for the admin portal hasn’t been fully reviewed and merged yet, I wasn’t able to proceed with full integration. However, I did what I could within the current constraints.
 
-I also ran into an issue with CI integration hitting a usage limit, which blocked some testing. I’ve reached out to Scott for clarification on that.
+I also encountered an issue with CI integration hitting a usage limit, which blocked some of the testing. I’ve reached out to Scott, and he mentioned that the issue should be resolved by July 1st, which is great!
 
 Retrospective:
-The overall development pace of the app feels slow, especially considering the remaining time until the team deadline. I'm a bit concerned about a potential last-minute scramble to finalize things. I hope we can plan well and avoid a situation where we’re scrambling to finish things at the very end.
+The overall development pace of the app feels slow, especially considering the time left before the team deadline. I was a bit concerned about a potential last-minute scramble to finalize things. However, after our Friday meeting, I feel more optimistic as we were able to list the remaining tasks and can now plan ahead for the next cycle. I’m hopeful that everything will come together smoothly.
 
-Also, I think PRs should be actively reviewed in a timely manner to avoid merge conflicts and reduce delays. Keeping the review process more responsive would really help improve our development flow.
+Additionally, I think PRs should be reviewed more actively to avoid merge conflicts and reduce delays. Keeping the review process more responsive would really help improve our overall development flow.
 
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-- 
+- Review Jessica's PR for Instructor Portal.
+- Continue working on Admin backend logic (removing data).
+- Implement "Admin Create/Edit User Profile" after Jessica is done with those UI.
