@@ -1,6 +1,6 @@
 from flask import Blueprint, jsonify, redirect, render_template, request, url_for
 from flask_login import login_required, current_user
-from app.models import ApplicationStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
+from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
 from datetime import datetime
 
@@ -46,7 +46,7 @@ def apply_to_course(course_id):
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
-    
+    student_id = 1  # TEMPORARY
     course = (
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
@@ -87,12 +87,29 @@ def view_position(course_id):
             if mapped_key:
                 request_data[mapped_key] = answer
 
+    has_applied = (
+        TAApplication.query
+        .filter_by(student_id=student_id, course_id=course_id)
+        .filter(TAApplication.status != ApplicationStatus.Withdrawn)
+        .first()
+    )
+
+    assignment = (
+        TAAssignment.query
+        .filter_by(student_id=student_id, course_id=course_id)
+        .filter(TAAssignment.status != AssignmentStatus.Declined)
+        .first()
+    )
+
+
     course_data = {
         'id': course_obj.id,
         'course_code': course_obj.course_code,
         'title': course_obj.title,
         'instructor': f"{instructor.firstname} {instructor.lastname}",
         'description': 'We can change this later if we put this in',
+        'has_applied': has_applied is not None,
+        'assigned_status': assignment.status.name if assignment else None,
         **request_data  
     }
 
@@ -107,7 +124,7 @@ def candidate_home():
         .join(Course, TAApplication.course_id == Course.id)
         .join(User, Course.instructor_id == User.id)
         .filter(TAApplication.student_id == student_id)
-        .filter(TAApplication.status == ApplicationStatus.Pending)
+        .filter(TAApplication.status.in_([ApplicationStatus.Pending]))
         .all()
     )
 
@@ -165,6 +182,23 @@ def withdraw_application(application_id):
     db.session.delete(application)
     db.session.commit()
 
+    return redirect(url_for('students.candidate_home'))
+
+@students_bp.route('/accept_offer/<int:course_id>', methods=['POST'])
+def accept_offer(course_id):
+    assignment = TAAssignment.query.filter_by(student_id=1, course_id=course_id).first()
+    if assignment:
+        assignment.status = 'Accepted'
+        db.session.commit()
+    return redirect(url_for('students.candidate_home'))
+
+
+@students_bp.route('/decline_offer/<int:course_id>', methods=['POST'])
+def decline_offer(course_id):
+    assignment = TAAssignment.query.filter_by(student_id=1, course_id=course_id).first()
+    if assignment:
+        assignment.status = 'Declined'
+        db.session.commit()
     return redirect(url_for('students.candidate_home'))
 
 
