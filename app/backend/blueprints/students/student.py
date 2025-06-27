@@ -1,6 +1,6 @@
-from flask import Blueprint, redirect, render_template, url_for
+from flask import Blueprint, jsonify, redirect, render_template, request, url_for
 from flask_login import login_required, current_user
-from app.models import ApplicationStatus, Course, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
+from app.models import ApplicationStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
 from datetime import datetime
 
@@ -8,8 +8,6 @@ students_bp = Blueprint('students', __name__, url_prefix='/students')
 
 @students_bp.route('/dashboard')
 def student_dashboard():
-    from app.models import Course, User
-    from app.extensions import db
 
     courses = (
         db.session.query(Course, User)
@@ -125,25 +123,35 @@ def candidate_home():
         })
 
     assignments = (
-        db.session.query(TAAssignment, Course, User)
+        db.session.query(TAAssignment, Course, User, LabSchedule)
         .join(Course, TAAssignment.course_id == Course.id)
         .join(User, Course.instructor_id == User.id)
+        .outerjoin(
+            LabSchedule,
+            (LabSchedule.course_id == Course.id) &
+            (LabSchedule.section == TAAssignment.lab_section)
+        )
         .filter(TAAssignment.student_id == student_id)
         .filter(TAAssignment.status.in_(['Pending', 'Accepted', 'Confirmed']))
         .all()
     )
 
     task_data = []
-    for assignment, course, instructor in assignments:
+    for assignment, course, instructor, lab in assignments:
+        lab_day = lab.day_of_week.name if lab else "N/A"
+        lab_time = f"{lab.start_time.strftime('%H:%M')} - {lab.end_time.strftime('%H:%M')}" if lab else "N/A"
+
         task_data.append({
+            'course_id': course.id,
             'course_code': course.course_code,
             'title': course.title,
             'lab_section': assignment.lab_section,
             'instructor': f"{instructor.firstname} {instructor.lastname}",
-            'start_date': assignment.assignment_start_date.strftime('%Y-%m-%d'),
-            'end_date': assignment.assignment_end_date.strftime('%Y-%m-%d'),
+            'lab_day': lab_day,
+            'lab_time': lab_time,
             'status': assignment.status.name
         })
+
 
     return render_template('student/candidate_home.html', applications=application_data, tasks=task_data)
 
