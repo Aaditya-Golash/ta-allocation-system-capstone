@@ -1,0 +1,18 @@
+# Global ignores
+.DS_Store
+.idea/
+.env
+.env.*
+
+# Python backend
+__pycache__/
+*.pyc
+venv/
+
+# Docker
+*.log
+*.pid
+mysqldata/
+
+# Node frontend
+node_modules/
