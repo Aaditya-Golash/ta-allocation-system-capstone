@@ -1,22 +1,26 @@
 from flask import Flask, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_jwt_extended import JWTManager
+from flask_migrate import Migrate
 import os
 import mysql.connector 
 from dotenv import load_dotenv
-from flask_migrate import Migrate
+
 from backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt, migrate
-from app.models import User  # ✅ Add this
+from app.models import User
+from app.seed import seed
 
-load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
+# Load envs
+project_root = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(project_root, '..', 'backend', '.env'))
+load_dotenv(os.path.join(project_root, '.env'))  # fallback if needed
 
+# Asset paths
 basedir = os.path.abspath(os.path.dirname(__file__))
 css_path = os.path.join(basedir, 'static', 'css')
 js_path = os.path.join(basedir, 'static', 'js')
 img_path = os.path.join(basedir, 'images')
-project_root = os.path.dirname(basedir)
-load_dotenv(os.path.join(project_root, '.env'))
 
 def create_app(test_config=None):
     app = Flask(
@@ -25,11 +29,11 @@ def create_app(test_config=None):
         static_url_path='/static'
     )
 
-    # ✅ Make `user` available to all templates
+    # Make dev user available to templates (TEMP)
     @app.context_processor
     def inject_user():
         try:
-            user = User.query.get(1)  # TEMP: Replace with get_jwt_identity() later
+            user = User.query.get(1)
             return dict(user=user)
         except:
             return dict(user=None)
@@ -48,10 +52,19 @@ def create_app(test_config=None):
 
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_secret')
 
-    app.config['SQLALCHEMY_DATABASE_URI'] = (
-        f"mysql+pymysql://{os.environ.get('DB_USER', 'root')}:{os.environ.get('DB_PASSWORD', '')}"
-        f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '3306')}/{os.environ.get('DB_NAME', 'ta_allocation')}"
-    )
+    # Prefer docker vars if available
+    if os.getenv('MYSQL_DATABASE'):
+        user = os.getenv('MYSQL_USER')
+        password = os.getenv('MYSQL_PASSWORD')
+        db_name = os.getenv('MYSQL_DATABASE')
+        db_host = os.getenv('DB_HOST', 'mysql-server')
+        app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
+    else:
+        app.config['SQLALCHEMY_DATABASE_URI'] = (
+            f"mysql+pymysql://{os.getenv('DB_USER', 'root')}:{os.getenv('DB_PASSWORD', '')}"
+            f"@{os.getenv('DB_HOST', 'localhost')}:{os.getenv('DB_PORT', '3306')}/{os.getenv('DB_NAME', 'ta_allocation')}"
+        )
+
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     if test_config is not None:
@@ -59,13 +72,8 @@ def create_app(test_config=None):
 
     db.init_app(app)
     jwt.init_app(app)
-    register_blueprints(app)
     migrate.init_app(app, db)
-
-    print("Routes loaded:")
-    with app.app_context():
-        for rule in app.url_map.iter_rules():
-            print(rule)
+    register_blueprints(app)
 
     @app.route("/tas")
     def get_tas():
@@ -83,4 +91,12 @@ def create_app(test_config=None):
         conn.close()
         return jsonify(tas)
 
+    create_database(app)
     return app
+def create_database(app):
+    with app.app_context():
+        db.drop_all()
+        print("Database dropped!")
+        db.create_all()
+        seed()
+        print("Database created!")

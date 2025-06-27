@@ -13,8 +13,15 @@
 #below is to avoid signing in everytime
 
 from app import create_app, db
-from app.models import User, RoleEnum
 from werkzeug.security import generate_password_hash
+from app.seed import seed
+from app.models import (
+    User, Role, RoleEnum, UserRole, Course, CourseSchedule, LabSchedule, TARequest,
+    InstructorRequestQuestion, InstructorRequestResponse, TAApplication,
+    TAAssignment, InstructorReviewQuestion, TAReview, StudentApplicationQuestion,
+    StudentApplicationResponse, Date, StudentProfile, StudentAvailability,
+    ExportLog
+)
 
 app = create_app()
 app.config["DEBUG"] = True
@@ -43,5 +50,4 @@ with app.app_context():
         print("ℹ️ Dev admin already exists.")
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5001)
-# This creates devadmin@ubc.ca with password password123.
+    app.run(debug=True, host='0.0.0.0',port=5001)

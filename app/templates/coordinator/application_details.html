@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Application Details{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 class="page-title">TA Application Details</h1>
+
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+        <div class="course-container" style="flex: 1;">
+            <h2>Applicant Information</h2>
+            <p><strong>Name:</strong> {{ applicant.firstname }} {{ applicant.lastname }}</p>
+            <p><strong>Student Number:</strong> {{ applicant.student_number }}</p>
+            <p><strong>Program:</strong> {{ applicant.student_program }}</p>
+            <p><strong>Year:</strong> {{ applicant.student_year }}</p>
+        </div>
+
+        <div class="course-container" style="flex: 1;">
+            <h2>Selected Application</h2>
+            <p><strong>Course Applied For:</strong> {{ course.course_code }} - {{ course.title }}</p>
+            <p><strong>Status:</strong> {{ application.status.value }}</p>
+            <p><strong>Application Date:</strong> {{ application.application_date }}</p>
+        </div>
+    </div>
+
+    <div class="course-container">
+        <h2>All Applications by {{ applicant.firstname }}</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Status</th>
+                    <th>Applied On</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app, course in student_applications %}
+                <tr>
+                    <td>
+                        <a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}">
+                            {{ course.course_code }} - {{ course.title }}
+                        </a>
+                    </td>
+                    <td>{{ app.status.value }}</td>
+                    <td>{{ app.application_date }}</td>
+                    <td>
+                        {% if app.status.value == 'Rejected' %}
+                            <form method="POST" action="{{ url_for('ta_coordinator.delete_application', application_id=app.id, return_to=application.id) }}" class="delete-form" style="display:inline;">
+                                <button type="submit" class="btn-primary">Delete</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

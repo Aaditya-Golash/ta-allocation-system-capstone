@@ -1,0 +1,180 @@
+from flask import Blueprint, redirect, render_template, url_for
+from flask_login import login_required, current_user
+from app.models import ApplicationStatus, Course, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
+from app.extensions import db
+from datetime import datetime
+
+students_bp = Blueprint('students', __name__, url_prefix='/students')
+
+@students_bp.route('/dashboard')
+def student_dashboard():
+    from app.models import Course, User
+    from app.extensions import db
+
+    courses = (
+        db.session.query(Course, User)
+        .join(User, Course.instructor_id == User.id)
+        .all()
+    )
+
+    course_data = []
+    for course, instructor in courses:
+        course_data.append({
+            'id': course.id,
+            'course_code': course.course_code,
+            'title': course.title,
+            'instructor': f"{instructor.firstname} {instructor.lastname}",
+            'eligible': True  # placeholder eligibility
+        })
+
+    return render_template('student_dashboard.html', courses=course_data)
+
+@students_bp.route('/apply/<int:course_id>', methods=['POST'])
+def apply_to_course(course_id):
+
+    # THIS IS TEMPORARY AND NEEDS RBA
+    student_id = 1  # TEMPORARY
+    new_application = TAApplication(
+        student_id=student_id,
+        course_id=course_id,
+        status='Pending',
+        application_date=datetime.now()
+    )
+
+    db.session.add(new_application)
+    db.session.commit()
+
+    return redirect(url_for('students.student_dashboard'))
+
+@students_bp.route('/position/<int:course_id>')
+def view_position(course_id):
+    
+    course = (
+        db.session.query(Course, User)
+        .join(User, Course.instructor_id == User.id)
+        .filter(Course.id == course_id)
+        .first()
+    )
+
+    if not course:
+        return "Course not found", 404
+
+    course_obj, instructor = course
+
+    request_record = TARequest.query.filter_by(course_id=course_id).first()
+    request_data = {}
+
+    if request_record:
+        responses = (
+            db.session.query(InstructorRequestResponse, InstructorRequestQuestion)
+            .join(InstructorRequestQuestion, InstructorRequestResponse.r_question_id == InstructorRequestQuestion.id)
+            .filter(InstructorRequestResponse.request_id == request_record.id)
+            .all()
+        )
+
+        question_map = {
+            "Number of Teaching Assistant Requested": "num_requested_tas",
+            "Minimum Grade Point Average": "minimum_grade",
+            "Required Academic Level": "academic_level",
+            "Is previous TA Experience Preferred?": "ta_experience_preferred",
+            "Specific students you would like to request:": "preferred_students",
+            "How recently should the TA have taken this course?": "course_taken_within",
+            "Minimum TA Rating": "minimum_ta_rating",
+            "Does the student need to have taken the course before": "prior_course_taken"
+        }
+
+        for response, question in responses:
+            answer = response.r_responses_details.get("answer", "")
+            mapped_key = question_map.get(question.question_text)
+            if mapped_key:
+                request_data[mapped_key] = answer
+
+    course_data = {
+        'id': course_obj.id,
+        'course_code': course_obj.course_code,
+        'title': course_obj.title,
+        'instructor': f"{instructor.firstname} {instructor.lastname}",
+        'description': 'We can change this later if we put this in',
+        **request_data  
+    }
+
+    return render_template('student/view_position.html', course=course_data)
+
+@students_bp.route('/home')
+def candidate_home():
+    student_id = 1  # TEMPORARY
+
+    applications = (
+        db.session.query(TAApplication, Course, User)
+        .join(Course, TAApplication.course_id == Course.id)
+        .join(User, Course.instructor_id == User.id)
+        .filter(TAApplication.student_id == student_id)
+        .filter(TAApplication.status == ApplicationStatus.Pending)
+        .all()
+    )
+
+    application_data = []
+    for app, course, instructor in applications:
+        application_data.append({
+            'id': app.id,
+            'course_code': course.course_code,
+            'title': course.title,
+            'instructor': f"{instructor.firstname} {instructor.lastname}",
+            'status': app.status.name,
+            'date': app.application_date.strftime('%Y-%m-%d')
+        })
+
+    assignments = (
+        db.session.query(TAAssignment, Course, User)
+        .join(Course, TAAssignment.course_id == Course.id)
+        .join(User, Course.instructor_id == User.id)
+        .filter(TAAssignment.student_id == student_id)
+        .filter(TAAssignment.status.in_(['Pending', 'Accepted', 'Confirmed']))
+        .all()
+    )
+
+    task_data = []
+    for assignment, course, instructor in assignments:
+        task_data.append({
+            'course_code': course.course_code,
+            'title': course.title,
+            'lab_section': assignment.lab_section,
+            'instructor': f"{instructor.firstname} {instructor.lastname}",
+            'start_date': assignment.assignment_start_date.strftime('%Y-%m-%d'),
+            'end_date': assignment.assignment_end_date.strftime('%Y-%m-%d'),
+            'status': assignment.status.name
+        })
+
+    return render_template('student/candidate_home.html', applications=application_data, tasks=task_data)
+
+@students_bp.route('/withdraw/<int:application_id>', methods=['POST'])
+def withdraw_application(application_id):
+    from app.models import TAApplication
+    from app.extensions import db
+
+    application = TAApplication.query.get_or_404(application_id)
+
+    db.session.delete(application)
+    db.session.commit()
+
+    return redirect(url_for('students.candidate_home'))
+
+
+
+
+
+@students_bp.route('/name/<string:name>')
+def get_student_by_name(name):
+    return render_template('student_dashboard.html', name=name)
+
+@students_bp.route('/id/<int:id>')
+def get_student_by_id(id):
+    return render_template('student_dashboard.html', id=id)
+
+@students_bp.route('/name/<string:name>/id/<int:id>')
+def get_student_by_name_and_id(name, id):
+    return render_template('student_dashboard.html', name=name, id=id)
+
+@students_bp.route('/')
+def index():
+    return render_template('student_dashboard.html')

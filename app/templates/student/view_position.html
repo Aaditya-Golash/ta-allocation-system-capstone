@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Position Details{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 class="page-title">{{ course.course_code }}: {{ course.title }}</h1>
+
+    <div class="form-section">
+        <p><strong>Instructor:</strong> {{ course.instructor }}</p>
+        <p><strong>Description:</strong> {{ course.description }}</p>
+        <p><strong>Number of TAs Requested:</strong> {{ course.num_requested_tas }}</p>
+        <p><strong>Minimum GPA:</strong> {{ course.minimum_grade }}</p>
+        <p><strong>Prior Course Required:</strong> {{ course.prior_course_taken }}</p>
+        <p><strong>TA Experience Preferred:</strong> {{ course.ta_experience_preferred }}</p>
+        <p><strong>Academic Level Required:</strong> {{ course.academic_level }}</p>
+        <p><strong>Recent Course Completion:</strong> {{ course.course_taken_within }}</p>
+        <p><strong>Minimum TA Rating:</strong> {{ course.minimum_ta_rating }}</p>
+        <p><strong>Preferred Students:</strong> {{ course.preferred_students }}</p>
+
+        <div class="button-group">
+            <form method="POST" action="{{ url_for('students.apply_to_course', course_id=course.id) }}">
+                <button type="submit" class="btn-primary">Apply to this Position</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
