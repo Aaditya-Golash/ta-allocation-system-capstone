@@ -31,7 +31,7 @@ def student_dashboard():
 def apply_to_course(course_id):
 
     # THIS IS TEMPORARY AND NEEDS RBA
-    student_id = 1  # TEMPORARY
+    student_id = 1  # TODO TEMPORARY
     new_application = TAApplication(
         student_id=student_id,
         course_id=course_id,
@@ -46,7 +46,7 @@ def apply_to_course(course_id):
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
-    student_id = 1  # TEMPORARY
+    student_id = 1  # TODO TEMPORARY
     course = (
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
@@ -117,7 +117,7 @@ def view_position(course_id):
 
 @students_bp.route('/home')
 def candidate_home():
-    student_id = 1  # TEMPORARY
+    student_id = 1  ## TODO TEMPORARY
 
     applications = (
         db.session.query(TAApplication, Course, User)
@@ -200,7 +200,7 @@ def decline_offer(course_id):
 
 @students_bp.route('/availability', methods=['GET', 'POST'])
 def availability():
-    user_id = 1  # TEMPORARY
+    user_id = 1  # TODO TEMPORARY 
 
     if request.method == 'POST':
         selected = request.form.getlist('availability')
