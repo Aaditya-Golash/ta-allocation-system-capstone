@@ -1,62 +1,43 @@
 
-# Cycle 11 Logs
-  ## Friday (20/06)
+# Cycle 12
+  ## Tuesday (24/06)
 
   ### Timesheet
-  ![alt text](image-24.png)
-
+  ![alt text](image-29.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: Group meeting to break up tasks
-    * #2: Starting front end work on the coordinator pages
+    * #1: Reviewed PR [235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235#issuecomment-3003422289), [245](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/245#pullrequestreview-2956060395)
+    * #2: Adjusted my pull requests after merging Joshua's work in
+    
   ---
-
-  ## Saturday (21/06)
-
-  ### Timesheet
-  ![alt text](image-26.png)
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Frontend work on the coordinator portal
-    * #2: Personal logs
-    * #3: Discussed PR with Joy as she was having some issues getting auto testing up and I encountered issues trying to review it
-  ---
-
-  ## Sunday (22/06)
-
-  ### Timesheet
-  ![alt text](image-27.png)
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: I worked on appliaction details for coordinator portal
-  ---
-
-  ## Monday (/)
-
+  ## Wednesday (25/06)
+  ![alt text](image-30.png)
   ### Timesheet
 
-  ![alt text](image-28.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: I worked on coordinator portal getting the last of the pages up
-    * #2: I started work on student portal
-    * #3: Reviewed PR [#231](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/231#pullrequestreview-2951514923)
-    * #4: I rebased my brnaches and prs off the new develop branch and corrected routing issues 
+    * #1: Still working on getting my branches fixed after the merge from yesterday
   ---
 
-  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+  ## Thursday (26/06)
+  ![alt text](image-31.png)
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Continued front end development
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-  This cycle I made significant progress on both the Coordinator and Student pages. The pages are not yet fully complete, but the core functionality is backend-integrated, the UI is functional and follows the mockups, and there’s limited added CSS applied. The database integration is operating well, fully ORM-based, and we’re nearing full Docker integration.
+    This cycle I made progress on several pieces of functionality, but experienced delays due to my PRs not being reviewed in a timely manner. This created significant merge conflicts that took extra time to resolve. We also had to briefly pause development to set up Docker, but that is now operational. The system is about halfway functional, with frontend work actively progressing.
 
-  I faced delays due to PR review bottlenecks, which is starting to cause cascading issues as branches fall behind. Additionally, communication within the team has been inconsistent — many team members complete work at the last minute, often late Monday night despite our cycle being 4 days long. This last-minute work pattern makes collaboration and review difficult and risks blocking overall progress.
-  
 
   Retrospective
-  The process is generally moving forward but is increasingly being impacted by uneven workload distribution and adherence to the agreed review timelines. The lack of timely feedback is causing friction in branching and integration, especially as features are increasingly interdependent. More consistent communication and accountability would help the process run more smoothly and reduce these downstream blockers.
-
+  Reviews need to happen faster so we can avoid costly merge conflicts. The pause to set up Docker was worth it. Overall, progress is steady, but we need more responsiveness from the group moving forward.
+  
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * Finish off my portals
-    * Get testing started 
-
+    * I will be away for the next cycle
 
 # Cycle 2 and 3
   ## Sunday (18/5)
@@ -486,6 +467,65 @@
     * Break down our tasks and responsabilities
     * Lots and lots of front end work
     * 
+
+
+# Cycle 11 Logs
+  ## Friday (20/06)
+
+  ### Timesheet
+  ![alt text](image-24.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Group meeting to break up tasks
+    * #2: Starting front end work on the coordinator pages
+  ---
+
+  ## Saturday (21/06)
+
+  ### Timesheet
+  ![alt text](image-26.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Frontend work on the coordinator portal
+    * #2: Personal logs
+    * #3: Discussed PR with Joy as she was having some issues getting auto testing up and I encountered issues trying to review it
+  ---
+
+  ## Sunday (22/06)
+
+  ### Timesheet
+  ![alt text](image-27.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I worked on appliaction details for coordinator portal
+  ---
+
+  ## Monday (23/06)
+
+  ### Timesheet
+
+  ![alt text](image-28.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I worked on coordinator portal getting the last of the pages up
+    * #2: I started work on student portal
+    * #3: Reviewed PR [#231](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/231#pullrequestreview-2951514923)
+    * #4: I rebased my brnaches and prs off the new develop branch and corrected routing issues 
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This cycle I made significant progress on both the Coordinator and Student pages. The pages are not yet fully complete, but the core functionality is backend-integrated, the UI is functional and follows the mockups, and there’s limited added CSS applied. The database integration is operating well, fully ORM-based, and we’re nearing full Docker integration.
+
+  I faced delays due to PR review bottlenecks, which is starting to cause cascading issues as branches fall behind. Additionally, communication within the team has been inconsistent — many team members complete work at the last minute, often late Monday night despite our cycle being 4 days long. This last-minute work pattern makes collaboration and review difficult and risks blocking overall progress.
+  
+
+  Retrospective
+  The process is generally moving forward but is increasingly being impacted by uneven workload distribution and adherence to the agreed review timelines. The lack of timely feedback is causing friction in branching and integration, especially as features are increasingly interdependent. More consistent communication and accountability would help the process run more smoothly and reduce these downstream blockers.
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Finish off my portals
+    * Get testing started 
 
 
 ___________________________________________________________________________________________________
