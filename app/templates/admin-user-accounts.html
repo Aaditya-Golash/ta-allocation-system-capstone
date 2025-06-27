@@ -28,7 +28,7 @@
     <table>
       <thead>
         <tr>
-          <th>Name</th><th>Email</th><th>Role</th><th>Availability</th><th>Actions</th>
+          <th>Name</th><th>Email</th><th>Role</th><th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -37,11 +37,14 @@
           <td><a href="{{ url_for('admin.view_user', user_id=info.id) }}">{{ info.firstname }} {{ info.lastname }}</a></td>
           <td>{{ info.email }}</td>
           <td>{{ info.role }}</td>
-          <td><input type="checkbox"></td>
+          {% if info.role != 'admin' %}
           <td>
             <button>Edit</button>
             <button>Deactivate</button>
           </td>
+          {% else %}
+          <td></td>
+          {% endif %}
         </tr>
       {% endfor %}
     </tbody>
