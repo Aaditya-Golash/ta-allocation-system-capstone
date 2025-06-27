@@ -20,11 +20,11 @@ def get_users(role=None, name=None):
                 User.firstname,
                 User.lastname,
                 User.email,
+                User.is_active,
                 Role.role_name
             )
-            .join(UserRole, User.id == UserRole.user_id)
-            .join(Role, UserRole.role_id == Role.id)
-            .filter(UserRole.user_id == User.id)
+            .outerjoin(UserRole, User.id == UserRole.user_id)
+            .outerjoin(Role, UserRole.role_id == Role.id)
         )
 
         if role:
@@ -48,7 +48,8 @@ def get_users(role=None, name=None):
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
-                'role': user.role_name
+                'role': user.role_name,
+                'is_active': 1 if user.is_active else 0
             }
             for user in users_data
         ]

@@ -38,13 +38,19 @@
           <td>{{ info.email }}</td>
           <td>{{ info.role }}</td>
           {% if info.role != 'admin' %}
+        {% if info.is_active %}
           <td>
             <button>Edit</button>
             <button>Deactivate</button>
           </td>
-          {% else %}
-          <td></td>
-          {% endif %}
+        {% else %}
+          <td>
+            <button>Activate</button>
+          </td>
+        {% endif %}
+      {% else %}
+        <td></td>
+      {% endif %}
         </tr>
       {% endfor %}
     </tbody>

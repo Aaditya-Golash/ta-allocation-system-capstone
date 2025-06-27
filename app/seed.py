@@ -23,14 +23,14 @@ def seed():
 
         # 2. Insert users
         users = [
-            User(email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', profile_picture_data=None),
-            User(email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_data=None),
-            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_data=None),
-            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_data=None),
-            User(email='mno@gmail.com', firstname='Student', lastname='Two', password_hash='dummyhash5', profile_picture_data=None),
-            User(email='pqr@gmail.com', firstname='Instructor', lastname='Two', password_hash='dummyhash6', profile_picture_data=None),
-            User(email='stu@gmail.com', firstname='Scheduler', lastname='Two', password_hash='dummyhash7', profile_picture_data=None),
-            User(email='vwx@gmail.com', firstname='Admin', lastname='Two', password_hash='dummyhash8', profile_picture_data=None)
+            User(email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', profile_picture_data=None, is_active=False),
+            User(email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_data=None, is_active=True),
+            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_data=None, is_active=True),
+            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_data=None, is_active=True),
+            User(email='mno@gmail.com', firstname='Student', lastname='Two', password_hash='dummyhash5', profile_picture_data=None, is_active=True),
+            User(email='pqr@gmail.com', firstname='Instructor', lastname='Two', password_hash='dummyhash6', profile_picture_data=None, is_active=True),
+            User(email='stu@gmail.com', firstname='Scheduler', lastname='Two', password_hash='dummyhash7', profile_picture_data=None, is_active=True),
+            User(email='vwx@gmail.com', firstname='Admin', lastname='Two', password_hash='dummyhash8', profile_picture_data=None, is_active=True)
         ]
         db.session.add_all(users)
         db.session.commit()
