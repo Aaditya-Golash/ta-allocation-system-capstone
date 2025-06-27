@@ -690,7 +690,7 @@ In hindsight, we probably should have set up automated testing earlier in the pr
 ## Thursday (6/26)
 
 ### Timesheet
-<img width="1333" alt="Image" src="https://github.com/user-attachments/assets/00a5525e-d4f0-4602-b551-f784de30746e" />
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/12273cd3-c800-4a16-980f-ca642917e371" />
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Implemented Admin search and date setting logic.
