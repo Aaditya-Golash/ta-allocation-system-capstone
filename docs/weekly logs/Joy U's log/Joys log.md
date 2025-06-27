@@ -669,7 +669,6 @@ In hindsight, we probably should have set up automated testing earlier in the pr
 * #1: Had a meeting with the team.
 * #2: Did a fixing to pass automated testing on GitHub ([#235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235)).
 * #3: Did a PR review for [#228](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/228), [#230](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/230), [#233](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/233), [#234](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/234), [#239](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/239), [#246](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/246) and [#249](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/249)
-* #4: Took a quiz and participated Mini-presentation.
 
 --- 
 
