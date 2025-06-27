@@ -656,3 +656,57 @@ In hindsight, we probably should have set up automated testing earlier in the pr
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
 - Organize routing based on Joshua’s merge(Docker integration and file structure organization).
 - Develop the backend for the admin pages.
+
+# Cycle 12 Tue(6/24) ~ Thu(6/26)
+
+## Tuesday(6/24)
+
+### Timesheet
+<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/395a1d4b-b1a9-4bff-91a4-75fca2c8c5c8" />
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Did a fixing to pass automated testing on GitHub ([#235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235)).
+* #3: Did a PR review for [#228](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/228), [#230](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/230), [#233](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/233), [#234](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/234), [#239](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/239), [#246](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/246) and [#249](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/249)
+* #4: Took a quiz and participated Mini-presentation.
+
+--- 
+
+## Wednesday (6/25)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/5b144e18-7c5b-482b-a53e-415d70591dfd" />
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented Admin listing logic.
+* #2: Resolved linting errors to pass CI ([#235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235)).
+* #3: Helping Jessica with error solving
+* #4: Did a PR review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240), [#248](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/248)
+
+--- 
+
+## Thursday (6/26)
+
+### Timesheet
+<img width="1333" alt="Image" src="https://github.com/user-attachments/assets/00a5525e-d4f0-4602-b551-f784de30746e" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented Admin search and date setting logic.
+
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+This cycle was relatively slow. Since the frontend work for the admin portal hasn’t been fully reviewed and merged yet, I wasn’t able to proceed with full integration. However, I did what I could within the current constraints.
+
+I also ran into an issue with CI integration hitting a usage limit, which blocked some testing. I’ve reached out to Scott for clarification on that.
+
+Retrospective:
+The overall development pace of the app feels slow, especially considering the remaining time until the team deadline. I'm a bit concerned about a potential last-minute scramble to finalize things. I hope we can plan well and avoid a situation where we’re scrambling to finish things at the very end.
+
+Also, I think PRs should be actively reviewed in a timely manner to avoid merge conflicts and reduce delays. Keeping the review process more responsive would really help improve our development flow.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- 
