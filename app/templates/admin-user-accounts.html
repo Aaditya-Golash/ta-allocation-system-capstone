@@ -39,13 +39,19 @@
           <td>{{ info.role }}</td>
           {% if info.role != 'admin' %}
         {% if info.is_active %}
-          <td>
-            <button>Edit</button>
-            <button>Deactivate</button>
-          </td>
+        <td>
+          <form method="GET" action="{{ url_for('admin.edit_user', user_id=info.id) }}" style="display:inline;">
+            <button type="submit">Edit</button>
+          </form>
+          <form method="POST" action="{{ url_for('admin.deactivate_user', user_id=info.id) }}" style="display:inline;">
+            <button type="submit">Deactivate</button>
+          </form>
+        </td>
         {% else %}
           <td>
-            <button>Activate</button>
+            <form method="POST" action="{{ url_for('admin.activate_user', user_id=info.id) }}" style="display:inline;">
+            <button type="submit">Activate</button>
+            </form>
           </td>
         {% endif %}
       {% else %}

@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, flash
 from app.models import User
-from app.backend.blueprints.admin.services import ( get_users, remove_user, edit_user_profile, 
+from app.backend.blueprints.admin.services import ( get_users, deactivate_user_account, activate_user_account,
+                                                    edit_user_profile, 
                                                    get_courses, get_applications, get_requests,
                                                    get_assignments, get_reviews)
 from .forms import CreateUserForm
@@ -59,10 +60,24 @@ def create_user():
     return render_template('createuser.html', form=form)
 
 
-@admin_bp.route('/delete/<int:user_id>', methods=['POST'])
-def delete_user(user_id):
-    remove_user(user_id)
-    return redirect('/admin')
+@admin_bp.route('/deactivate/<int:user_id>', methods=['POST'])
+def deactivate_user(user_id):
+    users = deactivate_user_account(user_id)
+    return render_template(
+        'admin-user-accounts.html',
+        current_year=datetime.utcnow().year,
+        users=users
+    )
+
+
+@admin_bp.route('/activate/<int:user_id>', methods=['POST'])
+def activate_user(user_id):
+    users = activate_user_account(user_id)
+    return render_template(
+        'admin-user-accounts.html',
+        current_year=datetime.utcnow().year,
+        users=users
+    )
 
 
 @admin_bp.route('/user/<int:user_id>')

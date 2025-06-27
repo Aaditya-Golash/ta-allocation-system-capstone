@@ -61,19 +61,42 @@ def get_users(role=None, name=None):
     return user_list
 
 
-def remove_user(user_id):
+def deactivate_user_account(user_id):
 
-    user_to_delete = db.session.get(User, user_id)
-    if user_to_delete is None:
+    user_to_deactivate = db.session.query(User).filter_by(id=user_id).first()
+    if user_to_deactivate is None:
             abort(404)
     try:
-        db.session.delete(user_to_delete)
+        user_to_deactivate.is_active = False
         db.session.commit()
     except Exception as e:
-         db.session.rollback()
+        db.session.rollback()
+        print(e)
+
+    users = get_users()
+    return users
+
+
+
+def activate_user_account(user_id):
+
+    user_to_activate = db.session.query(User).filter_by(id=user_id).first()
+    if user_to_activate is None:
+            abort(404)
+    try:
+        user_to_activate.is_active = True
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(e)
+        
+    users = get_users()
+    return users
+
 
 class UserCreationError(Exception):
      pass
+
 
 def create_new_user(firstname, lastname, email, password, role):
      
