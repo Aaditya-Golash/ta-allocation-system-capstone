@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Student Availability{% endblock %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weekly Availability</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+</head>
+<body>
+    <div class="availability container">
+        <h2>Set Your Weekly Availability</h2>
+        <form method="POST">
+            <div class="availability-scroll">
+                <div class="availability-grid">
+                    <div></div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+
+                    {% set times = [
+                        '08:00', '09:00', '10:00', '11:00', '12:00',
+                        '13:00', '14:00', '15:00', '16:00', '17:00',
+                        '18:00', '19:00'
+                    ] %}
+                    {% set days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] %}
+
+                    {% for time in times %}
+                        <div>{{ time }}</div>
+                        {% for day in days %}
+                            {% set checkbox_id = day + '_' + time.replace(':', '') %}
+                            <div>
+                                <input type="checkbox" name="availability" value="{{ day }}_{{ time }}" id="{{ checkbox_id }}">
+                            </div>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="button-center">
+                <button type="submit" class="btn-primary">Save Availability</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+
+{% endblock %}
