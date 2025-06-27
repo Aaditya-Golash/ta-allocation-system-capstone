@@ -219,8 +219,11 @@ def availability():
 
         db.session.commit()
         return redirect(url_for('students.availability'))
+    
+    existing = StudentAvailability.query.filter_by(user_id=user_id).all()
+    saved_slots = {f"{entry.day_of_week.name}_{entry.start_time.strftime('%H:%M')}" for entry in existing}
 
-    return render_template('student/timetable.html')
+    return render_template('student/timetable.html', saved_slots=saved_slots)
 
 
 
