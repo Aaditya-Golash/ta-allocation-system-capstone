@@ -34,8 +34,13 @@
                         <div>{{ time }}</div>
                         {% for day in days %}
                             {% set checkbox_id = day + '_' + time.replace(':', '') %}
+                            {% set value_str = day ~ '_' ~ time %}
                             <div>
-                                <input type="checkbox" name="availability" value="{{ day }}_{{ time }}" id="{{ checkbox_id }}">
+                                <input type="checkbox"
+                                    name="availability"
+                                    value="{{ value_str }}"
+                                    id="{{ checkbox_id }}"
+                                    {% if saved_slots and value_str in saved_slots %}checked{% endif %}>
                             </div>
                         {% endfor %}
                     {% endfor %}
