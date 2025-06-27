@@ -328,12 +328,12 @@ def get_assignments(name=None):
 
 # ==========Reviews==========
 
-def get_reviews():
+def get_reviews(name=None):
     try:
         Student = aliased(User)
         Instructor = aliased(User)
 
-        review_data = (
+        query = (
             db.session.query(
                 TAReview.id,
                 TAReview.student_id,
@@ -349,8 +349,22 @@ def get_reviews():
             .join(Student, TAReview.student_id == Student.id)
             .join(Course, TAReview.course_id == Course.id)
             .join(Instructor, TAReview.reviewer_id == Instructor.id)
-            .all()
         )
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    Student.firstname.ilike(name_like),
+                    Student.lastname.ilike(name_like),
+                    Instructor.firstname.ilike(name_like),
+                    Instructor.lastname.ilike(name_like),
+                    Course.course_code.ilike(name_like),
+                    Course.title.ilike(name_like)
+                )
+            )
+
+        review_data = query.all()
 
         review_list = []
         for review in review_data:

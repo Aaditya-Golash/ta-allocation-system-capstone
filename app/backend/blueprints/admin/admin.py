@@ -129,9 +129,10 @@ def admin_assignments():
 
 # ==============Reviews==============
 
-@admin_bp.route('/admin-reviews')
+@admin_bp.route('/admin-reviews', methods=['GET', 'POST'])
 def admin_reviews():
-    reviews = get_reviews()
+    name = request.args.get("query")
+    reviews = get_reviews(name=name)
     return render_template(
         'admin-reviews.html',
         current_year=datetime.utcnow().year,
