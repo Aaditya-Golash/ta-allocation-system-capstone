@@ -430,7 +430,55 @@ Despite a slower start to the cycle, significant frontend progress was made on S
 - Review teammates' PRs and assist with merging efforts  
 - Maintain daily time logging via Clockify  
 - Begin working on additional components for MVP  
-- Continue internal testing and refinement of frontend logic  
+- Continue internal testing and refinement of frontend logic
+
+# **Cycle 12: Tuesday (24/6) ~ Thursday (26/6)**
+
+### Tuesday (24/6)  
+**Timesheet**  
+**Clockify Report:** 04:36:34 – Logged via Clockify  
+
+**Current Tasks**  
+- Added personal log and submitted team log for Cycle 11  
+- Started rebasing feature branches with the latest changes from `develop`  
+- Began resolving merge conflicts and addressing frontend compatibility issues
+
+### Wednesday (25/6) 
+**Timesheet**  
+**Clockify Report:** 1:00:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Continued with rebasing and troubleshooting persistent issues  
+- Aligned Instructor Portal component structure with updated codebase  
+- Consulted teammates for branch integration strategies  
+
+### Thursday (26/6)  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+
+<img width="809" alt="Screenshot 2025-06-27 at 21 19 36" src="https://github.com/user-attachments/assets/8cec3f8a-40c3-4d4a-b69b-0eb291c85b4f" />
+
+## **Cycle 12 – Goal Review**
+
+### **Reflection**  
+This cycle focused on technical integration work, especially resolving rebase conflicts and syncing frontend components with the latest main branch. Instructor Portal structure was refined and prepped for backend testing.
+
+### **Retrospective**  
+While Thursday was inactive, Tuesday and Wednesday involved deep technical work. Time tracking was accurate, and progress on rebase and portal refinement added momentum for MVP development.
+
+## **Next Cycle Goals (Cycle 13: Friday 27/6 ~ Monday 30/6)**
+
+- Continue improving the Instructor Portal frontend
+  - Refine UI elements and enhance design consistency
+  - Improve usability and layout structure
+- Start development on Admin Pages frontend:
+  - Beautify and polish** the "Create/Edit User Profile" pages presented during the mini-presentation
+  - Design and build new "Create/Edit Course" pages from scratch with consistent styling
+- Maintain consistent daily time tracking using Clockify
+- Conduct PR reviews and support merges from teammates
+- Perform internal testing for responsiveness, validation, and UI behavior
+- Ensure component reusability and clean structural code for long-term maintainability
+
 
 
 
