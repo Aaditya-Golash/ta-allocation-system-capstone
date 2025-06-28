@@ -107,7 +107,7 @@ textarea {
 }
 .sidebar .logo {
     text-align: center;           /* Center content */
-    margin-bottom: 2rem;          /* Spacing below logo */
+    margin-bottom: 3rem;          /* Spacing below logo */
 }
 .sidebar .logo img {
     width: 120px; /* Logo image width */
@@ -200,7 +200,7 @@ textarea {
 .sidebar .logo {
     display: block;       /* Ensure visible */
     text-align: center;   /* Center content */
-    padding: 1rem 0;      /* Vertical spacing */
+    padding: 0;      /* Vertical spacing */
 }
 
 /* Shrink logo image when collapsed */
