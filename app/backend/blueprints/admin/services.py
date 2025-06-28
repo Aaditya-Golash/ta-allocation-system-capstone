@@ -162,6 +162,7 @@ def get_courses(name=None):
                 Course.course_code,
                 Course.title,
                 Course.section,
+                Course.is_active,
                 User.firstname,
                 User.lastname
             )
@@ -186,7 +187,8 @@ def get_courses(name=None):
                 'course_code': course.course_code,
                 'title': course.title,
                 'section': course.section,
-                'instructor_name': f"{course.firstname} {course.lastname}"
+                'instructor_name': f"{course.firstname} {course.lastname}",
+                'is_active': 1 if course.is_active else 0
             }
             course_list.append(course_info)
     except Exception as e:
@@ -194,6 +196,30 @@ def get_courses(name=None):
         course_list = []
 
     return course_list
+
+def remove_courses_info(course_id):
+
+    course_to_remove = db.session.query(Course).filter_by(id=course_id).first()
+    request_to_deactivate = db.session.query(TARequest).filter_by(course_id=course_id).first()
+    application_to_deactivate = db.session.query(TAApplication).filter_by(course_id=course_id).first()
+    assignment_to_deactivate = db.session.query(TAAssignment).filter_by(course_id=course_id).first()
+
+    if course_to_remove is None:
+            abort(404)
+    print("Course to remove:", course_to_remove, flush=True)
+    try:
+        course_to_remove.is_active = False
+        request_to_deactivate.is_active = False
+        application_to_deactivate.is_active = False 
+        assignment_to_deactivate.is_active = False
+        db.session.commit()
+        print("Course removed successfully.", flush=True)
+    except Exception as e:
+        db.session.rollback()
+        print(f"Error removing course: {e}", flush=True)
+
+    courses = get_courses()
+    return courses
 
 # ==========Applications==========
 

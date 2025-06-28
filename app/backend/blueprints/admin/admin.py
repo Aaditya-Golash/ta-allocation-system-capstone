@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, redirect, flash
 from app.models import User
 from app.backend.blueprints.admin.services import ( get_users, deactivate_user_account, activate_user_account,
                                                     edit_user_profile, 
-                                                   get_courses, get_applications, get_requests,
+                                                   get_courses, remove_courses_info,get_applications, get_requests,
                                                    get_assignments, get_reviews)
 from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
@@ -96,10 +96,19 @@ def edit_user(user_id):
 
 # ==========Courses==========
 
-@admin_bp.route('/admin-courses', methods=['GET', 'POST'])
+@admin_bp.route('/admin-courses/', methods=['GET', 'POST'])
 def admin_courses():
     name = request.args.get("query")
     courses = get_courses(name=name)
+    return render_template(
+        'admin-courses.html',
+        current_year=datetime.utcnow().year,
+        courses=courses
+    )
+
+@admin_bp.route('/remove/<int:course_id>', methods=['POST'])
+def remove_courses(course_id):
+    courses = remove_courses_info(course_id)
     return render_template(
         'admin-courses.html',
         current_year=datetime.utcnow().year,
