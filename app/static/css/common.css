@@ -258,6 +258,9 @@ textarea {
   align-items: center;
   margin-bottom: 1rem;
 }
+#date-title{
+    margin-bottom: 0;
+}
 
 /* Search bar layout */
 .search-bar {
