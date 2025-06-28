@@ -45,6 +45,9 @@ button,
     font-size: 1rem;           /* Standard font size */
     transition: background 0.2s; /* Smooth background transition */
 }
+#download-btn {
+  transform: translateY(-10px);
+}
 
 /* Button hover state */
 button:hover,
@@ -315,7 +318,7 @@ textarea {
   border: 1px solid #ccc;
   border-radius: 8px;
   background-color: #f9f9f9;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
@@ -499,9 +502,10 @@ textarea {
 
 /* Push download button to right */
 .download-container {
-    margin-left: auto; /* Auto margin for right alignment */
+  display: flex;
+  justify-content: space-between; /* Push content to edges */
+  align-items: center;            /* Vertically center */
 }
-
 /* Ensure consistency for all buttons */
 .search-bar button,
 .date-row button,
@@ -521,7 +525,7 @@ button {           /* Fallback for any button */
 .blue-btn:hover,
 button:hover {
     background-color: #003366; /* Lighter blue on hover */
-=======
+}
 
 .table-container {
     height: 400px;
