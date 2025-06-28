@@ -635,3 +635,54 @@ No clockify used
 * Ensure cross-browser styling consistency on settings and login pages
 
 * Continue maintaining thorough Clockify logs and regular PR review cadence
+
+# Cycle 12 Tuesday(24/6) ~ Thursday(26/6)
+
+## Tuesday(24/6)
+
+### Timesheet  
+![Clockify](image-22.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Team meeting
+* #2: Plan tasks for the rest of cycle
+* #3: Did Peer Review
+* #4: Personal logs
+* #5: [Reviewed PR #235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235)
+
+---
+
+## Wednesday(25/6)
+
+### Timesheet  
+![clockify](image-20.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Did Dev work on settings page ( merge conflicts)
+
+
+## Thursday(26/6)
+
+### Timesheet  
+![clockify](image-21.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Settings page dev+ testing
+* #2: Personal logs
+* #3: team meeting
+
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- This week focused on repository reorganisation and infrastructure alignment following a Git history cleanup by Joshua. We resolved multiple merge conflicts across frontend and backend branches, reconciling key configuration files and long-lived branches, which temporarily slowed feature development but ensured long-term maintainability. Meanwhile, we stabilised our Docker development environment to ensure consistent local and CI builds, with team members assisting one another to resolve environment mismatches. 
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Following Cycle Goals (What are you going to accomplish during the next cycle)
+* Finalize remaining merge conflict resolutions from the Git history clean-up
+* Rebase and re-test feature branches (e.g., settings, dashboard) against the updated main branch
+* Reintegrate and verify settings features (email/password/theme/profile picture) after environment reset
+* Help unblock stalled PRs due to outdated base branches or test failures
+* Complete environment usage guide updates (e.g., new Dockerfile, .env, volume mounting)
+* Resume implementation of JWT route protection and start integrating user role checks
+* Continue through PR reviews, Clockify logs, and maintain strong CI hygiene
