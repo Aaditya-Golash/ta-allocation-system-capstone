@@ -30,9 +30,9 @@ We held a team meeting on Tuesday, June 24th to discuss current work, share idea
 | [#129](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/129) | Role Based Action Control |  | Aaditya | In progress |
 | [#165](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/165) | Automated Testing | | Joy |In Review |
 | [#183](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/183) | TA Coordinator Portal | | Sammie |In Progress |
-| [#219](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/219) | Route Protection |  | Joshua | 
-| [#212](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/212) | Build Settings Page | | Aaditya |
-|[#217](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/217)  | Implement Admin backend| |Joy     |
+| [#219](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/219) | Route Protection |  | Joshua |In Progress |
+| [#212](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/212) | Build Settings Page | | Aaditya |In Progress |
+|[#217](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/217)  | Implement Admin backend| |Joy     |In Progress |
 
 ## Burn-up Chart (Velocity):
 ### June 24 - June 26
