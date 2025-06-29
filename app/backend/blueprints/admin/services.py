@@ -370,6 +370,7 @@ def get_assignments(name=None):
                 TAAssignment.id,
                 TAAssignment.student_id,
                 TAAssignment.course_id,
+                TAAssignment.is_active,
                 User.firstname,
                 User.lastname,
                 Course.course_code,
@@ -400,7 +401,8 @@ def get_assignments(name=None):
                 'course_code': assignment.course_code,
                 'title': assignment.title,
                 'section': assignment.section,
-                'student_name': f"{assignment.firstname} {assignment.lastname}"
+                'student_name': f"{assignment.firstname} {assignment.lastname}",
+                'is_active': 1 if assignment.is_active else 0
             }
             assignment_list.append(assignment_info)
     except Exception as e:
@@ -408,6 +410,21 @@ def get_assignments(name=None):
         assignment_list = []
 
     return assignment_list
+
+def remove_assignments_info(assignment_id):
+
+    assignment_to_remove = db.session.query(TAAssignment).filter_by(id=assignment_id).first()
+    if assignment_to_remove is None:
+            abort(404)
+    try:
+        assignment_to_remove.is_active = False
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(f"Error removing course: {e}", flush=True)
+
+    assignments = get_assignments()
+    return assignments
 
 # ==========Reviews==========
 
