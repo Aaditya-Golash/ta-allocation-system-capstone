@@ -247,6 +247,8 @@ class TAReview(db.Model):
     rating = Column(Integer)  # You may add validation in app code for 1-5
     review_details = Column(JSON)
     created_at = Column(TIMESTAMP, server_default=func.now())
+    is_active = Column(Boolean, default=True)
+
 
     ta_assignment = relationship("TAAssignment", back_populates="reviews")
     reviewer = relationship("User", back_populates="reviews_written", foreign_keys=[reviewer_id])

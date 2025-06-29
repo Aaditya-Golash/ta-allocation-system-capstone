@@ -4,7 +4,7 @@ from app.backend.blueprints.admin.services import ( get_users, deactivate_user_a
                                                     edit_user_profile, 
                                                    get_courses, remove_courses_info,get_applications,
                                                    remove_applications_info, get_requests, remove_requests_info,
-                                                   get_assignments, remove_assignments_info, get_reviews)
+                                                   get_assignments, remove_assignments_info, get_reviews, remove_reviews_info)
 from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
 from app.extensions import db
@@ -185,6 +185,15 @@ def remove_assignments(assignment_id):
 def admin_reviews():
     name = request.args.get("query")
     reviews = get_reviews(name=name)
+    return render_template(
+        'admin-reviews.html',
+        current_year=datetime.utcnow().year,
+        reviews = reviews
+    )
+
+@admin_bp.route('/remove-reviews/<int:review_id>', methods=['POST'])
+def remove_reviews(review_id):
+    reviews = remove_reviews_info(review_id)
     return render_template(
         'admin-reviews.html',
         current_year=datetime.utcnow().year,

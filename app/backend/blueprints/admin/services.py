@@ -438,6 +438,7 @@ def get_reviews(name=None):
                 TAReview.id,
                 TAReview.student_id,
                 TAReview.course_id,
+                TAReview.is_active,
                 Course.course_code,
                 Course.title,
                 Course.section,
@@ -474,7 +475,8 @@ def get_reviews(name=None):
                 'course_code': review.course_code,
                 'title': review.title,
                 'section': review.section,
-                'instructor_name': f"{review.instructor_firstname} {review.instructor_lastname}"
+                'instructor_name': f"{review.instructor_firstname} {review.instructor_lastname}",
+                'is_active': 1 if review.is_active else 0
             }
             review_list.append(review_info)
     except Exception as e:
@@ -482,3 +484,18 @@ def get_reviews(name=None):
         review_list = []
 
     return review_list
+
+def remove_reviews_info(review_id):
+
+    review_to_remove = db.session.query(TAReview).filter_by(id=review_id).first()
+    if review_to_remove is None:
+            abort(404)
+    try:
+        review_to_remove.is_active = False
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(f"Error removing course: {e}", flush=True)
+
+    reviews = get_reviews()
+    return reviews
