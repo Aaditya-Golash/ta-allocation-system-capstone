@@ -26,7 +26,13 @@
             {% for app in applications %}
             <tr>
                 <td>{{ app.id }}</td><td>{{ app.student_name }}</td><td>{{ app.course_code }} : {{ app.title }}</td>
-                <td><button>Edit</button><button>Delete</button></td>
+                {% if app.is_active %}
+                    <form method="POST" action="{{ url_for('admin.remove_applications', app_id=app.id) }}" style="display:inline;">
+                        <td><button>Edit</button><button>Delete</button></td>
+                    </form>
+                {% else %}
+                    <td></td>
+                {% endif %}
             </tr>
             {% endfor %}
             </tbody>

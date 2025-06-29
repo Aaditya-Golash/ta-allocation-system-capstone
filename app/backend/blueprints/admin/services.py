@@ -206,14 +206,12 @@ def remove_courses_info(course_id):
 
     if course_to_remove is None:
             abort(404)
-    print("Course to remove:", course_to_remove, flush=True)
     try:
         course_to_remove.is_active = False
         request_to_deactivate.is_active = False
         application_to_deactivate.is_active = False 
         assignment_to_deactivate.is_active = False
         db.session.commit()
-        print("Course removed successfully.", flush=True)
     except Exception as e:
         db.session.rollback()
         print(f"Error removing course: {e}", flush=True)
@@ -233,6 +231,7 @@ def get_applications(name=None):
                 TAApplication.id,
                 TAApplication.student_id,
                 TAApplication.course_id,
+                TAApplication.is_active,
                 Student.firstname.label('student_firstname'),
                 Student.lastname.label('student_lastname'),
                 Course.course_code,
@@ -253,7 +252,7 @@ def get_applications(name=None):
                     Student.firstname.ilike(name_like),
                     Student.lastname.ilike(name_like),
                     Course.course_code.ilike(name_like),
-                    Course.title.ilike(name_like),
+                    Course.title.ilike(name_like)
                 )
             )
 
@@ -267,7 +266,8 @@ def get_applications(name=None):
                 'course_code': app.course_code,
                 'title': app.title,
                 'section': app.section,
-                'instructor_name': f"{app.instructor_firstname} {app.instructor_lastname}"
+                'instructor_name': f"{app.instructor_firstname} {app.instructor_lastname}",
+                'is_active': 1 if app.is_active else 0
             }
             application_list.append(application_info)
 
@@ -276,6 +276,22 @@ def get_applications(name=None):
         application_list = []
 
     return application_list
+
+def remove_applications_info(application_id):
+
+    application_to_remove = db.session.query(TAApplication).filter_by(id=application_id).first()
+    if application_to_remove is None:
+            abort(404)
+    try:
+        application_to_remove.is_active = False
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(f"Error removing course: {e}", flush=True)
+
+    applications = get_applications()
+    return applications
+
 
 # ==========Requests==========
 
