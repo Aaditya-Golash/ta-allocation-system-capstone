@@ -78,7 +78,7 @@ a { text-decoration: none; color: inherit; }
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    justify-content: space-between;
+    justify-content: flex-start;
 }
 
 /* Toggle button */

@@ -3,271 +3,86 @@
 {% block title %}Instructor Dashboard - UBC TA Management{% endblock %}
 
 {% block content %}
-<style>
-  .container {
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-  }
-  .mb-12 {
-    margin-bottom: 3rem;
-  }
-  .text-3xl {
-    font-size: 1.875rem;
-  }
-  .font-bold {
-    font-weight: 700;
-  }
-  .text-gray-800 {
-    color: #2d3748;
-  }
-  .mb-6 {
-    margin-bottom: 1.5rem;
-  }
-  .bg-white {
-    background-color: #fff;
-  }
-  .shadow-md {
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
-  }
-  .rounded-lg {
-    border-radius: 0.5rem;
-  }
-  .overflow-hidden {
-    overflow: hidden;
-  }
-  .min-w-full {
-    min-width: 100%;
-  }
-  .divide-y > :not([hidden]) ~ :not([hidden]) {
-    border-top-width: 1px;
-    border-color: #e5e7eb;
-  }
-  .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
-    border-color: #e5e7eb;
-  }
-  .bg-gray-50 {
-    background-color: #f9fafb;
-  }
-  .px-6 {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-  .py-3 {
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-  }
-  .text-left {
-    text-align: left;
-  }
-  .text-xs {
-    font-size: 0.75rem;
-  }
-  .font-medium {
-    font-weight: 500;
-  }
-  .text-gray-500 {
-    color: #6b7280;
-  }
-  .uppercase {
-    text-transform: uppercase;
-  }
-  .tracking-wider {
-    letter-spacing: 0.05em;
-  }
-  .text-center {
-    text-align: center;
-  }
-  .divide-y > :not([hidden]) ~ :not([hidden]) {
-    border-top-width: 1px;
-  }
-  .py-4 {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-  }
-  .whitespace-nowrap {
-    white-space: nowrap;
-  }
-  .text-sm {
-    font-size: 0.875rem;
-  }
-  .text-gray-900 {
-    color: #111827;
-  }
-  .text-red-600 {
-    color: #dc2626;
-  }
-  .font-semibold {
-    font-weight: 600;
-  }
-  .px-3 {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
-  }
-  .py-1 {
-    padding-top: 0.25rem;
-    padding-bottom: 0.25rem;
-  }
-  .inline-flex {
-    display: inline-flex;
-  }
-  .leading-5 {
-    line-height: 1.25rem;
-  }
-  .rounded-full {
-    border-radius: 9999px;
-  }
-  .bg-yellow-100 {
-    background-color: #fef3c7;
-  }
-  .text-yellow-800 {
-    color: #92400e;
-  }
-  .bg-green-100 {
-    background-color: #d1fae5;
-  }
-  .text-green-800 {
-    color: #065f46;
-  }
-  .bg-gray-100 {
-    background-color: #f3f4f6;
-  }
-  .inline-block {
-    display: inline-block;
-  }
-  .px-4 {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-  .py-2 {
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
-  }
-  .bg-blue-600 {
-    background-color: #2563eb;
-  }
-  .text-white {
-    color: #fff;
-  }
-  .hover\:bg-blue-700:hover {
-    background-color: #1d4ed8;
-  }
-  .focus\:outline-none:focus {
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-  }
-  .focus\:ring-2:focus {
-    --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
-    --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
-    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
-  }
-  .focus\:ring-blue-500:focus {
-    --tw-ring-color: #3b82f6;
-  }
-  .focus\:ring-opacity-75:focus {
-    --tw-ring-opacity: 0.75;
-  }
-  .text-green-600 {
-    color: #16a34a;
-  }
-  .text-blue-600 {
-    color: #2563eb;
-  }
-  .hover\:text-blue-800:hover {
-    color: #1e40af;
-  }
-  .hover\:underline:hover {
-    text-decoration: underline;
-  }
-  .italic {
-    font-style: italic;
-  }
-</style>
-<div class="container mx-auto px-4 py-8">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/instructor_dashboard.css') }}">
+<div class="page-container">
 
-
-  <section class="mb-12">
-    <h2 class="text-3xl font-bold text-gray-800 mb-6">My Courses - TA Request Status</h2>
-    <div class="bg-white shadow-md rounded-lg overflow-hidden">
-      <table class="min-w-full divide-y divide-gray-200">
-        <thead class="bg-gray-50">
+  <section class="section">
+    <h2 class="section-title">My Courses - TA Request Status</h2>
+    <div class="table-container">
+      <table class="table">
+        <thead class="table-header">
           <tr>
-            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Course</th>
-            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Enrollment</th>
-            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider"># Labs</th>
-            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">TAs Assigned</th>
-            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Request Status</th>
-            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+            <th>Course</th>
+            <th class="text-center">Enrollment</th>
+            <th class="text-center"># Labs</th>
+            <th class="text-center">TAs Assigned</th>
+            <th class="text-center">Request Status</th>
+            <th class="text-center">Actions</th>
           </tr>
         </thead>
-        <tbody class="bg-white divide-y divide-gray-200">
-
+        <tbody class="table-body">
           <tr>
-            <td class="px-6 py-4 whitespace-nowrap">
-              <div class="text-sm font-medium text-gray-900">COSC 110</div>
-              <div class="text-sm text-gray-500">Computer Science 110: Intro to Programming</div>
-              <div class="text-sm text-gray-500">Fall 2024</div>
+            <td class="table-cell">
+              <div class="table-cell-main">COSC 110</div>
+              <div class="table-cell-sub">Computer Science 110: Intro to Programming</div>
+              <div class="table-cell-sub">Fall 2024</div>
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">450</td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">3</td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
-              <span class="text-red-600 font-semibold">1/3</span>
+            <td class="table-cell text-center">450</td>
+            <td class="table-cell text-center">3</td>
+            <td class="table-cell text-center">
+              <span class="text-danger">1/3</span>
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-center">
-              <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+            <td class="table-cell text-center">
+              <span class="status-badge status-pending">
                 Pending
               </span>
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-              <a href="{{ url_for('instructors.instructor_requests') }}" class="inline-block px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75">
+            <td class="table-cell text-center">
+              <a href="{{ url_for('instructors.instructor_requests') }}" class="btn btn-primary">
                 Update Request
               </a>
             </td>
           </tr>
-
           <tr>
-            <td class="px-6 py-4 whitespace-nowrap">
-              <div class="text-sm font-medium text-gray-900">COSC 210</div>
-              <div class="text-sm text-gray-500">Computer Science 210: Software Construction</div>
-              <div class="text-sm text-gray-500">Fall 2024</div>
+            <td class="table-cell">
+              <div class="table-cell-main">COSC 210</div>
+              <div class="table-cell-sub">Computer Science 210: Software Construction</div>
+              <div class="table-cell-sub">Fall 2024</div>
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">280</td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">2</td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
-              <span class="text-green-600 font-semibold">2/2</span>
+            <td class="table-cell text-center">280</td>
+            <td class="table-cell text-center">2</td>
+            <td class="table-cell text-center">
+              <span class="text-success">2/2</span>
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-center">
-              <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+            <td class="table-cell text-center">
+              <span class="status-badge status-approved">
                 Approved
               </span>
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-              <a href="{{ url_for('instructors.instructor_requests') }}" class="inline-block px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75">
+            <td class="table-cell text-center">
+              <a href="{{ url_for('instructors.instructor_requests') }}" class="btn btn-primary">
                 Update Request
               </a>
             </td>
           </tr>
           <tr>
-            <td class="px-6 py-4 whitespace-nowrap">
-              <div class="text-sm font-medium text-gray-900">COSC 121</div>
-              <div class="text-sm text-gray-500">Computer Science 121: Models of Computation</div>
-              <div class="text-sm text-gray-500">Fall 2024</div>
+            <td class="table-cell">
+              <div class="table-cell-main">COSC 121</div>
+              <div class="table-cell-sub">Computer Science 121: Models of Computation</div>
+              <div class="table-cell-sub">Fall 2024</div>
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">320</td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">2</td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
-              <span class="text-red-600 font-semibold">0/2</span>
+            <td class="table-cell text-center">320</td>
+            <td class="table-cell text-center">2</td>
+            <td class="table-cell text-center">
+              <span class="text-danger">0/2</span>
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-center">
-              <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
+            <td class="table-cell text-center">
+              <span class="status-badge status-not-requested">
                 Not Requested
               </span>
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
-              <a href="{{ url_for('instructors.instructor_requests') }}" class="inline-block px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75">
+            <td class="table-cell text-center">
+              <a href="{{ url_for('instructors.instructor_requests') }}" class="btn btn-primary">
                 Request TAs
               </a>
             </td>
@@ -277,31 +92,28 @@
     </div>
   </section>
 
-
   <section>
-    <h2 class="text-3xl font-bold text-gray-800 mb-6">Assigned Teaching Assistants</h2>
-    <div class="bg-white shadow-md rounded-lg overflow-hidden">
-      <table class="min-w-full divide-y divide-gray-200">
-        <thead class="bg-gray-50">
+    <h2 class="section-title">Assigned Teaching Assistants</h2>
+    <div class="table-container">
+      <table class="table">
+        <thead class="table-header">
           <tr>
-            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Course</th>
-            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Assigned Students</th>
+            <th>Course</th>
+            <th>Assigned Students</th>
           </tr>
         </thead>
-        <tbody class="bg-white divide-y divide-gray-200">
-
+        <tbody class="table-body">
           <tr>
-            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">COSC 110</td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-              <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline">Alice Smith</a>, 
-              <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline">Bob Lee</a>
+            <td class="table-cell table-cell-main">COSC 110</td>
+            <td class="table-cell">
+              <a href="#" class="link">Alice Smith</a>, 
+              <a href="#" class="link">Bob Lee</a>
             </td>
           </tr>
-
           <tr>
-            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">COSC 210</td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-              <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline">Charlie Brown</a>
+            <td class="table-cell table-cell-main">COSC 210</td>
+            <td class="table-cell">
+              <a href="#" class="link">Charlie Brown</a>
             </td>
           </tr>
         </tbody>
@@ -309,4 +121,4 @@
     </div>
   </section>
 </div>
-{% endblock %} 
+{% endblock %}

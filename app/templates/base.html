@@ -6,7 +6,12 @@
 
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,500&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ url_for('css_static', filename='common.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+    <style>
+        .content {
+            justify-content: flex-start !important;
+        }
+    </style>
 </head>
 <body>
 <div class="app-container">
