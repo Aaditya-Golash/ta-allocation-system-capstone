@@ -303,6 +303,7 @@ def get_requests(name=None):
                 TARequest.id,
                 TARequest.instructor_id,
                 TARequest.course_id,
+                TARequest.is_active,
                 User.firstname,
                 User.lastname,
                 Course.course_code,
@@ -333,7 +334,8 @@ def get_requests(name=None):
                 'course_code': request.course_code,
                 'title': request.title,
                 'section': request.section,
-                'instructor_name': f"{request.firstname} {request.lastname}"
+                'instructor_name': f"{request.firstname} {request.lastname}",
+                'is_active': 1 if request.is_active else 0
             }
             request_list.append(request_info)
 
@@ -342,6 +344,21 @@ def get_requests(name=None):
         request_list = []
 
     return request_list
+
+def remove_requests_info(request_id):
+
+    requests_to_remove = db.session.query(TARequest).filter_by(id=request_id).first()
+    if requests_to_remove is None:
+            abort(404)
+    try:
+        requests_to_remove.is_active = False
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(f"Error removing course: {e}", flush=True)
+
+    requests = get_requests()
+    return requests
 
 # ==========Assignments==========
 

@@ -3,7 +3,7 @@ from app.models import User
 from app.backend.blueprints.admin.services import ( get_users, deactivate_user_account, activate_user_account,
                                                     edit_user_profile, 
                                                    get_courses, remove_courses_info,get_applications,
-                                                   remove_applications_info, get_requests,
+                                                   remove_applications_info, get_requests, remove_requests_info,
                                                    get_assignments, get_reviews)
 from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
@@ -143,6 +143,15 @@ def remove_applications(app_id):
 def admin_requests():
     name = request.args.get("query")
     ta_requests = get_requests(name=name)
+    return render_template(
+        'admin-requests.html',
+        current_year=datetime.utcnow().year,
+        ta_requests = ta_requests
+    )
+
+@admin_bp.route('/remove-requests/<int:request_id>', methods=['POST'])
+def remove_requests(request_id):
+    ta_requests = remove_requests_info(request_id)
     return render_template(
         'admin-requests.html',
         current_year=datetime.utcnow().year,
