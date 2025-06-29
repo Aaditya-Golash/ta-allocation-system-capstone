@@ -2,87 +2,93 @@
 
 {% block title %}Instructor Dashboard - UBC TA Management{% endblock %}
 
-{% block content %}
+{% block head_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/instructor_dashboard.css') }}">
-<div class="page-container">
+{% endblock %}
 
-  <section class="section">
-    <h2 class="section-title">My Courses - TA Request Status</h2>
-    <div class="table-container">
-      <table class="table">
-        <thead class="table-header">
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+
+
+  <section class="mb-12">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">My Courses - TA Request Status</h2>
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
           <tr>
-            <th>Course</th>
-            <th class="text-center">Enrollment</th>
-            <th class="text-center"># Labs</th>
-            <th class="text-center">TAs Assigned</th>
-            <th class="text-center">Request Status</th>
-            <th class="text-center">Actions</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Course</th>
+            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Enrollment</th>
+            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider"># Labs</th>
+            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">TAs Assigned</th>
+            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Request Status</th>
+            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
           </tr>
         </thead>
-        <tbody class="table-body">
+        <tbody class="bg-white divide-y divide-gray-200">
+
           <tr>
-            <td class="table-cell">
-              <div class="table-cell-main">COSC 110</div>
-              <div class="table-cell-sub">Computer Science 110: Intro to Programming</div>
-              <div class="table-cell-sub">Fall 2024</div>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm font-medium text-gray-900">COSC 110</div>
+              <div class="text-sm text-gray-500">Computer Science 110: Intro to Programming</div>
+              <div class="text-sm text-gray-500">Fall 2024</div>
             </td>
-            <td class="table-cell text-center">450</td>
-            <td class="table-cell text-center">3</td>
-            <td class="table-cell text-center">
-              <span class="text-danger">1/3</span>
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">450</td>
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">3</td>
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+              <span class="text-red-600 font-semibold">1/3</span>
             </td>
-            <td class="table-cell text-center">
-              <span class="status-badge status-pending">
+            <td class="px-6 py-4 whitespace-nowrap text-center">
+              <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
                 Pending
               </span>
             </td>
-            <td class="table-cell text-center">
-              <a href="{{ url_for('instructors.instructor_requests') }}" class="btn btn-primary">
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+              <a href="{{ url_for('instructors.instructor_requests') }}" class="inline-block px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75">
                 Update Request
               </a>
             </td>
           </tr>
+
           <tr>
-            <td class="table-cell">
-              <div class="table-cell-main">COSC 210</div>
-              <div class="table-cell-sub">Computer Science 210: Software Construction</div>
-              <div class="table-cell-sub">Fall 2024</div>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm font-medium text-gray-900">COSC 210</div>
+              <div class="text-sm text-gray-500">Computer Science 210: Software Construction</div>
+              <div class="text-sm text-gray-500">Fall 2024</div>
             </td>
-            <td class="table-cell text-center">280</td>
-            <td class="table-cell text-center">2</td>
-            <td class="table-cell text-center">
-              <span class="text-success">2/2</span>
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">280</td>
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">2</td>
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+              <span class="text-green-600 font-semibold">2/2</span>
             </td>
-            <td class="table-cell text-center">
-              <span class="status-badge status-approved">
+            <td class="px-6 py-4 whitespace-nowrap text-center">
+              <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
                 Approved
               </span>
             </td>
-            <td class="table-cell text-center">
-              <a href="{{ url_for('instructors.instructor_requests') }}" class="btn btn-primary">
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+              <a href="{{ url_for('instructors.instructor_requests') }}" class="inline-block px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75">
                 Update Request
               </a>
             </td>
           </tr>
           <tr>
-            <td class="table-cell">
-              <div class="table-cell-main">COSC 121</div>
-              <div class="table-cell-sub">Computer Science 121: Models of Computation</div>
-              <div class="table-cell-sub">Fall 2024</div>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <div class="text-sm font-medium text-gray-900">COSC 121</div>
+              <div class="text-sm text-gray-500">Computer Science 121: Models of Computation</div>
+              <div class="text-sm text-gray-500">Fall 2024</div>
             </td>
-            <td class="table-cell text-center">320</td>
-            <td class="table-cell text-center">2</td>
-            <td class="table-cell text-center">
-              <span class="text-danger">0/2</span>
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">320</td>
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-500">2</td>
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+              <span class="text-red-600 font-semibold">0/2</span>
             </td>
-            <td class="table-cell text-center">
-              <span class="status-badge status-not-requested">
+            <td class="px-6 py-4 whitespace-nowrap text-center">
+              <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
                 Not Requested
               </span>
             </td>
-            <td class="table-cell text-center">
-              <a href="{{ url_for('instructors.instructor_requests') }}" class="btn btn-primary">
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+              <a href="{{ url_for('instructors.instructor_requests') }}" class="inline-block px-4 py-2 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75">
                 Request TAs
               </a>
             </td>
@@ -92,28 +98,31 @@
     </div>
   </section>
 
+
   <section>
-    <h2 class="section-title">Assigned Teaching Assistants</h2>
-    <div class="table-container">
-      <table class="table">
-        <thead class="table-header">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6">Assigned Teaching Assistants</h2>
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
           <tr>
-            <th>Course</th>
-            <th>Assigned Students</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Course</th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Assigned Students</th>
           </tr>
         </thead>
-        <tbody class="table-body">
+        <tbody class="bg-white divide-y divide-gray-200">
+  
           <tr>
-            <td class="table-cell table-cell-main">COSC 110</td>
-            <td class="table-cell">
-              <a href="#" class="link">Alice Smith</a>, 
-              <a href="#" class="link">Bob Lee</a>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">COSC 110</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline">Alice Smith</a>, 
+              <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline">Bob Lee</a>
             </td>
           </tr>
+  
           <tr>
-            <td class="table-cell table-cell-main">COSC 210</td>
-            <td class="table-cell">
-              <a href="#" class="link">Charlie Brown</a>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">COSC 210</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+              <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline">Charlie Brown</a>
             </td>
           </tr>
         </tbody>
@@ -121,4 +130,4 @@
     </div>
   </section>
 </div>
-{% endblock %}
+{% endblock %} 
