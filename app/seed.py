@@ -23,7 +23,7 @@ def seed():
 
         # 2. Insert users
         users = [
-            User(email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', profile_picture_data=None, is_active=False),
+            User(email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', profile_picture_data=None, is_active=True),
             User(email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_data=None, is_active=True),
             User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_data=None, is_active=True),
             User(email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_data=None, is_active=True),
@@ -224,7 +224,7 @@ def seed():
                 assignment_start_date=date(2025, 9, 1),
                 assignment_end_date=date(2025, 12, 15),
                 lab_section="Lab3",
-                is_active=False,
+                is_active=True,
                 auto_expire=True,
                 expired_by_admin=True,
                 status=AssignmentStatus.Declined
