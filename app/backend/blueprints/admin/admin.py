@@ -18,7 +18,7 @@ admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 def admin_dashboard():
     return render_template(
         'admin/dashboard.html',
-        current_year=datetime.now(timezone.utc)
+        current_year=datetime.now().year
     )
 
 # ==============Users==============
@@ -32,7 +32,7 @@ def admin_user_accounts():
 
     return render_template(
         'admin/user-accounts.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         users=users
     )
 @admin_bp.route('/create', methods=['GET', 'POST'])
@@ -62,7 +62,7 @@ def deactivate_user(user_id):
     flash(f"User '{firstname} {lastname}' deactivated successfully.", "success")
     return render_template(
         'admin/user-accounts.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         users=users
     )
 
@@ -73,7 +73,7 @@ def activate_user(user_id):
     flash(f"User '{firstname} {lastname}' activated successfully.", "success")
     return render_template(
         'admin/user-accounts.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         users=users
     )
 
@@ -100,7 +100,7 @@ def admin_courses():
     courses = get_courses(name=name)
     return render_template(
         'admin/courses.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         courses=courses
     )
 
@@ -110,7 +110,7 @@ def remove_courses(course_id):
     flash(f"Course '{course_code} {title}' removed successfully.", "success")
     return render_template(
         'admin/courses.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         courses=courses
     )
 
@@ -122,7 +122,7 @@ def admin_applications():
     applications = get_applications(name=name)
     return render_template(
         'admin/applications.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         applications = applications
     )
 
@@ -132,7 +132,7 @@ def remove_applications(app_id):
     flash(f"Application ID: {app_id} removed successfully.", "success")
     return render_template(
         'admin/applications.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         applications=applications
     )
 
@@ -144,7 +144,7 @@ def admin_requests():
     ta_requests = get_requests(name=name)
     return render_template(
         'admin/requests.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         ta_requests = ta_requests
     )
 
@@ -154,7 +154,7 @@ def remove_requests(request_id):
     flash(f"Request ID: {request_id} removed successfully.", "success")
     return render_template(
         'admin/requests.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         ta_requests = ta_requests
     )
 
@@ -166,7 +166,7 @@ def admin_assignments():
     assignments = get_assignments(name=name)
     return render_template(
         'admin/assignments.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         assignments = assignments
     )
 
@@ -176,7 +176,7 @@ def remove_assignments(assignment_id):
     flash(f"Assignment ID: {assignment_id} removed successfully.", "success")
     return render_template(
         'admin/assignments.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         assignments = assignments
     )
 
@@ -188,7 +188,7 @@ def admin_reviews():
     reviews = get_reviews(name=name)
     return render_template(
         'admin/reviews.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         reviews = reviews
     )
 
@@ -198,6 +198,6 @@ def remove_reviews(review_id):
     flash(f"Review ID: {review_id} removed successfully.", "success")
     return render_template(
         'admin/reviews.html',
-        current_year=datetime.now(timezone.utc),
+        current_year=datetime.now().year,
         reviews = reviews
     )

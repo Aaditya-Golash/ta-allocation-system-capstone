@@ -4,17 +4,19 @@
 
 {% block content %}
 <div class="dashboard-container">
-    <h2 class="page-title">Courses</h2>
-    <!-- Display Flashed Messages -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            {% for category, message in messages %}
-                <div class="flash flash-{{ category }} mb-4 p-4 rounded-md bg-green-100 text-green-800 border border-green-200">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
+    <div class="flex items-center gap-4">
+        <h2 class="page-title">Courses</h2>
+        <!-- Display Flashed Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }} mb-4 p-4 rounded-md bg-green-100 text-green-800 border border-green-200 text-sm">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
     <form method="GET" action="{{ url_for('admin.admin_courses') }}">
         <div class="search-bar">
             <input
@@ -33,23 +35,28 @@
             <tr><th>Name</th><th>Instructor</th><th>Actions</th></tr>
             </thead>
             <tbody>
-            {% for course in courses %}
-                {% if course.is_active %}
+            {% set active_courses = courses | selectattr("is_active") | list %}
+
+            {% if active_courses %}
+                {% for course in active_courses %}
                     <tr>
                         <td>{{ course.course_code }}: {{ course.title }}</td>
                         <td>{{ course.instructor_name }}</td>
-                            <td>
-                                <button>Edit</button>
-                                <form method="POST" action="{{ url_for('admin.remove_courses', course_id=course.id) }}" style="display:inline;">
-                                    <button type="submit" onclick="return confirm('Are you sure you want to remove the course {{ course.course_code }}: {{ course.title }}?')">
-                                        Remove
-                                    </button>
-                                </form>
-                            </td>
-                        </td>   
+                        <td>
+                            <button>Edit</button>
+                            <form method="POST" action="{{ url_for('admin.remove_courses', course_id=course.id) }}" style="display:inline;">
+                                <button type="submit" onclick="return confirm('Are you sure you want to remove the course {{ course.course_code }}: {{ course.title }}?')">
+                                    Remove
+                                </button>
+                            </form>
+                        </td>
                     </tr>
-                {% endif %}
-            {% endfor %}
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="3" class="text-center py-4 text-gray-500">No courses found.</td>
+                </tr>
+            {% endif %}
             </tbody>
         </table>
     </div>
