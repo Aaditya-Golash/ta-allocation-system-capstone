@@ -257,10 +257,6 @@ a { text-decoration: none; color: inherit; }
     text-align: center;
 }
 
-.text-center {
-    text-align: center;
-}
-
 .table-container {
     height: 400px;
 }
@@ -278,6 +274,10 @@ a { text-decoration: none; color: inherit; }
     padding: 0.75rem 0.75rem;
     border-bottom: 1px solid #eee;
     text-align: left;
+}
+
+.data-table th, .data-table .text-center {
+    text-align: center;
 }
 
 .data-table tbody tr:nth-child(even) {
