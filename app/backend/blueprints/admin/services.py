@@ -74,8 +74,7 @@ def deactivate_user_account(user_id):
         print(e)
 
     users = get_users()
-    return users
-
+    return users, user_to_deactivate.firstname, user_to_deactivate.lastname
 
 
 def activate_user_account(user_id):
@@ -91,7 +90,7 @@ def activate_user_account(user_id):
         print(e)
         
     users = get_users()
-    return users
+    return users, user_to_activate.firstname, user_to_activate.lastname
 
 
 class UserCreationError(Exception):
@@ -217,7 +216,9 @@ def remove_courses_info(course_id):
         print(f"Error removing course: {e}", flush=True)
 
     courses = get_courses()
-    return courses
+    return courses, course_to_remove.course_code, course_to_remove.title
+
+
 
 # ==========Applications==========
 

@@ -5,6 +5,16 @@
 {% block content %}
 <div class="dashboard-container">
     <h2 class="page-title">Assignments</h2>
+    <!-- Display Flashed Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }} mb-4 p-4 rounded-md bg-green-100 text-green-800 border border-green-200">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
     <form method="GET" action="{{ url_for('admin.admin_assignments') }}">
         <div class="search-bar">
             <input

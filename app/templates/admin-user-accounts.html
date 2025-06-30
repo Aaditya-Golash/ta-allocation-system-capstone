@@ -3,8 +3,21 @@
 {% block title %}User Accounts{% endblock %}
 
 {% block content %}
+<!-- <head>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head> -->
 <div class="dashboard-container">
   <h2 class="page-title">User Accounts</h2>
+  <!-- Display Flashed Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }} mb-4 p-4 rounded-md bg-green-100 text-green-800 border border-green-200">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
   <form method="GET" action="{{ url_for('admin.admin_user_accounts') }}">
     <div class="search-bar">
       <select name="role">

@@ -63,7 +63,8 @@ def create_user():
 
 @admin_bp.route('/deactivate/<int:user_id>', methods=['POST'])
 def deactivate_user(user_id):
-    users = deactivate_user_account(user_id)
+    users, firstname, lastname = deactivate_user_account(user_id)
+    flash(f"User '{firstname} {lastname}' deactivated successfully.", "success")
     return render_template(
         'admin-user-accounts.html',
         current_year=datetime.now(timezone.utc),
@@ -73,7 +74,8 @@ def deactivate_user(user_id):
 
 @admin_bp.route('/activate/<int:user_id>', methods=['POST'])
 def activate_user(user_id):
-    users = activate_user_account(user_id)
+    users, firstname, lastname = activate_user_account(user_id)
+    flash(f"User '{firstname} {lastname}' activated successfully.", "success")
     return render_template(
         'admin-user-accounts.html',
         current_year=datetime.now(timezone.utc),
@@ -109,7 +111,8 @@ def admin_courses():
 
 @admin_bp.route('/remove-courses/<int:course_id>', methods=['POST'])
 def remove_courses(course_id):
-    courses = remove_courses_info(course_id)
+    courses, course_code, title = remove_courses_info(course_id)
+    flash(f"Course '{course_code} {title}' removed successfully.", "success")
     return render_template(
         'admin-courses.html',
         current_year=datetime.now(timezone.utc),
@@ -131,6 +134,7 @@ def admin_applications():
 @admin_bp.route('/remove-apps/<int:app_id>', methods=['POST'])
 def remove_applications(app_id):
     applications = remove_applications_info(app_id)
+    flash(f"Application ID: {app_id} removed successfully.", "success")
     return render_template(
         'admin-applications.html',
         current_year=datetime.now(timezone.utc),
@@ -152,6 +156,7 @@ def admin_requests():
 @admin_bp.route('/remove-requests/<int:request_id>', methods=['POST'])
 def remove_requests(request_id):
     ta_requests = remove_requests_info(request_id)
+    flash(f"Request ID: {request_id} removed successfully.", "success")
     return render_template(
         'admin-requests.html',
         current_year=datetime.now(timezone.utc),
@@ -173,6 +178,7 @@ def admin_assignments():
 @admin_bp.route('/remove-assignments/<int:assignment_id>', methods=['POST'])
 def remove_assignments(assignment_id):
     assignments = remove_assignments_info(assignment_id)
+    flash(f"Assignment ID: {assignment_id} removed successfully.", "success")
     return render_template(
         'admin-assignments.html',
         current_year=datetime.now(timezone.utc),
@@ -194,6 +200,7 @@ def admin_reviews():
 @admin_bp.route('/remove-reviews/<int:review_id>', methods=['POST'])
 def remove_reviews(review_id):
     reviews = remove_reviews_info(review_id)
+    flash(f"Review ID: {review_id} removed successfully.", "success")
     return render_template(
         'admin-reviews.html',
         current_year=datetime.now(timezone.utc),
