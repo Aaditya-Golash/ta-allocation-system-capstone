@@ -2,8 +2,6 @@ import pytest
 from app.models import User
 from app.extensions import db
 from werkzeug.security import check_password_hash
-from app.backend.blueprints.admin.admin import admin_bp
-from flask import Flask
 from app.models import User
 from app import create_app, db
 from werkzeug.security import check_password_hash
@@ -24,9 +22,11 @@ def app():
         db.session.remove()
         db.drop_all()
 
+
 @pytest.fixture
 def client(app):
     return app.test_client()
+
 
 @pytest.fixture
 def editable_user(app):
@@ -43,9 +43,9 @@ def editable_user(app):
         user = db.session.get(User,user.id)
         return user
 
+
 def test_admin_edit_user_post(client, editable_user):
 
-        # Use Flask test client to simulate POST
         new_data = {
             'new_email': 'updated@example.com',
             'confirm_email': 'updated@example.com',

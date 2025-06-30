@@ -8,7 +8,7 @@ from app.backend.blueprints.admin.services import ( get_users, deactivate_user_a
 from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
 from app.extensions import db
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
@@ -23,7 +23,7 @@ def index():
 def admin_dashboard():
     return render_template(
         'admin-dashboard.html',
-        current_year=datetime.utcnow().year
+        current_year=datetime.now(timezone.utc)
     )
 
 # ==============Users==============
@@ -37,7 +37,7 @@ def admin_user_accounts():
 
     return render_template(
         'admin-user-accounts.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         users=users
     )
 @admin_bp.route('/create', methods=['GET', 'POST'])
@@ -66,7 +66,7 @@ def deactivate_user(user_id):
     users = deactivate_user_account(user_id)
     return render_template(
         'admin-user-accounts.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         users=users
     )
 
@@ -76,7 +76,7 @@ def activate_user(user_id):
     users = activate_user_account(user_id)
     return render_template(
         'admin-user-accounts.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         users=users
     )
 
@@ -103,7 +103,7 @@ def admin_courses():
     courses = get_courses(name=name)
     return render_template(
         'admin-courses.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         courses=courses
     )
 
@@ -112,7 +112,7 @@ def remove_courses(course_id):
     courses = remove_courses_info(course_id)
     return render_template(
         'admin-courses.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         courses=courses
     )
 
@@ -124,7 +124,7 @@ def admin_applications():
     applications = get_applications(name=name)
     return render_template(
         'admin-applications.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         applications = applications
     )
 
@@ -133,7 +133,7 @@ def remove_applications(app_id):
     applications = remove_applications_info(app_id)
     return render_template(
         'admin-applications.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         applications=applications
     )
 
@@ -145,7 +145,7 @@ def admin_requests():
     ta_requests = get_requests(name=name)
     return render_template(
         'admin-requests.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         ta_requests = ta_requests
     )
 
@@ -154,7 +154,7 @@ def remove_requests(request_id):
     ta_requests = remove_requests_info(request_id)
     return render_template(
         'admin-requests.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         ta_requests = ta_requests
     )
 
@@ -166,7 +166,7 @@ def admin_assignments():
     assignments = get_assignments(name=name)
     return render_template(
         'admin-assignments.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         assignments = assignments
     )
 
@@ -175,7 +175,7 @@ def remove_assignments(assignment_id):
     assignments = remove_assignments_info(assignment_id)
     return render_template(
         'admin-assignments.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         assignments = assignments
     )
 
@@ -187,7 +187,7 @@ def admin_reviews():
     reviews = get_reviews(name=name)
     return render_template(
         'admin-reviews.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         reviews = reviews
     )
 
@@ -196,6 +196,6 @@ def remove_reviews(review_id):
     reviews = remove_reviews_info(review_id)
     return render_template(
         'admin-reviews.html',
-        current_year=datetime.utcnow().year,
+        current_year=datetime.now(timezone.utc),
         reviews = reviews
     )
