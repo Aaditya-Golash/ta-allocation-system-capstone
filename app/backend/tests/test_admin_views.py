@@ -23,16 +23,16 @@ def client(app):
 
 # ============ Dashboard ============
 def test_admin_dashboard(client):
-    response = client.get('/admin/admin-dashboard')
+    response = client.get('/admin/')
     assert response.status_code == 200
-    assert b'admin-dashboard' in response.data
+    assert b'Dashboard' in response.data
 
 
 # ============ User Accounts ============
 @patch('app.backend.blueprints.admin.admin.get_users')
 def test_admin_user_accounts(mock_get_users, client):
     mock_get_users.return_value = [{'id': 1, 'firstname': 'John'}]
-    response = client.get('/admin/admin-user-accounts')
+    response = client.get('/admin/user-accounts')
     assert response.status_code == 200
     assert b'John' in response.data
 
@@ -80,7 +80,7 @@ def test_activate_user(mock_activate, client):
 @patch('app.backend.blueprints.admin.services.get_courses')
 def test_admin_courses(mock_get_courses, client):
     mock_get_courses.return_value = [{'id': 1, 'title': 'COSC101'}]
-    response = client.get('/admin/admin-courses/')
+    response = client.get('/admin/courses/')
     assert response.status_code == 200
     assert b'COSC101' in response.data
 
@@ -96,7 +96,7 @@ def test_remove_courses(mock_remove, client):
 @patch('app.backend.blueprints.admin.services.get_applications')
 def test_admin_applications(mock_get_apps, client):
     mock_get_apps.return_value = [{'id': 1, 'title': 'COSC101'}]
-    response = client.get('/admin/admin-applications')
+    response = client.get('/admin/applications')
     assert response.status_code == 200
     assert b'COSC101' in response.data
 
@@ -117,7 +117,7 @@ def test_admin_requests(mock_get_requests, client):
             'title': 'Intro to Programming',
             'section': '001',
             'is_active': 1}]
-    response = client.get('/admin/admin-requests')
+    response = client.get('/admin/requests')
     print(response.data.decode())
     assert response.status_code == 200
     assert b'Ramon Lawrence' in response.data
@@ -140,7 +140,7 @@ def test_admin_assignments(mock_get_assignments, client):
                     'title': 'Intro to Programming',
                     'section': '001',
                     'is_active': 1}]
-    response = client.get('/admin/admin-assignments')
+    response = client.get('/admin/assignments')
     assert response.status_code == 200
     assert b'Alice' in response.data
     assert b'COSC101' in response.data
@@ -162,7 +162,7 @@ def test_admin_reviews(mock_get_reviews, client):
         'course_code': 'COSC101',
         'title': 'Intro to Programming',
         'is_active': 1}]
-    response = client.get('/admin/admin-reviews')
+    response = client.get('/admin/reviews')
     assert response.status_code == 200
     assert b'Alice Smith' in response.data
 
