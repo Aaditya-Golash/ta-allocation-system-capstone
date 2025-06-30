@@ -4,10 +4,7 @@
 
 {% block content %}
 <div class="dashboard-container">
-    <div class="top">
     <h2 class="page-title">Recent Activities</h2>
-    <button>New User</button>
-    </div>
 
     <div class="search-bar">
         <select>
@@ -43,7 +40,7 @@
     <form method="POST" action="/term-dates">
         <div class="year-row">
         <label for="year-picker">Year:</label>
-        <select id="year-picker" name="year-picker">
+        <select id="year-picker" name="year">
             <option value="2025">2025</option>
             <option value="2026">2026</option>
             <option value="2027">2027</option>
@@ -52,11 +49,16 @@
             <option value="2030">2030</option>
         </select>
 
-        <label for="term-picker" style="margin-left: 1rem;">Term:</label>
-        <select id="term-picker" name="term-picker">
+        <label for="session-picker" style="margin-left: 1rem;">Session:</label>
+        <select id="session-picker" name="session">
             <option value="W">Winter (W)</option>
             <option value="S">Spring (S)</option>
-            <option value="F">Fall (F)</option>
+        </select>
+
+        <label for="term-picker" style="margin-left: 1rem;">Term:</label>
+        <select id="term-picker" name="term">
+            <option value="W">Term 1</option>
+            <option value="S">Term 2</option>
         </select>
         </div>
         <div class="date-row" style="margin-top:1rem;">
