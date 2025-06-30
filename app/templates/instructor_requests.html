@@ -3,89 +3,7 @@
 {% block title %}TA Request Form - UBC TA Management{% endblock %}
 
 {% block content %}
-<style>
-  .form-container {
-    margin: 2rem;
-    background-color: #ffffff;
-    padding: 2rem;
-    border-radius: 0.5rem;
-  }
-  .form-title {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin-bottom: 2rem;
-    color: #111827;
-  }
-  .form-label {
-    display: block;
-    font-weight: 500;
-    margin-bottom: 0.5rem;
-    color: #374151;
-    font-size: 0.875rem;
-  }
-  .form-input, .form-select {
-    width: 100%;
-    background-color: #f3f4f6;
-    border: 1px solid #e5e7eb;
-    border-radius: 0.375rem;
-    padding: 0.75rem;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-  }
-  .form-select {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-    background-position: right 0.5rem center;
-    background-repeat: no-repeat;
-    background-size: 1.5em 1.5em;
-    padding-right: 2.5rem;
-  }
-  .form-group {
-    margin-bottom: 1.5rem;
-  }
-  .checkbox-group {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-  }
-  .checkbox-label {
-      font-weight: 500;
-  }
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-  .checkbox-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  .roles-container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-  }
-  .submit-button {
-    width: 100%;
-    background-color: #111827;
-    color: #ffffff;
-    font-weight: bold;
-    padding: 0.75rem;
-    border-radius: 0.375rem;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.2s;
-  }
-  .submit-button:hover {
-    background-color: #374151;
-  }
-  .content {
-      overflow: auto !important;
-  }
-</style>
+
 
 <div class="form-container">
   <h2 class="form-title">TA Request Form</h2>
@@ -156,29 +74,31 @@
       </div>
     </div>
     
-    <div class="form-group">
-      <label class="form-label">Minimum Previous TA Rating</label>
-      <input type="number" name="minRating" min="1" max="5" step="0.1" placeholder="e.g. 4.0" class="form-input" />
-    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Minimum Previous TA Rating</label>
+        <input type="number" name="minRating" min="1" max="5" step="0.1" placeholder="e.g. 4.0" class="form-input" />
+      </div>
 
-    <div class="form-group">
-      <h4 class="form-label">Preferred TA Roles</h4>
-      <div class="roles-container">
-        <div class="checkbox-group" style="margin-bottom: 0;">
-          <input type="checkbox" name="roles" value="Grading" id="role_Grading">
-          <label for="role_Grading" class="checkbox-label">Grading</label>
-        </div>
-        <div class="checkbox-group" style="margin-bottom: 0;">
-          <input type="checkbox" name="roles" value="Lab Support" id="role_Lab Support">
-          <label for="role_Lab Support" class="checkbox-label">Lab Support</label>
-        </div>
-        <div class="checkbox-group" style="margin-bottom: 0;">
-          <input type="checkbox" name="roles" value="Office Hours" id="role_Office Hours">
-          <label for="role_Office Hours" class="checkbox-label"> Office Hours</label>
-        </div>
-        <div class="checkbox-group" style="margin-bottom: 0;">
-          <input type="checkbox" name="roles" value="Leading Tutorials" id="role_Leading Tutorials">
-          <label for="role_Leading Tutorials" class="checkbox-label">Leading Tutorials</label>
+      <div class="form-group">
+        <h4 class="form-label">Preferred TA Roles</h4>
+        <div class="roles-container">
+          <div class="checkbox-group" style="margin-bottom: 0;">
+            <input type="checkbox" name="roles" value="Grading" id="role_Grading">
+            <label for="role_Grading" class="checkbox-label">Grading</label>
+          </div>
+          <div class="checkbox-group" style="margin-bottom: 0;">
+            <input type="checkbox" name="roles" value="Lab Support" id="role_Lab Support">
+            <label for="role_Lab Support" class="checkbox-label">Lab Support</label>
+          </div>
+          <div class="checkbox-group" style="margin-bottom: 0;">
+            <input type="checkbox" name="roles" value="Office Hours" id="role_Office Hours">
+            <label for="role_Office Hours" class="checkbox-label"> Office Hours</label>
+          </div>
+          <div class="checkbox-group" style="margin-bottom: 0;">
+            <input type="checkbox" name="roles" value="Leading Tutorials" id="role_Leading Tutorials">
+            <label for="role_Leading Tutorials" class="checkbox-label">Leading Tutorials</label>
+          </div>
         </div>
       </div>
     </div>
