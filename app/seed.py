@@ -1,5 +1,5 @@
 from app.models import db 
-from datetime import time, date, datetime
+from datetime import time, date, datetime, timezone
 from app.models import (
     User, Role, UserRole, Course, CourseSchedule, LabSchedule, TARequest,
     InstructorRequestQuestion, InstructorRequestResponse, TAApplication,
@@ -304,7 +304,7 @@ def seed():
                 reviewer_id=2,
                 action="",
                 content="Great performance throughout the semester.",
-                review_date=datetime.utcnow(),
+                review_date=datetime.now(timezone.utc),
                 rating=5,
                 review_details={
                     "timeliness": "Strongly Agree",
@@ -313,7 +313,7 @@ def seed():
                     "recommendation": "Strongly Agree",
                     "interaction": "Agree"
                 },
-                created_at=datetime.utcnow()
+                created_at=datetime.now(timezone.utc)
             ),
             TAReview(
                 student_id=1,
@@ -322,7 +322,7 @@ def seed():
                 reviewer_id=2,
                 action="",
                 content="Student needs to improve grading speed.",
-                review_date=datetime.utcnow(),
+                review_date=datetime.now(timezone.utc),
                 rating=3,
                 review_details={
                     "timeliness": "Neutral",
@@ -331,7 +331,7 @@ def seed():
                     "recommendation": "Neutral",
                     "interaction": "Disagree"
                 },
-                created_at=datetime.utcnow()
+                created_at=datetime.now(timezone.utc)
             ),
             TAReview(
                 student_id=1,
@@ -340,7 +340,7 @@ def seed():
                 reviewer_id=2,
                 action="",
                 content="Student did not fulfill responsibilities.",
-                review_date=datetime.utcnow(),
+                review_date=datetime.now(timezone.utc),
                 rating=1,
                 review_details={
                     "timeliness": "Strongly Disagree",
@@ -349,7 +349,7 @@ def seed():
                     "recommendation": "Strongly Disagree",
                     "interaction": "Disagree"
                 },
-                created_at=datetime.utcnow()
+                created_at=datetime.now(timezone.utc)
             ),
             TAReview(
                 student_id=5,
@@ -358,7 +358,7 @@ def seed():
                 reviewer_id=2,
                 action="",
                 content="Student did not fulfill responsibilities.",
-                review_date=datetime.utcnow(),
+                review_date=datetime.now(timezone.utc),
                 rating=1,
                 review_details={
                     "timeliness": "Strongly Disagree",
@@ -367,7 +367,7 @@ def seed():
                     "recommendation": "Strongly Disagree",
                     "interaction": "Disagree"
                 },
-                created_at=datetime.utcnow()
+                created_at=datetime.now(timezone.utc)
             )
 
         ]

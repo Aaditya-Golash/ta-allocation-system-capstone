@@ -1,8 +1,8 @@
 import pytest
 from flask import url_for, Flask
 from app.models import User
-from app.extensions import db
-from backend.blueprints.auth.authentication import auth_bp
+from app import create_app, db
+from app.backend.blueprints.auth.authentication import auth_bp
 from werkzeug.security import check_password_hash
 import io, os
 import werkzeug
@@ -11,30 +11,20 @@ import werkzeug
 if not hasattr(werkzeug, "__version__"):
     werkzeug.__version__ = "3.1.3"
 
+
 @pytest.fixture
 def app():
-    base_dir = os.path.abspath(os.path.dirname(__file__))
-    template_path = os.path.abspath(os.path.join(base_dir, '../../app/templates'))
-
-    app = Flask(__name__, template_folder=template_path)
-    app.secret_key = 'test_secret_key'
-    app.config['TESTING'] = True
-    app.config['SERVER_NAME'] = 'localhost.localdomain'
-    app.config['WTF_CSRF_ENABLED'] = False
-
-    app.config['SQLALCHEMY_DATABASE_URI'] = (
-        f"mysql+pymysql://{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}"
-        f"@{os.getenv('DB_HOST')}:{os.getenv('DB_PORT')}/{os.getenv('DB_TEST_NAME')}"
-    )
-
-    app.register_blueprint(auth_bp, url_prefix='/auth')
-
+    app = create_app({
+        "TESTING": True,
+        "WTF_CSRF_ENABLED": False,
+        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"
+    })
     with app.app_context():
-        db.init_app(app)
         db.create_all()
         yield app
         db.session.remove()
         db.drop_all()
+
 
 @pytest.fixture
 def client(app):
