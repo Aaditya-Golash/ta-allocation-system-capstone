@@ -48,6 +48,9 @@ def seed():
             UserRole(user_id=users[2].id, role_id=role_map['scheduler']),
             UserRole(user_id=users[3].id, role_id=role_map['admin']),
             UserRole(user_id=users[4].id, role_id=role_map['student']),
+            UserRole(user_id=users[5].id, role_id=role_map['instructor']),
+            UserRole(user_id=users[6].id, role_id=role_map['scheduler']),
+            UserRole(user_id=users[7].id, role_id=role_map['admin'])
         ]
         db.session.add_all(user_roles)
         db.session.commit()
