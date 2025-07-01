@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="max-w-6xl mt-10 px-20 py-12 bg-white rounded-2xl shadow-lg border border-gray-10 ml-6">
+<div class="max-w-6xl mt-20 px-20 py-12 bg-white rounded-2xl shadow-lg border border-gray-10 ml-6">
     <h2 class="text-3xl font-bold text-[#002145] mb-4">Edit User</h2>
     <!-- Flash Messages -->
     {% with messages = get_flashed_messages(with_categories=true) %}
@@ -22,13 +22,13 @@
         {% endif %}
     {% endwith %}
 
-    <form method="POST" action="" class="space-y-8 mt-6 hidden" id="form-wrapper">
+    <form method="POST" action="" class="space-y-8 mt-6" id="form-wrapper">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 ">
 
                     <!-- First Name -->
                     <div>
                         <label class="block mb-2 font-medium text-sm text-[#002145]">{{ form.firstname.label }}</label>
-                        {{ form.firstname(class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0055a5]", value=firstname, placeholder="Enter first name") }}
+                        {{ form.firstname(class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0055a5]", placeholder="Enter first name") }}
                         {% for error in form.firstname.errors %}
                             <p class="text-sm text-red-600 mt-1">{{ error }}</p>
                         {% endfor %}
@@ -79,6 +79,7 @@
                         {% endfor %}
                     </div>
         </div>
+
         <div id="criteria-student" class="hidden mt-6 space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Student Number -->
@@ -117,30 +118,20 @@
     </form>
 </div>
 <script>
-  const userTypeSelect = document.getElementById('user-type');
   const studentSection = document.getElementById('criteria-student');
   const taCoordinatorSection = document.getElementById('criteria-ta_coordinator');
   const formWrapper = document.getElementById('form-wrapper');
 
   function toggleSections() {
-    const val = userTypeSelect.value;
-
-    // Show form if a role is selected
-    if (val) {
-      formWrapper.classList.remove('hidden');
-    } else {
-      formWrapper.classList.add('hidden');
-    }
 
     // Toggle sections
-    studentSection.classList.toggle('hidden', val !== 'student');
-    const isStudent = val === 'student';
+    const role_name = "{{ role.role_name }}";
+    const isStudent = role_name === 'student';
+    studentSection.classList.toggle('hidden',  role_name!== 'student');
     formWrapper.classList.toggle('max-h-80', isStudent);
     formWrapper.classList.toggle('overflow-y-auto', isStudent);
   }
-
-  userTypeSelect.addEventListener('change', toggleSections);
-
+  
   toggleSections();
 </script>
 {% endblock %}
