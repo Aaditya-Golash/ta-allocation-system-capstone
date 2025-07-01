@@ -77,14 +77,14 @@
         <tr>
           <td class="text-center"><strong>COSC 110</strong></td>
           <td class="text-center">
-            <a href="#" class="clickable-link">Alice Smith</a>, 
-            <a href="#" class="clickable-link">Bob Lee</a>
+            <a href="{{ url_for('instructors.ta_profile', ta_id=1) }}" class="text-blue-600 hover:text-blue-800 hover:underline">Alice Smith</a>, 
+            <a href="{{ url_for('instructors.ta_profile', ta_id=2) }}" class="text-blue-600 hover:text-blue-800 hover:underline">Bob Lee</a>
           </td>
         </tr>
         <tr>
           <td class="text-center"><strong>COSC 210</strong></td>
           <td class="text-center">
-            <a href="#" class="clickable-link">Charlie Brown</a>
+            <a href="{{ url_for('instructors.ta_profile', ta_id=3) }}" class="text-blue-600 hover:text-blue-800 hover:underline">Charlie Brown</a>
           </td>
         </tr>
       </tbody>

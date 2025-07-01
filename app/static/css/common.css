@@ -162,8 +162,8 @@ textarea {
     flex: 1;                      /* Fill between header/footer */
     display: flex;                /* Flexible layout */
     flex-direction: column;       /* Vertical stacking */
-    overflow: hidden;             /* Hide overflow */
-    justify-content: space-between; /* Space elements */
+    overflow-y: auto;             /* Allow vertical scrolling */
+    justify-content: flex-start;  /* Align content to top */
 }
 
 /* Toggle button inside sidebar */
@@ -239,18 +239,10 @@ textarea {
 
 /* Dashboard content container */
 .dashboard-container {
-    padding: 1rem;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden; 
-    overflow-y: auto;
-    height: 100%;
     padding: 1rem;                  /* Inner spacing */
     flex: 1;                        /* Fill remaining space */
     display: flex;                  /* Flexible layout */
     flex-direction: column;         /* Vertical stacking */
-    overflow: hidden;               /* Hide overflow */
 }
 
 /* Page title styling */
@@ -354,14 +346,6 @@ textarea {
     overflow: visible !important;
 }
 
-.course-container.compact {
-    max-height: fit-content;
-}
-
-.no-scroll {
-    overflow: visible !important;
-}
-
 /* Individual course card */
 .course-card {
     padding: 0.75rem 0; /* Vertical spacing */
@@ -417,9 +401,9 @@ textarea {
     display: inline-block;
     text-align: center;
 }
-/* Course table container overflow */
+/* Course table container */
 .course-container {
-    overflow-x: auto; /* Horizontal scroll if needed */
+    overflow-x: auto; /* Horizontal scroll if needed for wide tables */
 }
 .course-container table {
     width: 100%;            /* Fill container width */
@@ -452,11 +436,9 @@ textarea {
     font-weight: 500;                 /* Medium weight */
 }
 
-/* Scrollable table body */
+/* Table body styling */
 .course-container table tbody {
-    display: block;                      /* Enable scrolling */
-    max-height: calc(100vh - 300px);     /* Fit within view */
-    overflow-y: auto;                    /* Vertical scroll */
+    display: block;                      /* Enable block layout */
 }
 .course-container table tbody tr {
     margin-top: 1rem;                /* Spacing above row */
@@ -760,4 +742,486 @@ button:hover {
   background-color: #003e80;
 }
 
+/* TA Profile Page Styles */
+.profile-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
 
+.profile-header h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.profile-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.profile-main {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 2rem;
+}
+
+.profile-image img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-right: 2rem;
+    border: 3px solid #f0f0f0;
+}
+
+.profile-info p {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.student-details,
+.ta-rating,
+.ta-comments {
+    margin-bottom: 1.5rem;
+}
+
+.student-details h2,
+.ta-rating h2,
+.ta-comments h2 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.star-rating-display .star {
+    font-size: 1.5rem;
+    color: #ccc;
+}
+
+.star-rating-display .star.filled {
+    color: #f5c518;
+}
+
+.comments-box {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    min-height: 100px;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+}
+
+.profile-actions {
+    text-align: right;
+    margin-top: 2rem;
+}
+
+.review-form-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.review-form-container h1 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: 500;
+}
+
+.form-group.overall-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group.overall-rating > label {
+    margin-bottom: 0;
+}
+
+.overall-rating .stars {
+    display: inline-block;
+    direction: rtl;
+}
+
+.overall-rating .stars input[type="radio"] {
+    display: none;
+}
+
+.overall-rating .stars label {
+    font-size: 2rem;
+    color: #ddd;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.overall-rating .stars input[type="radio"]:checked ~ label,
+.overall-rating .stars label:hover,
+.overall-rating .stars label:hover ~ label {
+    color: #f5c518;
+}
+
+.review-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.review-table th, .review-table td {
+    border: 1px solid #ddd;
+    padding: .75rem;
+    text-align: center;
+}
+
+.review-table th {
+    background-color: #f9f9f9;
+}
+
+.review-table td:first-child {
+    font-weight: 500;
+}
+
+.review-table td:not(:first-child) {
+    text-align: center;
+}
+
+.review-table input[type="radio"] {
+    cursor: pointer;
+}
+
+textarea {
+    width: 100%;
+    padding: .5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: #002145;
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #e0e0e0;
+    color: #333;
+    border-color: #ccc;
+}
+
+
+/* TA Profile Page Styles */
+.profile-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-header h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.profile-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.profile-main {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 2rem;
+}
+
+.profile-image img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-right: 2rem;
+    border: 3px solid #f0f0f0;
+}
+
+.profile-info p {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.student-details,
+.ta-rating,
+.ta-comments {
+    margin-bottom: 1.5rem;
+}
+
+.student-details h2,
+.ta-rating h2,
+.ta-comments h2 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.star-rating-display .star {
+    font-size: 1.5rem;
+    color: #ccc;
+}
+
+.star-rating-display .star.filled {
+    color: #f5c518;
+}
+
+.comments-box {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    min-height: 100px;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+}
+
+.profile-actions {
+    text-align: right;
+    margin-top: 2rem;
+}
+
+.review-form-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.review-form-container h1 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: 500;
+}
+
+.form-group.overall-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group.overall-rating > label {
+    margin-bottom: 0;
+}
+
+.overall-rating .stars {
+    display: inline-block;
+    direction: rtl;
+}
+
+.overall-rating .stars input[type="radio"] {
+    display: none;
+}
+
+.overall-rating .stars label {
+    font-size: 2rem;
+    color: #ddd;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.overall-rating .stars input[type="radio"]:checked ~ label,
+.overall-rating .stars label:hover,
+.overall-rating .stars label:hover ~ label {
+    color: #f5c518;
+}
+
+.review-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.review-table th, .review-table td {
+    border: 1px solid #ddd;
+    padding: .75rem;
+    text-align: center;
+}
+
+.review-table th {
+    background-color: #f9f9f9;
+}
+
+.review-table td:first-child {
+    font-weight: 500;
+}
+
+.review-table td:not(:first-child) {
+    text-align: center;
+}
+
+.review-table input[type="radio"] {
+    cursor: pointer;
+}
+
+textarea {
+    width: 100%;
+    padding: .5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: #002145;
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #e0e0e0;
+    color: #333;
+    border-color: #ccc;
+}
+
+.form-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: #002145;
+  text-align: center;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #0055a5;
+  box-shadow: 0 0 0 2px rgba(0, 85, 165, 0.2);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-label {
+  font-weight: normal;
+}
+
+.roles-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.submit-button {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  background-color: #0055a5;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 1.5rem;
+  transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+  background-color: #003e80;
+}
