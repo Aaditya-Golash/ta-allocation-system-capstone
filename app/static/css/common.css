@@ -162,8 +162,8 @@ textarea {
     flex: 1;                      /* Fill between header/footer */
     display: flex;                /* Flexible layout */
     flex-direction: column;       /* Vertical stacking */
-    overflow: hidden;             /* Hide overflow */
-    justify-content: space-between; /* Space elements */
+    overflow-y: auto;             /* Allow vertical scrolling */
+    justify-content: flex-start;  /* Align content to top */
 }
 
 /* Toggle button inside sidebar */
@@ -239,18 +239,10 @@ textarea {
 
 /* Dashboard content container */
 .dashboard-container {
-    padding: 1rem;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden; 
-    overflow-y: auto;
-    height: 100%;
     padding: 1rem;                  /* Inner spacing */
     flex: 1;                        /* Fill remaining space */
     display: flex;                  /* Flexible layout */
     flex-direction: column;         /* Vertical stacking */
-    overflow: hidden;               /* Hide overflow */
 }
 
 /* Page title styling */
@@ -354,14 +346,6 @@ textarea {
     overflow: visible !important;
 }
 
-.course-container.compact {
-    max-height: fit-content;
-}
-
-.no-scroll {
-    overflow: visible !important;
-}
-
 /* Individual course card */
 .course-card {
     padding: 0.75rem 0; /* Vertical spacing */
@@ -417,9 +401,9 @@ textarea {
     display: inline-block;
     text-align: center;
 }
-/* Course table container overflow */
+/* Course table container */
 .course-container {
-    overflow-x: auto; /* Horizontal scroll if needed */
+    overflow-x: auto; /* Horizontal scroll if needed for wide tables */
 }
 .course-container table {
     width: 100%;            /* Fill container width */
@@ -452,11 +436,9 @@ textarea {
     font-weight: 500;                 /* Medium weight */
 }
 
-/* Scrollable table body */
+/* Table body styling */
 .course-container table tbody {
-    display: block;                      /* Enable scrolling */
-    max-height: calc(100vh - 300px);     /* Fit within view */
-    overflow-y: auto;                    /* Vertical scroll */
+    display: block;                      /* Enable block layout */
 }
 .course-container table tbody tr {
     margin-top: 1rem;                /* Spacing above row */
