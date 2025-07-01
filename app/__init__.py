@@ -25,9 +25,10 @@ load_dotenv(os.path.join(project_root, '.env'))
 def create_app(test_config=None):
 
     app = Flask(
-         __name__,
-         static_folder=os.path.join(basedir, 'static'),
-         static_url_path='/static'
+        __name__,
+        static_folder=css_path,
+        static_url_path='/static',
+        template_folder='templates'
     )
 
     @app.route('/static/css/<path:filename>')

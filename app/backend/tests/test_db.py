@@ -1,33 +1,28 @@
 import pytest
 from flask import Flask
 from datetime import date
-from app import db, os
+from app import db, create_app
 from app.models import Date
 
-@pytest.fixture(scope="module")
+
+@pytest.fixture
 def app():
-    base_dir = os.path.abspath(os.path.dirname(__file__))
-    template_path = os.path.abspath(os.path.join(base_dir, '../../app/templates'))
-
-    app = Flask(__name__, template_folder=template_path)
-    app.secret_key = 'test_secret_key'
-    app.config['TESTING'] = True
-    app.config['SERVER_NAME'] = 'localhost.localdomain'
-    app.config['WTF_CSRF_ENABLED'] = False
-
-    app.config['SQLALCHEMY_DATABASE_URI'] = (
-        f"mysql+pymysql://{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}"
-        f"@{os.getenv('DB_HOST')}:{os.getenv('DB_PORT')}/{os.getenv('DB_TEST_NAME')}"
-    )
-
+    app = create_app({
+        "TESTING": True,
+        "WTF_CSRF_ENABLED": False,
+        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"
+    })
     with app.app_context():
-        db.init_app(app)
         db.create_all()
         yield app
         db.session.remove()
         db.drop_all()
 
-@pytest.fixture(scope="module")
+@pytest.fixture
+def client(app):
+    return app.test_client()
+
+@pytest.fixture(scope="function")
 def db_session(app):
     with app.app_context():
         yield db.session

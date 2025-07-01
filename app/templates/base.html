@@ -5,9 +5,8 @@
     <title>{% block title %}UBC TA Portal{% endblock %}</title>
 
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,500&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
-    {% block head_css %}{% endblock %}
+    <!-- <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"> -->
+    <link rel="stylesheet" href="{{ url_for('css_static', filename='common.css') }}">
 </head>
 <body>
 <div class="app-container">

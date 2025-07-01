@@ -108,6 +108,7 @@ class Course(db.Model):
     instructor_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), index=True)
     category = Column(String(50))
     coordinator_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
+    is_active = Column(Boolean, default=True)
 
     instructor = relationship("User", foreign_keys=[instructor_id], back_populates="courses_instructing")
     coordinator = relationship("User", foreign_keys=[coordinator_id], back_populates="courses_coordinating")
@@ -152,6 +153,7 @@ class TARequest(db.Model):
     status = Column(Enum(TARequestStatus), default=TARequestStatus.Pending)
     created_at = Column(TIMESTAMP, server_default=func.now())
     updated_at = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
+    is_active = Column(Boolean, default=True)
 
     instructor = relationship("User", back_populates="ta_requests")
     course = relationship("Course", back_populates="ta_requests")
@@ -191,6 +193,7 @@ class TAApplication(db.Model):
     course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
     application_date = Column(TIMESTAMP, server_default=func.now())
     status = Column(Enum(ApplicationStatus), default=ApplicationStatus.Pending)
+    is_active = Column(Boolean, default=True)
 
     student = relationship("User", back_populates="ta_applications")
     course = relationship("Course", back_populates="ta_applications")
@@ -244,6 +247,8 @@ class TAReview(db.Model):
     rating = Column(Integer)  # You may add validation in app code for 1-5
     review_details = Column(JSON)
     created_at = Column(TIMESTAMP, server_default=func.now())
+    is_active = Column(Boolean, default=True)
+
 
     ta_assignment = relationship("TAAssignment", back_populates="reviews")
     reviewer = relationship("User", back_populates="reviews_written", foreign_keys=[reviewer_id])
