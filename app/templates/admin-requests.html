@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Requests{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2 class="page-title">Requests</h2>
+    <div class="search-bar">
+        <input type="text" placeholder="Search by instructor name…">
+        <button>Search</button>
+    </div>
+
+    <div class="course-container">
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Instructor Name</th><th>Course</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>5</td><td>Ramon Lawrence</td><td>COSC 304: Intro to Databases</td>
+                <td><button>Edit</button><button>Delete</button></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

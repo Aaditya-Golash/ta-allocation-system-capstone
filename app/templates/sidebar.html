@@ -1,3 +1,5 @@
+{% set user_role = 'admin' %}
+
 <aside class="sidebar" id="sidebar">
 
     <button id="sidebar-toggle" class="toggle-btn">☰</button>
@@ -6,61 +8,41 @@
         <img src="{{ url_for('static', filename='images/ubc-logo-white.png') }}" alt="UBC Logo">
     </div>
 
-
     <div class="top-section">
         <nav>
             <ul>
-                <li>
-                    <a href="#">
-                        <span class="icon">🏠</span>
-                        <span class="label">Dashboard</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <span class="icon">👤</span>
-                        <span class="label">Candidate Home</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <span class="icon">📅</span>
-                        <span class="label">Timetable</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <span class="icon">⚙️</span>
-                        <span class="label">Settings</span>
-                    </a>
-                </li>
+                {% if user_role == 'admin' %}
+                <li><a href="{{ url_for('admin.admin_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <li><a href="{{ url_for('admin.admin_user_accounts') }}"><span class="icon">👥</span><span class="label">User Accounts</span></a></li>
+                <li><a href="{{ url_for('admin.admin_courses') }}"><span class="icon">📚</span><span class="label">Courses</span></a></li>
+                <li><a href="{{ url_for('admin.admin_applications') }}"><span class="icon">📝</span><span class="label">Applications</span></a></li>
+                <li><a href="{{ url_for('admin.admin_requests') }}"><span class="icon">📩</span><span class="label">Requests</span></a></li>
+                <li><a href="{{ url_for('admin.admin_assignments') }}"><span class="icon">🗂️</span><span class="label">Assignments</span></a></li>
+                <li><a href="{{ url_for('admin.admin_reviews') }}"><span class="icon">🔍</span><span class="label">Reviews</span></a></li>
+
+                {% elif user_role == 'instructor' %}
+                <li><a href="#"><span class="icon">🏠</span><span class="label">Instructor Home</span></a></li>
+                <li><a href="#"><span class="icon">📩</span><span class="label">TA Requests</span></a></li>
+
+                {% elif user_role == 'student' %}
+                <li><a href="#"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <li><a href="#"><span class="icon">👤</span><span class="label">Candidate Home</span></a></li>
+                <li><a href="#"><span class="icon">📅</span><span class="label">Timetable</span></a></li>
+                <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
+
+                {% endif %}
+
             </ul>
         </nav>
     </div>
-    
+
     <div class="bottom-section">
         <ul>
-            <li>
-                <a href="#">
-                    <span class="icon">↩️</span>
-                    <span class="label">Logout</span>
-                </a>
-            </li>
-            <li>
-                <a href="#">
-                    <span class="icon">ℹ️</span>
-                    <span class="label">About</span>
-                </a>
-            </li>
-            <li>
-                <a href="#">
-                    <span class="icon">❓</span>
-                    <span class="label">Help</span>
-                </a>
-            </li>
+            <li><a href="#"><span class="icon">↩️</span><span class="label">Logout</span></a></li>
+            <li><a href="#"><span class="icon">ℹ️</span><span class="label">About</span></a></li>
+            <li><a href="#"><span class="icon">❓</span><span class="label">Help</span></a></li>
         </ul>
     </div>
-
 
 </aside>
 

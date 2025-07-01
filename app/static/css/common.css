@@ -1,161 +1,243 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body, html { height: 100%; font-family: 'Roboto', sans-serif; color: #333; }
-a { text-decoration: none; color: inherit; }
-
-/* layout */
-.app-container {
-    display: flex;
-    height: 100vh;
+/* Reset box model and remove default spacing */
+* {
+    box-sizing: border-box; /* Include padding/border in element’s total width/height */
+    margin: 0;
+    padding: 0;
 }
 
-/* sidebar */
+/* Ensure full height and base typography/colors */
+body,
+html {
+    height: 100%;                           /* Fill viewport height */
+    font-family: 'Roboto', sans-serif;      /* Set base font */
+    color: #333;                            /* Set base text color */
+}
+
+/* Style links as plain text by default */
+a {
+    text-decoration: none; /* Remove underline */
+    color: inherit;         /* Inherit parent color */
+}
+
+/* Inherit page font across form elements and tables */
+button,
+input,
+select,
+textarea,
+table,
+th,
+td {
+    font-family: inherit; /* Use same font as body */
+}
+
+/* Base button style */
+button,
+.search-bar button,
+.course-card button,
+.blue-btn {
+    background-color: #002145; /* Sidebar blue background */
+    color: #fff;               /* White text */
+    border: none;              /* Remove default border */
+    border-radius: 4px;        /* Rounded corners */
+    padding: 0.5rem 1rem;      /* Inner spacing */
+    cursor: pointer;           /* Pointer cursor on hover */
+    font-family: inherit;      /* Ensure Roboto font */
+    font-size: 1rem;           /* Standard font size */
+    transition: background 0.2s; /* Smooth background transition */
+}
+#download-btn {
+  transform: translateY(-10px);
+}
+
+/* Button hover state */
+button:hover,
+.search-bar button:hover,
+.course-card button:hover,
+.blue-btn:hover {
+    background-color: #003366; /* Slightly lighter blue on hover */
+}
+
+/* Disabled button state */
+button:disabled,
+.course-card button:disabled {
+    background-color: #555;    /* Gray background */
+    cursor: not-allowed;       /* No interaction cursor */
+}
+
+/* Inputs, selects, and textareas inherit font and color */
+input,
+select,
+textarea {
+    font-family: inherit; /* Same as page font */
+    color: #333;          /* Same as body text color */
+}
+
+/* Styled link-buttons to look like buttons */
+.link-button {
+    display: inline-block;      /* Allow padding and sizing */
+    background-color: #002145;  /* Match button blue */
+    color: #fff;                /* White text */
+    padding: 0.5rem 1rem;       /* Inner spacing */
+    border-radius: 4px;         /* Rounded corners */
+    transition: background 0.2s;/* Smooth background transition */
+    text-align: center;         /* Center text */
+}
+.link-button:hover {
+    background-color: #003366;  /* Hover effect */
+}
+
+/* Main layout container */
+.app-container {
+    display: flex;   /* Side-by-side layout */
+    height: 100vh;   /* Full viewport height */
+}
+
+/* Sidebar container */
 .sidebar {
-    width: 240px;
-    background: #002145;
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    width: 240px;                   /* Fixed width */
+    background: #002145;            /* Dark blue background */
+    color: #fff;                    /* White text */
+    display: flex;                  /* Flexible layout */
+    flex-direction: column;         /* Vertical stacking */
+    justify-content: space-between; /* Space between top/bottom */
 }
 .sidebar .top-section {
-    padding: 1rem;
-    margin-top: -5.0rem;
+    padding: 1rem;                /* Inner spacing */
+    margin-top: -5.0rem;          /* Offset for positioning */
 }
 .sidebar .logo {
-    text-align: center;
-    margin-bottom: 2rem;
+    text-align: center;           /* Center content */
+    margin-bottom: 3rem;          /* Spacing below logo */
 }
 .sidebar .logo img {
-    width: 120px;
+    width: 120px; /* Logo image width */
 }
 .sidebar nav ul,
 .sidebar .bottom-section ul {
-    list-style: none;
+    list-style: none; /* Remove bullets */
 }
 .sidebar nav li,
 .sidebar .bottom-section li {
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem; /* Spacing between items */
 }
 .sidebar nav li a,
 .sidebar .bottom-section li a {
-    display: flex;
-    align-items: center;
-    padding: 0.75rem 1rem;
-    border-radius: 4px;
-    transition: background 0.2s;
+    display: flex;             /* Align icon + text */
+    align-items: center;       /* Vertical center */
+    padding: 0.75rem 1rem;     /* Inner spacing */
+    border-radius: 4px;        /* Rounded corners */
+    transition: background 0.2s; /* Smooth hover */
 }
 .sidebar nav li a:hover,
 .sidebar .bottom-section li a:hover {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.1); /* Semi-transparent highlight */
 }
 .sidebar .icon {
-    width: 24px;
-    text-align: center;
-    margin-right: 0.75rem;
-    font-size: 1.1rem;
+    width: 24px;           /* Fixed icon width */
+    text-align: center;    /* Center icon */
+    margin-right: 0.75rem; /* Space to text */
+    font-size: 1.1rem;     /* Slightly larger icon */
 }
 
-/* Main Content + Header/Footer */
+/* Main content area with header/footer */
 .main-area {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+    flex: 1;                      /* Fill remaining space */
+    display: flex;                /* Vertical layout */
+    flex-direction: column;       /* Stack header, content, footer */
+    min-height: 100vh;            /* At least full viewport */
 }
 .site-header,
 .site-footer {
-    background: #f5f5f5;
-    padding: 0.75rem 1.5rem;
-    border-bottom: 1px solid #e0e0e0;
-    text-align: center;
+    background: #f5f5f5;          /* Light gray background */
+    padding: 0.75rem 1.5rem;      /* Inner spacing */
+    border-bottom: 1px solid #e0e0e0; /* Bottom border */
+    text-align: center;           /* Centered text */
 }
 .site-footer {
-    border-top: 1px solid #e0e0e0;
-    border-bottom: none;
+    border-top: 1px solid #e0e0e0; /* Top border */
+    border-bottom: none;           /* Remove bottom border */
 }
 .content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    padding: 1rem;
-    justify-content: flex-start;
+    flex: 1;                      /* Fill between header/footer */
+    display: flex;                /* Flexible layout */
+    flex-direction: column;       /* Vertical stacking */
+    overflow: hidden;             /* Hide overflow */
+    justify-content: space-between; /* Space elements */
 }
 
-/* Toggle button */
+/* Toggle button inside sidebar */
 .toggle-btn {
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 1.5rem;
-    padding: 0.5rem;
-    cursor: pointer;
-    width: 100%;
-    text-align: right;
+    background: none;     /* Transparent background */
+    border: none;         /* No border */
+    color: #fff;          /* White icon/text */
+    font-size: 1.5rem;    /* Larger icon */
+    padding: 0.5rem;      /* Inner spacing */
+    cursor: pointer;      /* Pointer on hover */
+    width: 100%;          /* Full width */
+    text-align: right;    /* Align icon right */
 }
 
-/* Collapsed state */
+/* Sidebar collapse transition */
 .sidebar {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    transition: width 0.3s;
+    position: relative;         /* For absolute children */
+    display: flex;              /* Flex layout */
+    flex-direction: column;     /* Vertical stack */
+    transition: width 0.3s;     /* Animate width change */
 }
 
-/* collapsed width */
+/* Collapsed sidebar width */
 .sidebar.collapsed {
-    width: 60px;
+    width: 60px; /* Narrow when collapsed */
 }
 
-/* hide nav and bottom links when collapsed */
+/* Hide sections when collapsed */
 .sidebar.collapsed .top-section,
 .sidebar.collapsed .bottom-section {
-    display: none;
+    display: none; /* Hide content */
 }
 
-/* always show the logo container */
+/* Always show logo container */
 .sidebar .logo {
-    display: block;
-    text-align: center;
-    padding: 1rem 0;
+    display: block;       /* Ensure visible */
+    text-align: center;   /* Center content */
+    padding: 0;      /* Vertical spacing */
 }
 
-/* shrink the logo image when collapsed */
+/* Shrink logo image when collapsed */
 .sidebar.collapsed .logo img {
-    width: 40px;
-    height: auto;
+    width: 40px;  /* Smaller logo */
+    height: auto; /* Keep aspect ratio */
 }
 
-/* move the logo to bottom center when collapsed */
+/* Move logo to bottom when collapsed */
 .sidebar.collapsed .logo {
-    position: absolute;
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 0;
-    margin: 0;
-    z-index: 1;
+    position: absolute;     /* Position relative to sidebar */
+    bottom: 1rem;           /* Distance from bottom */
+    left: 50%;              /* Center horizontally */
+    transform: translateX(-50%); /* Center alignment */
+    padding: 0;             /* Remove padding */
+    margin: 0;              /* Remove margin */
+    z-index: 1;             /* Above other elements */
 }
 
-/* toggle button stays at top */
+/* Sidebar toggle button spacing */
 .sidebar .toggle-btn {
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 1.5rem;
-    cursor: pointer;
-    width: 100%;
-    text-align: right;
-    margin-bottom: 1rem;
+    background: none;      /* Transparent */
+    border: none;          /* No border */
+    color: #fff;           /* White text */
+    font-size: 1.5rem;     /* Icon size */
+    cursor: pointer;       /* Pointer cursor */
+    width: 100%;           /* Full width */
+    text-align: right;     /* Align right */
+    margin-bottom: 1rem;   /* Space below */
 }
 
-/* center toggle icon when collapsed */
+/* Center toggle icon when collapsed */
 .sidebar.collapsed .toggle-btn {
-    text-align: center;
+    text-align: center; /* Center icon */
 }
 
-/* Student Dashboard Layout */
-
+/* Dashboard content container */
 .dashboard-container {
     padding: 1rem;
     flex: 1;
@@ -166,43 +248,96 @@ a { text-decoration: none; color: inherit; }
     height: 100%;
 }
 
+/* Page title styling */
 .page-title {
-    font-size: 1.75rem;
-    font-weight: 500;
-    margin-bottom: 1rem;
+    font-size: 1.75rem; /* Larger heading */
+    font-weight: 500;   /* Medium weight */
+    margin-bottom: 1rem; /* Spacing below */
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+#date-title{
+    margin-bottom: 0;
 }
 
+/* Search bar layout */
 .search-bar {
-    margin-bottom: 1.5rem;
-    display: flex;
-    gap: 0.5rem;
+    margin-bottom: 1.5rem; /* Space below */
+    display: flex;         /* Inline layout */
+    gap: 0.5rem;           /* Space between items */
 }
-
 .search-bar input {
-    flex: 1;
-    padding: 0.5rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    flex: 1;                /* Fill available space */
+    padding: 0.5rem;        /* Inner spacing */
+    border: 1px solid #ccc; /* Light gray border */
+    border-radius: 4px;     /* Rounded corners */
 }
-
 .search-bar button {
-    padding: 0.5rem 1rem;
-    background-color: #0055a5;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
+    padding: 0.5rem 1rem;      /* Inner spacing */
+    background-color: #0055a5; /* Accent blue */
+    color: white;              /* White text */
+    border: none;              /* No border */
+    border-radius: 4px;        /* Rounded corners */
+    cursor: pointer;           /* Pointer cursor */
 }
 
+/* Date-picker row layout */
+.date-row {
+    display: flex;              /* Inline layout */
+    align-items: center;        /* Vertical centering */
+    gap: 0.5rem;                /* Space between items */
+    margin-top: 1rem;           /* Space above */
+}
+.date-row input {
+    flex: 1;                /* Fill available space */
+    padding: 0.5rem;        /* Inner spacing */
+    border: 1px solid #ccc; /* Light gray border */
+    border-radius: 4px;     /* Rounded corners */
+}
+.date-row button {
+    padding: 0.5rem 1rem;      /* Inner spacing */
+    background-color: #0055a5; /* Accent blue */
+    color: white;              /* White text */
+    border: none;              /* No border */
+    border-radius: 4px;        /* Rounded corners */
+    cursor: pointer;           /* Pointer cursor */
+}
+.year-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.year-row select {
+  width: 150px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.form-box {
+  padding: 0.5rem 1.5rem 1.5rem 1.5rem; /* top right bottom left */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  margin-top: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+
+/* Course list container */
 .course-container {
-    flex: 1;
-    overflow-y: auto;
-    padding: 1rem;
-    margin-bottom: 1.25rem;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background-color: #fff;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    flex: 1;                          /* Fill available space */
+    overflow-y: auto;                /* Vertical scroll if needed */
+    padding: 1rem;                    /* Inner spacing */
+    border: 1px solid #ccc;          /* Light gray border */
+    border-radius: 8px;              /* Rounded corners */
+    background-color: #fff;          /* White background */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Subtle shadow */
+    margin-bottom: 1rem;
 }
 
 .course-container.compact {
@@ -213,32 +348,45 @@ a { text-decoration: none; color: inherit; }
     overflow: visible !important;
 }
 
+.course-container.compact {
+    max-height: fit-content;
+}
+
+.no-scroll {
+    overflow: visible !important;
+}
+
+/* Individual course card */
 .course-card {
-    padding: 0.75rem 0;
+    padding: 0.75rem 0; /* Vertical spacing */
 }
 
+/* Divider line between cards */
 .divider {
-    border-top: 1px solid #eee;
-    margin: 0.75rem 0;
+    border-top: 1px solid #eee; /* Light divider */
+    margin: 0.75rem 0;          /* Vertical spacing */
 }
 
+/* Course card heading */
 .course-card h2 {
-    font-size: 1.25rem;
-    margin-bottom: 0.5rem;
+    font-size: 1.25rem;   /* Subheading size */
+    margin-bottom: 0.5rem; /* Spacing below */
 }
 
+/* Course card text */
 .course-card p {
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.25rem; /* Spacing below */
 }
 
+/* Course card button */
 .course-card button {
-    margin-top: 0.5rem;
-    padding: 0.5rem 1rem;
-    background-color: #0055a5;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
+    margin-top: 0.5rem;        /* Space above */
+    padding: 0.5rem 1rem;      /* Inner spacing */
+    background-color: #0055a5; /* Accent blue */
+    color: white;              /* White text */
+    border: none;              /* No border */
+    border-radius: 4px;        /* Rounded corners */
+    cursor: pointer;           /* Pointer cursor */
 }
 
 .button-container {
@@ -248,8 +396,8 @@ a { text-decoration: none; color: inherit; }
 
 
 .course-card button:disabled {
-    background-color: #aaa;
-    cursor: not-allowed;
+    background-color: #aaa; /* Gray background when disabled */
+    cursor: not-allowed;    /* No interaction */
 }
 
 .btn-course-card-like {
@@ -262,6 +410,160 @@ a { text-decoration: none; color: inherit; }
     cursor: pointer;
     display: inline-block;
     text-align: center;
+}
+/* Course table container overflow */
+.course-container {
+    overflow-x: auto; /* Horizontal scroll if needed */
+}
+.course-container table {
+    width: 100%;            /* Fill container width */
+    border-collapse: collapse; /* Merge borders */
+    table-layout: fixed;    /* Equal column widths */
+}
+
+/* Prevent text wrapping in table cells */
+.course-container table th,
+.course-container table td {
+    white-space: nowrap;         /* No wrap */
+    overflow: hidden;            /* Hide overflow */
+    text-overflow: ellipsis;     /* Ellipsis for overflow */
+}
+
+/* Use CSS grid for table rows */
+.course-container table thead tr,
+.course-container table tbody tr {
+    display: grid;             /* Grid layout */
+    grid-auto-flow: column;    /* One row per entry */
+    grid-auto-columns: 1fr;    /* Equal column widths */
+}
+
+/* Table header styling */
+.course-container table thead th {
+    padding: 0.75rem 1rem;            /* Inner spacing */
+    background: #f5f5f5;              /* Light gray header */
+    border-bottom: 2px solid #e0e0e0; /* Bold bottom border */
+    text-align: center;               /* Centered text */
+    font-weight: 500;                 /* Medium weight */
+}
+
+/* Scrollable table body */
+.course-container table tbody {
+    display: block;                      /* Enable scrolling */
+    max-height: calc(100vh - 300px);     /* Fit within view */
+    overflow-y: auto;                    /* Vertical scroll */
+}
+.course-container table tbody tr {
+    margin-top: 1rem;                /* Spacing above row */
+    padding: 0.75rem 1rem;           /* Inner spacing */
+    border: 1px solid #ccc;          /* Light gray border */
+    border-radius: 6px;              /* Rounded corners */
+    background: #fff;                /* White background */
+    transition: box-shadow 0.2s ease, transform 0.2s ease; /* Smooth hover */
+}
+
+/* Row hover effect */
+.course-container table tbody tr:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Elevate shadow */
+    transform: translateY(-2px);           /* Slight lift */
+}
+
+/* Center-align table cells */
+.course-container table tbody td {
+    text-align: center; /* Center text */
+}
+/* Space between action buttons */
+.course-container table tbody td button + button {
+    margin-left: 0.5rem; /* Space to the left */
+}
+
+/* Extra padding on first header cell */
+.course-container table thead th:first-child {
+    padding-left: 2.5rem; /* Wider left padding */
+}
+
+/* Toggle switch container */
+.switch {
+    position: relative;     /* For absolute children */
+    display: inline-block;  /* Inline layout */
+    width: 50px;            /* Fixed width */
+    height: 24px;           /* Fixed height */
+    margin: 0 1rem;         /* Horizontal margin */
+}
+
+/* Hide native checkbox input */
+.switch input {
+    opacity: 0;  /* Invisible */
+    width: 0;    /* No width */
+    height: 0;   /* No height */
+}
+
+/* Slider track styling */
+.switch .slider {
+    position: absolute;         /* Overlay */
+    cursor: pointer;            /* Pointer on hover */
+    top: 0; left: 0; right: 0; bottom: 0; /* Fill parent */
+    background-color: #ccc;     /* Gray track */
+    border-radius: 24px;        /* Rounded ends */
+    transition: background 0.2s;/* Smooth change */
+}
+
+/* Slider knob styling */
+.switch .slider:before {
+    position: absolute;   /* Position inside track */
+    content: "";          /* Empty pseudo-element */
+    height: 20px; width: 20px; /* Knob size */
+    left: 2px; bottom: 2px;    /* Padding inside track */
+    background-color: white;   /* White knob */
+    border-radius: 50%;        /* Circular knob */
+    transition: transform 0.2s;/* Smooth movement */
+}
+
+/* Checked state track color */
+.switch input:checked + .slider {
+    background-color: #002145; /* Accent blue */
+}
+/* Checked state knob position */
+.switch input:checked + .slider:before {
+    transform: translateX(26px); /* Move right */
+}
+
+/* Focus outline for slider */
+.switch input:focus + .slider {
+    box-shadow: 0 0 1px #002145; /* Subtle outline */
+}
+
+/* Layout for toggle + download controls */
+.toggle-row {
+    display: flex;           /* Inline layout */
+    align-items: center;     /* Vertical centering */
+    gap: 0.5rem;             /* Space between items */
+}
+
+/* Push download button to right */
+.download-container {
+  display: flex;
+  justify-content: space-between; /* Push content to edges */
+  align-items: center;            /* Vertically center */
+}
+/* Ensure consistency for all buttons */
+.search-bar button,
+.date-row button,
+.course-card button,
+.button,           /* If using generic .button helper */
+.blue-btn,         /* Using .blue-btn helper */
+button {           /* Fallback for any button */
+    background-color: #002145; /* Sidebar blue */
+    color: #fff;               /* White text */
+}
+
+/* Hover state consistency */
+.search-bar button:hover,
+.course-card button:hover,
+.date-row button:hover,
+.button:hover,
+.blue-btn:hover,
+button:hover {
+    background-color: #003366; /* Lighter blue on hover */
 }
 
 .table-container {

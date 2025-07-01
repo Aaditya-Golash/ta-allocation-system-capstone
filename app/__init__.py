@@ -2,7 +2,12 @@ from flask import Flask, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_jwt_extended import JWTManager
 import os
-import mysql.connector 
+import mysql.connector
+
+import json as _json
+import flask.json
+flask.json.JSONEncoder = _json.JSONEncoder
+
 from dotenv import load_dotenv
 from app.backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt
@@ -13,7 +18,7 @@ load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 basedir = os.path.abspath(os.path.dirname(__file__))
 css_path = os.path.join(basedir, 'static', 'css')
 js_path = os.path.join(basedir, 'static', 'js')
-img_path = os.path.join(basedir, 'images')
+img_path = os.path.join(basedir, 'static', 'images')
 project_root = os.path.dirname(basedir)
 load_dotenv(os.path.join(project_root, '.env'))
 
@@ -21,7 +26,7 @@ def create_app(test_config=None):
 
     app = Flask(
          __name__,
-         static_folder=css_path,
+         static_folder=os.path.join(basedir, 'static'),
          static_url_path='/static'
     )
 

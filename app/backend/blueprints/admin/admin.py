@@ -4,6 +4,7 @@ from app.backend.blueprints.admin.services import get_users, remove_user, edit_u
 from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
 from app.extensions import db
+from datetime import datetime
 
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
@@ -59,3 +60,52 @@ def edit_user(user_id):
         edit_user_profile(user_id, request.form)
         return redirect(f'/admin/user/{user_id}')
     return render_template('profile.html', user=user, editable=True)
+
+@admin_bp.route('/admin-dashboard')
+def admin_dashboard():
+    return render_template(
+        'admin-dashboard.html',
+        current_year=datetime.utcnow().year
+    )
+
+@admin_bp.route('/admin-user-accounts')
+def admin_user_accounts():
+    return render_template(
+        'admin-user-accounts.html',
+        current_year=datetime.utcnow().year
+    )
+
+@admin_bp.route('/admin-courses')
+def admin_courses():
+    return render_template(
+        'admin-courses.html',
+        current_year=datetime.utcnow().year
+    )
+
+@admin_bp.route('/admin-applications')
+def admin_applications():
+    return render_template(
+        'admin-applications.html',
+        current_year=datetime.utcnow().year
+    )
+
+@admin_bp.route('/admin-requests')
+def admin_requests():
+    return render_template(
+        'admin-requests.html',
+        current_year=datetime.utcnow().year
+    )
+
+@admin_bp.route('/admin-assignments')
+def admin_assignments():
+    return render_template(
+        'admin-assignments.html',
+        current_year=datetime.utcnow().year
+    )
+
+@admin_bp.route('/admin-reviews')
+def admin_reviews():
+    return render_template(
+        'admin-reviews.html',
+        current_year=datetime.utcnow().year
+    )
