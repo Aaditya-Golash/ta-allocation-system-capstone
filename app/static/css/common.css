@@ -742,4 +742,113 @@ button:hover {
   background-color: #003e80;
 }
 
+/* TA Profile Page Styles */
+.profile-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
 
+.profile-header h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.profile-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.profile-main {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 2rem;
+}
+
+.profile-image img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-right: 2rem;
+    border: 3px solid #f0f0f0;
+}
+
+.profile-info p {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.student-details,
+.ta-rating,
+.ta-comments {
+    margin-bottom: 1.5rem;
+}
+
+.student-details h2,
+.ta-rating h2,
+.ta-comments h2 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.comments-box {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    min-height: 100px;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+}
+
+.profile-actions {
+    text-align: right;
+    margin-top: 2rem;
+}
+
+
+.review-form-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.overall-rating .stars label {
+    font-size: 2rem;
+    color: #ddd;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.overall-rating .stars input[type="radio"]:checked ~ label,
+.overall-rating .stars label:hover,
+
+.form-group label {
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: 500;
+}
+
+.form-group.overall-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group.overall-rating > label {
+    margin-bottom: 0;
+}
+
+.overall-rating .stars {
+    display: inline-block;
+    direction: rtl;
+}
