@@ -731,7 +731,8 @@ No clockify used
 
 ### Current Tasks (Provide sufficient detail)  
 * #1: Dev + debugging
-* #2: [Reviewed PR #261](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/261) 
+* #2: [Reviewed PR #261](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/261)
+* #3: [Reviewed PR #254](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/254) 
 ---
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
 
