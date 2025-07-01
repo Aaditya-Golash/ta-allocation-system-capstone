@@ -773,5 +773,6 @@ The development process is progressing, but there are noticeable communication g
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
 - Finishing up implementing all functionality for Admin Portal.
 - Support development of the Student and TA Coordinator portals as needed.
+- Complete automated testing.
 - Prepare for the upcoming presentation.
 
