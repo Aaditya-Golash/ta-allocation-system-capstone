@@ -47,7 +47,7 @@ def create_app(test_config=None):
     user = os.environ.get('MYSQL_USER')
     password = os.environ.get('MYSQL_PASSWORD')
     db_name = os.environ.get('MYSQL_DATABASE')
-    db_host = 'mysql-server'
+    db_host = os.environ.get('MYSQL_HOST')
 
     app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
 
