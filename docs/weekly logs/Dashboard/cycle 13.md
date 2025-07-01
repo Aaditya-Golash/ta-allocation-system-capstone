@@ -1,7 +1,7 @@
-# Cycle 12 (6/24-6/26)
+# Cycle 13 (6/27-6/30)
 ---
 ## Burn-up Chart (Velocity)
-### June 24 - June 26
+### June 27 - June 30
 <img width="993" alt="Image" src="https://github.com/user-attachments/assets/752248aa-0873-42d5-bb8c-1c1554598313" />
 
 ## Tasks
