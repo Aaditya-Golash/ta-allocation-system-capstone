@@ -29,7 +29,7 @@ We held a team meeting on Friday, June 27th to discuss current work, listing wha
 | [#129](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/129) | Role Based Action Control |  | Joshua | In progress |
 |[#165](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/165)  | Automated Testing | | Joy |In Progress |
 |[#188](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/188)  | Create/Edit Academic Terms and Course Offerings | | Jessica |In Progress |
-|[#189] (https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/189)  | Assign Instructors to Courses | | Gabriel |In Progress |
+|[#189](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/189)  | Assign Instructors to Courses | | Gabriel |In Progress |
 | [#212](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/212) | Build Settings Page | | Aaditya |In Progress |
 | [#219](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/219) | Route Protection |  | Joshua |In Progress |
 |[#217](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/217)  | Implement Admin backend| | Joy |In Progress |
@@ -61,9 +61,10 @@ We held a team meeting on Friday, June 27th to discuss current work, listing wha
 | [#217](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/217) | Implement Admin backend (listing/deleting) | Joy |
 
 ## Test Report / Testing Status:
-- The automated testing framework has not been completed yet due to its limitations. - - Manual testing have done for Admin's Create/Edit Users UI and Admin backend (listing/deleting), [#261] (https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/261) and [#263] (https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/263) have been merged.
+- The automated testing framework has not been completed yet due to its limitations.
+- Manual testing have done for Admin's Create/Edit Users UI and Admin backend (listing/deleting), [#261](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/261) and [#263](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/263) have been merged.
 
 
 ## Overview:
-This cycle focused on completing frontend work for the portals. During the June 27th meeting, the team aligned to clarify goals and distribute tasks. While some pages were completed, there was a significant lack of communication throughout the cycle, which should be improved moving forward.
+This cycle focused on completing frontend work for the portals. During the June 27th meeting, the team aligned to clarify goals and distribute tasks. While some pages were completed, there was some lack of communication throughout the cycle, which should be improved moving forward.
 

@@ -5,7 +5,7 @@
 <img width="993" alt="Image" src="https://github.com/user-attachments/assets/752248aa-0873-42d5-bb8c-1c1554598313" />
 
 ## Tasks
-<img width="1440" alt="Image" src="https://github.com/user-attachments/assets/c519e40c-82d3-42b6-8807-cc6c7be22126" />
+<img width="1440" alt="Image" src="https://github.com/user-attachments/assets/5d3b5c2f-d818-4a17-9be2-21c726e4e329" />
 
 ## Clockify Summary
 ### Team Summary

@@ -7,7 +7,9 @@
 # Python backend
 __pycache__/
 *.pyc
-venv/
+.venv/
+.vscode
+.pytest_cache
 
 # Docker
 *.log
