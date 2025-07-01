@@ -1,1 +1,38 @@
-<h1>Requests</h1>
+{% extends "base.html" %}
+{% block title %}Request Details{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 class="page-title">TA Request Details</h1>
+
+    <div class="course-container compact">
+        <h2>Course Information</h2>
+        <p><strong>Course:</strong> {{ course.course_code }} - {{ course.title }}</p>
+        <p><strong>Section:</strong> {{ course.section }}</p>
+        <p><strong>Instructor:</strong> {{ instructor.firstname }} {{ instructor.lastname }}</p>
+        <p><strong>Term:</strong> {{ course.term }}</p>
+    </div>
+
+    <div class="course-container">
+        <h2>TA Requirements</h2>
+        <p><strong>Number of Requested TAs:</strong> {{ request.num_requested_tas }}</p>
+        <p><strong>Student must have taken course before:</strong> {{ request.prior_course_taken }}</p>
+        <p><strong>Minimum Grade in Course:</strong> {{ request.minimum_grade }}</p>
+        <p><strong>Recency (taken within):</strong> {{ request.course_taken_within }}</p>
+        <p><strong>Academic Level:</strong> {{ request.academic_level }}</p>
+        <p><strong>TA Experience Preferred:</strong> {{ request.ta_experience_preferred }}</p>
+        <p><strong>Preferred Students:</strong> {{ request.preferred_students }}</p>
+        <p><strong>Minimum TA Rating:</strong> {{ request.minimum_ta_rating }}</p>
+    </div>
+
+    <div class="button-group">
+                <form method="POST" action="{{ url_for('ta_coordinator.delete_full_request', course_id=course.id) }}">
+            <button type="submit" class="btn-primary">Delete Request</button>
+        </form>
+        <button class="btn-primary">Contact Professor</button>
+        <button class="btn-primary">Edit Request</button>
+        <button class="btn-primary">Assign TAs</button>
+    </div>
+</div>
+{% endblock %}
+

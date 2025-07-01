@@ -45,6 +45,9 @@ button,
     font-size: 1rem;           /* Standard font size */
     transition: background 0.2s; /* Smooth background transition */
 }
+#download-btn {
+  transform: translateY(-10px);
+}
 
 /* Button hover state */
 button:hover,
@@ -236,6 +239,13 @@ textarea {
 
 /* Dashboard content container */
 .dashboard-container {
+    padding: 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; 
+    overflow-y: auto;
+    height: 100%;
     padding: 1rem;                  /* Inner spacing */
     flex: 1;                        /* Fill remaining space */
     display: flex;                  /* Flexible layout */
@@ -248,6 +258,15 @@ textarea {
     font-size: 1.75rem; /* Larger heading */
     font-weight: 500;   /* Medium weight */
     margin-bottom: 1rem; /* Spacing below */
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+#date-title{
+    margin-bottom: 0;
 }
 
 /* Search bar layout */
@@ -292,16 +311,55 @@ textarea {
     border-radius: 4px;        /* Rounded corners */
     cursor: pointer;           /* Pointer cursor */
 }
+.year-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.year-row select {
+  width: 150px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.form-box {
+  padding: 0.5rem 1.5rem 1.5rem 1.5rem; /* top right bottom left */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  margin-top: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
 
 /* Course list container */
 .course-container {
     flex: 1;                          /* Fill available space */
     overflow-y: auto;                /* Vertical scroll if needed */
     padding: 1rem;                    /* Inner spacing */
+    margin-bottom: 1.25rem;
     border: 1px solid #ccc;          /* Light gray border */
     border-radius: 8px;              /* Rounded corners */
     background-color: #fff;          /* White background */
     box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Subtle shadow */
+    margin-bottom: 1rem;
+}
+
+.course-container.compact {
+    max-height: fit-content;
+}
+
+.no-scroll {
+    overflow: visible !important;
+}
+
+.course-container.compact {
+    max-height: fit-content;
+}
+
+.no-scroll {
+    overflow: visible !important;
 }
 
 /* Individual course card */
@@ -336,11 +394,29 @@ textarea {
     border-radius: 4px;        /* Rounded corners */
     cursor: pointer;           /* Pointer cursor */
 }
+
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+
 .course-card button:disabled {
     background-color: #aaa; /* Gray background when disabled */
     cursor: not-allowed;    /* No interaction */
 }
 
+.btn-course-card-like {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: #0055a5;
+    color: white !important;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+}
 /* Course table container overflow */
 .course-container {
     overflow-x: auto; /* Horizontal scroll if needed */
@@ -471,9 +547,10 @@ textarea {
 
 /* Push download button to right */
 .download-container {
-    margin-left: auto; /* Auto margin for right alignment */
+  display: flex;
+  justify-content: space-between; /* Push content to edges */
+  align-items: center;            /* Vertically center */
 }
-
 /* Ensure consistency for all buttons */
 .search-bar button,
 .date-row button,
@@ -493,16 +570,10 @@ button {           /* Fallback for any button */
 .blue-btn:hover,
 button:hover {
     background-color: #003366; /* Lighter blue on hover */
-=======
+}
 
 .table-container {
     height: 400px;
-    overflow-y: auto;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-    background: #fff;
-    margin-bottom: 1.5rem;
 }
 
 .data-table {
@@ -515,9 +586,13 @@ button:hover {
 }
 
 .data-table th, .data-table td {
-    padding: 0.75rem;
+    padding: 0.75rem 0.75rem;
     border-bottom: 1px solid #eee;
     text-align: left;
+}
+
+.data-table th, .data-table .text-center {
+    text-align: center;
 }
 
 .data-table tbody tr:nth-child(even) {
@@ -527,6 +602,19 @@ button:hover {
 .data-table tbody tr:hover {
     background-color: #f1f7ff;
     cursor: pointer;
+}
+
+.data-table .clickable-link {
+    color: #0055a5;
+    font-weight: 500;
+    transition: color 0.2s, text-decoration 0.2s;
+    text-decoration: underline;
+}
+
+.clickable-link:hover {
+    color: #003e80;
+    cursor: pointer;
+    text-decoration: underline;
 }
 
 .btn-primary {
@@ -545,6 +633,12 @@ button:hover {
     background-color: #003e80;
 }
 
+.button-group{
+    display: flex; 
+    justify-content: center; 
+    gap: 1rem
+}
+
 .summary-box {
     padding: 1rem 2rem;
     border: 1px solid #ddd;
@@ -554,3 +648,116 @@ button:hover {
     font-size: 1.1rem;
 
 }
+
+.assignment-form-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.form-section {
+    flex: 1;
+    background-color: #fafafa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+.field label {
+    display: block;
+    margin-bottom: .25rem;
+}
+
+/* TA Request Form Styles */
+.form-container {
+  padding: 1.5rem;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 1rem auto;
+  max-width: 1200px;
+}
+
+.form-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: #002145;
+  text-align: center;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #0055a5;
+  box-shadow: 0 0 0 2px rgba(0, 85, 165, 0.2);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-label {
+  font-weight: normal;
+}
+
+.roles-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.submit-button {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  background-color: #0055a5;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 1.5rem;
+  transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+  background-color: #003e80;
+}
+
+

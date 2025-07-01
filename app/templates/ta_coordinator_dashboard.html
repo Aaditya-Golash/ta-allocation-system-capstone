@@ -14,9 +14,9 @@
                     <th>Course</th>
                     <th>Section</th>
                     <th>Instructor</th>
-                    <th>Number of Labs</th>
+                    <th>Discipline</th>
                     <th>Status</th>
-                    <th>Number of assigned TAs</th>
+                    <th>Assigned TAs</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -24,17 +24,18 @@
                 {% for course, instructor, request in courses %}
                 <tr>
                     <td>
-                        <a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}">
+                        <a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}" class="clickable-link">
                             {{ course.title }}
                         </a>
                     </td>
                     <td>{{ course.course_code }}</td>
                     <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
                     <td>{{ course.category }}</td>
-                    <td>{{ request.status if request else 'Not Requested' }}</td>
+                    <td>{{ request.status.value if request else 'Not Requested' }}</td>
                     <td>{{ request.assigned_tas if request and request.assigned_tas else 0 }}</td>
-                    <td><a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">
-                            View Details
+                    <td>
+                        <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">
+                            Assign TA's
                         </a>
                     </td>
                 </tr>
@@ -58,13 +59,13 @@
                 {% for application, student, course in applications %}
                 <tr>
                     <td>
-                        <a href="{{ url_for('ta_coordinator.view_application', application_id=application.id) }}">
+                        <a href="{{ url_for('ta_coordinator.view_application', application_id=application.id) }}" class="clickable-link">
                             {{ student.firstname }} {{ student.lastname }}
                         </a>
                     </td>
-                    <td>{{ student.student_number }}</td>
+                    <td>{{ student.student_number or 'None' }}</td>
                     <td>{{ course.course_code }}</td>
-                    <td>{{ application.status }}</td>
+                    <td>{{ application.status.value }}</td>
                 </tr>
                 {% endfor %}
             </tbody>
