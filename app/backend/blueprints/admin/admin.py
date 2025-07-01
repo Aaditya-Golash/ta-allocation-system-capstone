@@ -80,11 +80,22 @@ def activate_user(user_id):
 
 @admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
 def edit_user(user_id):
-    user = db.session.get(User, user_id)
-    if request.method == 'POST':
-        edit_user_profile(user_id, request.form)
-        return redirect(f'/admin/user/{user_id}')
-    return render_template('edit_user.html', user=user, editable=True)
+    form = CreateUserForm()
+    if form.validate_on_submit():
+        try:
+            updated_user = create_new_user(
+                firstname = form.firstname.data,
+                lastname = form.lastname.data,
+                email = form.email.data,
+                password = form.password.data,
+                # role = form.role.data
+            )
+            flash(f"User '{updated_user.firstname} {updated_user.lastname}' created successfully.", "success")
+            return redirect('/admin')
+        except UserCreationError as e:
+            flash(str(e), "danger")
+            pass
+    return render_template('admin/edit_user.html', form=form, editable=True)
 
 # ==========Courses==========
 

@@ -23,13 +23,12 @@
     {% endwith %}
 
     <form method="POST" action="" class="space-y-8 mt-6 hidden" id="form-wrapper">
-    {{ form.hidden_tag() }}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 ">
 
                     <!-- First Name -->
                     <div>
                         <label class="block mb-2 font-medium text-sm text-[#002145]">{{ form.firstname.label }}</label>
-                        {{ form.firstname(class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0055a5]", placeholder="Enter first name") }}
+                        {{ form.firstname(class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0055a5]", value=firstname, placeholder="Enter first name") }}
                         {% for error in form.firstname.errors %}
                             <p class="text-sm text-red-600 mt-1">{{ error }}</p>
                         {% endfor %}
