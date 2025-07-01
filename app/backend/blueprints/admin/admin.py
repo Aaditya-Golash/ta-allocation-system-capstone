@@ -37,7 +37,7 @@ def admin_user_accounts():
     )
 @admin_bp.route('/create', methods=['GET', 'POST'])
 def create_user():
-    form = CreateUserForm()
+    form = CreateUserForm(submit_label='Create User')
 
     if form.validate_on_submit():
         try:
@@ -80,7 +80,7 @@ def activate_user(user_id):
 
 @admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
 def edit_user(user_id):
-    form = CreateUserForm()
+    form = CreateUserForm(submit_label='Update User')
     user = User.query.get_or_404(user_id)
     form.firstname.data = user.firstname
     form.lastname.data = user.lastname

@@ -4,6 +4,10 @@ from wtforms.validators import DataRequired, Email, EqualTo, ValidationError, Le
 from app.models import User
 
 class CreateUserForm(FlaskForm):
+    def __init__(self, submit_label='Create User', *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.submit.label.text = submit_label
+        
     firstname = StringField('First Name', validators=[DataRequired()])
     lastname = StringField('Last Name', validators=[DataRequired()])
     
