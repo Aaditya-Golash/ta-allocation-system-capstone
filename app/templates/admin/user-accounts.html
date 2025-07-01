@@ -47,7 +47,7 @@
       {% if users %}
         {% for info in users %}
           <tr>
-            <td><a href="{{ url_for('admin.view_user', user_id=info.id) }}">{{ info.firstname }} {{ info.lastname }}</a></td>
+            <td><a href="{{ url_for('admin.admin_user_accounts', user_id=info.id) }}">{{ info.firstname }} {{ info.lastname }}</a></td>
             <td>{{ info.email }}</td>
             <td>{{ info.role }}</td>
           {% if info.role != 'admin' %}
