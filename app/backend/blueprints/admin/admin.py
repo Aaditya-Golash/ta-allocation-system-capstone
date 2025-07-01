@@ -53,7 +53,7 @@ def create_user():
         except UserCreationError as e:
             flash(str(e), "danger")
             pass
-    return render_template('admin/createuser.html', form=form)
+    return render_template('admin/create_user.html', form=form)
 
 
 @admin_bp.route('/deactivate/<int:user_id>', methods=['POST'])
@@ -78,19 +78,13 @@ def activate_user(user_id):
     )
 
 
-@admin_bp.route('/user/<int:user_id>')
-def view_user(user_id):
-    user = db.session.get(User, user_id)
-    return render_template('profile.html', user=user, editable=False)
-
-
 @admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
 def edit_user(user_id):
     user = db.session.get(User, user_id)
     if request.method == 'POST':
         edit_user_profile(user_id, request.form)
         return redirect(f'/admin/user/{user_id}')
-    return render_template('profile.html', user=user, editable=True)
+    return render_template('edit_user.html', user=user, editable=True)
 
 # ==========Courses==========
 
