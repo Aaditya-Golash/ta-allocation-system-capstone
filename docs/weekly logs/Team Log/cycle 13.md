@@ -27,12 +27,13 @@ We held a team meeting on Friday, June 27th to discuss current work, listing wha
 | Task ID | Description                                      | Feature | Assigned To | Status      |
 |---------|--------------------------------------------------|---------|-------------|-------------|
 | [#129](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/129) | Role Based Action Control |  | Joshua | In progress |
-|[#183] (https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/183)  | TA CoordinatorPortal | | Joy |In Progress |
+|[#165](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/165)  | Automated Testing | | Joy |In Progress |
+|[#188](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/188)  | Create/Edit Academic Terms and Course Offerings | | Jessica |In Progress |
+|[#189] (https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/189)  | Assign Instructors to Courses | | Gabriel |In Progress |
 | [#212](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/212) | Build Settings Page | | Aaditya |In Progress |
 | [#219](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/219) | Route Protection |  | Joshua |In Progress |
 |[#217](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/217)  | Implement Admin backend| | Joy |In Progress |
 
-https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/183
 
 ## Burn-up Chart (Velocity):
 ### June 27 - June 30
@@ -43,7 +44,7 @@ https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issue
 | Team Member | Logged Hours |
 | ----------- | ------------ |
 | Aaditya      | 16h 41m |
-| Gabriel    |  4h 36m |
+| Gabriel    |  0h 36m |
 | Jessica     | 15h 03m    |
 | Joshua     |  6h 25m    |
 | Joy U     | 17h 00m   |
