@@ -284,6 +284,9 @@ class Date(db.Model):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     name = Column(String(100))
+    session= Column(String(50))
+    year = Column(Integer)
+    term = Column(String(50))
     academic_start = Column(Date)
     academic_end = Column(Date)
     application_start = Column(Date)

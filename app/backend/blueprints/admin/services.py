@@ -1,15 +1,39 @@
 from app.extensions import db
 from flask import flash, abort
-from app.models import (User, UserRole, Role, Course, TAApplication, 
+from app.models import (User, UserRole, Role, Date, Course, TAApplication, 
                         TARequest, TAAssignment, TAReview)
 from werkzeug.security import generate_password_hash
 from sqlalchemy.orm import aliased
 from sqlalchemy import or_
+from datetime import datetime
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
 # get the user role as a part of the query
 
+# ==========Dates==========
+
+def create_term_date(data):
+    try:
+        new_term = Date(
+            name=data.get("term_name"),
+            year=int(data.get("year")),
+            session=data.get("session"),
+            term=data.get("term"),
+            academic_start=datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None,
+            academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
+            application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
+            application_end=datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None,
+        )
+
+        db.session.add(new_term)
+        db.session.commit()
+        return True, "Term saved successfully!"
+
+    except Exception as e:
+        db.session.rollback()
+        return False, str(e)
+    
 # ==========User==========
 
 def get_users(role=None, name=None):

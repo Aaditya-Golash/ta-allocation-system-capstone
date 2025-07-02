@@ -51,10 +51,10 @@
     <h2 class="section-title" id="date-title">Date Setting</h2>
     
     <div class="form-box">
-    <form method="POST" action="/term-dates">
+    <form method="POST" action="{{ url_for('admin.term_dates') }}">
         <div class="year-row">
         <label for="year-picker">Year:</label>
-        <select id="year-picker" name="year">
+        <select id="year-picker" name="year" required>
             <option value="2025">2025</option>
             <option value="2026">2026</option>
             <option value="2027">2027</option>
@@ -64,15 +64,15 @@
         </select>
 
         <label for="session-picker" style="margin-left: 1rem;">Session:</label>
-        <select id="session-picker" name="session">
+        <select id="session-picker" name="session" required>
             <option value="W">Winter (W)</option>
             <option value="S">Spring (S)</option>
         </select>
 
         <label for="term-picker" style="margin-left: 1rem;">Term:</label>
-        <select id="term-picker" name="term">
-            <option value="W">Term 1</option>
-            <option value="S">Term 2</option>
+        <select id="term-picker" name="term" required>
+            <option value="term1">Term 1</option>
+            <option value="term2">Term 2</option>
         </select>
 
         <label for="term-name" style="margin-left: 1rem;"> Term Name:</label>
