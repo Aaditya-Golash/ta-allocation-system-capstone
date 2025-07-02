@@ -36,7 +36,7 @@ def new_user():
         firstname='Existing',
         lastname='User',
         email='existing@example.com',
-        password_hash='hashed_password',
+        password='hashed_password',
     )
 
 def test_signup_get(client, app):
@@ -76,8 +76,8 @@ def test_signup_post_success(client, app):
         user = User.query.filter_by(email=data['email']).first()
         assert user is not None
         assert user.firstname == 'John'
-        assert user.password_hash != 'password123'
-        assert check_password_hash(user.password_hash, 'password123')
+        assert user.password != 'password123'
+        assert check_password_hash(user.password, 'password123')
 
 def test_signup_post_existing_user(client, app, new_user):
     with app.app_context():
