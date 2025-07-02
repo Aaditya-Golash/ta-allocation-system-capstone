@@ -294,6 +294,9 @@ class Date(db.Model):
     coordinator_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
 
     coordinator = relationship("User")
+    __table_args__ = (
+        UniqueConstraint('year', 'session', 'term', name='uq_year_session_term'),
+    )
 
 class StudentProfile(db.Model):
     __tablename__ = "student_profile"

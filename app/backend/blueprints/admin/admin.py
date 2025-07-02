@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, flash, url_for
 from app.models import User, UserRole, Role, Date
-from app.backend.blueprints.admin.services import ( create_term_date, get_users, deactivate_user_account, activate_user_account,
+from app.backend.blueprints.admin.services import ( set_term_date, get_users, deactivate_user_account, activate_user_account,
                                                     edit_user_profile, 
                                                    get_courses, remove_courses_info,get_applications,
                                                    remove_applications_info, get_requests, remove_requests_info,
@@ -26,11 +26,12 @@ def admin_dashboard():
 @admin_bp.route("/term-dates", methods=["GET", "POST"])
 def term_dates():
     if request.method == "POST":
-        success, message = create_term_date(request.form)
+        success, message = set_term_date(request.form)
         flash(message, "success" if success else "danger")
         return redirect(url_for("admin.admin_dashboard"))
 
     return render_template("admin/dashboard.html")
+    
 
 # ==============Users==============
 
