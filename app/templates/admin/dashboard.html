@@ -75,8 +75,8 @@
             <option value="S">Term 2</option>
         </select>
 
-        <label for="term-name" style="margin-left: 1rem;">Name:</label>
-        <input type="text" id="term-name" name="term_name" placeholder="e.g., Winter 2025" required>
+        <label for="term-name" style="margin-left: 1rem;"> Term Name:</label>
+        <input type="text" id="term-name" name="term_name" placeholder="e.g., Winter 2025" pattern="^(Winter|Spring|Summer|Fall) 20[2-9][0-9]$" title="Please enter a term like 'Winter 2025'" required>
 
         </div>
 
