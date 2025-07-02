@@ -57,9 +57,9 @@ def seed():
 
         # 4. Insert courses
         courses = [
-            Course(course_code='COSC101', title='Intro to Programming', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC222', title='Data Structures', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC304', title='Intro to Databases', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC101', title='Intro to Programming', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC222', title='Data Structures', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC304', title='Intro to Databases', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
         ]
         db.session.add_all(courses)
         db.session.commit()

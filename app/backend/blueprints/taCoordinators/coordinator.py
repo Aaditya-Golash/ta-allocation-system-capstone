@@ -290,10 +290,10 @@ def terms_courses():
     # Initialize session data if not exists
     if 'terms_data' not in session:
         session['terms_data'] = {
-            '2024F': {'code': '2024F', 'name': 'Fall 2024', 'start_date': '2024-09-01', 'end_date': '2024-12-15', 'is_active': False},
-            '2025W': {'code': '2025W', 'name': 'Winter 2025', 'start_date': '2025-01-01', 'end_date': '2025-04-30', 'is_active': True},
+            '2024W2': {'code': '2024W2', 'name': 'Fall 2024', 'start_date': '2024-09-01', 'end_date': '2024-12-15', 'is_active': False},
+            '2025W1': {'code': '2025W1', 'name': 'Winter 2025', 'start_date': '2025-01-01', 'end_date': '2025-04-30', 'is_active': True},
             '2025S': {'code': '2025S', 'name': 'Summer 2025', 'start_date': '2025-05-01', 'end_date': '2025-08-31', 'is_active': True},
-            '2025F': {'code': '2025F', 'name': 'Fall 2025', 'start_date': '2025-09-01', 'end_date': '2025-12-15', 'is_active': True}
+            '2025W2': {'code': '2025W2', 'name': 'Fall 2025', 'start_date': '2025-09-01', 'end_date': '2025-12-15', 'is_active': True}
         }
     
     # Get terms from session
