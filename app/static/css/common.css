@@ -257,8 +257,14 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  border-bottom: 2px solid #002145;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  font-weight: 450;
+  color: #002145;
 }
+
 #date-title{
     margin-bottom: 0;
 }

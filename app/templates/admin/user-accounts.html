@@ -7,7 +7,9 @@
 
 <div class="dashboard-container">
   <div class="flex items-center gap-4">
-    <h2 class="section-title">User Accounts</h2>
+    <div class="top">
+      <h2>User Accounts</h2>
+      <button onclick="window.location.href='{{ url_for("admin.create_user") }}'">New User +</button>    </div>
     <!-- Display Flashed Messages -->
       {% with messages = get_flashed_messages(with_categories=true) %}
           {% if messages %}

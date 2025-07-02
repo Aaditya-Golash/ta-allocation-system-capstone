@@ -121,11 +121,6 @@
                             </span>
                         </td>
                         <td>
-                            <button class="btn-primary btn-small edit-term-btn" 
-                                    data-start="{{ term.start_date }}"
-                                    data-end="{{ term.end_date }}">
-                                Edit
-                            </button>
                             <form method="POST" action="{{ url_for('admin.manage_term') }}" style="display: inline;">
                                 <input type="hidden" name="term_id" value="{{ term.id }}">
                                 <button type="submit" name="action" value="toggle_term" class="btn-primary btn-small" onclick="return confirm('Are you sure you want to change the status of {{ term.name }}?')">
