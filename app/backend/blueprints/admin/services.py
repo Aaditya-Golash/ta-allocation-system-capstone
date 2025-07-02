@@ -27,7 +27,7 @@ def set_term_date(data):
             check_term.academic_end = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
             check_term.application_start = datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None
             check_term.application_end = datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None
-            check_term.is_active = True
+            check_term.is_active = False
             db.session.commit()
             return True, f"Term {data.get('term_name')} updated successfully!"
 
