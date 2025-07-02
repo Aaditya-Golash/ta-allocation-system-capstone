@@ -601,6 +601,11 @@ button:hover {
     text-decoration: underline;
 }
 
+.term-date-table th,
+.term-date-table td {
+  text-align: center;
+}
+
 .clickable-link:hover {
     color: #003e80;
     cursor: pointer;
@@ -1268,4 +1273,24 @@ textarea {
     background: #e3f2fd;
     color: #1976d2;
     border-color: #bbdefb;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.status-badge.active {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.status-badge.inactive {
+    background: #fef3e2;
+    color: #f57c00;
+    border: 1px solid #ffe0b2;
 }

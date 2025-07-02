@@ -91,9 +91,56 @@
             <input type="date" name="app-start-date">
             <label>Application End Date:</label>
             <input type="date" name="app-end-date">
-            <button>Save Changes</button>
+            <button onclick="return confirm('Are you sure you want to save changes?')">Save Changes</button>
         </div>
     </form>
+    </div>
+    <!-- Existing Terms Table -->
+     <div class="table-container term-date-table" style="margin-top: 1rem;">
+        <div class="table-container" style="margin-top: 2rem;">
+            <table class="data-table" >
+                <thead>
+                    <tr>
+                        <th>Term Name</th>
+                        <th>Term Start Date</th>
+                        <th>Term End Date</th>
+                        <th>Application Start Date</th>
+                        <th>Application End Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for term in terms %}
+                    <tr>
+                        <td>{{ term.name }}</td>
+                        <td>{{ term.academic_start }}</td>
+                        <td>{{ term.academic_end }}</td>
+                        <td>{{ term.application_start }}</td>
+                        <td>{{ term.application_end }}</td>
+                        <td>
+                            <span class="status-badge {{ 'active' if term.is_active else 'inactive' }}">
+                                {{ 'Active' if term.is_active else 'Inactive' }}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn-primary btn-small edit-term-btn" 
+                                    data-start="{{ term.start_date }}"
+                                    data-end="{{ term.end_date }}">
+                                Edit
+                            </button>
+                            <form method="POST" action="{{ url_for('admin.manage_term') }}" style="display: inline;">
+                                <input type="hidden" name="term_id" value="{{ term.id }}">
+                                <button type="submit" name="action" value="toggle_term" class="btn-primary btn-small" onclick="return confirm('Are you sure you want to change the status of {{ term.name }}?')">
+                                    {{ 'Deactivate' if term.is_active else 'Activate' }}
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 <script>

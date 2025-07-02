@@ -27,6 +27,7 @@ def set_term_date(data):
             check_term.academic_end = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
             check_term.application_start = datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None
             check_term.application_end = datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None
+            check_term.is_active = True
             db.session.commit()
             return True, f"Term {data.get('term_name')} updated successfully!"
 
@@ -44,6 +45,7 @@ def set_term_date(data):
                 academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
                 application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
                 application_end=datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None,
+                is_active=True
             )
             db.session.add(new_term)
             db.session.commit()
@@ -51,6 +53,25 @@ def set_term_date(data):
         except Exception as e:
             db.session.rollback()
             return False, str(e)
+        
+def get_dates():
+    dates = db.session.query(Date).all()
+    return dates
+
+def manage_term_dates(term_id):
+    term_to_manage = db.session.query(Date).filter_by(id=term_id).first()
+    if term_to_manage is None:
+            abort(404)
+    try:
+        if term_to_manage.is_active:
+            term_to_manage.is_active = False
+        else:
+            term_to_manage.is_active = True
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(e)
+    return term_to_manage
 
 # ==========User==========
 

@@ -292,6 +292,7 @@ class Date(db.Model):
     application_start = Column(Date)
     application_end = Column(Date)
     coordinator_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
+    is_active = Column(Boolean, default=True)
 
     coordinator = relationship("User")
     __table_args__ = (
