@@ -146,13 +146,11 @@ def edit_user_profile(user_id, firstname, lastname, email, password, role, stude
 
         user_role = UserRole.query.filter_by(user_id=user_id).first()
 
-    
         if user_role.role_id != int(role):
             user_role.role_id = int(role)
             print("Role updated.")
 
-
-        if role == 'student':
+        if role == '1':
             user_to_edit.student_number = student_number
             user_to_edit.student_program = student_program
             user_to_edit.student_year = student_year

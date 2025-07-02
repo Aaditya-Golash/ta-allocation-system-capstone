@@ -99,7 +99,7 @@ def edit_user(user_id):
                 'role': form.role.data
             }
 
-            if form.role.data == 'student':
+            if form.role.data == '1':
                 kwargs.update({
                     'student_number': form.student_number.data,
                     'student_program': form.student_program.data,
