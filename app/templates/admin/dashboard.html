@@ -65,8 +65,8 @@
 
         <label for="session-picker" style="margin-left: 1rem;">Session:</label>
         <select id="session-picker" name="session" required>
-            <option value="W">Winter (W)</option>
-            <option value="S">Summer (S)</option>
+            <option value="Winter">Winter (W)</option>
+            <option value="Summer">Summer (S)</option>
         </select>
 
         <label for="term-picker" style="margin-left: 1rem;">Term:</label>
@@ -74,9 +74,6 @@
             <option value="T1">Term 1</option>
             <option value="T2">Term 2</option>
         </select>
-
-        <label for="term-name" style="margin-left: 1rem;"> Term Name:</label>
-        <input type="text" id="term-name" name="term_name" placeholder="e.g., Winter T1 2025" pattern="^(Winter|Spring|Summer|Fall) (T1|T2) 20[2-9][0-9]$" title="Please enter a term like 'Winter T1 2025'" required>
 
         </div>
 
@@ -91,7 +88,7 @@
             <input type="date" name="app-start-date">
             <label>Application End Date:</label>
             <input type="date" name="app-end-date">
-            <button onclick="return confirm('Are you sure you want to save changes?')">Save Changes</button>
+            <button onclick="return confirm('Are you sure you want to add/update the term?')">Save Changes</button>
         </div>
     </form>
     </div>

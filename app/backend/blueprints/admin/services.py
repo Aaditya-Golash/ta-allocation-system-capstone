@@ -37,7 +37,7 @@ def set_term_date(data):
     else:
         try:
             new_term = Date(
-                name=data.get("term_name"),
+                name=data.get("session") + " " + data.get("term") + " " + str(data.get("year")),
                 year=int(data.get("year")),
                 session=data.get("session"),
                 term=data.get("term"),
@@ -45,7 +45,7 @@ def set_term_date(data):
                 academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
                 application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
                 application_end=datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None,
-                is_active=True
+                is_active=False
             )
             db.session.add(new_term)
             db.session.commit()
