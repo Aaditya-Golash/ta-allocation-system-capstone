@@ -59,7 +59,7 @@ def login():
 
         user = User.query.filter_by(email=email).first()
 
-        if not user or not check_password_hash(user.password_hash, password):
+        if not user or not check_password_hash(user.password, password):
             flash("Invalid email or password.", "danger")
             return render_template('login.html')
 

@@ -6,6 +6,8 @@ from sqlalchemy.orm import relationship
 import enum
 from sqlalchemy.sql import func
 from . import db
+from flask_security import UserMixin, RoleMixin
+
 
 # Enum definitions
 class DayOfWeek(enum.Enum):
@@ -44,20 +46,20 @@ class ExportType(enum.Enum):
     PDF = "PDF"
 
 
-class User(db.Model):
+class User(db.Model, UserMixin):
     __tablename__ = "users"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    email = Column(String(100), unique=True, nullable=False)
-    firstname = Column(String(100), nullable=False)
-    lastname = Column(String(100), nullable=False)
-    password_hash = Column(String(255), nullable=False)
-    student_number = Column(String(20))
-    student_program = Column(String(100))
-    student_year = Column(Integer)
-    profile_picture_data = Column(LargeBinary, nullable=True)
-    created_at = Column(TIMESTAMP, server_default=func.now())
-    is_active = Column(Boolean, default=True)
+    id = db.Column(Integer, primary_key=True, autoincrement=True)
+    email = db.Column(String(100), unique=True, nullable=False)
+    firstname = db.Column(String(100), nullable=False)
+    lastname = db.Column(String(100), nullable=False)
+    password = db.Column(String(255), nullable=False)
+    student_number = db.Column(String(20))
+    student_program = db.Column(String(100))
+    student_year = db.Column(Integer)
+    profile_picture_data = db.Column(LargeBinary, nullable=True)
+    created_at = db.Column(TIMESTAMP, server_default=func.now())
+    active = db.Column(Boolean, default=True)
 
     # Relationships
     roles = relationship("Role", secondary="user_roles", back_populates="users")
@@ -80,11 +82,11 @@ class User(db.Model):
 
     export_logs = relationship("ExportLog", back_populates="generated_by_user")
 
-class Role(db.Model):
+class Role(db.Model, RoleMixin):
     __tablename__ = "roles"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    role_name = Column(String(50), unique=True, nullable=False)
+    id = db.Column(Integer, primary_key=True, autoincrement=True)
+    role_name = db.Column(String(50), unique=True, nullable=False)
 
     users = relationship("User", secondary="user_roles", back_populates="roles")
 

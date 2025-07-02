@@ -33,14 +33,14 @@ def create_user(form, files):
     student_number = form['student_number'] 
     student_program = form['student_program'] 
     student_year = form['student_year'] 
-    password_hash = generate_password_hash(password)
+    password = generate_password_hash(password)
 
     # Create a new user
     new_user = User(
                     firstname=first_name,
                     lastname=last_name,
                     email=email,
-                    password_hash=password_hash,
+                    password=password,
                     student_number=student_number,
                     student_program=student_program,
                     student_year=student_year)

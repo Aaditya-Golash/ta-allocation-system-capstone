@@ -1,6 +1,7 @@
 from flask import Flask, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_jwt_extended import JWTManager
+from flask_security import Security, SQLAlchemyUserDatastore, UserMixin, RoleMixin, login_required, roles_required, roles_accepted, current_user
 import os
 import mysql.connector
 
@@ -51,12 +52,10 @@ def create_app(test_config=None):
     db_host = os.environ.get('MYSQL_HOST')
 
     app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
-
-    #app.config['SQLALCHEMY_DATABASE_URI'] = (
-    #    f"mysql+pymysql://{os.environ.get('DB_USER', 'root')}:{os.environ.get('DB_PASSWORD', '')}"
-    #    f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '3306')}/{os.environ.get('DB_NAME', 'ta_allocation')}"
-    #)
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+    
+
 
     # Apply test config if provided
     if test_config is not None:

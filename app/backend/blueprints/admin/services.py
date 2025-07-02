@@ -20,7 +20,7 @@ def get_users(role=None, name=None):
                 User.firstname,
                 User.lastname,
                 User.email,
-                User.is_active,
+                User.active,
                 Role.role_name
             )
             .outerjoin(UserRole, User.id == UserRole.user_id)
@@ -49,7 +49,7 @@ def get_users(role=None, name=None):
                 'lastname': user.lastname,
                 'email': user.email,
                 'role': user.role_name,
-                'is_active': 1 if user.is_active else 0
+                'active': 1 if user.active else 0
             }
             for user in users_data
         ]
@@ -67,7 +67,7 @@ def deactivate_user_account(user_id):
     if user_to_deactivate is None:
             abort(404)
     try:
-        user_to_deactivate.is_active = False
+        user_to_deactivate.active = False
         db.session.commit()
     except Exception as e:
         db.session.rollback()
@@ -83,7 +83,7 @@ def activate_user_account(user_id):
     if user_to_activate is None:
             abort(404)
     try:
-        user_to_activate.is_active = True
+        user_to_activate.active = True
         db.session.commit()
     except Exception as e:
         db.session.rollback()
@@ -107,7 +107,7 @@ def create_new_user(firstname, lastname, email, password, role):
             firstname=firstname,
             lastname=lastname,
             email=email,
-            password_hash = generate_password_hash(password),
+            password = generate_password_hash(password),
             # role=RoleEnum[role]
         )
         db.session.add(new_user)
@@ -139,7 +139,7 @@ def edit_user_profile(user_id, form):
             return None
         
         user_to_edit.email = new_email
-        user_to_edit.password_hash = generate_password_hash(password)
+        user_to_edit.password = generate_password_hash(password)
         
         db.session.commit()
     

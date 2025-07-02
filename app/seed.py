@@ -7,6 +7,8 @@ from app.models import (
     StudentApplicationResponse, Date, StudentProfile, StudentAvailability,
     ExportLog, DayOfWeek, TARequestStatus, ApplicationStatus, AssignmentStatus, QuestionType, ExportType
 )
+from werkzeug.security import generate_password_hash
+from flask_security import UserMixin, RoleMixin
 
 def seed():
 
@@ -23,14 +25,14 @@ def seed():
 
         # 2. Insert users
         users = [
-            User(email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, is_active=True),
-            User(email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_data=None, is_active=True),
-            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_data=None, is_active=True),
-            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_data=None, is_active=True),
-            User(email='mno@gmail.com', firstname='Student', lastname='Two', password_hash='dummyhash5', student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, is_active=True),
-            User(email='pqr@gmail.com', firstname='Instructor', lastname='Two', password_hash='dummyhash6', profile_picture_data=None, is_active=True),
-            User(email='stu@gmail.com', firstname='Scheduler', lastname='Two', password_hash='dummyhash7', profile_picture_data=None, is_active=True),
-            User(email='vwx@gmail.com', firstname='Admin', lastname='Two', password_hash='dummyhash8', profile_picture_data=None, is_active=True)
+            User(email='abc@gmail.com', firstname='Student', lastname='One', password=generate_password_hash('dummyhash1'), student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, active=True),
+            User(email='def@gmail.com', firstname='Instructor', lastname='One', password=generate_password_hash('dummyhash2'), profile_picture_data=None, active=True),
+            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password=generate_password_hash('dummyhash3'), profile_picture_data=None, active=True),
+            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password=generate_password_hash('dummyhash4'), profile_picture_data=None, active=True),
+            User(email='mno@gmail.com', firstname='Student', lastname='Two', password=generate_password_hash('dummyhash5'), student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, active=True),
+            User(email='pqr@gmail.com', firstname='Instructor', lastname='Two', password=generate_password_hash('dummyhash6'), profile_picture_data=None, active=True),
+            User(email='stu@gmail.com', firstname='Scheduler', lastname='Two', password=generate_password_hash('dummyhash7'), profile_picture_data=None, active=True),
+            User(email='vwx@gmail.com', firstname='Admin', lastname='Two', password=generate_password_hash('dummyhash8'), profile_picture_data=None, active=True)
         ]
         db.session.add_all(users)
         db.session.commit()
