@@ -74,7 +74,7 @@
                             </span>
                         </td>
                         <td>
-                            <button class="btn-secondary btn-small edit-term-btn" 
+                            <button class="btn-primary btn-small edit-term-btn" 
                                     data-code="{{ term.code }}" 
                                     data-name="{{ term.name }}"
                                     data-start="{{ term.start_date }}"
@@ -83,7 +83,7 @@
                             </button>
                             <form method="POST" action="{{ url_for('ta_coordinator.manage_term') }}" style="display: inline;">
                                 <input type="hidden" name="term_code" value="{{ term.code }}">
-                                <button type="submit" name="action" value="toggle_term" class="btn-secondary btn-small">
+                                <button type="submit" name="action" value="toggle_term" class="btn-primary btn-small">
                                     {{ 'Deactivate' if term.is_active else 'Activate' }}
                                 </button>
                             </form>
@@ -192,7 +192,7 @@
                             </span>
                         </td>
                         <td>
-                            <button class="btn-secondary btn-small edit-course-btn"
+                            <button class="btn-primary btn-small edit-course-btn"
                                     data-id="{{ course.id }}"
                                     data-code="{{ course.course_code }}"
                                     data-title="{{ course.title }}"
@@ -204,7 +204,7 @@
                             </button>
                             <form method="POST" action="{{ url_for('ta_coordinator.manage_course') }}" style="display: inline;">
                                 <input type="hidden" name="course_id" value="{{ course.id }}">
-                                <button type="submit" name="action" value="toggle_course" class="btn-secondary btn-small">
+                                <button type="submit" name="action" value="toggle_course" class="btn-primary btn-small">
                                     {{ 'Deactivate' if course.is_active else 'Activate' }}
                                 </button>
                             </form>
