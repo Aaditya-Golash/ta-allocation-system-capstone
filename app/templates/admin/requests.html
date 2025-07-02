@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Requests{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="flex items-center gap-4">
+        <h2 class="page-title">Requests</h2>
+        <!-- Display Flashed Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }} mb-4 p-4 rounded-md bg-green-100 text-green-800 border border-green-200 text-sm">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+    <form method="GET" action="{{ url_for('admin.admin_requests') }}">
+        <div class="search-bar">
+            <input
+            type="text"
+            name="query"
+            placeholder="Search by instructor or course…"
+            value="{{ request.args.get('query', '') }}"
+        >        
+        <button>Search</button>
+        </div>
+    </form>
+
+    <div class="course-container">
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Instructor Name</th><th>Course</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            {% set active_ta_requests = ta_requests | selectattr("is_active") | list %}
+            {% if active_ta_requests %}
+                {% for request in active_ta_requests %}
+                    {% if request.is_active %}
+                        <tr>
+                            <td>{{ request.id }}</td><td>{{ request.instructor_name }}</td><td>{{ request.course_code }}: {{ request.title }}</td>
+                            
+                                <td>
+                                    <button>Edit</button>
+                                    <form method="POST" action="{{ url_for('admin.remove_requests', request_id=request.id) }}" style="display:inline;">
+                                        <button type="submit" onclick="return confirm('Are you sure you want to delete Request ID: {{ request.id }}?')">Delete</button>
+                                    </form>
+                                </td>
+                            </td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="3" class="text-center py-4 text-gray-500">No requests found.</td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

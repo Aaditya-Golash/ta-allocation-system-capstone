@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Instructor Dashboard - UBC TA Management{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <h1 class="page-title">Instructor Dashboard</h1>
+
+  <div class="course-container no-scroll">
+    <h2>My Courses - TA Request Status</h2>
+    <div class="divider"></div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="text-center">Course</th>
+          <th class="text-center"># Labs</th>
+          <th class="text-center">TAs Assigned</th>
+          <th class="text-center">Request Status</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>COSC 110</strong><br>
+            Computer Science 110: Intro to Programming<br>
+            Fall 2024
+          </td>
+          <td class="text-center">3</td>
+          <td class="text-center">1/3</td>
+          <td class="text-center">Pending</td>
+          <td class="text-center">
+            <a href="{{ url_for('instructors.instructor_requests') }}" class="btn-course-card-like">Update Request</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>COSC 210</strong><br>
+            Computer Science 210: Software Construction<br>
+            Fall 2024
+          </td>
+          <td class="text-center">2</td>
+          <td class="text-center">2/2</td>
+          <td class="text-center">Approved</td>
+          <td class="text-center">
+            <a href="{{ url_for('instructors.instructor_requests') }}" class="btn-course-card-like">Update Request</a>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>COSC 121</strong><br>
+            Computer Science 121: Models of Computation<br>
+            Fall 2024
+          </td>
+          <td class="text-center">2</td>
+          <td class="text-center">0/2</td>
+          <td class="text-center">Not Requested</td>
+          <td class="text-center">
+            <a href="{{ url_for('instructors.instructor_requests') }}" class="btn-course-card-like">Request TAs</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="course-container no-scroll">
+    <h2>Assigned Teaching Assistants</h2>
+    <div class="divider"></div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="text-center">Course</th>
+          <th class="text-center">Assigned Students</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="text-center"><strong>COSC 110</strong></td>
+          <td class="text-center">
+            <a href="{{ url_for('instructors.ta_profile', ta_id=1) }}" class="text-blue-600 hover:text-blue-800 hover:underline">Alice Smith</a>, 
+            <a href="{{ url_for('instructors.ta_profile', ta_id=2) }}" class="text-blue-600 hover:text-blue-800 hover:underline">Bob Lee</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="text-center"><strong>COSC 210</strong></td>
+          <td class="text-center">
+            <a href="{{ url_for('instructors.ta_profile', ta_id=3) }}" class="text-blue-600 hover:text-blue-800 hover:underline">Charlie Brown</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %} 

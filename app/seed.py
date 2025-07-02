@@ -1,5 +1,5 @@
 from app.models import db 
-from datetime import time, date
+from datetime import time, date, datetime, timezone
 from app.models import (
     User, Role, UserRole, Course, CourseSchedule, LabSchedule, TARequest,
     InstructorRequestQuestion, InstructorRequestResponse, TAApplication,
@@ -23,10 +23,14 @@ def seed():
 
         # 2. Insert users
         users = [
-            User(email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', profile_picture_data=None),
-            User(email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_data=None),
-            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_data=None),
-            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_data=None),
+            User(email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, is_active=True),
+            User(email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_data=None, is_active=True),
+            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_data=None, is_active=True),
+            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_data=None, is_active=True),
+            User(email='mno@gmail.com', firstname='Student', lastname='Two', password_hash='dummyhash5', student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, is_active=True),
+            User(email='pqr@gmail.com', firstname='Instructor', lastname='Two', password_hash='dummyhash6', profile_picture_data=None, is_active=True),
+            User(email='stu@gmail.com', firstname='Scheduler', lastname='Two', password_hash='dummyhash7', profile_picture_data=None, is_active=True),
+            User(email='vwx@gmail.com', firstname='Admin', lastname='Two', password_hash='dummyhash8', profile_picture_data=None, is_active=True)
         ]
         db.session.add_all(users)
         db.session.commit()
@@ -43,6 +47,10 @@ def seed():
             UserRole(user_id=users[1].id, role_id=role_map['instructor']),
             UserRole(user_id=users[2].id, role_id=role_map['scheduler']),
             UserRole(user_id=users[3].id, role_id=role_map['admin']),
+            UserRole(user_id=users[4].id, role_id=role_map['student']),
+            UserRole(user_id=users[5].id, role_id=role_map['instructor']),
+            UserRole(user_id=users[6].id, role_id=role_map['scheduler']),
+            UserRole(user_id=users[7].id, role_id=role_map['admin'])
         ]
         db.session.add_all(user_roles)
         db.session.commit()
@@ -107,7 +115,7 @@ def seed():
 
         ta_requests = [
             TARequest(
-                instructor_id=1,
+                instructor_id=2,
                 course_id=1,
                 status=TARequestStatus.Pending
             ),
@@ -117,10 +125,15 @@ def seed():
                 status=TARequestStatus.Filled
             ),
             TARequest(
-                instructor_id=3,
+                instructor_id=2,
                 course_id=3,
                 status=TARequestStatus.InProgress
             ),
+            TARequest(
+                instructor_id=6,
+                course_id=2,
+                status=TARequestStatus.Pending
+            )
         ]
         db.session.add_all(ta_requests)
         db.session.commit()
@@ -167,6 +180,11 @@ def seed():
                 course_id=3,
                 status=ApplicationStatus.Rejected
             ),
+            TAApplication(
+                student_id=5,
+                course_id=3,
+                status=ApplicationStatus.Pending
+            ),
         ]
         db.session.add_all(ta_applications)
         db.session.commit()
@@ -209,11 +227,25 @@ def seed():
                 assignment_start_date=date(2025, 9, 1),
                 assignment_end_date=date(2025, 12, 15),
                 lab_section="Lab3",
-                is_active=False,
+                is_active=True,
                 auto_expire=True,
                 expired_by_admin=True,
                 status=AssignmentStatus.Declined
             ),
+            TAAssignment(
+                student_id=5,
+                course_id=3,
+                scheduler_id=3,
+                admin_id=4,
+                staff_email="student104@example.com",
+                assignment_start_date=date(2025, 9, 1),
+                assignment_end_date=date(2025, 12, 15),
+                lab_section="Lab3",
+                is_active=True,
+                auto_expire=True,
+                expired_by_admin=False,
+                status=AssignmentStatus.Pending
+            ), 
         ]
         db.session.add_all(ta_assignments)
         db.session.commit()
@@ -265,6 +297,84 @@ def seed():
             ) for q in instr_review_questions_data
         ]
         db.session.add_all(instr_review_questions)
+        db.session.commit()
+
+        reviews = [
+            TAReview(
+                student_id=1,
+                course_id=1,
+                ta_assignment_id=1,
+                reviewer_id=2,
+                action="",
+                content="Great performance throughout the semester.",
+                review_date=datetime.now(timezone.utc),
+                rating=5,
+                review_details={
+                    "timeliness": "Strongly Agree",
+                    "understanding": "Agree",
+                    "communication": "Neutral",
+                    "recommendation": "Strongly Agree",
+                    "interaction": "Agree"
+                },
+                created_at=datetime.now(timezone.utc)
+            ),
+            TAReview(
+                student_id=1,
+                course_id=2,
+                ta_assignment_id=2,
+                reviewer_id=2,
+                action="",
+                content="Student needs to improve grading speed.",
+                review_date=datetime.now(timezone.utc),
+                rating=3,
+                review_details={
+                    "timeliness": "Neutral",
+                    "understanding": "Neutral",
+                    "communication": "Disagree",
+                    "recommendation": "Neutral",
+                    "interaction": "Disagree"
+                },
+                created_at=datetime.now(timezone.utc)
+            ),
+            TAReview(
+                student_id=1,
+                course_id=3,
+                ta_assignment_id=3,
+                reviewer_id=2,
+                action="",
+                content="Student did not fulfill responsibilities.",
+                review_date=datetime.now(timezone.utc),
+                rating=1,
+                review_details={
+                    "timeliness": "Strongly Disagree",
+                    "understanding": "Disagree",
+                    "communication": "Disagree",
+                    "recommendation": "Strongly Disagree",
+                    "interaction": "Disagree"
+                },
+                created_at=datetime.now(timezone.utc)
+            ),
+            TAReview(
+                student_id=5,
+                course_id=3,
+                ta_assignment_id=4,
+                reviewer_id=2,
+                action="",
+                content="Student did not fulfill responsibilities.",
+                review_date=datetime.now(timezone.utc),
+                rating=1,
+                review_details={
+                    "timeliness": "Strongly Disagree",
+                    "understanding": "Disagree",
+                    "communication": "Disagree",
+                    "recommendation": "Strongly Disagree",
+                    "interaction": "Disagree"
+                },
+                created_at=datetime.now(timezone.utc)
+            )
+
+        ]
+        db.session.add_all(reviews)
         db.session.commit()
 
         dates = [

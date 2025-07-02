@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2 class="page-title">Recent Activities</h2>
+
+    <div class="search-bar">
+        <select>
+            <option>All Actions</option>
+            <option>Application Submitted</option>
+            <option>TA Request Submitted</option>
+            <option>TA Allocated</option>
+        </select>
+        <input type="text" placeholder="Search by name…">
+        <input type="date">
+        <input type="date">
+        <button>Apply</button>
+    </div>
+
+    <div class="course-container">
+        <table>
+            <thead>
+            <tr><th>Timestamp</th><th>Action Type</th><th>Performed By</th></tr>
+            </thead>
+            <tbody>
+            <!-- example rows -->
+            <tr><td>2025-06-03 14:12</td><td>Application Submitted</td><td>Bob Smith</td></tr>
+            <tr><td>2025-06-01 09:45</td><td>TA Request Submitted</td><td>James Ducharme</td></tr>
+            <tr><td>2025-05-30 16:20</td><td>TA Allocated</td><td>Sophie Lee</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="download-container">
+        <h2 class="page-title" id="date-title">Date Setting</h2>
+        <button class="blue-btn" id="download-btn">Download</button>
+    </div>
+    <div class="form-box">
+    <form method="POST" action="/term-dates">
+        <div class="year-row">
+        <label for="year-picker">Year:</label>
+        <select id="year-picker" name="year">
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+        </select>
+
+        <label for="session-picker" style="margin-left: 1rem;">Session:</label>
+        <select id="session-picker" name="session">
+            <option value="W">Winter (W)</option>
+            <option value="S">Spring (S)</option>
+        </select>
+
+        <label for="term-picker" style="margin-left: 1rem;">Term:</label>
+        <select id="term-picker" name="term">
+            <option value="W">Term 1</option>
+            <option value="S">Term 2</option>
+        </select>
+        </div>
+        <div class="date-row" style="margin-top:1rem;">
+            <label>Academic Term Start Date:</label>
+            <input type="date" name="term-start-date">
+            <label>Academic Term End Date:</label>
+            <input type="date" name="term-end-date">
+        </div>
+        <div class="date-row" style="margin-top:1rem;">
+            <label>Application Start Date:</label>
+            <input type="date" name="app-start-date">
+            <label>Application End Date:</label>
+            <input type="date" name="app-end-date">
+            <button>Save Changes</button>
+        </div>
+    </form>
+    </div>
+    <!-- <div class="toggle-row" style="margin-top:1rem;">
+        <label>Application Period</label>
+
+        <label class="switch">
+            <input type="checkbox" id="app-period-toggle" checked>
+            <span class="slider"></span>
+        </label>
+    </div> -->
+</div>
+{% endblock %}

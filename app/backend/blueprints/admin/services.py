@@ -1,28 +1,58 @@
 from app.extensions import db
 from flask import flash, abort
-from app.models import User
+from app.models import (User, UserRole, Role, Course, TAApplication, 
+                        TARequest, TAAssignment, TAReview)
 from werkzeug.security import generate_password_hash
+from sqlalchemy.orm import aliased
+from sqlalchemy import or_
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
 # get the user role as a part of the query
 
-def get_users():
-   
-    try:
-        users_data = User.query.with_entities(User.id, User.firstname, User.lastname, User.email).all()
+# ==========User==========
 
-        user_list = []
-        for user in users_data:
-            user_data = {
-                'id' : user.id,
+def get_users(role=None, name=None):
+    try:
+        query = (
+            db.session.query(
+                User.id,
+                User.firstname,
+                User.lastname,
+                User.email,
+                User.is_active,
+                Role.role_name
+            )
+            .outerjoin(UserRole, User.id == UserRole.user_id)
+            .outerjoin(Role, UserRole.role_id == Role.id)
+        )
+
+        if role:
+            query = query.filter(Role.role_name == role)
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    User.firstname.ilike(name_like),
+                    User.lastname.ilike(name_like),
+                    User.email.ilike(name_like)
+                )
+            )
+
+        users_data = query.all()
+
+        user_list = [
+            {
+                'id': user.id,
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
-                # TODO Update user role when full db schema implemented
-                # 'role' :  user.role,
+                'role': user.role_name,
+                'is_active': 1 if user.is_active else 0
             }
-            user_list.append(user_data)
+            for user in users_data
+        ]
 
     except Exception as e:
         print(f"Error querying database: {e}")
@@ -30,22 +60,42 @@ def get_users():
 
     return user_list
 
-def remove_user(user_id):
 
-    user_to_delete = db.session.get(User, user_id)
+def deactivate_user_account(user_id):
 
-    if user_to_delete is None:
+    user_to_deactivate = db.session.query(User).filter_by(id=user_id).first()
+    if user_to_deactivate is None:
             abort(404)
-
     try:
-        db.session.delete(user_to_delete)
+        user_to_deactivate.is_active = False
         db.session.commit()
-    
     except Exception as e:
-         db.session.rollback()
+        db.session.rollback()
+        print(e)
+
+    users = get_users()
+    return users, user_to_deactivate.firstname, user_to_deactivate.lastname
+
+
+def activate_user_account(user_id):
+
+    user_to_activate = db.session.query(User).filter_by(id=user_id).first()
+    if user_to_activate is None:
+            abort(404)
+    try:
+        user_to_activate.is_active = True
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(e)
+        
+    users = get_users()
+    return users, user_to_activate.firstname, user_to_activate.lastname
+
 
 class UserCreationError(Exception):
      pass
+
 
 def create_new_user(firstname, lastname, email, password, role):
      
@@ -60,7 +110,6 @@ def create_new_user(firstname, lastname, email, password, role):
             password_hash = generate_password_hash(password),
             # role=RoleEnum[role]
         )
-
         db.session.add(new_user)
         db.session.commit()
 
@@ -70,7 +119,7 @@ def create_new_user(firstname, lastname, email, password, role):
          db.session.rollback()
          raise UserCreationError(f"Could not create user due to error: {e}")
 
-          
+
 def edit_user_profile(user_id, form):
     user_to_edit = db.session.get(User, user_id)
     if user_to_edit is None:
@@ -99,3 +148,355 @@ def edit_user_profile(user_id, form):
         flash(f"Error updating user: {e}", "error")
 
     return True
+
+# ==========Courses==========
+
+def get_courses(name=None):
+
+    try:
+
+        query = (
+            db.session.query(
+                Course.id,
+                Course.course_code,
+                Course.title,
+                Course.section,
+                Course.is_active,
+                User.firstname,
+                User.lastname
+            )
+            .join(User, Course.instructor_id == User.id)
+        )
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    Course.course_code.ilike(name_like),
+                    Course.title.ilike(name_like),
+                )
+            )
+
+        course_data = query.all()
+
+        course_list = []
+        for course in course_data:
+            course_info = {
+                'id': course.id,
+                'course_code': course.course_code,
+                'title': course.title,
+                'section': course.section,
+                'instructor_name': f"{course.firstname} {course.lastname}",
+                'is_active': 1 if course.is_active else 0
+            }
+            course_list.append(course_info)
+    except Exception as e:
+        print(f"Error querying database: {e}")
+        course_list = []
+
+    return course_list
+
+def remove_courses_info(course_id):
+
+    course_to_remove = db.session.query(Course).filter_by(id=course_id).first()
+    request_to_deactivate = db.session.query(TARequest).filter_by(course_id=course_id).first()
+    application_to_deactivate = db.session.query(TAApplication).filter_by(course_id=course_id).first()
+    assignment_to_deactivate = db.session.query(TAAssignment).filter_by(course_id=course_id).first()
+
+    if course_to_remove is None:
+            abort(404)
+    try:
+        course_to_remove.is_active = False
+        request_to_deactivate.is_active = False
+        application_to_deactivate.is_active = False 
+        assignment_to_deactivate.is_active = False
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(f"Error removing course: {e}", flush=True)
+
+    courses = get_courses()
+    return courses, course_to_remove.course_code, course_to_remove.title
+
+
+
+# ==========Applications==========
+
+def get_applications(name=None):
+    try:
+        Student = aliased(User)
+        Instructor = aliased(User)
+
+        query = (
+            db.session.query(
+                TAApplication.id,
+                TAApplication.student_id,
+                TAApplication.course_id,
+                TAApplication.is_active,
+                Student.firstname.label('student_firstname'),
+                Student.lastname.label('student_lastname'),
+                Course.course_code,
+                Course.title,
+                Course.section,
+                Instructor.firstname.label('instructor_firstname'),
+                Instructor.lastname.label('instructor_lastname')
+            )
+            .join(Student, TAApplication.student_id == Student.id)
+            .join(Course, TAApplication.course_id == Course.id)
+            .join(Instructor, Course.instructor_id == Instructor.id)
+        )
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    Student.firstname.ilike(name_like),
+                    Student.lastname.ilike(name_like),
+                    Course.course_code.ilike(name_like),
+                    Course.title.ilike(name_like)
+                )
+            )
+
+        application_data = query.all()
+
+        application_list = []
+        for app in application_data:
+            application_info = {
+                'id': app.id,
+                'student_name': f"{app.student_firstname} {app.student_lastname}",
+                'course_code': app.course_code,
+                'title': app.title,
+                'section': app.section,
+                'instructor_name': f"{app.instructor_firstname} {app.instructor_lastname}",
+                'is_active': 1 if app.is_active else 0
+            }
+            application_list.append(application_info)
+
+    except Exception as e:
+        print(f"Error querying database: {e}")
+        application_list = []
+
+    return application_list
+
+def remove_applications_info(application_id):
+
+    application_to_remove = db.session.query(TAApplication).filter_by(id=application_id).first()
+    if application_to_remove is None:
+            abort(404)
+    try:
+        application_to_remove.is_active = False
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(f"Error removing course: {e}", flush=True)
+
+    applications = get_applications()
+    return applications
+
+
+# ==========Requests==========
+
+def get_requests(name=None):
+
+    try:
+        query = (
+            db.session.query(
+                TARequest.id,
+                TARequest.instructor_id,
+                TARequest.course_id,
+                TARequest.is_active,
+                User.firstname,
+                User.lastname,
+                Course.course_code,
+                Course.title,
+                Course.section
+            )
+            .join(User, TARequest.instructor_id == User.id)
+            .join(Course, TARequest.course_id == Course.id)
+        )
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    User.firstname.ilike(name_like),
+                    User.lastname.ilike(name_like),
+                    Course.course_code.ilike(name_like),
+                    Course.title.ilike(name_like),
+                )
+            )
+
+        request_data = query.all()
+
+        request_list = []
+        for request in request_data:
+            request_info = {
+                'id': request.id,
+                'course_code': request.course_code,
+                'title': request.title,
+                'section': request.section,
+                'instructor_name': f"{request.firstname} {request.lastname}",
+                'is_active': 1 if request.is_active else 0
+            }
+            request_list.append(request_info)
+
+    except Exception as e:
+        print(f"Error querying database: {e}")
+        request_list = []
+
+    return request_list
+
+def remove_requests_info(request_id):
+
+    requests_to_remove = db.session.query(TARequest).filter_by(id=request_id).first()
+    if requests_to_remove is None:
+            abort(404)
+    try:
+        requests_to_remove.is_active = False
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(f"Error removing course: {e}", flush=True)
+
+    requests = get_requests()
+    return requests
+
+# ==========Assignments==========
+
+def get_assignments(name=None):
+
+    try:
+        query = (
+            db.session.query(
+                TAAssignment.id,
+                TAAssignment.student_id,
+                TAAssignment.course_id,
+                TAAssignment.is_active,
+                User.firstname,
+                User.lastname,
+                Course.course_code,
+                Course.title,
+                Course.section
+            )
+            .join(User, TAAssignment.student_id == User.id)
+            .join(Course, TAAssignment.course_id == Course.id)
+        )
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    User.firstname.ilike(name_like),
+                    User.lastname.ilike(name_like),
+                    Course.course_code.ilike(name_like),
+                    Course.title.ilike(name_like),
+                )
+            )
+
+        assignment_data = query.all()
+
+        assignment_list = []
+        for assignment in assignment_data:
+            assignment_info = {
+                'id': assignment.id,
+                'course_code': assignment.course_code,
+                'title': assignment.title,
+                'section': assignment.section,
+                'student_name': f"{assignment.firstname} {assignment.lastname}",
+                'is_active': 1 if assignment.is_active else 0
+            }
+            assignment_list.append(assignment_info)
+    except Exception as e:
+        print(f"Error querying database: {e}")
+        assignment_list = []
+
+    return assignment_list
+
+def remove_assignments_info(assignment_id):
+
+    assignment_to_remove = db.session.query(TAAssignment).filter_by(id=assignment_id).first()
+    if assignment_to_remove is None:
+            abort(404)
+    try:
+        assignment_to_remove.is_active = False
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(f"Error removing course: {e}", flush=True)
+
+    assignments = get_assignments()
+    return assignments
+
+# ==========Reviews==========
+
+def get_reviews(name=None):
+    try:
+        Student = aliased(User)
+        Instructor = aliased(User)
+
+        query = (
+            db.session.query(
+                TAReview.id,
+                TAReview.student_id,
+                TAReview.course_id,
+                TAReview.is_active,
+                Course.course_code,
+                Course.title,
+                Course.section,
+                Student.firstname.label('student_firstname'),
+                Student.lastname.label('student_lastname'),
+                Instructor.firstname.label('instructor_firstname'),
+                Instructor.lastname.label('instructor_lastname')
+            )
+            .join(Student, TAReview.student_id == Student.id)
+            .join(Course, TAReview.course_id == Course.id)
+            .join(Instructor, TAReview.reviewer_id == Instructor.id)
+        )
+
+        if name:
+            name_like = f"%{name}%"
+            query = query.filter(
+                or_(
+                    Student.firstname.ilike(name_like),
+                    Student.lastname.ilike(name_like),
+                    Instructor.firstname.ilike(name_like),
+                    Instructor.lastname.ilike(name_like),
+                    Course.course_code.ilike(name_like),
+                    Course.title.ilike(name_like)
+                )
+            )
+
+        review_data = query.all()
+
+        review_list = []
+        for review in review_data:
+            review_info = {
+                'id': review.id,
+                'student_name': f"{review.student_firstname} {review.student_lastname}",
+                'course_code': review.course_code,
+                'title': review.title,
+                'section': review.section,
+                'instructor_name': f"{review.instructor_firstname} {review.instructor_lastname}",
+                'is_active': 1 if review.is_active else 0
+            }
+            review_list.append(review_info)
+    except Exception as e:
+        print(f"Error querying database: {e}")
+        review_list = []
+
+    return review_list
+
+def remove_reviews_info(review_id):
+
+    review_to_remove = db.session.query(TAReview).filter_by(id=review_id).first()
+    if review_to_remove is None:
+            abort(404)
+    try:
+        review_to_remove.is_active = False
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(f"Error removing course: {e}", flush=True)
+
+    reviews = get_reviews()
+    return reviews

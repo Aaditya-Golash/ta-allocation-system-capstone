@@ -2,7 +2,12 @@ from flask import Flask, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
 from flask_jwt_extended import JWTManager
 import os
-import mysql.connector 
+import mysql.connector
+
+import json as _json
+import flask.json
+flask.json.JSONEncoder = _json.JSONEncoder
+
 from dotenv import load_dotenv
 from app.backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt
@@ -13,16 +18,17 @@ load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 basedir = os.path.abspath(os.path.dirname(__file__))
 css_path = os.path.join(basedir, 'static', 'css')
 js_path = os.path.join(basedir, 'static', 'js')
-img_path = os.path.join(basedir, 'images')
+img_path = os.path.join(basedir, 'static', 'images')
 project_root = os.path.dirname(basedir)
 load_dotenv(os.path.join(project_root, '.env'))
 
 def create_app(test_config=None):
 
     app = Flask(
-         __name__,
-         static_folder=css_path,
-         static_url_path='/static'
+        __name__,
+        static_folder=css_path,
+        static_url_path='/static',
+        template_folder='templates'
     )
 
     @app.route('/static/css/<path:filename>')
@@ -42,7 +48,7 @@ def create_app(test_config=None):
     user = os.environ.get('MYSQL_USER')
     password = os.environ.get('MYSQL_PASSWORD')
     db_name = os.environ.get('MYSQL_DATABASE')
-    db_host = 'mysql-server'
+    db_host = os.environ.get('MYSQL_HOST')
 
     app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
 
