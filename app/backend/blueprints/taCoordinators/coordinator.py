@@ -1,8 +1,8 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session
 from app.extensions import db
 from app.models import InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment
 from flask_login import current_user
-from datetime import date
+from datetime import date, datetime
 
 
 ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordinator')
@@ -280,4 +280,227 @@ def issue_board():
         no_applicants=no_applicants,
         declined_assignments=declined_assignments
     )
+
+
+# Terms and Courses Management Routes
+@ta_coordinators_bp.route('/terms-courses')
+def terms_courses():
+    """Display page for managing academic terms and course offerings"""
+    
+    # Initialize session data if not exists
+    if 'terms_data' not in session:
+        session['terms_data'] = {
+            '2024F': {'code': '2024F', 'name': 'Fall 2024', 'start_date': '2024-09-01', 'end_date': '2024-12-15', 'is_active': False},
+            '2025W': {'code': '2025W', 'name': 'Winter 2025', 'start_date': '2025-01-01', 'end_date': '2025-04-30', 'is_active': True},
+            '2025S': {'code': '2025S', 'name': 'Summer 2025', 'start_date': '2025-05-01', 'end_date': '2025-08-31', 'is_active': True},
+            '2025F': {'code': '2025F', 'name': 'Fall 2025', 'start_date': '2025-09-01', 'end_date': '2025-12-15', 'is_active': True}
+        }
+    
+    # Get terms from session
+    hardcoded_terms = list(session['terms_data'].values())
+    
+    # Hardcoded course categories
+    hardcoded_categories = [
+        'Computer Science',
+        'Mathematics',
+        'Physics',
+        'Chemistry',
+        'Biology',
+        'Engineering',
+        'Business',
+        'Economics',
+        'Psychology',
+        'English'
+    ]
+    
+    # Get actual courses from database
+    courses = (
+        db.session.query(Course, User)
+        .outerjoin(User, Course.instructor_id == User.id)
+        .all()
+    )
+    
+    # Format courses for template
+    formatted_courses = []
+    for course, instructor in courses:
+        formatted_courses.append({
+            'id': course.id,
+            'course_code': course.course_code,
+            'title': course.title,
+            'term': course.term,
+            'section': course.section,
+            'category': course.category,
+            'instructor_id': course.instructor_id,
+            'instructor': instructor,
+            'is_active': course.is_active
+        })
+    
+    # Get instructors from database (users with instructor role)
+    instructors = (
+        db.session.query(User)
+        .join(User.roles)
+        .filter(User.roles.any(role_name='instructor'))
+        .all()
+    )
+    
+    return render_template(
+        'coordinator/terms_courses.html',
+        terms=hardcoded_terms,
+        courses=formatted_courses,
+        categories=hardcoded_categories,
+        instructors=instructors
+    )
+
+
+@ta_coordinators_bp.route('/manage-term', methods=['POST'])
+def manage_term():
+    """Handle term management actions (add, edit, toggle)"""
+    action = request.form.get('action')
+    
+    if action == 'add_term':
+        term_code = request.form.get('term_code')
+        term_name = request.form.get('term_name')
+        start_date = request.form.get('start_date')
+        end_date = request.form.get('end_date')
+        
+        # Initialize session if not exists
+        if 'terms_data' not in session:
+            session['terms_data'] = {}
+            
+        # Add new term to session
+        session['terms_data'][term_code] = {
+            'code': term_code,
+            'name': term_name,
+            'start_date': start_date,
+            'end_date': end_date,
+            'is_active': True
+        }
+        session.modified = True
+        flash(f'Term {term_code} - {term_name} has been added successfully!', 'success')
+        
+    elif action == 'edit_term':
+        original_code = request.form.get('original_code')
+        term_code = request.form.get('term_code')
+        term_name = request.form.get('term_name')
+        start_date = request.form.get('start_date')
+        end_date = request.form.get('end_date')
+        
+        # Update term in session
+        if 'terms_data' in session and original_code in session['terms_data']:
+            # If term code changed, remove old entry and add new one
+            if original_code != term_code:
+                old_status = session['terms_data'][original_code]['is_active']
+                del session['terms_data'][original_code]
+                session['terms_data'][term_code] = {
+                    'code': term_code,
+                    'name': term_name,
+                    'start_date': start_date,
+                    'end_date': end_date,
+                    'is_active': old_status
+                }
+            else:
+                # Update existing entry
+                session['terms_data'][term_code].update({
+                    'name': term_name,
+                    'start_date': start_date,
+                    'end_date': end_date
+                })
+            session.modified = True
+            flash(f'Term {term_code} - {term_name} has been updated successfully!', 'success')
+        else:
+            flash('Term not found!', 'error')
+        
+    elif action == 'toggle_term':
+        term_code = request.form.get('term_code')
+        
+        # Toggle the term status in session
+        if 'terms_data' in session and term_code in session['terms_data']:
+            session['terms_data'][term_code]['is_active'] = not session['terms_data'][term_code]['is_active']
+            session.modified = True  # Mark session as modified to save changes
+            
+            status = 'activated' if session['terms_data'][term_code]['is_active'] else 'deactivated'
+            flash(f'Term {term_code} has been {status} successfully!', 'success')
+        else:
+            flash('Term not found!', 'error')
+    
+    return redirect(url_for('ta_coordinator.terms_courses'))
+
+
+@ta_coordinators_bp.route('/manage-course', methods=['POST'])
+def manage_course():
+    """Handle course management actions (add, edit, toggle)"""
+    action = request.form.get('action')
+    
+    if action == 'add_course':
+        course_code = request.form.get('course_code')
+        course_title = request.form.get('course_title')
+        course_term = request.form.get('course_term')
+        course_section = request.form.get('course_section')
+        course_category = request.form.get('course_category')
+        instructor_id = request.form.get('instructor_id')
+        
+        # Check if course already exists
+        existing_course = Course.query.filter_by(
+            course_code=course_code,
+            term=course_term,
+            section=course_section
+        ).first()
+        
+        if existing_course:
+            flash(f'Course {course_code} {course_section} for {course_term} already exists!', 'error')
+        else:
+            # Create new course
+            new_course = Course(
+                course_code=course_code,
+                title=course_title,
+                term=course_term,
+                section=course_section,
+                category=course_category,
+                instructor_id=int(instructor_id) if instructor_id else None,
+                is_active=True
+            )
+            
+            db.session.add(new_course)
+            db.session.commit()
+            
+            flash(f'Course {course_code} - {course_title} has been added successfully!', 'success')
+            
+    elif action == 'edit_course':
+        course_id = request.form.get('course_id')
+        course_code = request.form.get('course_code')
+        course_title = request.form.get('course_title')
+        course_term = request.form.get('course_term')
+        course_section = request.form.get('course_section')
+        course_category = request.form.get('course_category')
+        instructor_id = request.form.get('instructor_id')
+        
+        # Get and update course
+        course = Course.query.get(course_id)
+        if course:
+            course.course_code = course_code
+            course.title = course_title
+            course.term = course_term
+            course.section = course_section
+            course.category = course_category
+            course.instructor_id = int(instructor_id) if instructor_id else None
+            
+            db.session.commit()
+            flash(f'Course {course_code} - {course_title} has been updated successfully!', 'success')
+        else:
+            flash('Course not found!', 'error')
+            
+    elif action == 'toggle_course':
+        course_id = request.form.get('course_id')
+        
+        course = Course.query.get(course_id)
+        if course:
+            course.is_active = not course.is_active
+            db.session.commit()
+            
+            status = 'activated' if course.is_active else 'deactivated'
+            flash(f'Course {course.course_code} has been {status} successfully!', 'success')
+        else:
+            flash('Course not found!', 'error')
+    
+    return redirect(url_for('ta_coordinator.terms_courses'))
 
