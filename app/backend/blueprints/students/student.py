@@ -1,15 +1,13 @@
-from flask import Blueprint, redirect, render_template, url_for
+from flask import Blueprint, jsonify, redirect, render_template, request, url_for
 from flask_login import login_required, current_user
-from app.models import ApplicationStatus, Course, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
+from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
-from datetime import datetime
+from datetime import datetime, timedelta
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
 
 @students_bp.route('/dashboard')
 def student_dashboard():
-    from app.models import Course, User
-    from app.extensions import db
 
     courses = (
         db.session.query(Course, User)
@@ -33,7 +31,7 @@ def student_dashboard():
 def apply_to_course(course_id):
 
     # THIS IS TEMPORARY AND NEEDS RBA
-    student_id = 1  # TEMPORARY
+    student_id = 1  # TODO TEMPORARY
     new_application = TAApplication(
         student_id=student_id,
         course_id=course_id,
@@ -48,7 +46,7 @@ def apply_to_course(course_id):
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
-    
+    student_id = 1  # TODO TEMPORARY
     course = (
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
@@ -89,12 +87,29 @@ def view_position(course_id):
             if mapped_key:
                 request_data[mapped_key] = answer
 
+    has_applied = (
+        TAApplication.query
+        .filter_by(student_id=student_id, course_id=course_id)
+        .filter(TAApplication.status != ApplicationStatus.Withdrawn)
+        .first()
+    )
+
+    assignment = (
+        TAAssignment.query
+        .filter_by(student_id=student_id, course_id=course_id)
+        .filter(TAAssignment.status != AssignmentStatus.Declined)
+        .first()
+    )
+
+
     course_data = {
         'id': course_obj.id,
         'course_code': course_obj.course_code,
         'title': course_obj.title,
         'instructor': f"{instructor.firstname} {instructor.lastname}",
         'description': 'We can change this later if we put this in',
+        'has_applied': has_applied is not None,
+        'assigned_status': assignment.status.name if assignment else None,
         **request_data  
     }
 
@@ -102,14 +117,14 @@ def view_position(course_id):
 
 @students_bp.route('/home')
 def candidate_home():
-    student_id = 1  # TEMPORARY
+    student_id = 1  ## TODO TEMPORARY
 
     applications = (
         db.session.query(TAApplication, Course, User)
         .join(Course, TAApplication.course_id == Course.id)
         .join(User, Course.instructor_id == User.id)
         .filter(TAApplication.student_id == student_id)
-        .filter(TAApplication.status == ApplicationStatus.Pending)
+        .filter(TAApplication.status.in_([ApplicationStatus.Pending]))
         .all()
     )
 
@@ -125,39 +140,90 @@ def candidate_home():
         })
 
     assignments = (
-        db.session.query(TAAssignment, Course, User)
+        db.session.query(TAAssignment, Course, User, LabSchedule)
         .join(Course, TAAssignment.course_id == Course.id)
         .join(User, Course.instructor_id == User.id)
+        .outerjoin(
+            LabSchedule,
+            (LabSchedule.course_id == Course.id) &
+            (LabSchedule.section == TAAssignment.lab_section)
+        )
         .filter(TAAssignment.student_id == student_id)
         .filter(TAAssignment.status.in_(['Pending', 'Accepted', 'Confirmed']))
         .all()
     )
 
     task_data = []
-    for assignment, course, instructor in assignments:
+    for assignment, course, instructor, lab in assignments:
+        lab_day = lab.day_of_week.name if lab else "N/A"
+        lab_time = f"{lab.start_time.strftime('%H:%M')} - {lab.end_time.strftime('%H:%M')}" if lab else "N/A"
+
         task_data.append({
+            'course_id': course.id,
             'course_code': course.course_code,
             'title': course.title,
             'lab_section': assignment.lab_section,
             'instructor': f"{instructor.firstname} {instructor.lastname}",
-            'start_date': assignment.assignment_start_date.strftime('%Y-%m-%d'),
-            'end_date': assignment.assignment_end_date.strftime('%Y-%m-%d'),
+            'lab_day': lab_day,
+            'lab_time': lab_time,
             'status': assignment.status.name
         })
+
 
     return render_template('student/candidate_home.html', applications=application_data, tasks=task_data)
 
 @students_bp.route('/withdraw/<int:application_id>', methods=['POST'])
 def withdraw_application(application_id):
-    from app.models import TAApplication
-    from app.extensions import db
-
     application = TAApplication.query.get_or_404(application_id)
 
     db.session.delete(application)
     db.session.commit()
 
     return redirect(url_for('students.candidate_home'))
+
+@students_bp.route('/accept_offer/<int:course_id>', methods=['POST'])
+def accept_offer(course_id):
+    assignment = TAAssignment.query.filter_by(student_id=1, course_id=course_id).first()
+    if assignment:
+        assignment.status = 'Accepted'
+        db.session.commit()
+    return redirect(url_for('students.candidate_home'))
+
+
+@students_bp.route('/decline_offer/<int:course_id>', methods=['POST'])
+def decline_offer(course_id):
+    assignment = TAAssignment.query.filter_by(student_id=1, course_id=course_id).first()
+    if assignment:
+        assignment.status = 'Declined'
+        db.session.commit()
+    return redirect(url_for('students.candidate_home'))
+
+@students_bp.route('/availability', methods=['GET', 'POST'])
+def availability():
+    user_id = 1  # TODO TEMPORARY 
+
+    if request.method == 'POST':
+        selected = request.form.getlist('availability')
+
+        StudentAvailability.query.filter_by(user_id=user_id).delete()
+
+        for entry in selected:
+            day, time = entry.split('_')
+            new_slot = StudentAvailability(
+                user_id=user_id,
+                day_of_week=day, 
+                start_time=time,
+                end_time=(datetime.strptime(time, "%H:%M") + timedelta(hours=1)).time()
+            )
+            db.session.add(new_slot)
+
+        db.session.commit()
+        return redirect(url_for('students.availability'))
+    
+    existing = StudentAvailability.query.filter_by(user_id=user_id).all()
+    saved_slots = {f"{entry.day_of_week.name}_{entry.start_time.strftime('%H:%M')}" for entry in existing}
+
+    return render_template('student/timetable.html', saved_slots=saved_slots)
 
 
 
