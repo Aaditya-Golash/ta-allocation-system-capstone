@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="{{ url_for('css_static', filename='common.css') }}">
 <div class="dashboard-container">
     <div class="flex items-center gap-4">
-        <h2 class="page-title">Requests</h2>
+        <h2 class="section-title">Requests</h2>
         <!-- Display Flashed Messages -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
