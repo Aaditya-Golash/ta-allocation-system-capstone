@@ -97,7 +97,7 @@ class UserCreationError(Exception):
      pass
 
 
-def create_new_user(firstname, lastname, email, password, role):
+def create_new_user(firstname, lastname, email, password, role, student_number=None, student_program=None, student_year=None):
      
     if User.query.filter_by(email=email).first():
          raise UserCreationError(f"A user with the email '{email}' already exists")
@@ -108,9 +108,20 @@ def create_new_user(firstname, lastname, email, password, role):
             lastname=lastname,
             email=email,
             password_hash = generate_password_hash(password),
-            # role=RoleEnum[role]
         )
+
+        if role == '1':
+            new_user.student_number = student_number
+            new_user.student_program = student_program
+            new_user.student_year = student_year
+
         db.session.add(new_user)
+        db.session.flush()
+
+        role=Role.query.filter_by(id=int(role)).first()
+        new_user_role = UserRole(user_id=new_user.id, role_id=role.id)
+        
+        db.session.add(new_user_role)
         db.session.commit()
 
         return new_user

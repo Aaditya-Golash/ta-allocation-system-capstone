@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, flash
+from flask import Blueprint, render_template, request, redirect, flash, url_for
 from app.models import User, UserRole, Role
 from app.backend.blueprints.admin.services import ( get_users, deactivate_user_account, activate_user_account,
                                                     edit_user_profile, 
@@ -35,24 +35,36 @@ def admin_user_accounts():
         current_year=datetime.now().year,
         users=users
     )
+
+
 @admin_bp.route('/create', methods=['GET', 'POST'])
 def create_user():
     form = CreateUserForm(submit_label='Create User')
 
     if form.validate_on_submit():
         try:
-            new_user = create_new_user(
-                firstname = form.firstname.data,
-                lastname = form.lastname.data,
-                email = form.email.data,
-                password = form.password.data,
-                # role = form.role.data
-            )
+            kwargs = {
+                'firstname': form.firstname.data,
+                'lastname': form.lastname.data,
+                'email': form.email.data,
+                'password': form.password.data,
+                'role': form.role.data
+            }
+
+            if form.role.data == '1':
+                kwargs.update({
+                    'student_number': form.student_number.data,
+                    'student_program': form.student_program.data,
+                    'student_year': form.student_year.data
+                })
+
+            new_user = create_new_user(**kwargs)
+
             flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")
-            return redirect('/admin')
+            return redirect(url_for('admin.admin_user_accounts'))
         except UserCreationError as e:
             flash(str(e), "danger")
-            pass
+
     return render_template('admin/create_user.html', form=form)
 
 
