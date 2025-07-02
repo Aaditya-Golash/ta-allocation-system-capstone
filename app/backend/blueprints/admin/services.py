@@ -131,34 +131,45 @@ def create_new_user(firstname, lastname, email, password, role, student_number=N
          raise UserCreationError(f"Could not create user due to error: {e}")
 
 
-def edit_user_profile(user_id, form):
+def edit_user_profile(user_id, firstname, lastname, email, password, role, student_number=None, student_program=None, student_year=None):
+    print("Entered edit_user_profile")
+
     user_to_edit = db.session.get(User, user_id)
     if user_to_edit is None:
         abort(404)
 
     try:
-        new_email = form.get('new_email')
-        confirm_email = form.get('confirm_email')
-        if new_email != confirm_email:
-            flash("Emails do not match", "error")
-            return None
-        
-        password = form.get('password')
-        confirm_password = form.get('confirm_password')
-        if password != confirm_password:
-            flash("Passwords do not match", "error")
-            return None
-        
-        user_to_edit.email = new_email
+        user_to_edit.firstname = firstname
+        user_to_edit.lastname = lastname
+        user_to_edit.email = email
         user_to_edit.password_hash = generate_password_hash(password)
+
+        user_role = UserRole.query.filter_by(user_id=user_id).first()
+
+    
+        if user_role.role_id != int(role):
+            user_role.role_id = int(role)
+            print("Role updated.")
+
+
+        if role == 'student':
+            user_to_edit.student_number = student_number
+            user_to_edit.student_program = student_program
+            user_to_edit.student_year = student_year
+        else:
+            user_to_edit.student_number = None
+            user_to_edit.student_program = None
+            user_to_edit.student_year = None
         
+        db.session.add(user_role)
+        db.session.add(user_to_edit)
         db.session.commit()
     
     except Exception as e:
         db.session.rollback()
         flash(f"Error updating user: {e}", "error")
 
-    return True
+    return user_to_edit
 
 # ==========Courses==========
 

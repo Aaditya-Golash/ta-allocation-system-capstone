@@ -18,7 +18,7 @@ class CreateUserForm(FlaskForm):
             ('2', 'Instructor'),
             ('3', 'TA Coordinator'),
         ],
-        validators=[DataRequired()]
+        validators=[]
     )
         
     firstname = StringField('First Name', validators=[DataRequired()])
