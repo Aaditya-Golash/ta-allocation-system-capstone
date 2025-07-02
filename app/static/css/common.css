@@ -101,27 +101,24 @@ textarea {
     color: #fff;                    /* White text */
     display: flex;                  /* Flexible layout */
     flex-direction: column;         /* Vertical stacking */
-    justify-content: space-between; /* Space between top/bottom */
+    gap: 1rem;
 }
 .sidebar .top-section {
-    padding: 1rem;                /* Inner spacing */
-    margin-top: -5.0rem;          /* Offset for positioning */
+    padding-left: 1rem;                /* Inner spacing */
 }
 .sidebar .logo {
     text-align: center;           /* Center content */
-    margin-bottom: 4rem;          /* Spacing below logo */
-    margin-left: 4rem;
 }
 .sidebar .logo img {
-    width: 120px; /* Logo image width */
+    width: 100px; /* Logo image width */
+    height: 110px; /* Logo image height */
 }
 .sidebar nav ul,
 .sidebar .bottom-section ul {
     list-style: none; /* Remove bullets */
 }
-.sidebar nav li,
-.sidebar .bottom-section li {
-    margin-bottom: 0.5rem; /* Spacing between items */
+.sidebar .bottom-section{
+    padding-top: 0.5rem;
 }
 .sidebar nav li a,
 .sidebar .bottom-section li a {
