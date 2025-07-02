@@ -3,11 +3,22 @@
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
-<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<!-- <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"> -->
 <link rel="stylesheet" href="{{ url_for('css_static', filename='common.css') }}">
 <div class="dashboard-container">
-    <h2 class="page-title">Recent Activities</h2>
-
+    <div class="flex items-center gap-4">
+    <h2 class="section-title">Recent Activities</h2>
+        <!-- Display Flashed Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
     <div class="search-bar">
         <select>
             <option>All Actions</option>
@@ -20,7 +31,6 @@
         <input type="date">
         <button>Apply</button>
     </div>
-
     <div class="course-container">
         <table>
             <thead>
@@ -34,10 +44,12 @@
             </tbody>
         </table>
     </div>
-    <div class="download-container">
-        <h2 class="page-title" id="date-title">Date Setting</h2>
-        <button class="blue-btn" id="download-btn">Download</button>
+    
+    <div id="download-btn">
+        <button class="blue-btn">Download</button>
     </div>
+    <h2 class="section-title" id="date-title">Date Setting</h2>
+    
     <div class="form-box">
     <form method="POST" action="/term-dates">
         <div class="year-row">
@@ -62,7 +74,12 @@
             <option value="W">Term 1</option>
             <option value="S">Term 2</option>
         </select>
+
+        <label for="term-name" style="margin-left: 1rem;">Name:</label>
+        <input type="text" id="term-name" name="term_name" placeholder="e.g., Winter 2025" required>
+
         </div>
+
         <div class="date-row" style="margin-top:1rem;">
             <label>Academic Term Start Date:</label>
             <input type="date" name="term-start-date">
