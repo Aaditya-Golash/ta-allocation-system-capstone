@@ -1,10 +1,18 @@
-from flask import Blueprint, redirect, render_template, url_for
+from flask import Blueprint, redirect, render_template, url_for, abort
 from flask_login import login_required, current_user
+from flask_security import auth_required, current_user
 from app.models import ApplicationStatus, Course, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
 from datetime import datetime
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
+
+@students_bp.before_request
+def before_students_request():
+    auth_required('session', 'token')
+
+    if not current_user.has_role('student'):
+        abort(403)
 
 @students_bp.route('/dashboard')
 def student_dashboard():
