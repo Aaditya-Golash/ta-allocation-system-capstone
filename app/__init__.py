@@ -34,6 +34,15 @@ def create_app(test_config=None):
         template_folder='templates'
     )
 
+    try:
+        import bcrypt
+        print("--- !!! BCRYPT DEBUGGER !!! ---")
+        print(f"PATH IS: {bcrypt.__file__}")
+        print("--- !!! END DEBUGGER !!! ---")
+    except Exception as e:
+        print(f"--- !!! BCRYPT DEBUGGER FAILED: {e} !!! ---")
+
+
     @app.route('/static/css/<path:filename>')
     def css_static(filename):
         return send_from_directory(css_path, filename)
@@ -56,7 +65,7 @@ def create_app(test_config=None):
     app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-    # - Flask-Security config -
+    # ============ Flask-Security Configuration ============
 
     # set the system pepper and hashing
     app.config['SECURITY_PASSWORD_SALT'] = os.environ.get('SECURITY_PASSWORD_SALT')
@@ -67,6 +76,9 @@ def create_app(test_config=None):
     app.config['SECURITY_SEND_REGISTER_EMAIL'] = False
     app.config['SECURITY_RECOVERABLE'] = False
     app.config['SECURITY_CHANGEABLE'] = False
+
+    # Specifying custom templates
+    # app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'custom_login.html'
 
     # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)
