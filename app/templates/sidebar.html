@@ -33,9 +33,11 @@
                 <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
 
                 {% elif 'student' in current_user.roles and request.endpoint.startswith('students')%}
-                <li><a href="#"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
-                <li><a href="#"><span class="icon">👤</span><span class="label">Candidate Home</span></a></li>
-                <li><a href="#"><span class="icon">📅</span><span class="label">Timetable</span></a></li>
+                <li><a href="{{ url_for('students.student_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <li><a href="{{ url_for('students.candidate_home') }}"><span class="icon">👤</span><span class="label">Candidate Home</span></a></li>
+                <!-- TODO fill in with Timetable page-->
+                <li><a href="#"><span class="icon">📅</span><span class="label">Timetable</span></a></li> 
+                <!-- TODO fill in with Settings page-->
                 <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
                 
                 {% endif %}
