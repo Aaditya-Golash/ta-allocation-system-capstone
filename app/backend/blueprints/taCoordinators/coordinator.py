@@ -331,7 +331,7 @@ def terms_courses():
     # Get distinct categories from DB (or default fallback)
     categories = sorted(set(course.category for course in courses if course.category))
     if not categories:
-        categories = ["Computer Science", "Mathematics", "Physics", "Engineering", "Biology", "Chemistry"]
+        categories = ["Computer Science", "Mathematics", "Physics", "Statistics"]
 
     return render_template(
         'coordinator/terms_courses.html',
