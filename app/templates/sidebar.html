@@ -24,9 +24,10 @@
                  <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
 
                 {% elif 'scheduler' in current_user.roles and request.endpoint.startswith('ta_coordinator') %}
-                <li><a href="#"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <li><a href="{{ url_for('ta_coordinator.dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <!-- TODO fill in with view assignments page-->
                 <li><a href="#"><span class="icon">📁</span><span class="label">Assignments</span></a></li>
-                <li><a href="#"><span class="icon">❗</span><span class="label">Issue Board</span></a></li>
+                <li><a href="{{ url_for('ta_coordinator.issue_board') }}"><span class="icon">❗</span><span class="label">Issue Board</span></a></li>
                 <!-- TODO fill in with Settings page-->
                 <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
 
