@@ -400,7 +400,7 @@ def manage_term():
         term_code = request.form.get('term_code')
         
         # Simulate successful toggle (no actual data storage)
-        flash(f'Term {term_code} status has been toggled successfully! (', 'success')
+        flash(f'Term {term_code} status has been toggled successfully! ', 'success')
     
     return redirect(url_for('ta_coordinator.terms_courses'))
 
