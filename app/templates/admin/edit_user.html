@@ -3,7 +3,7 @@
 {% block content %}
 <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 
-<div class="max-w-6xl mt-20 px-20 py-12 bg-white rounded-2xl shadow-lg border border-gray-10 ml-6">
+<div class="max-w-6xl mt-10 px-20 py-12 bg-white rounded-2xl shadow-lg border border-gray-10 ml-6">
     <h2 class="text-3xl font-bold text-[#002145] mb-4">Edit User</h2>
     <!-- Flash Messages -->
     {% with messages = get_flashed_messages(with_categories=true) %}
@@ -25,6 +25,11 @@
     {% endwith %}
 
     <form method="POST" action="" class="space-y-8 mt-6" id="form-wrapper">
+        <div>
+            <label class="block mb-2 font-medium text-sm text-[#002145]">{{ form.role.label }}</label>
+            {{ form.role(id="user-type", class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0055a5]") }}
+        </div>
+        {{ form.hidden_tag() }}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 ">
 
                     <!-- First Name -->
@@ -124,17 +129,20 @@
   const studentSection = document.getElementById('criteria-student');
   const taCoordinatorSection = document.getElementById('criteria-ta_coordinator');
   const formWrapper = document.getElementById('form-wrapper');
+  const userTypeSelect = document.getElementById('user-type');
+
 
   function toggleSections() {
+    const selectedValue = userTypeSelect.value;
+    console.log("Selected role:", selectedValue);
+    const isStudent = selectedValue === '1'
 
-    // Toggle sections
-    const role_name = "{{ role.role_name }}";
-    const isStudent = role_name === 'student';
-    studentSection.classList.toggle('hidden',  role_name!== 'student');
+    studentSection.classList.toggle('hidden',  !isStudent);
     formWrapper.classList.toggle('max-h-80', isStudent);
     formWrapper.classList.toggle('overflow-y-auto', isStudent);
   }
   
+  userTypeSelect.addEventListener('change', toggleSections);
   toggleSections();
 </script>
 {% endblock %}
