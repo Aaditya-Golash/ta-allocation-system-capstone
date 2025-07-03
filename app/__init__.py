@@ -69,7 +69,7 @@ def create_app(test_config=None):
     app.config['SECURITY_CHANGEABLE'] = False
 
     # Specifying custom templates
-    # app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'custom_login.html'
+    app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'custom_login.html'
 
     # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)
