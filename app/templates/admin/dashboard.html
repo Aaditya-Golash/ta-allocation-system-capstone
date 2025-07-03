@@ -141,14 +141,37 @@
         const termEnd = new Date(document.querySelector("[name='term-end-date']").value);
         const appStart = new Date(document.querySelector("[name='app-start-date']").value);
         const appEnd = new Date(document.querySelector("[name='app-end-date']").value);
+        const selectedYear = parseInt(document.querySelector("[name='year']").value);
+        const selected_year_start = document.querySelector("[name='app-start-date']").value;
+        const selected_year_end = document.querySelector("[name='term-end-date']").value;
 
+        // term end dates should be after term start dates
         let error = "";
         if (termStart && termEnd && termEnd <= termStart) {
             error += "Academic term end date must be after start date.\n";
         }
+        // application end dates should be after application start dates
         if (appStart && appEnd && appEnd <= appStart) {
             error += "Application end date must be after start date.\n";
         }
+        // term dates should be within the selected year
+        if (
+            termStart.getFullYear() !== selectedYear ||
+            termEnd.getFullYear() !== selectedYear
+        ) {
+            error += `Academic term dates must be within the selected year (${selectedYear}).\n`;
+        }
+        // application dates should be in the selected year or the previous year
+        const appStartYear = appStart.getFullYear();
+        const appEndYear = appEnd.getFullYear();
+
+        if (
+            (appStartYear !== selectedYear && appStartYear !== selectedYear - 1) ||
+            (appEndYear !== selectedYear && appEndYear !== selectedYear - 1)
+        ) {
+            error += `Application dates must be in ${selectedYear} or ${selectedYear - 1}.\n`;
+        }
+
         if (error) {
             alert(error);
             event.preventDefault();
