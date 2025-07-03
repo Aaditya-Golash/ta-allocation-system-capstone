@@ -36,3 +36,24 @@ class ExtendedRegisterForm(RegisterForm):
     student_profile_picture = FileField('Profile Photo (Optional)', validators=[
         FileAllowed(['jpg', 'jpeg', 'png'], 'Only jpg, jpeg, or png images are allowed.')
     ])
+
+    # printing to see if the form validates properly
+    def validate(self, **kwargs):
+        print("\n" + "="*20 + " FORM VALIDATE METHOD CALLED " + "="*20)
+        print("--- Form Data Before Validation ---")
+        # Print the data for each field to see what was populated
+        print(f"Firstname: {self.firstname.data}")
+        print(f"Lastname: {self.lastname.data}")
+        print(f"Email: {self.email.data}")
+        print(f"Student Number: {self.student_number.data}")
+        # Add prints for any other fields you want to inspect
+        print("--- End Form Data ---")
+        
+        rv = super().validate(**kwargs)
+        
+        print(f"--- Built-in Validation Result: {rv} ---")
+        if not rv:
+            print(f"--- Validation Errors: {self.errors} ---")
+        print("="*60 + "\n")
+        
+        return rv

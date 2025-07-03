@@ -36,21 +36,7 @@ def create_app(test_config=None):
         template_folder='templates'
     )
 
-    # this function is responsible for routing users to the correct page after they sign in.
-    # if someone has multiple roles, it will route them from the highest privilege role they have.
-    # these privileges, in order, are admin, coordinator, instructor, student
-    @app.route('/post-login-router')
-    def post_login_router():
-        if current_user.has_role('admin'):
-            print("redirect to admin")
-            return redirect(url_for('admin.admin_dashboard'))
-        if current_user.has_role('scheduler'):
-            return redirect(url_for('ta_coordinator.dashboard'))
-        if current_user.has_role('instructor'):
-            return redirect(url_for('instructors.index'))
-        if current_user.has_role('student'):
-            return redirect(url_for('students.student_dashboard'))
-        return redirect('/')
+    
 
     @app.route('/static/css/<path:filename>')
     def css_static(filename):
@@ -87,21 +73,23 @@ def create_app(test_config=None):
     app.config['SESSION_COOKIE_SAMESITE'] = "strict"
 
     # Flask-Security service configs. Currently set to false for now
-    app.config['SECURITY_REGISTERABLE'] = True
     app.config['SECURITY_SEND_REGISTER_EMAIL'] = False
     app.config['SECURITY_RECOVERABLE'] = False
     app.config['SECURITY_CHANGEABLE'] = False
 
     # Specifying custom templates
     app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'security/custom_login.html'
-    app.config['SECURITY_POST_LOGIN_VIEW'] = 'post_login_router'
+    app.config['SECURITY_POST_LOGIN_VIEW'] = 'auth.post_login_router'
 
+    app.config['SECURITY_REGISTERABLE'] = True
     app.config['SECURITY_REGISTER_USER_TEMPLATE'] = 'security/custom_signup.html'
     app.config['SECURITY_REGISTER_FORM'] = ExtendedRegisterForm
+    app.config['SECURITY_POST_REGISTER_HANDLER'] = 'app.backend.blueprints.auth.services.post_register_handler'
 
 
     # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)
+    # register user handler is being called in the init and not in the app config because the handler needs to interact with the user before it is saved
     security.init_app(app, user_datastore)
 
     # Apply test config if provided
