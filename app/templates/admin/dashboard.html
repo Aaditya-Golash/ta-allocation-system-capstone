@@ -3,8 +3,6 @@
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
-<!-- <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"> -->
-<link rel="stylesheet" href="{{ url_for('css_static', filename='common.css') }}">
 <div class="dashboard-container">
     <div class="flex items-center gap-4">
     <h2 class="section-title">Recent Activities</h2>
@@ -63,13 +61,13 @@
             <option value="2030">2030</option>
         </select>
 
-        <label for="session-picker" style="margin-left: 1rem;">Session:</label>
+        <label for="session-picker">Session:</label>
         <select id="session-picker" name="session" required>
             <option value="Winter">Winter (W)</option>
             <option value="Summer">Summer (S)</option>
         </select>
 
-        <label for="term-picker" style="margin-left: 1rem;">Term:</label>
+        <label for="term-picker">Term:</label>
         <select id="term-picker" name="term" required>
             <option value="T1">Term 1</option>
             <option value="T2">Term 2</option>
@@ -77,13 +75,13 @@
 
         </div>
 
-        <div class="date-row" style="margin-top:1rem;">
+        <div class="date-row">
             <label>Academic Term Start Date:</label>
             <input type="date" name="term-start-date">
             <label>Academic Term End Date:</label>
             <input type="date" name="term-end-date">
         </div>
-        <div class="date-row" style="margin-top:1rem;">
+        <div class="date-row">
             <label>Application Start Date:</label>
             <input type="date" name="app-start-date">
             <label>Application End Date:</label>
@@ -93,45 +91,51 @@
     </form>
     </div>
     <!-- Existing Terms Table -->
-     <div class="table-container term-date-table" style="margin-top: 1rem;">
-        <div class="table-container" style="margin-top: 2rem;">
-            <table class="data-table" >
-                <thead>
-                    <tr>
-                        <th>Term Name</th>
-                        <th>Term Start Date</th>
-                        <th>Term End Date</th>
-                        <th>Application Start Date</th>
-                        <th>Application End Date</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for term in terms %}
-                    <tr>
-                        <td>{{ term.name }}</td>
-                        <td>{{ term.academic_start }}</td>
-                        <td>{{ term.academic_end }}</td>
-                        <td>{{ term.application_start }}</td>
-                        <td>{{ term.application_end }}</td>
-                        <td>
-                            <span class="status-badge {{ 'active' if term.is_active else 'inactive' }}">
-                                {{ 'Active' if term.is_active else 'Inactive' }}
-                            </span>
-                        </td>
-                        <td>
-                            <form method="POST" action="{{ url_for('admin.manage_term') }}" style="display: inline;">
-                                <input type="hidden" name="term_id" value="{{ term.id }}">
-                                <button type="submit" name="action" value="toggle_term" class="btn-primary btn-small" onclick="return confirm('Are you sure you want to change the status of {{ term.name }}?')">
-                                    {{ 'Deactivate' if term.is_active else 'Activate' }}
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+    <div id="dates-table-container">
+        <div class="table-container term-date-table">
+            <div id="dates-second-table-container">
+                <div class="table-container">
+                    <table class="data-table" >
+                        <thead>
+                            <tr>
+                                <th>Term Name</th>
+                                <th>Term Start Date</th>
+                                <th>Term End Date</th>
+                                <th>Application Start Date</th>
+                                <th>Application End Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for term in terms %}
+                            <tr>
+                                <td>{{ term.name }}</td>
+                                <td>{{ term.academic_start }}</td>
+                                <td>{{ term.academic_end }}</td>
+                                <td>{{ term.application_start }}</td>
+                                <td>{{ term.application_end }}</td>
+                                <td>
+                                    <span class="status-badge {{ 'active' if term.is_active else 'inactive' }}">
+                                        {{ 'Active' if term.is_active else 'Inactive' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div id="term-actions">
+                                        <form method="POST" action="{{ url_for('admin.manage_term') }}">
+                                            <input type="hidden" name="term_id" value="{{ term.id }}">
+                                            <button type="submit" name="action" value="toggle_term" class="btn-primary btn-small" onclick="return confirm('Are you sure you want to change the status of {{ term.name }}?')">
+                                                {{ 'Deactivate' if term.is_active else 'Activate' }}
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
 </div>
