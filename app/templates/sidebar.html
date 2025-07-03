@@ -11,7 +11,8 @@
     <div class="top-section">
         <nav>
             <ul>
-                {% if current_user.is_authenticated and 'admin' in current_user.roles %}
+                {% if current_user.is_authenticated %}
+                {% if 'admin' in current_user.roles and request.endpoint.startswith('admin') %}
                 <li><a href="{{ url_for('admin.admin_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
                 <li><a href="{{ url_for('admin.admin_user_accounts') }}"><span class="icon">👥</span><span class="label">User Accounts</span></a></li>
                 <li><a href="{{ url_for('admin.admin_courses') }}"><span class="icon">📚</span><span class="label">Courses</span></a></li>
@@ -20,22 +21,40 @@
                 <li><a href="{{ url_for('admin.admin_assignments') }}"><span class="icon">🗂️</span><span class="label">Assignments</span></a></li>
                 <li><a href="{{ url_for('admin.admin_reviews') }}"><span class="icon">🔍</span><span class="label">Reviews</span></a></li>
 
-                {% elif current_user.is_authenticated and 'scheduler' in current_user.roles %}
+                {% elif 'scheduler' in current_user.roles and request.endpoint.startswith('ta_coordinator') %}
                 <li><a href="#"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
                 <li><a href="#"><span class="icon">📁</span><span class="label">Assignments</span></a></li>
                 <li><a href="#"><span class="icon">❗</span><span class="label">Issue Board</span></a></li>
                 <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
 
-                {% elif current_user.is_authenticated and 'instructor' in current_user.roles %}
+                {% elif 'instructor' in current_user.roles and request.endpoint.startswith('instructors') %}
                 <li><a href="#"><span class="icon">🏠</span><span class="label">Instructor Home</span></a></li>
                 <li><a href="#"><span class="icon">📩</span><span class="label">TA Requests</span></a></li>
                 <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
 
-                {% elif current_user.is_authenticated and 'student' in current_user.roles %}
+                {% elif 'student' in current_user.roles and request.endpoint.startswith('students')%}
                 <li><a href="#"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
                 <li><a href="#"><span class="icon">👤</span><span class="label">Candidate Home</span></a></li>
                 <li><a href="#"><span class="icon">📅</span><span class="label">Timetable</span></a></li>
                 <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
+                
+                {% endif %}
+
+                {% if 'admin' in current_user.roles and not request.endpoint.startswith('admin')%}
+                <li><a href="{{ url_for('admin.admin_dashboard')}}"><span class="icon">🏠</span><span class="label">To Admin Dashboard</span></a></li>
+                {% endif %}
+
+                {% if 'scheduler' in current_user.roles and not request.endpoint.startswith('ta_coordinator')%}
+                <li><a href="{{ url_for('ta_coordinator.dashboard')}}"><span class="icon">🏠</span><span class="label">To Coordinator Dashboard</span></a></li>
+                {% endif %}
+
+                {% if 'instructor' in current_user.roles and not request.endpoint.startswith('instructors')%}
+                <li><a href="{{ url_for('instructors.index')}}"><span class="icon">🏠</span><span class="label">To Instructor Dashboard</span></a></li>
+                {% endif %}
+
+                {% if 'student' in current_user.roles and not request.endpoint.startswith('students')%}
+                <li><a href="{{ url_for('students.student_dashboard')}}"><span class="icon">🏠</span><span class="label">To Student Dashboard</span></a></li>
+                {% endif %}
 
                 {% endif %}
 
