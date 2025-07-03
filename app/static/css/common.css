@@ -1261,3 +1261,185 @@ textarea {
   background-color: #003e80;
 }
 
+/* ===== TERMS & COURSES MANAGEMENT STYLES ===== */
+
+/* Flash messages styling */
+.flash-message {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    text-align: center;
+}
+.flash-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.flash-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Section styling */
+.management-section {
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+/* Remove extra spacing between terms and courses sections */
+.management-section:last-of-type {
+    margin-top: 0;
+}
+
+.management-section + .management-section {
+    margin-top: 0;
+}
+
+.section-title {
+    text-align: center;
+    color: #002145;
+    margin-bottom: 1rem;
+    margin-top: 0.5rem;
+    font-size: 1.5rem;
+}
+
+/* Form container styling to match course offerings */
+.form-container {
+    max-width: 1200px;
+    margin: 0 auto 1rem auto;
+}
+
+/* Form actions styling */
+.form-actions {
+    margin-top: 1rem;
+}
+
+.button-center {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Table action buttons */
+.btn-small {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    margin: 0 0.25rem;
+    display: inline-block;
+}
+
+/* Ensure forms in table cells display inline */
+.data-table td form {
+    display: inline-block !important;
+    margin: 0;
+    vertical-align: top;
+}
+
+/* Force action buttons to display side by side */
+.data-table td.text-center {
+    white-space: nowrap;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.data-table td.text-center button {
+    display: inline-block !important;
+    vertical-align: top;
+    margin-right: 0.25rem;
+}
+
+.data-table td.text-center form {
+    display: inline-block !important;
+    margin: 0;
+    vertical-align: top;
+}
+
+/* Specific override for blue buttons in action columns */
+.data-table .blue-btn.btn-small {
+    display: inline-block !important;
+    vertical-align: middle;
+    margin: 0 0.1rem;
+}
+
+/* Status badges */
+.status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-badge.active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-badge.inactive {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Modal styling */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h3 {
+    text-align: center;
+    color: #002145;
+    margin-bottom: 1.5rem;
+}
+
+.modal-actions {
+    margin-top: 1rem;
+}
+
+/* Table container styling */
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive design for terms & courses */
+@media (max-width: 768px) {
+    .button-center {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Keep table action buttons horizontal on mobile */
+@media (max-width: 480px) {
+    .btn-small {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.4rem;
+        margin: 0 0.1rem;
+    }
+}
+

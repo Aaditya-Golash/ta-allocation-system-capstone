@@ -23,8 +23,8 @@
         
         <!-- Add/Edit Term Form -->
         <div class="form-container">
-            <form method="POST" action="{{ url_for('ta_coordinator.manage_term') }}" class="inline-form">
-                <div class="form-row">
+            <form method="POST" action="{{ url_for('ta_coordinator.manage_term') }}" class="term-form">
+                <div class="form-grid">
                     <div class="form-group">
                         <label for="term_code" class="form-label">Term Code:</label>
                         <input type="text" id="term_code" name="term_code" class="form-input" placeholder="e.g., 2025W1" required>
@@ -41,9 +41,10 @@
                         <label for="end_date" class="form-label">End Date:</label>
                         <input type="date" id="end_date" name="end_date" class="form-input" required>
                     </div>
-                    <div class="form-group">
-                        <button type="submit" name="action" value="add_term" class="btn-primary">Add Term</button>
-                    </div>
+                </div>
+                <div class="form-actions button-center">
+                    <button type="submit" name="action" value="add_term" class="blue-btn">Add Term</button>
+                    <button type="button" id="clear-term-form" class="blue-btn">Clear Form</button>
                 </div>
             </form>
         </div>
@@ -73,8 +74,8 @@
                                 {{ 'Active' if term.is_active else 'Inactive' }}
                             </span>
                         </td>
-                        <td>
-                            <button class="btn-primary btn-small edit-term-btn" 
+                        <td class="text-center">
+                            <button class="blue-btn btn-small edit-term-btn" 
                                     data-code="{{ term.code }}" 
                                     data-name="{{ term.name }}"
                                     data-start="{{ term.start_date }}"
@@ -83,7 +84,7 @@
                             </button>
                             <form method="POST" action="{{ url_for('ta_coordinator.manage_term') }}" style="display: inline;">
                                 <input type="hidden" name="term_code" value="{{ term.code }}">
-                                <button type="submit" name="action" value="toggle_term" class="btn-primary btn-small">
+                                <button type="submit" name="action" value="toggle_term" class="blue-btn btn-small">
                                     {{ 'Deactivate' if term.is_active else 'Activate' }}
                                 </button>
                             </form>
@@ -145,25 +146,15 @@
                         </select>
                     </div>
                 </div>
-                <div class="form-actions">
-                    <button type="submit" name="action" value="add_course" class="btn-primary">Add Course</button>
-                    <button type="button" id="clear-course-form" class="btn-secondary">Clear Form</button>
+                <div class="form-actions button-center">
+                    <button type="submit" name="action" value="add_course" class="blue-btn">Add Course</button>
+                    <button type="button" id="clear-course-form" class="blue-btn">Clear Form</button>
                 </div>
             </form>
         </div>
 
         <!-- Existing Courses Table -->
         <div class="table-container">
-            <div class="filter-row">
-                <label for="term_filter">Filter by Term:</label>
-                <select id="term_filter" class="form-input" style="width: auto;">
-                    <option value="">All Terms</option>
-                    {% for term in terms %}
-                    <option value="{{ term.code }}">{{ term.name }} ({{ term.code }})</option>
-                    {% endfor %}
-                </select>
-            </div>
-            
             <table class="data-table" id="courses-table">
                 <thead>
                     <tr>
@@ -191,8 +182,8 @@
                                 {{ 'Active' if course.is_active else 'Inactive' }}
                             </span>
                         </td>
-                        <td>
-                            <button class="btn-primary btn-small edit-course-btn"
+                        <td class="text-center">
+                            <button class="blue-btn btn-small edit-course-btn"
                                     data-id="{{ course.id }}"
                                     data-code="{{ course.course_code }}"
                                     data-title="{{ course.title }}"
@@ -204,7 +195,7 @@
                             </button>
                             <form method="POST" action="{{ url_for('ta_coordinator.manage_course') }}" style="display: inline;">
                                 <input type="hidden" name="course_id" value="{{ course.id }}">
-                                <button type="submit" name="action" value="toggle_course" class="btn-primary btn-small">
+                                <button type="submit" name="action" value="toggle_course" class="blue-btn btn-small">
                                     {{ 'Deactivate' if course.is_active else 'Activate' }}
                                 </button>
                             </form>
@@ -239,9 +230,9 @@
                 <label for="edit_end_date" class="form-label">End Date:</label>
                 <input type="date" id="edit_end_date" name="end_date" class="form-input" required>
             </div>
-            <div class="modal-actions">
-                <button type="submit" name="action" value="edit_term" class="btn-primary">Update Term</button>
-                <button type="button" id="close-term-modal" class="btn-secondary">Cancel</button>
+            <div class="modal-actions button-center">
+                <button type="submit" name="action" value="edit_term" class="blue-btn">Update Term</button>
+                <button type="button" id="close-term-modal" class="blue-btn">Cancel</button>
             </div>
         </form>
     </div>
@@ -296,13 +287,15 @@
                     </select>
                 </div>
             </div>
-            <div class="modal-actions">
-                <button type="submit" name="action" value="edit_course" class="btn-primary">Update Course</button>
-                <button type="button" id="close-course-modal" class="btn-secondary">Cancel</button>
+            <div class="modal-actions button-center">
+                <button type="submit" name="action" value="edit_course" class="blue-btn">Update Course</button>
+                <button type="button" id="close-course-modal" class="blue-btn">Cancel</button>
             </div>
         </form>
     </div>
 </div>
+
+
 
 <script>
 // Term management
@@ -314,7 +307,7 @@ document.querySelectorAll('.edit-term-btn').forEach(btn => {
         document.getElementById('edit_term_name').value = this.dataset.name;
         document.getElementById('edit_start_date').value = this.dataset.start;
         document.getElementById('edit_end_date').value = this.dataset.end;
-        modal.style.display = 'block';
+        modal.style.display = 'flex';
     });
 });
 
@@ -333,7 +326,7 @@ document.querySelectorAll('.edit-course-btn').forEach(btn => {
         document.getElementById('edit_course_section').value = this.dataset.section;
         document.getElementById('edit_course_category').value = this.dataset.category;
         document.getElementById('edit_instructor_id').value = this.dataset.instructor;
-        modal.style.display = 'block';
+        modal.style.display = 'flex';
     });
 });
 
@@ -345,19 +338,11 @@ document.getElementById('clear-course-form').addEventListener('click', function(
     document.querySelector('.course-form').reset();
 });
 
-// Term filter
-document.getElementById('term_filter').addEventListener('change', function() {
-    const selectedTerm = this.value;
-    const rows = document.querySelectorAll('#courses-table tbody tr');
-    
-    rows.forEach(row => {
-        if (selectedTerm === '' || row.dataset.term === selectedTerm) {
-            row.style.display = '';
-        } else {
-            row.style.display = 'none';
-        }
-    });
+document.getElementById('clear-term-form').addEventListener('click', function() {
+    document.querySelector('.term-form').reset();
 });
+
+
 
 // Modal click outside to close
 window.addEventListener('click', function(event) {
