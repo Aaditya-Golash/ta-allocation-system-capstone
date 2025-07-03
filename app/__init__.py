@@ -3,6 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_security import SQLAlchemyUserDatastore, current_user
 import os
 import mysql.connector
+from pprint import pformat
 
 import json as _json
 import flask.json
@@ -13,6 +14,7 @@ from app.backend.blueprints.routes import register_blueprints
 from app.extensions import db, security
 from app.seed import seed
 from app.models import User, Role
+from app.backend.forms.signup_form import ExtendedRegisterForm
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
@@ -72,6 +74,9 @@ def create_app(test_config=None):
     app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
+    app.config['UPLOAD_FOLDER'] = 'app/static/uploads'
+
+
     # ============ Flask-Security Configuration ============
 
     # set the system pepper and hashing
@@ -82,14 +87,18 @@ def create_app(test_config=None):
     app.config['SESSION_COOKIE_SAMESITE'] = "strict"
 
     # Flask-Security service configs. Currently set to false for now
-    app.config['SECURITY_REGISTERABLE'] = False
+    app.config['SECURITY_REGISTERABLE'] = True
     app.config['SECURITY_SEND_REGISTER_EMAIL'] = False
     app.config['SECURITY_RECOVERABLE'] = False
     app.config['SECURITY_CHANGEABLE'] = False
 
     # Specifying custom templates
-    app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'custom_login.html'
+    app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'security/custom_login.html'
     app.config['SECURITY_POST_LOGIN_VIEW'] = 'post_login_router'
+
+    app.config['SECURITY_REGISTER_USER_TEMPLATE'] = 'security/custom_signup.html'
+    app.config['SECURITY_REGISTER_FORM'] = ExtendedRegisterForm
+
 
     # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)

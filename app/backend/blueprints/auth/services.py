@@ -1,5 +1,6 @@
 import os
 from werkzeug.security import generate_password_hash
+from flask import current_app
 from werkzeug.utils import secure_filename
 from app.models import User
 from app.extensions import db
@@ -109,3 +110,30 @@ def create_user(form, files):
     
     db.session.commit()
     return new_user, None
+
+
+# helper function to ensure that files are saved and uploaded securely
+def save_file(file, user_id, file_type):
+    if not file:
+        return None
+    
+    upload_folder = current_app.config['UPLOAD_FOLDER']
+
+    filename = secure_filename(f"{user_id}_{file_type}_{file.filename}")
+
+    user_upload_dir = os.path.join(upload_folder, str(user_id))
+    os.makedirs(user_upload_dir, exist_ok=True)
+
+    file_path = os.path.join(user_upload_dir, filename)
+    file.save(file_path)
+
+    return file_path
+
+# after the user is registered, this saves the extra data not handled by Flask-Security from the form into the user object before it is put into the db
+def post_register_handler(form, user):
+
+    db.session.flush()
+
+    user.student_profile_picture_path = save_file(form.student_profile_picture.data, user.id, 'profile')
+
+    return
