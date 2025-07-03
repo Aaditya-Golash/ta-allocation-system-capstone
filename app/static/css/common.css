@@ -91,12 +91,15 @@ textarea {
 /* Main layout container */
 .app-container {
     display: flex;   /* Side-by-side layout */
-    height: 100vh;   /* Full viewport height */
+    min-height: 100vh;   /* Full viewport height */
+    height: 100vh;      
+    overflow: hidden;
 }
 
 /* Sidebar container */
 .sidebar {
     width: 240px;                   /* Fixed width */
+    height: 100vh;
     background: #002145;            /* Dark blue background */
     color: #fff;                    /* White text */
     display: flex;                  /* Flexible layout */
@@ -128,7 +131,7 @@ textarea {
 .sidebar .bottom-section li a {
     display: flex;             /* Align icon + text */
     align-items: center;       /* Vertical center */
-    padding: 0.75rem 1rem;     /* Inner spacing */
+    padding: 0.5rem 1rem;     /* Inner spacing */
     border-radius: 4px;        /* Rounded corners */
     transition: background 0.2s; /* Smooth hover */
 }
@@ -147,8 +150,9 @@ textarea {
 .main-area {
     flex: 1;                      /* Fill remaining space */
     display: flex;                /* Vertical layout */
-    flex-direction: column;       /* Stack header, content, footer */
-    min-height: 100vh;            /* At least full viewport */
+    flex-direction: column;       /* Stack header, content, footer */    
+    height: 100vh;
+    overflow: hidden;   
 }
 .site-header,
 .site-footer {
