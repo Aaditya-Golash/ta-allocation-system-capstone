@@ -686,3 +686,70 @@ No clockify used
 * Complete environment usage guide updates (e.g., new Dockerfile, .env, volume mounting)
 * Resume implementation of JWT route protection and start integrating user role checks
 * Continue through PR reviews, Clockify logs, and maintain strong CI hygiene
+
+
+# Cycle 13 Friday(27/6) ~ Monday(30/6)
+
+## Friday(27/6)
+
+### Timesheet  
+![Clockify](image-26.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: Team meeting
+* #2: Dev (fixing merge conflicts)
+* #3: Did Peer Review
+* #4: Personal logs
+* #5: [Reviewed PR #256](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/256)
+
+---
+
+## Saturday(26/6)
+
+### Timesheet  
+![clockify](image-25.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Meeting with Joshua + dev
+* #2: Team log review
+
+
+## Sunday(26/6)
+
+### Timesheet  
+![clockify](image-24.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Settings page dev+ testing
+* #2: Personal logs
+* #3: [Reviewed PR #260](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/260)
+
+
+## Monday(30/6)
+
+### Timesheet  
+![clockify](image-23.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Dev + debugging
+* #2: [Reviewed PR #261](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/261)
+* #3: [Reviewed PR #254](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/254) 
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- Significant progress was made on finalizing the /settings page feature branch. This included fixing merge conflicts, cleaning up database logic, updating models to align with team expectations, and refining frontend Jinja2 integration. Feedback from both Joshua and Joy was addressed. Additional dev time was spent resolving volume mounting and .env consistency for Docker. The PR is now aligned with team-wide practices, and the DB connection has been restored to MYSQL_* conventions. Test coverage for /settings was validated.
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Finalize MVP features before the Friday deadline
+
+* Replace JWT with the new agreed-upon session-based authentication method
+
+* Finish reintegration of /settings features into production branch
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Work on revised route protection strategy using the new auth method
+
+* Continue contributing to team documentation and dev process cleanup
