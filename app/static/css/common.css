@@ -46,7 +46,9 @@ button,
     transition: background 0.2s; /* Smooth background transition */
 }
 #download-btn {
-  transform: translateY(-10px);
+  display: flex; 
+  justify-content: flex-end; 
+  align-items: center;
 }
 
 /* Button hover state */
@@ -89,43 +91,47 @@ textarea {
 /* Main layout container */
 .app-container {
     display: flex;   /* Side-by-side layout */
-    height: 100vh;   /* Full viewport height */
+    min-height: 100vh;   /* Full viewport height */
+    height: 100vh;      
+    overflow: hidden;
 }
 
 /* Sidebar container */
 .sidebar {
     width: 240px;                   /* Fixed width */
+    height: 100vh;
     background: #002145;            /* Dark blue background */
     color: #fff;                    /* White text */
     display: flex;                  /* Flexible layout */
     flex-direction: column;         /* Vertical stacking */
-    justify-content: space-between; /* Space between top/bottom */
+    gap: 1rem;
+    position: relative;         /* For absolute children */
+    display: flex;              /* Flex layout */
+    flex-direction: column;     /* Vertical stack */
+    transition: width 0.3s;     /* Animate width change */
 }
 .sidebar .top-section {
-    padding: 1rem;                /* Inner spacing */
-    margin-top: -5.0rem;          /* Offset for positioning */
+    padding-left: 1rem;                /* Inner spacing */
 }
 .sidebar .logo {
     text-align: center;           /* Center content */
-    margin-bottom: 4rem;          /* Spacing below logo */
-    margin-left: 4rem;
 }
 .sidebar .logo img {
-    width: 120px; /* Logo image width */
+    width: 100px; /* Logo image width */
+    height: 110px; /* Logo image height */
 }
 .sidebar nav ul,
 .sidebar .bottom-section ul {
     list-style: none; /* Remove bullets */
 }
-.sidebar nav li,
-.sidebar .bottom-section li {
-    margin-bottom: 0.5rem; /* Spacing between items */
+.sidebar .bottom-section{
+    padding-top: 0.5rem;
 }
 .sidebar nav li a,
 .sidebar .bottom-section li a {
     display: flex;             /* Align icon + text */
     align-items: center;       /* Vertical center */
-    padding: 0.75rem 1rem;     /* Inner spacing */
+    padding: 0.5rem 1rem;     /* Inner spacing */
     border-radius: 4px;        /* Rounded corners */
     transition: background 0.2s; /* Smooth hover */
 }
@@ -144,8 +150,9 @@ textarea {
 .main-area {
     flex: 1;                      /* Fill remaining space */
     display: flex;                /* Vertical layout */
-    flex-direction: column;       /* Stack header, content, footer */
-    min-height: 100vh;            /* At least full viewport */
+    flex-direction: column;       /* Stack header, content, footer */    
+    height: 100vh;
+    overflow: hidden;   
 }
 .site-header,
 .site-footer {
@@ -176,14 +183,6 @@ textarea {
     cursor: pointer;      /* Pointer on hover */
     width: 100%;          /* Full width */
     text-align: right;    /* Align icon right */
-}
-
-/* Sidebar collapse transition */
-.sidebar {
-    position: relative;         /* For absolute children */
-    display: flex;              /* Flex layout */
-    flex-direction: column;     /* Vertical stack */
-    transition: width 0.3s;     /* Animate width change */
 }
 
 /* Collapsed sidebar width */
@@ -255,8 +254,14 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  border-bottom: 2px solid #002145;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  font-weight: 450;
+  color: #002145;
 }
+
 #date-title{
     margin-bottom: 0;
 }
@@ -310,6 +315,12 @@ textarea {
   margin-top: 1rem;
 }
 .year-row select {
+  width: 150px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+#term-name{
   width: 150px;
   padding: 0.5rem;
   border: 1px solid #ccc;
@@ -591,6 +602,11 @@ button:hover {
     font-weight: 500;
     transition: color 0.2s, text-decoration 0.2s;
     text-decoration: underline;
+}
+
+.term-date-table th,
+.term-date-table td {
+  text-align: center;
 }
 
 .clickable-link:hover {
@@ -1222,41 +1238,62 @@ textarea {
   transition: background-color 0.2s;
 }
 
-.availability.container {
-    max-width: 900px;
-    margin: auto;
-    padding: 1rem;
-}
-
-.availability-scroll {
-    max-height: 400px;
-    overflow-y: auto;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-}
-
-.availability-grid {
-    display: grid;
-    grid-template-columns: 60px repeat(5, 1fr);
-    font-size: 0.9rem;
-    text-align: center;
-}
-
-.availability-grid div {
-    padding: 6px;
-}
-
-.availability-grid input[type="checkbox"] {
-    transform: scale(0.9);
-}
-
-.button-center {
-    display: flex;
-    justify-content: center;
-    margin-top: 1rem;
-}
-
 .submit-button:hover {
   background-color: #003e80;
 }
 
+.section-title {
+    color: #002145;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    border-bottom: 2px solid #002145;
+    padding-bottom: 0.5rem;
+}
+
+/* Flash message styles */
+.flash-message {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    border: 1px solid;
+    font-size: 0.875rem;
+}
+
+.flash-success {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border-color: #c8e6c9;
+}
+
+.flash-error {
+    background: #fef3e2;
+    color: #f57c00;
+    border-color: #ffe0b2;
+}
+
+.flash-info {
+    background: #e3f2fd;
+    color: #1976d2;
+    border-color: #bbdefb;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.status-badge.active {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.status-badge.inactive {
+    background: #fef3e2;
+    color: #f57c00;
+    border: 1px solid #ffe0b2;
+}
