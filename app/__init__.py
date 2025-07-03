@@ -1,6 +1,5 @@
 from flask import Flask, jsonify, send_from_directory
 from flask_sqlalchemy import SQLAlchemy
-from flask_jwt_extended import JWTManager
 from flask_security import Security, SQLAlchemyUserDatastore, UserMixin, RoleMixin, login_required, roles_required, roles_accepted, current_user
 import os
 import mysql.connector
@@ -11,7 +10,7 @@ flask.json.JSONEncoder = _json.JSONEncoder
 
 from dotenv import load_dotenv
 from app.backend.blueprints.routes import register_blueprints
-from app.extensions import db, jwt, security
+from app.extensions import db, security
 from app.seed import seed
 from app.models import User, Role
 
@@ -78,7 +77,6 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
     db.init_app(app)
-    jwt.init_app(app)
     register_blueprints(app)
 
     @app.route("/tas")
