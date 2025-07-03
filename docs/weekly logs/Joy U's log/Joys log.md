@@ -712,3 +712,67 @@ Additionally, I think PRs should be reviewed more actively to avoid merge confli
 - Continue working on Admin backend logic (removing data).
 - Implement "Admin Create/Edit User Profile" after Jessica is done with those UI.
 - Testing for functions.
+
+# Cycle 13 Fri(6/27) ~ Mon(6/30)
+
+## Friday (6/27)
+
+### Timesheet
+<img width="1332" alt="Image" src="https://github.com/user-attachments/assets/cb007501-45e1-485c-ac71-25cf4cdcec98" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Took over frontend work for Admin Portal and complete it (On PR).
+* #3: Did a PR Review for [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#252](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/252).
+
+--- 
+
+## Saturday (6/28)
+
+### Timesheet
+<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/b0b15465-0210-4453-9097-1541aab23656" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Worked on backend of Admin Portal deleting functionality.
+* #2: Did a PR Review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240).
+
+--- 
+
+## Sunday (6/29)
+
+### Timesheet
+<img width="1337" alt="Image" src="https://github.com/user-attachments/assets/c827e34a-5bf6-44a0-9650-a3b2447be469" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Worked on backend of Admin Portal deleting functionality.
+* #2: Tested backend of Admin Portal.
+* #3: Started implementing Create User Page for Admin Portal.
+* #2: Did a PR Review for [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#252](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/252).
+
+--- 
+
+## Monday (6/23)
+
+### Timesheet
+<img width="1337" alt="Image" src="https://github.com/user-attachments/assets/0cda458c-a9a3-49e5-9786-15bb0a04095a" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Improved Admin Portal frontend based on feedback from Joshua.
+* #2: Completed Create/Edit User Profile Page frontend for Admin Portal.
+* #3: Did a PR Review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240), [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#262](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/262).
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection: Took over and completed the Admin Portal frontend work, including the Create/Edit User pages, and addressed feedback effectively. Also implemented and tested the Admin Portal delete functionality. However, integration was delayed due to a long turnaround on the frontend PR review, which blocked further progress as the integration depended on it being merged. Additionally, some PRs required multiple rounds of review, indicating rework or clarifications during the process.
+
+Retrospective:
+The development process is progressing, but there are noticeable communication gaps affecting efficiency. PRs are often left unreviewed for extended periods, which blocks dependent work like integration, as seen with the Admin Portal frontend. When team members are unavailable to review, there’s little follow-up or delegation, which slows progress. Additionally, the daily-check-in channel on Discord is underutilized, leading to missed opportunities for syncing up. Improving responsiveness and encouraging more active communication, especially around PRs and task status, would help the team move more smoothly and avoid unnecessary delays.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Finishing up implementing all functionality for Admin Portal.
+- Support development of the Student and TA Coordinator portals as needed.
+- Complete automated testing.
+- Prepare for the upcoming presentation.
+
