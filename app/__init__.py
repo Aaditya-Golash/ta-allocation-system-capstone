@@ -1,6 +1,6 @@
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify, send_from_directory, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
-from flask_security import Security, SQLAlchemyUserDatastore, UserMixin, RoleMixin, login_required, roles_required, roles_accepted, current_user
+from flask_security import SQLAlchemyUserDatastore, current_user
 import os
 import mysql.connector
 
@@ -34,6 +34,22 @@ def create_app(test_config=None):
         template_folder='templates'
     )
 
+    # this function is responsible for routing users to the correct page after they sign in.
+    # if someone has multiple roles, it will route them from the highest privilege role they have.
+    # these privileges, in order, are admin, coordinator, instructor, student
+    @app.route('/post-login-router')
+    def post_login_router():
+        if current_user.has_role('admin'):
+            print("redirect to admin")
+            return redirect(url_for('admin.admin_dashboard'))
+        if current_user.has_role('scheduler'):
+            return redirect(url_for('ta_coordinator.dashboard'))
+        if current_user.has_role('instructor'):
+            return redirect(url_for('instructors.index'))
+        if current_user.has_role('student'):
+            return redirect(url_for('students.student_dashboard'))
+        return redirect('/')
+
     @app.route('/static/css/<path:filename>')
     def css_static(filename):
         return send_from_directory(css_path, filename)
@@ -62,6 +78,9 @@ def create_app(test_config=None):
     app.config['SECURITY_PASSWORD_SALT'] = os.environ.get('SECURITY_PASSWORD_SALT')
     app.config['SECURITY_PASSWORD_HASH'] = 'pbkdf2_sha256'
 
+    app.config['REMEMBER_COOKIE_SAMESITE'] = "strict"
+    app.config['SESSION_COOKIE_SAMESITE'] = "strict"
+
     # Flask-Security service configs. Currently set to false for now
     app.config['SECURITY_REGISTERABLE'] = False
     app.config['SECURITY_SEND_REGISTER_EMAIL'] = False
@@ -70,6 +89,7 @@ def create_app(test_config=None):
 
     # Specifying custom templates
     app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'custom_login.html'
+    app.config['SECURITY_POST_LOGIN_VIEW'] = 'post_login_router'
 
     # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)
