@@ -471,13 +471,65 @@ While Thursday was inactive, Tuesday and Wednesday involved deep technical work.
 - Continue improving the Instructor Portal frontend
   - Refine UI elements and enhance design consistency
   - Improve usability and layout structure
-- Start development on Admin Pages frontend:
+- Start development on ta coordinator and admin Pages frontend:
   - Beautify and polish** the "Create/Edit User Profile" pages presented during the mini-presentation
   - Design and build new "Create/Edit Course" pages from scratch with consistent styling
 - Maintain consistent daily time tracking using Clockify
 - Conduct PR reviews and support merges from teammates
 - Perform internal testing for responsiveness, validation, and UI behavior
 - Ensure component reusability and clean structural code for long-term maintainability
+
+# **Cycle 13: Friday (27/6) ~ Monday (30/6)**
+
+### **Friday (27/6)**  
+**Timesheet**  
+**Clockify Report:** 03:28:45 – Logged via Clockify  
+
+**Current Tasks**  
+- Participated in a team meeting to review current progress and distribute new tasks  
+- Updated and submitted personal and team logs for Cycle 12  
+- Reviewed 2 pull requests from teammates[#258](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/258),[#255](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/255)
+
+### **Saturday (28/6)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+
+### **Sunday (29/6)**  
+**Timesheet**  
+**Clockify Report:** 06:18:46 – Logged via Clockify  
+
+**Current Tasks**  
+- Reviewed and fixed errors from previously submitted frontend PRs  
+- Continued development on Instructor Portal frontend: polished layouts and improved usability   
+
+### **Monday (30/6)**  
+**Timesheet**  
+**Clockify Report:** 05:15:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Finalized fixes to frontend PRs and responded to review feedback  
+- Further refined Instructor Portal frontend with updated styles and layout alignment  
+- Reviewed 1 pull request [#248](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/248)
+- Prepped plan for starting development on Admin and TA Coordinator pages in the next cycle  
+<img width="820" alt="Screenshot 2025-07-02 at 21 04 04" src="https://github.com/user-attachments/assets/50ac2dde-30db-4246-8431-cac26af20e49" />
+
+## **Cycle 13 – Goal Review**
+
+### **Reflection**  
+This cycle focused on consolidating previous frontend work, fixing outstanding PR issues, and prepping for new Admin/TA Coordinator pages. Instructor Portal designs improved significantly in terms of layout consistency and responsiveness.
+
+### **Retrospective**  
+Clockify tracking remained consistent on active days. The team meeting helped clarify priorities, and PR reviews were frequent and productive. More hands-on development for new pages is expected in the next cycle.
+
+## **Next Cycle Goals (Cycle 14: Tuesday 1/7 ~ Thursday 3/7)**  
+- Start development on Ta coordinator “Create/Edit Course” pages  
+- work on structuring the frontend more 
+- Ensure design consistency across all new pages  
+- Conduct regular PR reviews and assist teammates  
+- Continue internal testing for layout, validation, and responsiveness  
+- Maintain daily time tracking via Clockify  
+- Aim for PR submissions for at least one full new page set  
+
 
 
 
