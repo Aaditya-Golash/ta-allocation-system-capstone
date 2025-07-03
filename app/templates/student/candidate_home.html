@@ -21,7 +21,11 @@
             <tbody>
                 {% for app in applications %}
                 <tr>
-                    <td>{{ app.course_code }}: {{ app.title }}</td>
+                    <td>
+                        <a class="clickable-link" href="{{ url_for('students.view_position', course_id=app.id) }}">
+                            {{ app.course_code }}: {{ app.title }}
+                        </a>
+                    </td>
                     <td>{{ app.instructor }}</td>
                     <td>{{ app.status }}</td>
                     <td>{{ app.date }}</td>
@@ -46,19 +50,23 @@
                     <th>Course</th>
                     <th>Instructor</th>
                     <th>Lab Section</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
+                    <th>Day</th>
+                    <th>Time</th>
                     <th>Status</th>
                 </tr>
             </thead>
             <tbody>
                 {% for task in tasks %}
                 <tr>
-                    <td>{{ task.course_code }}: {{ task.title }}</td>
+                    <td>
+                        <a class="clickable-link" href="{{ url_for('students.view_position', course_id=task.course_id) }}">
+                            {{ task.course_code }}: {{ task.title }}
+                        </a>
+                    </td>
                     <td>{{ task.instructor }}</td>
                     <td>{{ task.lab_section }}</td>
-                    <td>{{ task.start_date }}</td>
-                    <td>{{ task.end_date }}</td>
+                    <td>{{ task.lab_day }}</td>
+                    <td>{{ task.lab_time }}</td>
                     <td>
                         {% if task.status == 'Pending' %}
                             Offered
