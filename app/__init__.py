@@ -34,15 +34,6 @@ def create_app(test_config=None):
         template_folder='templates'
     )
 
-    try:
-        import bcrypt
-        print("--- !!! BCRYPT DEBUGGER !!! ---")
-        print(f"PATH IS: {bcrypt.__file__}")
-        print("--- !!! END DEBUGGER !!! ---")
-    except Exception as e:
-        print(f"--- !!! BCRYPT DEBUGGER FAILED: {e} !!! ---")
-
-
     @app.route('/static/css/<path:filename>')
     def css_static(filename):
         return send_from_directory(css_path, filename)
@@ -69,7 +60,7 @@ def create_app(test_config=None):
 
     # set the system pepper and hashing
     app.config['SECURITY_PASSWORD_SALT'] = os.environ.get('SECURITY_PASSWORD_SALT')
-    app.config['SECURITY_PASSWORD_HASH'] = 'bcrypt'
+    app.config['SECURITY_PASSWORD_HASH'] = 'pbkdf2_sha256'
 
     # Flask-Security service configs. Currently set to false for now
     app.config['SECURITY_REGISTERABLE'] = False
