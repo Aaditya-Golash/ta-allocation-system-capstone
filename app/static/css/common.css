@@ -1,6 +1,7 @@
 /* Reset box model and remove default spacing */
 * {
     box-sizing: border-box; /* Include padding/border in element's total width/height */
+    box-sizing: border-box; /* Include padding/border in element's total width/height */
     margin: 0;
     padding: 0;
 }
