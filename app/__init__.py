@@ -11,8 +11,9 @@ flask.json.JSONEncoder = _json.JSONEncoder
 
 from dotenv import load_dotenv
 from app.backend.blueprints.routes import register_blueprints
-from app.extensions import db, jwt
+from app.extensions import db, jwt, security
 from app.seed import seed
+from app.models import User, Role
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
@@ -22,6 +23,8 @@ js_path = os.path.join(basedir, 'static', 'js')
 img_path = os.path.join(basedir, 'static', 'images')
 project_root = os.path.dirname(basedir)
 load_dotenv(os.path.join(project_root, '.env'))
+
+
 
 def create_app(test_config=None):
 
@@ -54,8 +57,21 @@ def create_app(test_config=None):
     app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-    
+    # - Flask-Security config -
 
+    # set the system pepper and hashing
+    app.config['SECURITY_PASSWORD_SALT'] = os.environ.get('SECURITY_PASSWORD_SALT')
+    app.config['SECURITY_PASSWORD_HASH'] = 'bcrypt'
+
+    # Flask-Security service configs. Currently set to false for now
+    app.config['SECURITY_REGISTERABLE'] = False
+    app.config['SECURITY_SEND_REGISTER_EMAIL'] = False
+    app.config['SECURITY_RECOVERABLE'] = False
+    app.config['SECURITY_CHANGEABLE'] = False
+
+    # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
+    user_datastore = SQLAlchemyUserDatastore(db, User, Role)
+    security.init_app(app, user_datastore)
 
     # Apply test config if provided
     if test_config is not None:

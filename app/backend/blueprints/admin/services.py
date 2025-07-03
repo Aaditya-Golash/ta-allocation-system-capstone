@@ -21,14 +21,14 @@ def get_users(role=None, name=None):
                 User.lastname,
                 User.email,
                 User.active,
-                Role.role_name
+                Role.name
             )
             .outerjoin(UserRole, User.id == UserRole.user_id)
             .outerjoin(Role, UserRole.role_id == Role.id)
         )
 
         if role:
-            query = query.filter(Role.role_name == role)
+            query = query.filter(Role.name == role)
 
         if name:
             name_like = f"%{name}%"
@@ -48,7 +48,7 @@ def get_users(role=None, name=None):
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
-                'role': user.role_name,
+                'role': user.name,
                 'active': 1 if user.active else 0
             }
             for user in users_data

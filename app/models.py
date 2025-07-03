@@ -60,6 +60,7 @@ class User(db.Model, UserMixin):
     profile_picture_data = db.Column(LargeBinary, nullable=True)
     created_at = db.Column(TIMESTAMP, server_default=func.now())
     active = db.Column(Boolean, default=True)
+    fs_uniquifier = db.Column(db.String(64), unique=True, nullable=False)
 
     # Relationships
     roles = relationship("Role", secondary="user_roles", back_populates="users")
@@ -86,7 +87,7 @@ class Role(db.Model, RoleMixin):
     __tablename__ = "roles"
 
     id = db.Column(Integer, primary_key=True, autoincrement=True)
-    role_name = db.Column(String(50), unique=True, nullable=False)
+    name = db.Column(String(50), unique=True, nullable=False)
 
     users = relationship("User", secondary="user_roles", back_populates="roles")
 

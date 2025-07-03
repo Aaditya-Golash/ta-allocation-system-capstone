@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, flash
+from flask import Blueprint, render_template, request, redirect, flash, abort
 from app.models import User, UserRole, Role
 from app.backend.blueprints.admin.services import ( get_users, deactivate_user_account, activate_user_account,
                                                     edit_user_profile, 
@@ -9,9 +9,19 @@ from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
 from app.extensions import db
 from datetime import datetime, timezone
+from flask_security import auth_required, current_user
 
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
+
+# This function runs before any view is run in the blueprint. Ensures login and the required role
+# TODO alter this to land to specific error pages
+@admin_bp.before_request
+def before_admin_request():
+    auth_required('session', 'token')
+
+    if not current_user.has_role('admin'):
+        abort(403)
 
 
 @admin_bp.route('/')
@@ -88,7 +98,7 @@ def edit_user(user_id):
     role_id=UserRole.query.filter_by(user_id=user_id).first()
     role = Role.query.filter_by(id=role_id.role_id).first()
 
-    if role.role_name == 'student':
+    if role.name == 'student':
         form.student_number.data = user.student_number
         form.student_program.data = user.student_program
         form.student_year.data = str(user.student_year)
