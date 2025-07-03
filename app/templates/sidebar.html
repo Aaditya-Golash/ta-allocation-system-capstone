@@ -1,4 +1,4 @@
-{% set user_role = 'admin' %}
+{% set user_role = current_user %}
 
 <aside class="sidebar" id="sidebar">
 
@@ -11,7 +11,7 @@
     <div class="top-section">
         <nav>
             <ul>
-                {% if user_role == 'admin' %}
+                {% if current_user.is_authenticated and 'admin' in current_user.roles %}
                 <li><a href="{{ url_for('admin.admin_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
                 <li><a href="{{ url_for('admin.admin_user_accounts') }}"><span class="icon">👥</span><span class="label">User Accounts</span></a></li>
                 <li><a href="{{ url_for('admin.admin_courses') }}"><span class="icon">📚</span><span class="label">Courses</span></a></li>
@@ -20,11 +20,18 @@
                 <li><a href="{{ url_for('admin.admin_assignments') }}"><span class="icon">🗂️</span><span class="label">Assignments</span></a></li>
                 <li><a href="{{ url_for('admin.admin_reviews') }}"><span class="icon">🔍</span><span class="label">Reviews</span></a></li>
 
-                {% elif user_role == 'instructor' %}
+                {% elif current_user.is_authenticated and 'scheduler' in current_user.roles %}
+                <li><a href="#"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <li><a href="#"><span class="icon">📁</span><span class="label">Assignments</span></a></li>
+                <li><a href="#"><span class="icon">❗</span><span class="label">Issue Board</span></a></li>
+                <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
+
+                {% elif current_user.is_authenticated and 'instructor' in current_user.roles %}
                 <li><a href="#"><span class="icon">🏠</span><span class="label">Instructor Home</span></a></li>
                 <li><a href="#"><span class="icon">📩</span><span class="label">TA Requests</span></a></li>
+                <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
 
-                {% elif user_role == 'student' %}
+                {% elif current_user.is_authenticated and 'student' in current_user.roles %}
                 <li><a href="#"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
                 <li><a href="#"><span class="icon">👤</span><span class="label">Candidate Home</span></a></li>
                 <li><a href="#"><span class="icon">📅</span><span class="label">Timetable</span></a></li>
