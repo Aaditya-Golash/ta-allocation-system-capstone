@@ -1,5 +1,4 @@
 import os
-from werkzeug.security import generate_password_hash
 from flask import current_app, redirect, url_for
 from werkzeug.utils import secure_filename
 from app.models import User
