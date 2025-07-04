@@ -152,35 +152,24 @@ def request_details(course_id):
     instructor = User.query.get(course.instructor_id)
 
     request_record = TARequest.query.filter_by(course_id=course_id).first()
+    response = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
 
     request_data = {}
 
-    if request_record:
-        responses = (
-            db.session.query(InstructorRequestResponse, InstructorRequestQuestion)
-            .join(InstructorRequestQuestion, InstructorRequestResponse.r_question_id == InstructorRequestQuestion.id)
-            .filter(InstructorRequestResponse.request_id == request_record.id)
-            .all()
-        )
+    if response:
+        response_dict = response.r_responses_details 
 
-        question_map = {
-            "Number of Teaching Assistant Requested": "num_requested_tas",
-            "Does the student need to have taken the course before": "prior_course_taken",
-            "Minimum Grade Point Average": "minimum_grade",
-            "Minimum Grade in This Course": "minimum_grade_in_course",
-            "How recently should the TA have taken this course?": "course_taken_within",
-            "Required Academic Level": "academic_level",
-            "Is previous TA Experience Preferred?": "ta_experience_preferred",
-            "Specific students you would like to request:": "preferred_students",
-            "Minimum TA Rating": "minimum_ta_rating",
-            "Preferred TA Roles:": "preferred_roles"
+        request_data = {
+            "num_tas": response_dict.get("num_tas"),
+            "must_have_taken": response_dict.get("must_have_taken"),
+            "min_grade": response_dict.get("min_grade"),
+            "how_recent": response_dict.get("how_recent"),
+            "academic_level": response_dict.get("academic_level"),
+            "has_tad_before": response_dict.get("has_tad_before"),
+            "preferred_roles": response_dict.get("preferred_roles"),
+            "preferred_students": response_dict.get("preferred_students"),
+            "min_rating": response_dict.get("min_rating")
         }
-
-        for response, question in responses:
-            answer = response.r_responses_details.get("answer", "")
-            mapped_key = question_map.get(question.question_text)
-            if mapped_key:
-                request_data[mapped_key] = answer
 
     return render_template(
         'coordinator/request_details.html',
@@ -188,7 +177,8 @@ def request_details(course_id):
         instructor=instructor,
         request=request_data
     )
-  
+
+# Editting a request from coordinator pov
 @ta_coordinators_bp.route('/request/<int:course_id>/edit', methods=['GET', 'POST'])
 def edit_request(course_id):
     course = Course.query.get_or_404(course_id)
@@ -217,7 +207,6 @@ def edit_request(course_id):
         return redirect(url_for('ta_coordinator.request_details', course_id=course_id))
 
     return render_template("coordinator/edit_request.html", course=course, data=request_data)
-
 
 # Delete a student TA application
 @ta_coordinators_bp.route('/applications/<int:application_id>')
