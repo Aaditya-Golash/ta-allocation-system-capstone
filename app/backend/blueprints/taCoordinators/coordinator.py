@@ -296,3 +296,32 @@ def activate_application(application_id):
     application.is_active = True
     db.session.commit()
     return redirect(request.referrer or url_for('ta_coordinator.dashboard'))
+
+
+
+from flask import request as flask_request  # add this at the top if not already
+
+@ta_coordinators_bp.route('/request/course/<int:course_id>/deactivate', methods=['POST'])
+def deactivate_request(course_id):
+    course = Course.query.get_or_404(course_id)
+    ta_request = TARequest.query.filter_by(course_id=course_id).first()
+
+    course.is_active = False
+    if ta_request:
+        ta_request.is_active = False
+    db.session.commit()
+
+    return redirect(flask_request.referrer or url_for('ta_coordinator.dashboard'))
+
+
+@ta_coordinators_bp.route('/request/course/<int:course_id>/activate', methods=['POST'])
+def activate_request(course_id):
+    course = Course.query.get_or_404(course_id)
+    ta_request = TARequest.query.filter_by(course_id=course_id).first()
+
+    course.is_active = True
+    if ta_request:
+        ta_request.is_active = True
+    db.session.commit()
+
+    return redirect(flask_request.referrer or url_for('ta_coordinator.dashboard'))
