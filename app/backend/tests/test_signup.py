@@ -1,23 +1,20 @@
 import pytest
+import secrets
 from flask import url_for, Flask
 from app.models import User
 from app import create_app, db
 from app.backend.blueprints.auth.authentication import auth_bp
-from werkzeug.security import check_password_hash
+from app.backend.forms.signup_form import ExtendedRegisterForm
+from flask_security import verify_password
 import io, os
-import werkzeug
-
-# Patch werkzeug version if needed (for older environments)
-if not hasattr(werkzeug, "__version__"):
-    werkzeug.__version__ = "3.1.3"
-
 
 @pytest.fixture
 def app():
     app = create_app({
         "TESTING": True,
         "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"
+        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+        "SECURITY_REGISTER_FORM": ExtendedRegisterForm
     })
     with app.app_context():
         db.create_all()
@@ -35,49 +32,50 @@ def new_user():
     return User(
         firstname='Existing',
         lastname='User',
-        email='existing@example.com',
+        email='existing@gmail.com',
         password='hashed_password',
+        fs_uniquifier=secrets.token_hex(32)
     )
 
 def test_signup_get(client, app):
     with app.test_request_context():
-        response = client.get(url_for('auth.signup'))
+        response = client.get(url_for('auth.user_register'))
     assert response.status_code == 200
-    assert b"signup" in response.data.lower()
+    assert b'<form method="POST"' in response.data
+    assert b'Email' in response.data
 
 def test_signup_post_success(client, app):
     data = {
-        'firstName': 'John',
-        'lastName': 'Doe',
-        'email': 'john.doe@example.com',
+        'firstname': 'John',
+        'lastname': 'Doe',
+        'email': 'john.doe@gmail.com',
         'password': 'password123',
-        'student_number': '123456',
-        'student_program': 'CS',
+        'password_confirm': 'password123',
+        'student_number': '12345678',
+        'student_program': 'Computer Science',
         'student_year': '4',
     }
     files = {
-        'academic_record': (io.BytesIO(b"academic record content"), 'record.pdf'),
-        'student_schedule': (io.BytesIO(b"schedule content"), 'schedule.pdf'),
-        'student_profile_picture': (io.BytesIO(b"image content"), 'pic.jpg'),
+        'student_profile_picture': (io.BytesIO(b"image content"), 'pic.jpg')
     }
 
     with app.app_context():
         with app.test_request_context():
             response = client.post(
-                url_for('auth.signup'),
+                url_for('auth.user_register'),
                 data={**data, **files},
                 content_type='multipart/form-data',
-                follow_redirects=True
+                follow_redirects=False
             )
 
-        assert response.status_code == 200
-        assert b"signup" in response.data.lower()
+        assert response.status_code == 302
 
         user = User.query.filter_by(email=data['email']).first()
         assert user is not None
         assert user.firstname == 'John'
         assert user.password != 'password123'
-        assert check_password_hash(user.password, 'password123')
+        assert verify_password('password123', user.password)
+        assert user.profile_picture_data is not None
 
 def test_signup_post_existing_user(client, app, new_user):
     with app.app_context():
@@ -85,82 +83,82 @@ def test_signup_post_existing_user(client, app, new_user):
         db.session.commit()
 
         data = {
-            'firstName': 'Existing',
-            'lastName': 'User',
+            'firstname': 'Existing',
+            'lastname': 'User',
             'email': new_user.email,
             'password': 'password123',
-            'student_number': '123456',
-            'student_program': 'Bachelor of Science',
+            'password_confirm': 'password123',
+            'student_number': '12345678',
+            'student_program': 'Computer Science',
             'student_year': '2',
         }
         files = {
-            'academic_record': (io.BytesIO(b"dummy"), 'record.pdf'),
-            'student_schedule': (io.BytesIO(b"dummy"), 'schedule.pdf'),
-            'student_profile_picture': (io.BytesIO(b"dummy"), 'pic.jpg'),
+            'student_profile_picture': (io.BytesIO(b"dummy"), 'pic.jpg')
         }
 
         with app.test_request_context():
             response = client.post(
-                url_for('auth.signup'),
+                url_for('auth.user_register'),
                 data={**data, **files},
                 content_type='multipart/form-data'
             )
 
+
         assert response.status_code == 200
 
         error_message = response.get_data(as_text=True)
-        assert "User already exists" in error_message
+        assert "is already associated with an account" in error_message
        
 def test_signup_invalid_file_types(client, app):
     data = {
-        'firstName': 'Jane',
-        'lastName': 'Doe',
-        'email': 'jane.doe@example.com',
+        'firstname': 'Jane',
+        'lastname': 'Doe',
+        'email': 'jane.doe@gmail.com',
         'password': 'password456',
-        'student_number': '789123',
-        'student_program': 'Bachelor of Arts',
+        'password_confirm': 'password456',
+        'student_number': '78912345',
+        'student_program': 'Computer Science',
         'student_year': '1',
     }
     files = {
-        'academic_record': (io.BytesIO(b"content"), 'record.txt'),
-        'student_schedule': (io.BytesIO(b"content"), 'schedule.docx'),
-        'student_profile_picture': (io.BytesIO(b"content"), 'pic.gif'),
+        'student_profile_picture': (io.BytesIO(b"content"), 'pic.gif')
     }
 
     with app.app_context():
         with app.test_request_context():
             response = client.post(
-                url_for('auth.signup'),
+                url_for('auth.user_register'),
                 data={**data, **files},
                 content_type='multipart/form-data',
                 follow_redirects=False
             )
 
+        print("\n--- SERVER RESPONSE HTML ---")
+        print(response.data.decode())
+        print("--- END SERVER RESPONSE ---")
+
         assert response.status_code == 200
         error_message = response.get_data(as_text=True)
-        assert "Invalid file type for academic record. Please upload a PDF." in error_message
-        assert "Invalid file type for schedule. Please upload a PDF." in error_message
-        assert "Invalid file type for profile picture." in error_message
+        assert "Only jpg, jpeg, or png images are allowed." in error_message
 
 def test_signup_no_profile_picture(client, app):
     data = {
-        'firstName': 'Kilo',
-        'lastName': 'Meter',
-        'email': 'kilo.meter@example.com',
+        'firstname': 'Kilo',
+        'lastname': 'Meter',
+        'email': 'kilo.meter@gmail.com',
         'password': 'password123456',
-        'student_number': '987654',
-        'student_program': 'Bachelor of Science',
+        'password_confirm': 'password123456',
+        'student_number': '98765432',
+        'student_program': 'Computer Science',
         'student_year': '2',
     }
     files = {
-        'academic_record': (io.BytesIO(b"academic"), 'record.pdf'),
-        'student_schedule': (io.BytesIO(b"schedule"), 'schedule.pdf'),
     }
 
     with app.app_context():
         with app.test_request_context():
             response = client.post(
-                url_for('auth.signup'),
+                url_for('auth.user_register'),
                 data={**data, **files},
                 content_type='multipart/form-data',
                 follow_redirects=True
