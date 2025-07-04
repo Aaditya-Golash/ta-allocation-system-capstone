@@ -3,7 +3,8 @@ from app.extensions import db
 from app.models import Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment
 from flask_login import current_user
 from datetime import date, datetime
-
+from markupsafe import escape
+import re
 
 ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordinator')
 
@@ -285,13 +286,40 @@ def issue_board():
 @ta_coordinators_bp.route('/manage-term', methods=['POST'])
 def manage_term():
     action = request.form.get('action')
+    
+    # Sanitize inputs
+    term_code = request.form['term_code'].strip()
+    term_name = request.form['term_name'].strip()
+    start_date = request.form['start_date']
+    end_date = request.form['end_date']
+
+    # Term format validation
+    VALID_TERM_REGEX = re.compile(r"^\d{4}(S[12]|W[12])$")
+
+    if not VALID_TERM_REGEX.match(term_code):
+        flash("Invalid term code. Use format like '2025S1', '2025S2', '2025W1', or '2026W2'.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    # Empty input check
+    if not term_code or not term_name:
+        flash("Term code and name cannot be empty or whitespace.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    # Date logic check
+    if start_date > end_date:
+        flash("Start date cannot be after end date.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
 
     if action == 'add_term':
+        if Term.query.get(term_code):
+            flash("This term already exists.", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
         term = Term(
-            code=request.form['term_code'],
-            name=request.form['term_name'],
-            start_date=request.form['start_date'],
-            end_date=request.form['end_date'],
+            code=str(escape(term_code)),
+            name=str(escape(term_name)),
+            start_date=start_date,
+            end_date=end_date,
             is_active=True
         )
         db.session.add(term)
@@ -301,16 +329,15 @@ def manage_term():
         original_code = request.form.get('original_code')
         term = Term.query.get(original_code)
         if term:
-            term.code = request.form['term_code']
-            term.name = request.form['term_name']
-            term.start_date = request.form['start_date']
-            term.end_date = request.form['end_date']
+            term.code = str(escape(term_code))
+            term.name = str(escape(term_name))
+            term.start_date = start_date
+            term.end_date = end_date
             flash(f"Term {term.code} updated successfully.", 'success')
         else:
             flash(f"Term not found.", 'danger')
 
     elif action == 'toggle_term':
-        term_code = request.form.get('term_code')
         term = Term.query.get(term_code)
         if term:
             term.is_active = not term.is_active
@@ -322,16 +349,17 @@ def manage_term():
     db.session.commit()
     return redirect(url_for('ta_coordinator.terms_courses'))
 
+
 @ta_coordinators_bp.route('/terms-courses')
 def terms_courses():
     terms = Term.query.order_by(Term.start_date).all()
     courses = Course.query.order_by(Course.course_code).all()
     instructors = User.query.filter(User.roles.any(role_name="Instructor")).all()
 
-    # Get distinct categories from DB (or default fallback)
-    categories = sorted(set(course.category for course in courses if course.category))
-    if not categories:
-        categories = ["Computer Science", "Mathematics", "Physics", "Statistics"]
+    # Get distinct categories from DB (or fallback to default)
+    default_categories = ["Computer Science", "Mathematics", "Physics", "Statistics"]
+    existing = set(course.category for course in courses if course.category)
+    categories = sorted(existing.union(default_categories))
 
     return render_template(
         'coordinator/terms_courses.html',
@@ -345,15 +373,44 @@ def terms_courses():
 @ta_coordinators_bp.route('/manage-course', methods=['POST'])
 def manage_course():
     action = request.form.get('action')
+    
+    # Sanitize and validate inputs
+    course_code = str(escape(course_code))
+    title = str(escape(title))
+    section = str(escape(section))
+    term = str(escape(term))
+    category = str(escape(category))
+
+    
+    if action == 'add_course':
+        if Course.query.filter_by(course_code=course_code, section=section, term=term).first():
+            flash("This course with the same section already exists for that term.", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+    if not course_code or not title or not section:
+        flash("Course code, title, and section cannot be empty or just whitespace.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+    if not course_code.startswith("COSC"):
+        flash("Only COSC (Computer Science) courses are supported.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+
+    # Escape for safety
+    course_code = escape(course_code)
+    title = escape(title)
+    section = escape(section)
+    term = escape(term)
+    category = escape(category)
+    instructor_id = int(instructor_id) if instructor_id.isdigit() else None
 
     if action == 'add_course':
         new_course = Course(
-            course_code=request.form['course_code'],
-            title=request.form['course_title'],
-            term=request.form['course_term'],
-            section=request.form['course_section'],
-            category=request.form['course_category'],
-            instructor_id=request.form['instructor_id'],
+            course_code=course_code,
+            title=title,
+            term=term,
+            section=section,
+            category=category,
+            instructor_id=instructor_id,
             is_active=True
         )
         db.session.add(new_course)
@@ -362,12 +419,12 @@ def manage_course():
     elif action == 'edit_course':
         course = Course.query.get(request.form['course_id'])
         if course:
-            course.course_code = request.form['course_code']
-            course.title = request.form['course_title']
-            course.term = request.form['course_term']
-            course.section = request.form['course_section']
-            course.category = request.form['course_category']
-            course.instructor_id = request.form['instructor_id']
+            course.course_code = course_code
+            course.title = title
+            course.term = term
+            course.section = section
+            course.category = category
+            course.instructor_id = instructor_id
             flash(f"Course {course.course_code} updated successfully.", 'success')
         else:
             flash(f"Course not found.", 'danger')
@@ -383,4 +440,3 @@ def manage_course():
 
     db.session.commit()
     return redirect(url_for('ta_coordinator.terms_courses'))
-

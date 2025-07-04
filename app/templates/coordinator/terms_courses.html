@@ -118,7 +118,15 @@
                             <option value="">-- Select Term --</option>
                             {% for term in terms %}
                                 {% if term.is_active %}
-                                <option value="{{ term.code }}">{{ term.name }} ({{ term.code }})</option>
+                                {% set label_map = {
+                                'S1': 'Summer Term 1',
+                                'S2': 'Summer Term 2',
+                                'W1': 'Winter Term 1 (Fall)',
+                                'W2': 'Winter Term 2 (Jan–Apr)'
+                                } %}
+                                <option value="{{ term.code }}">
+                                {{ label_map.get(term.code[-2:], term.name) }} ({{ term.code }})
+                                </option>
                                 {% endif %}
                             {% endfor %}
                         </select>
