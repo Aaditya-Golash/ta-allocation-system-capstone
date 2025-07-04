@@ -91,7 +91,7 @@ def edit_user(user_id):
         user_role = UserRole.query.filter_by(user_id=user_id).first()
         form.role.data = str(user_role.role_id)
         role = Role.query.filter_by(id=user_role.role_id).first()
-        if role.role_name == 'student':
+        if role.name == 'student':
             form.student_number.data = user.student_number
             form.student_program.data = user.student_program
             form.student_year.data = str(user.student_year)
