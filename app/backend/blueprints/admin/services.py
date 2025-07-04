@@ -2,7 +2,7 @@ from app.extensions import db
 from flask import flash, abort
 from app.models import (User, UserRole, Role, Course, TAApplication, 
                         TARequest, TAAssignment, TAReview)
-from werkzeug.security import generate_password_hash
+from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
 from sqlalchemy import or_
 
@@ -97,7 +97,7 @@ class UserCreationError(Exception):
      pass
 
 
-def create_new_user(firstname, lastname, email, password, role):
+def create_new_user(firstname, lastname, email, password, role, student_number=None, student_program=None, student_year=None):
      
     if User.query.filter_by(email=email).first():
          raise UserCreationError(f"A user with the email '{email}' already exists")
@@ -107,10 +107,22 @@ def create_new_user(firstname, lastname, email, password, role):
             firstname=firstname,
             lastname=lastname,
             email=email,
-            password = generate_password_hash(password),
+            password = hash_password(password),
             # role=RoleEnum[role]
         )
+
+        if role == '1':
+            new_user.student_number = student_number
+            new_user.student_program = student_program
+            new_user.student_year = student_year
+
         db.session.add(new_user)
+        db.session.flush()
+
+        role=Role.query.filter_by(id=int(role)).first()
+        new_user_role = UserRole(user_id=new_user.id, role_id=role.id)
+        
+        db.session.add(new_user_role)
         db.session.commit()
 
         return new_user
@@ -120,34 +132,43 @@ def create_new_user(firstname, lastname, email, password, role):
          raise UserCreationError(f"Could not create user due to error: {e}")
 
 
-def edit_user_profile(user_id, form):
+def edit_user_profile(user_id, firstname, lastname, email, password, role, student_number=None, student_program=None, student_year=None):
+    print("Entered edit_user_profile")
+
     user_to_edit = db.session.get(User, user_id)
     if user_to_edit is None:
         abort(404)
 
     try:
-        new_email = form.get('new_email')
-        confirm_email = form.get('confirm_email')
-        if new_email != confirm_email:
-            flash("Emails do not match", "error")
-            return None
+        user_to_edit.firstname = firstname
+        user_to_edit.lastname = lastname
+        user_to_edit.email = email
+        user_to_edit.password_hash = hash_password(password)
+
+        user_role = UserRole.query.filter_by(user_id=user_id).first()
+
+        if user_role.role_id != int(role):
+            user_role.role_id = int(role)
+            print("Role updated.")
+
+        if role == '1':
+            user_to_edit.student_number = student_number
+            user_to_edit.student_program = student_program
+            user_to_edit.student_year = student_year
+        else:
+            user_to_edit.student_number = None
+            user_to_edit.student_program = None
+            user_to_edit.student_year = None
         
-        password = form.get('password')
-        confirm_password = form.get('confirm_password')
-        if password != confirm_password:
-            flash("Passwords do not match", "error")
-            return None
-        
-        user_to_edit.email = new_email
-        user_to_edit.password = generate_password_hash(password)
-        
+        db.session.add(user_role)
+        db.session.add(user_to_edit)
         db.session.commit()
     
     except Exception as e:
         db.session.rollback()
         flash(f"Error updating user: {e}", "error")
 
-    return True
+    return user_to_edit
 
 # ==========Courses==========
 

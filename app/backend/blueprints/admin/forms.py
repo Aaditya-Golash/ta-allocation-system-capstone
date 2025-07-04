@@ -2,11 +2,24 @@ from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField
 from wtforms.validators import DataRequired, Email, EqualTo, ValidationError, Length, Regexp
 from app.models import User
+import re
+
 
 class CreateUserForm(FlaskForm):
     def __init__(self, submit_label='Create User', *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.submit.label.text = submit_label
+
+    role = role = SelectField(
+        'User Type',
+        choices=[
+            ('', 'Select your role'),
+            ('1', 'Student'),
+            ('2', 'Instructor'),
+            ('3', 'TA Coordinator'),
+        ],
+        validators=[]
+    )
         
     firstname = StringField('First Name', validators=[DataRequired()])
     lastname = StringField('Last Name', validators=[DataRequired()])
@@ -29,9 +42,6 @@ class CreateUserForm(FlaskForm):
     
     student_number = student_number = StringField(
         'Student Number',
-        validators=[
-            Regexp(r'^\d{8}$', message="Student number must be exactly 8 digits.")
-        ]
     )
 
     student_program = student_program = SelectField(
@@ -46,7 +56,6 @@ class CreateUserForm(FlaskForm):
             ('Statistics', 'Statistics'),
             ('Other', 'Other'),
         ],
-        validators=[DataRequired()]
     )
     student_year = student_year = SelectField(
         'Year',
@@ -58,8 +67,7 @@ class CreateUserForm(FlaskForm):
             ('4', 'Fourth Year'),
             ('5', 'Fifth Year'),
             ('Graduate', 'Graduate'),
-        ],
-        validators=[DataRequired()]
+        ]
     )
     
     submit = SubmitField('Create User')
@@ -68,3 +76,28 @@ class CreateUserForm(FlaskForm):
         user = User.query.filter_by(email=email.data).first()
         if user:
             raise ValidationError('That email is already in use. Please choose a different one.')
+        
+    def validate(self, extra_validators=None):
+        if not super().validate():
+            return False
+
+        if self.role.data == '1':  # If Student
+            # Validate student_number presence and pattern
+            if not self.student_number.data:
+                self.student_number.errors.append('Student number is required for students.')
+                return False
+            if not re.fullmatch(r'\d{8}', self.student_number.data):
+                self.student_number.errors.append('Student number must be exactly 8 digits.')
+                return False
+            
+            # Validate student_program presence
+            if not self.student_program.data or self.student_program.data == '':
+                self.student_program.errors.append('Program is required for students.')
+                return False
+            
+            # Validate student_year presence
+            if not self.student_year.data or self.student_year.data == '':
+                self.student_year.errors.append('Year is required for students.')
+                return False
+        
+        return True
