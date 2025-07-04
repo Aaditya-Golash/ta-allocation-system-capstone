@@ -3,6 +3,7 @@ from app.extensions import db
 from app.models import InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment
 from flask_login import current_user
 from datetime import date
+from sqlalchemy import func, case
 
 
 ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordinator')
@@ -11,11 +12,23 @@ ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordina
 @ta_coordinators_bp.route('/')
 def dashboard():
     courses = (
-        db.session.query(Course, User, TARequest)
-        .join(User, Course.instructor_id == User.id)
-        .outerjoin(TARequest, TARequest.course_id == Course.id)
-        .all()
+        db.session.query(
+        Course,
+        User,
+        TARequest,
+        func.sum(
+            case(
+                ((TAAssignment.is_active == True) & (TAAssignment.status == 'Accepted'),1),
+                else_=0
+            )
+        ).label('assigned_tas_count')
     )
+    .join(User, Course.instructor_id == User.id)
+    .outerjoin(TARequest, TARequest.course_id == Course.id)
+    .outerjoin(TAAssignment, TAAssignment.course_id == Course.id)
+    .group_by(Course.id, User.id, TARequest.id)
+    .all()
+)
 
     applications = (
         db.session.query(TAApplication, User, Course)
