@@ -33,6 +33,11 @@ def apply_to_course(course_id):
 
     # THIS IS TEMPORARY AND NEEDS RBA
     student_id = 1  # TODO TEMPORARY
+    
+    course = Course.query.get_or_404(course_id)
+    if not course.is_active:
+        return "This course is no longer accepting applications.", 403
+
     new_application = TAApplication(
         student_id=student_id,
         course_id=course_id,
