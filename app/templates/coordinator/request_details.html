@@ -26,12 +26,12 @@
     </div>
 
     <div class="button-group">
-                <form method="POST" action="{{ url_for('ta_coordinator.delete_full_request', course_id=course.id) }}">
+        <form method="POST" action="{{ url_for('ta_coordinator.delete_full_request', course_id=course.id) }}">
             <button type="submit" class="btn-primary">Delete Request</button>
         </form>
         <button class="btn-primary">Contact Professor</button>
         <button class="btn-primary">Edit Request</button>
-        <button class="btn-primary">Assign TAs</button>
+        <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">Assign TAs</a>
     </div>
 </div>
 {% endblock %}
