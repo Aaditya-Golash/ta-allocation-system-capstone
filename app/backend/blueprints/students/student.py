@@ -125,6 +125,8 @@ def candidate_home():
         .join(User, Course.instructor_id == User.id)
         .filter(TAApplication.student_id == student_id)
         .filter(TAApplication.status.in_([ApplicationStatus.Pending]))
+        .filter(TAApplication.is_active == True)
+        .filter(Course.is_active == True)
         .all()
     )
 
