@@ -35,6 +35,7 @@ def dashboard():
         db.session.query(TAApplication, User, Course)
         .join(User, TAApplication.student_id == User.id)
         .join(Course, TAApplication.course_id == Course.id)
+        .filter(TAApplication.is_active == True)
         .all()
     )
 
