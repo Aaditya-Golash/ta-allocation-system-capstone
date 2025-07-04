@@ -289,13 +289,20 @@ class Date(db.Model):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     name = Column(String(100))
+    session= Column(String(50))
+    year = Column(Integer)
+    term = Column(String(50))
     academic_start = Column(Date)
     academic_end = Column(Date)
     application_start = Column(Date)
     application_end = Column(Date)
     coordinator_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
+    is_active = Column(Boolean, default=True)
 
     coordinator = relationship("User")
+    __table_args__ = (
+        UniqueConstraint('year', 'session', 'term', name='uq_year_session_term'),
+    )
 
 class StudentProfile(db.Model):
     __tablename__ = "student_profile"
