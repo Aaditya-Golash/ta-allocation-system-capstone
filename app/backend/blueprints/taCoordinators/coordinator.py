@@ -335,10 +335,16 @@ def deactivate_request(course_id):
 def activate_request(course_id):
     course = Course.query.get_or_404(course_id)
     ta_request = TARequest.query.filter_by(course_id=course_id).first()
+    applications = TAApplication.query.filter_by(course_id=course_id).all()
+    assignments = TAAssignment.query.filter_by(course_id=course_id).all()
 
     course.is_active = True
     if ta_request:
         ta_request.is_active = True
-    db.session.commit()
+    for app in applications:
+        app.is_active = True
+    for assign in assignments:
+        assign.is_active = True
 
+    db.session.commit()
     return redirect(flask_request.referrer or url_for('ta_coordinator.dashboard'))
