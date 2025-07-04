@@ -751,7 +751,7 @@ Additionally, I think PRs should be reviewed more actively to avoid merge confli
 
 --- 
 
-## Monday (6/23)
+## Monday (6/30)
 
 ### Timesheet
 <img width="1337" alt="Image" src="https://github.com/user-attachments/assets/0cda458c-a9a3-49e5-9786-15bb0a04095a" />
@@ -769,10 +769,60 @@ Reflection: Took over and completed the Admin Portal frontend work, including th
 Retrospective:
 The development process is progressing, but there are noticeable communication gaps affecting efficiency. PRs are often left unreviewed for extended periods, which blocks dependent work like integration, as seen with the Admin Portal frontend. When team members are unavailable to review, there’s little follow-up or delegation, which slows progress. Additionally, the daily-check-in channel on Discord is underutilized, leading to missed opportunities for syncing up. Improving responsiveness and encouraging more active communication, especially around PRs and task status, would help the team move more smoothly and avoid unnecessary delays.
 
-
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
 - Finishing up implementing all functionality for Admin Portal.
 - Support development of the Student and TA Coordinator portals as needed.
 - Complete automated testing.
 - Prepare for the upcoming presentation.
 
+# Cycle 14 Tue(7/1) ~ Thu(7/3)
+
+## Tuesday(7/1)
+
+### Timesheet
+<img width="1333" height="185" alt="Image" src="https://github.com/user-attachments/assets/3698f78c-d798-471f-8bb3-46673cc04659" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Implement back logic for Create/Edit users logic.
+
+--- 
+
+## Wednesday (7/2)
+
+### Timesheet
+<img width="1333" height="307" alt="Image" src="https://github.com/user-attachments/assets/9d7b3cbe-54a3-495a-94dd-d48236b2b333" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Prepared slide deck for MVP Presentation.
+* #2: Restarted implementing automated testing.
+* #3: Fixed errors on multiple files based on the automated testing.
+* #4: Implemented backend of setting dates logic for admin page.
+* #5: Did a PR review for [#268](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/268).
+
+--- 
+
+## Thursday (7/3)
+
+### Timesheet
+<img width="1335" height="184" alt="Image" src="https://github.com/user-attachments/assets/0f271187-6c0e-412d-a3e9-3e323882eb47" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Prepared slide deck and reports for MVP Presentation.
+* #2: Did a PR review for [#274](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/274), [#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275), [#276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276), [#277](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/277).
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+This cycle, I prepared the slide deck and reports for the MVP presentation. I also restarted implementing automated testing and fixed several errors across the codebase as a result. I completed the all backend logic for admin pages and contributed by reviewing multiple PRs.
+
+Retrospective:
+Overall, progress has been steady, and tasks were completed on time. However, PR reviews are still moving a bit slowly, which sometimes causes delays in integration. We should consider tightening our review turnaround to keep momentum going. With the implementation of Role-Based Access Control (RBAC) by Josha, I hope that further implementation will be easier and more streamlined moving forward.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Review PRs and help them merge to develop branch.
+- Refactor Admin feature.
+  - viewing profile in Admin
+  - open application on Application Page
+  - email issue on Edit User Page
+  - css issue on User Edit Page (box doesn't fill screen width)
+- Devide work among the team.
