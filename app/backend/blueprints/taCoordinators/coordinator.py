@@ -281,3 +281,18 @@ def issue_board():
         declined_assignments=declined_assignments
     )
 
+
+@ta_coordinators_bp.route('/applications/<int:application_id>/deactivate', methods=['POST'])
+def deactivate_application(application_id):
+    application = TAApplication.query.get_or_404(application_id)
+    application.is_active = False
+    db.session.commit()
+    return redirect(request.referrer or url_for('ta_coordinator.dashboard'))
+
+
+@ta_coordinators_bp.route('/applications/<int:application_id>/activate', methods=['POST'])
+def activate_application(application_id):
+    application = TAApplication.query.get_or_404(application_id)
+    application.is_active = True
+    db.session.commit()
+    return redirect(request.referrer or url_for('ta_coordinator.dashboard'))
