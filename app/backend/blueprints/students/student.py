@@ -152,6 +152,8 @@ def candidate_home():
         )
         .filter(TAAssignment.student_id == student_id)
         .filter(TAAssignment.status.in_(['Pending', 'Accepted', 'Confirmed']))
+        .filter(TAAssignment.is_active == True)
+        .filter(Course.is_active == True)
         .all()
     )
 
