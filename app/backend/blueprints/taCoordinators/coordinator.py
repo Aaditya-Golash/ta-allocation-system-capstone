@@ -313,9 +313,22 @@ def deactivate_application(application_id):
 @ta_coordinators_bp.route('/applications/<int:application_id>/activate', methods=['POST'])
 def activate_application(application_id):
     application = TAApplication.query.get_or_404(application_id)
+    course = Course.query.get_or_404(application.course_id)
+    request = TARequest.query.filter_by(course_id=course.id).first()
+    assignments = TAAssignment.query.filter_by(course_id=course.id).all()
+
     application.is_active = True
+    course.is_active = True
+
+    if request:
+        request.is_active = True
+
+    for assign in assignments:
+        assign.is_active = True
+
     db.session.commit()
-    return redirect(request.referrer or url_for('ta_coordinator.dashboard'))
+    return redirect(flask_request.referrer or url_for('ta_coordinator.dashboard'))
+
 
 @ta_coordinators_bp.route('/request/course/<int:course_id>/deactivate', methods=['POST'])
 def deactivate_request(course_id):
