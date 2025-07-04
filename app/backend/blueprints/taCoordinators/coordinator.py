@@ -189,6 +189,35 @@ def request_details(course_id):
         request=request_data
     )
   
+@ta_coordinators_bp.route('/request/<int:course_id>/edit', methods=['GET', 'POST'])
+def edit_request(course_id):
+    course = Course.query.get_or_404(course_id)
+    request_record = TARequest.query.filter_by(course_id=course_id).first()
+
+    if not request_record:
+        return "Request not found", 404
+
+    response = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
+    request_data = response.r_responses_details if response else {}
+
+    if request.method == 'POST':
+        updated_data = {
+            "num_tas": request.form.get("num_tas"),
+            "min_gpa": request.form.get("min_gpa"),
+            "min_grade": request.form.get("min_grade"),
+            "how_recent": request.form.get("how_recent"),
+            "academic_level": request.form.get("academic_level"),
+            "must_have_taken": bool(request.form.get("must_have_taken")),
+            "has_tad_before": bool(request.form.get("has_tad_before")),
+            "min_rating": request.form.get("min_rating"),
+            "preferred_roles": request.form.getlist("preferred_roles")
+        }
+        response.r_responses_details = updated_data
+        db.session.commit()
+        return redirect(url_for('ta_coordinator.request_details', course_id=course_id))
+
+    return render_template("coordinator/edit_request.html", course=course, data=request_data)
+
 
 # Delete a student TA application
 @ta_coordinators_bp.route('/applications/<int:application_id>')
