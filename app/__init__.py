@@ -8,6 +8,9 @@ import json as _json
 import flask.json
 flask.json.JSONEncoder = _json.JSONEncoder
 
+from app.models import User
+from app.extensions import login_manager
+
 from dotenv import load_dotenv
 from app.backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt
@@ -63,6 +66,7 @@ def create_app(test_config=None):
     # Initialize extensions
     db.init_app(app)
     jwt.init_app(app)
+    login_manager.init_app(app)
 
     # Register all blueprints
     register_blueprints(app)
@@ -96,3 +100,7 @@ def create_database(app):
         db.create_all()
         seed()
     print("Database created!")
+    
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))
