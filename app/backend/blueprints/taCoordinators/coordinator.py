@@ -4,6 +4,8 @@ from app.models import InstructorRequestQuestion, InstructorRequestResponse, Use
 from flask_login import current_user
 from flask_security import auth_required
 from datetime import date
+from sqlalchemy import func, case
+from flask import request as flask_request 
 
 
 ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordinator')
@@ -19,16 +21,29 @@ def before_ta_coordinators_request():
 @ta_coordinators_bp.route('/')
 def dashboard():
     courses = (
-        db.session.query(Course, User, TARequest)
-        .join(User, Course.instructor_id == User.id)
-        .outerjoin(TARequest, TARequest.course_id == Course.id)
-        .all()
+        db.session.query(
+        Course,
+        User,
+        TARequest,
+        func.sum(
+            case(
+                ((TAAssignment.is_active == True) & (TAAssignment.status == 'Accepted'),1),
+                else_=0
+            )
+        ).label('assigned_tas_count')
     )
+    .join(User, Course.instructor_id == User.id)
+    .outerjoin(TARequest, TARequest.course_id == Course.id)
+    .outerjoin(TAAssignment, TAAssignment.course_id == Course.id)
+    .group_by(Course.id, User.id, TARequest.id)
+    .all()
+)
 
     applications = (
         db.session.query(TAApplication, User, Course)
         .join(User, TAApplication.student_id == User.id)
         .join(Course, TAApplication.course_id == Course.id)
+        .filter(TAApplication.is_active == True)
         .all()
     )
 
@@ -160,35 +175,24 @@ def request_details(course_id):
     instructor = User.query.get(course.instructor_id)
 
     request_record = TARequest.query.filter_by(course_id=course_id).first()
+    response = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
 
     request_data = {}
 
-    if request_record:
-        responses = (
-            db.session.query(InstructorRequestResponse, InstructorRequestQuestion)
-            .join(InstructorRequestQuestion, InstructorRequestResponse.r_question_id == InstructorRequestQuestion.id)
-            .filter(InstructorRequestResponse.request_id == request_record.id)
-            .all()
-        )
+    if response:
+        response_dict = response.r_responses_details 
 
-        question_map = {
-            "Number of Teaching Assistant Requested": "num_requested_tas",
-            "Does the student need to have taken the course before": "prior_course_taken",
-            "Minimum Grade Point Average": "minimum_grade",
-            "Minimum Grade in This Course": "minimum_grade_in_course",
-            "How recently should the TA have taken this course?": "course_taken_within",
-            "Required Academic Level": "academic_level",
-            "Is previous TA Experience Preferred?": "ta_experience_preferred",
-            "Specific students you would like to request:": "preferred_students",
-            "Minimum TA Rating": "minimum_ta_rating",
-            "Preferred TA Roles:": "preferred_roles"
+        request_data = {
+            "num_tas": response_dict.get("num_tas"),
+            "must_have_taken": response_dict.get("must_have_taken"),
+            "min_grade": response_dict.get("min_grade"),
+            "how_recent": response_dict.get("how_recent"),
+            "academic_level": response_dict.get("academic_level"),
+            "has_tad_before": response_dict.get("has_tad_before"),
+            "preferred_roles": response_dict.get("preferred_roles"),
+            "preferred_students": response_dict.get("preferred_students"),
+            "min_rating": response_dict.get("min_rating")
         }
-
-        for response, question in responses:
-            answer = response.r_responses_details.get("answer", "")
-            mapped_key = question_map.get(question.question_text)
-            if mapped_key:
-                request_data[mapped_key] = answer
 
     return render_template(
         'coordinator/request_details.html',
@@ -196,7 +200,36 @@ def request_details(course_id):
         instructor=instructor,
         request=request_data
     )
-  
+
+# Editting a request from coordinator pov
+@ta_coordinators_bp.route('/request/<int:course_id>/edit', methods=['GET', 'POST'])
+def edit_request(course_id):
+    course = Course.query.get_or_404(course_id)
+    request_record = TARequest.query.filter_by(course_id=course_id).first()
+
+    if not request_record:
+        return "Request not found", 404
+
+    response = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
+    request_data = response.r_responses_details if response else {}
+
+    if request.method == 'POST':
+        updated_data = {
+            "num_tas": request.form.get("num_tas"),
+            "min_gpa": request.form.get("min_gpa"),
+            "min_grade": request.form.get("min_grade"),
+            "how_recent": request.form.get("how_recent"),
+            "academic_level": request.form.get("academic_level"),
+            "must_have_taken": bool(request.form.get("must_have_taken")),
+            "has_tad_before": bool(request.form.get("has_tad_before")),
+            "min_rating": request.form.get("min_rating"),
+            "preferred_roles": request.form.getlist("preferred_roles")
+        }
+        response.r_responses_details = updated_data
+        db.session.commit()
+        return redirect(url_for('ta_coordinator.request_details', course_id=course_id))
+
+    return render_template("coordinator/edit_request.html", course=course, data=request_data)
 
 # Delete a student TA application
 @ta_coordinators_bp.route('/applications/<int:application_id>')
@@ -274,14 +307,19 @@ def issue_board():
         db.session.query(Course)
         .outerjoin(TAApplication, TAApplication.course_id == Course.id)
         .filter(TAApplication.id.is_(None))
+        .filter(Course.is_active == True)
         .all()
     )
 
     declined_assignments = (
         db.session.query(TAAssignment)
-        .filter(TAApplication.status == ApplicationStatus.Rejected)
+        .join(Course, TAAssignment.course_id == Course.id)
+        .filter(TAAssignment.status == 'Declined')
+        .filter(TAAssignment.is_active == True)
+        .filter(Course.is_active == True)
         .all()
     )
+
 
     return render_template(
         'coordinator/issue_board.html',
@@ -289,3 +327,69 @@ def issue_board():
         declined_assignments=declined_assignments
     )
 
+
+@ta_coordinators_bp.route('/applications/<int:application_id>/deactivate', methods=['POST'])
+def deactivate_application(application_id):
+    application = TAApplication.query.get_or_404(application_id)
+    application.is_active = False
+    db.session.commit()
+    return redirect(request.referrer or url_for('ta_coordinator.dashboard'))
+
+
+@ta_coordinators_bp.route('/applications/<int:application_id>/activate', methods=['POST'])
+def activate_application(application_id):
+    application = TAApplication.query.get_or_404(application_id)
+    course = Course.query.get_or_404(application.course_id)
+    request = TARequest.query.filter_by(course_id=course.id).first()
+    assignments = TAAssignment.query.filter_by(course_id=course.id).all()
+
+    application.is_active = True
+    course.is_active = True
+
+    if request:
+        request.is_active = True
+
+    for assign in assignments:
+        assign.is_active = True
+
+    db.session.commit()
+    return redirect(flask_request.referrer or url_for('ta_coordinator.dashboard'))
+
+
+@ta_coordinators_bp.route('/request/course/<int:course_id>/deactivate', methods=['POST'])
+def deactivate_request(course_id):
+    course = Course.query.get_or_404(course_id)
+    ta_request = TARequest.query.filter_by(course_id=course_id).first()
+    applications = TAApplication.query.filter_by(course_id=course_id).all()
+    assignments = TAAssignment.query.filter_by(course_id=course_id).all()
+
+    course.is_active = False
+    if ta_request:
+        ta_request.is_active = False
+    for app in applications:
+        app.is_active = False
+    for assign in assignments:
+        assign.is_active = False
+
+    db.session.commit()
+    return redirect(flask_request.referrer or url_for('ta_coordinator.dashboard'))
+
+
+
+@ta_coordinators_bp.route('/request/course/<int:course_id>/activate', methods=['POST'])
+def activate_request(course_id):
+    course = Course.query.get_or_404(course_id)
+    ta_request = TARequest.query.filter_by(course_id=course_id).first()
+    applications = TAApplication.query.filter_by(course_id=course_id).all()
+    assignments = TAAssignment.query.filter_by(course_id=course_id).all()
+
+    course.is_active = True
+    if ta_request:
+        ta_request.is_active = True
+    for app in applications:
+        app.is_active = True
+    for assign in assignments:
+        assign.is_active = True
+
+    db.session.commit()
+    return redirect(flask_request.referrer or url_for('ta_coordinator.dashboard'))
