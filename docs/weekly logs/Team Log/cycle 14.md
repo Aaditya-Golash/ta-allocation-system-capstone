@@ -6,7 +6,7 @@ We held a team meeting on Tuesday, July 1th to discuss current works done, fix i
 
 ## Date Range:
 
-- [27-06] - [30-06]
+- [01-07] - [03-07]
 
 ## Features in the Project Plan Cycle:
 
@@ -33,7 +33,7 @@ We held a team meeting on Tuesday, July 1th to discuss current works done, fix i
 - More tasks to come after meeting.
 
 ## Burn-up Chart (Velocity):
-### June 27 - June 30
+### July 1 - July 3
 <img width="1000" height="456" alt="Image" src="https://github.com/user-attachments/assets/6f53a8f4-ac32-4477-95eb-f167ff7885c9" />
 
 ## Times for Team/Individual:
