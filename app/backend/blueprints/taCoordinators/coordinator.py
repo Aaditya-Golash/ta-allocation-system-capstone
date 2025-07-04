@@ -281,14 +281,19 @@ def issue_board():
         db.session.query(Course)
         .outerjoin(TAApplication, TAApplication.course_id == Course.id)
         .filter(TAApplication.id.is_(None))
+        .filter(Course.is_active == True)
         .all()
     )
 
     declined_assignments = (
         db.session.query(TAAssignment)
-        .filter(TAApplication.status == ApplicationStatus.Rejected)
+        .join(Course, TAAssignment.course_id == Course.id)
+        .filter(TAAssignment.status == 'Declined')
+        .filter(TAAssignment.is_active == True)
+        .filter(Course.is_active == True)
         .all()
     )
+
 
     return render_template(
         'coordinator/issue_board.html',
