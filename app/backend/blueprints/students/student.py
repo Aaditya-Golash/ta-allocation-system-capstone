@@ -12,6 +12,7 @@ def student_dashboard():
     courses = (
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
+        .filter(Course.is_active == True)
         .all()
     )
 
