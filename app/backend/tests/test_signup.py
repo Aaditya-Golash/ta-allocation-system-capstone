@@ -133,10 +133,6 @@ def test_signup_invalid_file_types(client, app):
                 follow_redirects=False
             )
 
-        print("\n--- SERVER RESPONSE HTML ---")
-        print(response.data.decode())
-        print("--- END SERVER RESPONSE ---")
-
         assert response.status_code == 200
         error_message = response.get_data(as_text=True)
         assert "Only jpg, jpeg, or png images are allowed." in error_message
