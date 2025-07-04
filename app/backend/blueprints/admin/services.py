@@ -1,5 +1,6 @@
 from app.extensions import db
 from flask import flash, abort
+import secrets
 from app.models import (User, UserRole, Role, Course, TAApplication, 
                         TARequest, TAAssignment, TAReview)
 from flask_security.utils import hash_password
@@ -108,6 +109,7 @@ def create_new_user(firstname, lastname, email, password, role, student_number=N
             lastname=lastname,
             email=email,
             password = hash_password(password),
+            fs_uniquifier = secrets.token_hex(32)
             # role=RoleEnum[role]
         )
 
@@ -143,7 +145,7 @@ def edit_user_profile(user_id, firstname, lastname, email, password, role, stude
         user_to_edit.firstname = firstname
         user_to_edit.lastname = lastname
         user_to_edit.email = email
-        user_to_edit.password_hash = hash_password(password)
+        user_to_edit.password = hash_password(password)
 
         user_role = UserRole.query.filter_by(user_id=user_id).first()
 
