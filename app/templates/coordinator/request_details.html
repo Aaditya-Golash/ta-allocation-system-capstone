@@ -30,7 +30,7 @@
             <button type="submit" class="btn-primary">Delete Request</button>
         </form>
         <a href="mailto:{{ instructor.email }}" class="btn-primary">Contact Professor</a>
-        <button class="btn-primary">Edit Request</button>
+        <a href="{{ url_for('ta_coordinator.edit_request', course_id=course.id) }}" class="btn-primary">Edit Request</a>
         <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">Assign TAs</a>
     </div>
 </div>
