@@ -5,6 +5,7 @@ from werkzeug.utils import secure_filename
 from app import db
 from app.models import User
 import os
+import re
 
 settings_bp = Blueprint('settings', __name__)
 
@@ -17,9 +18,9 @@ def allowed_file(filename):
 @settings_bp.route('/settings', methods=['GET', 'POST'])
 @login_required
 def user_settings():
-    user = User.query.get(current_user.id)
-
     if request.method == 'POST':
+        user = current_user  # Use current_user directly
+
         # --- PROFILE ---
         user.firstname = request.form.get('firstname')
         user.lastname = request.form.get('lastname')
@@ -29,6 +30,15 @@ def user_settings():
         user.schedule_pref = request.form.get('schedule_pref')
         user.notify_email = 'notify_email' in request.form
         user.notify_sms = 'notify_sms' in request.form
+
+        # --- NAME VALIDATION ---
+        if not re.match("^[A-Za-z]+$", user.firstname or ""):
+            flash("First name must only contain letters.", "error")
+            return redirect(url_for('settings.user_settings'))
+
+        if not re.match("^[A-Za-z]+$", user.lastname or ""):
+            flash("Last name must only contain letters.", "error")
+            return redirect(url_for('settings.user_settings'))
 
         # --- PASSWORD CHANGE ---
         old_pw = request.form.get('old_password')
@@ -57,9 +67,14 @@ def user_settings():
             flash("Invalid file type. Must be an image.", "error")
             return redirect(url_for('settings.user_settings'))
 
+        
+        if request.method == 'POST':
+            theme = request.form.get('theme')
+        if theme in ['Dark', 'Light']:
+            user.theme = theme
         # --- SAVE CHANGES ---
         db.session.commit()
         flash("Settings updated successfully!", "success")
         return redirect(url_for('settings.user_settings'))
 
-    return render_template('settings.html', user=user)
+    return render_template('settings.html', user=current_user)

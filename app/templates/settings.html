@@ -3,112 +3,136 @@
 
 {% block content %}
 <div class="settings-page">
-    <div class="form-container">
-        <h2 class="form-title">User Settings</h2>
+  <div class="form-container">
+    <h2 class="form-title">User Settings</h2>
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
         {% for category, msg in messages %}
-        <div class="flash-message flash-{{ category }}">{{ msg }}</div>
+          <div class="flash-message flash-{{ category }}">{{ msg }}</div>
         {% endfor %}
-        {% endif %}
-        {% endwith %}
+      {% endif %}
+    {% endwith %}
 
-        <form method="POST" enctype="multipart/form-data">
-            <!-- Profile Information -->
-            <div class="settings-section">
-                <h3 class="section-title">Profile Information</h3>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label class="form-label" for="firstname">First Name</label>
-                        <input id="firstname" name="firstname" type="text" class="form-input" value="{{ user.firstname }}" required>
-                    </div>
-                <div class="form-group">
-                        <label class="form-label" for="lastname">Last Name</label>
-                            <input id="lastname" name="lastname" type="text" class="form-input" value="{{ user.lastname }}" required>
-                </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="email">Email</label>
-                        <input id="email" name="email" type="email" class="form-input" value="{{ user.email }}" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="dob">Date of Birth</label>
-                        <input id="dob" name="dob" type="date" class="form-input" value="{{ user.dob|default('') }}">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="theme">Theme</label>
-                        <select id="theme" name="theme" class="form-select">
-                            <option value="Light"  {% if user.theme=='Light'  %}selected{% endif %}>Light</option>
-                            <option value="Dark"   {% if user.theme=='Dark'   %}selected{% endif %}>Dark</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Profile Picture</label>
-                        <div class="custom-file-input">
-                            <input type="file" name="profile_photo" id="profile_photo" accept="image/*">
-                            <span class="file-name">No file chosen</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Security -->
-            <div class="settings-section">
-                <h3 class="section-title">Change Password</h3>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label class="form-label" for="old_password">Old Password</label>
-                        <input id="old_password" name="old_password" type="password" class="form-input">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="new_password">New Password</label>
-                        <input id="new_password" name="new_password" type="password" class="form-input">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="confirm_password">Confirm Password</label>
-                        <input id="confirm_password" name="confirm_password" type="password" class="form-input">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Preferences -->
-            <div class="settings-section">
-                <h3 class="section-title">Preferences</h3>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label class="form-label" for="schedule_pref">Adjust Schedule</label>
-                        <select id="schedule_pref" name="schedule_pref" class="form-select">
-                            <option value="flexible" {% if user.schedule_pref=='flexible' %}selected{% endif %}>Flexible</option>
-                            <option value="morning"   {% if user.schedule_pref=='morning'   %}selected{% endif %}>Morning only</option>
-                            <option value="evening"   {% if user.schedule_pref=='evening'   %}selected{% endif %}>Evening only</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Notifications</label>
-                        <div class="checkbox-group">
-                            <input type="checkbox" id="notify_email" name="notify_email" {% if user.notify_email %}checked{% endif %}>
-                            <label for="notify_email" class="checkbox-label">Email Alerts</label>
-                        </div>
-                        <div class="checkbox-group">
-                            <input type="checkbox" id="notify_sms" name="notify_sms" {% if user.notify_sms %}checked{% endif %}>
-                            <label for="notify_sms" class="checkbox-label">SMS Alerts</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <button type="submit" class="submit-button">Update Settings</button>
-        </form>
+    <div class="card mb-4 p-4 bg-gray-100 dark:bg-gray-800 shadow-sm rounded">
+      {% if user.profile_picture_url %}
+        <li><strong>Profile Picture:</strong><br>
+          <img src="{{ user.profile_picture_url }}" alt="Profile Picture" class="w-24 h-24 mt-2 rounded-full">
+        </li>
+      {% endif %}
     </div>
+
+    <form method="POST" enctype="multipart/form-data">
+      <!-- Profile Information -->
+      <div class="settings-section">
+        <h3 class="section-title">Profile Information</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstname" class="form-label">First Name</label>
+            <input id="firstname" name="firstname" type="text" class="form-input" value="{{ user.firstname }}" required>
+          </div>
+          <div class="form-group">
+            <label for="lastname" class="form-label">Last Name</label>
+            <input id="lastname" name="lastname" type="text" class="form-input" value="{{ user.lastname }}" required>
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" name="email" type="email" class="form-input" value="{{ user.email }}" required>
+          </div>
+          <div class="form-group">
+            <label for="dob" class="form-label">Date of Birth</label>
+            <input id="dob" name="dob" type="date" class="form-input" value="{{ user.dob|default('') }}">
+          </div>
+          <div class="form-group">
+            <label for="theme" class="form-label block">Theme</label>
+            <input type="hidden" id="theme" name="theme" value="{{ user.theme }}">
+            <button type="button" id="themeToggle" class="p-2 px-4 bg-blue-900 text-white rounded">
+              🌓 Toggle Theme ({{ user.theme or 'Light' }})
+            </button>
+            <p class="text-xs text-gray-500 mt-1">This will change the appearance and be saved in your profile.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Profile Picture</label>
+            <div class="custom-file-input">
+              <input type="file" name="profile_photo" id="profile_photo" accept="image/*">
+              <span class="file-name">No file chosen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security -->
+      <div class="settings-section">
+        <h3 class="section-title">Change Password</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="old_password" class="form-label">Old Password</label>
+            <input id="old_password" name="old_password" type="password" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="new_password" class="form-label">New Password</label>
+            <input id="new_password" name="new_password" type="password" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="confirm_password" class="form-label">Confirm Password</label>
+            <input id="confirm_password" name="confirm_password" type="password" class="form-input">
+          </div>
+        </div>
+      </div>
+
+      <!-- Preferences -->
+      <div class="settings-section">
+        <h3 class="section-title">Preferences</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="schedule_pref" class="form-label">Adjust Schedule</label>
+            <select id="schedule_pref" name="schedule_pref" class="form-select">
+              <option value="flexible" {% if user.schedule_pref == 'flexible' %}selected{% endif %}>Flexible</option>
+              <option value="morning" {% if user.schedule_pref == 'morning' %}selected{% endif %}>Morning only</option>
+              <option value="evening" {% if user.schedule_pref == 'evening' %}selected{% endif %}>Evening only</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Notifications</label>
+            <div class="checkbox-group">
+              <input type="checkbox" id="notify_email" name="notify_email" {% if user.notify_email %}checked{% endif %}>
+              <label for="notify_email" class="checkbox-label">Email Alerts</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="notify_sms" name="notify_sms" {% if user.notify_sms %}checked{% endif %}>
+              <label for="notify_sms" class="checkbox-label">SMS Alerts</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-button">Update Settings</button>
+    </form>
+  </div>
 </div>
 
 <script>
-    document.querySelectorAll('.custom-file-input input[type=file]').forEach(input => {
-        const label = input.nextElementSibling;
-        input.addEventListener('change', () => {
-            label.textContent = input.files.length ? input.files[0].name : 'No file chosen';
-        });
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const hiddenInput = document.getElementById("theme");
+
+    // Set initial theme on page load
+    const savedTheme = "{{ user.theme|lower }}";
+    if (savedTheme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+
+    // Toggle handler
+    toggleBtn.addEventListener("click", () => {
+      const isDark = root.classList.toggle("dark");
+      const newTheme = isDark ? "Dark" : "Light";
+      hiddenInput.value = newTheme;
+      toggleBtn.innerHTML = `🌓 Toggle Theme (${newTheme})`;
     });
+  });
 </script>
+
 {% endblock %}

@@ -1380,3 +1380,43 @@ textarea {
         grid-template-columns: 1fr !important;
     }
 }
+
+/* Global dark background and text */
+.dark body,
+.dark .form-container,
+.dark .settings-page {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+/* Form fields */
+.dark .form-input,
+.dark .form-select,
+.dark input[type="date"],
+.dark input[type="email"],
+.dark input[type="text"],
+.dark input[type="password"],
+.dark input[type="file"],
+.dark select {
+  background-color: #1e1e1e;
+  color: #f1f1f1;
+  border: 1px solid #444;
+}
+
+/* Labels */
+.dark .form-label,
+.dark .section-title,
+.dark .form-title {
+  color: #f1f1f1;
+}
+
+/* Flash messages */
+.dark .flash-message {
+  background-color: #333;
+  color: #ffdddd;
+}
+
+/* Sidebar or section headers (optional override) */
+.dark h2, .dark h3, .dark label {
+  color: #f1f1f1;
+}

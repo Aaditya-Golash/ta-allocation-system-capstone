@@ -7,7 +7,9 @@ def register_blueprints(app):
     from app.backend.blueprints.students.blank import blank_bp
     from app.backend.blueprints.misc.misc import misc_bp
     from app.backend.blueprints.settings.settings import settings_bp
-    
+    # app/settings/routes.py
+    from app.extensions import db  # instead of from app import db
+
     app.register_blueprint(auth_bp)
     app.register_blueprint(students_bp)
     app.register_blueprint(instructors_bp)
