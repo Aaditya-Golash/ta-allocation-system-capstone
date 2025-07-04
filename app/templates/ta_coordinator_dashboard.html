@@ -21,7 +21,7 @@
                 </tr>
             </thead>
             <tbody>
-                {% for course, instructor, request in courses %}
+                {% for course, instructor, request, assigned_tas in courses %}
                 <tr>
                     <td>
                         <a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}" class="clickable-link">
@@ -38,7 +38,7 @@
                             <span class="status-badge inactive">Inactive</span>
                         {% endif %}
                     </td>
-                    <td>{{ request.assigned_tas if request and request.assigned_tas else 0 }}</td>
+                    <td>{{ assigned_tas }}</td>
                     <td>
                         <form method="POST" action="{{ url_for('ta_coordinator.deactivate_request', course_id=course.id) }}" style="display:inline;">
                             {% if course.is_active %}
