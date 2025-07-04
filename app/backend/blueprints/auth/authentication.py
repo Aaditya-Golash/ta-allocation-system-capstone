@@ -24,56 +24,43 @@ def index():
 def user_register():
     form = ExtendedRegisterForm()
 
-    # The validate_on_submit() method checks if it's a POST request AND if it's valid.
     if form.validate_on_submit():
-
-        # We wrap the database operations in a try/except block to catch errors
         try:
-            # Get a reference to the security datastore
             datastore = security.datastore
+
+            hashed_password = hash_password(form.password.data)
             
-            # Create the user object using the datastore.
-            # This ensures basic security fields are handled.
+            # This creates the user object IN MEMORY and adds it to the session.
+            # It does NOT commit to the database yet.
             user = datastore.create_user(
                 email=form.email.data,
-                password=hash_password(form.password.data),
+                password=hashed_password, 
                 firstname=form.firstname.data,
                 lastname=form.lastname.data,
-                student_number=form.student_number.data
-                # Note: We don't add program/year/files here. That's the handler's job.
+                student_number=form.student_number.data,
+                student_program=form.student_program.data,
+                student_year=form.student_year.data
             )
-
+            
             post_register_handler(form, user)
 
-            # Commit the transaction to save the user, roles, and custom data to the DB
-            datastore.commit()
-
-            # Flash a simple success message and redirect to the login page
             flash("Registration successful! Please log in.", "success")
             return redirect(url_for('security.login'))
 
         except Exception as e:
-            # If anything goes wrong during user creation or the handler, catch it
-            print(f"MANUAL REGISTER: AN EXCEPTION OCCURRED: {e}")
-            # Important: Roll back the transaction so we don't leave a partial user in the DB
-            db.session.rollback()
+            # The handler already rolled back, but we catch the exception
+            # to prevent a server crash and show an error message.
+            print(f"REGISTER VIEW: An exception was caught from the handler: {e}")
+            print(f"\n--- FORM VALIDATION FAILED WITH ERRORS: {form.errors} ---\n")
             flash("An error occurred during registration. Please try again.", "error")
-            # Fall through to re-render the form page below
+            # Fall through to re-render the form
 
-    # This 'else' block runs if it's a GET request OR if form validation failed on POST
-    else:
-        # print errors on a failed POST submission, not a GET page load
-        if request.method == 'POST':
-            print("\n" + "="*20 + " FORM VALIDATION FAILED " + "="*20)
-            # This dictionary contains all the validation errors. E.g., {'email': ['Invalid email.']}
-            print("Validation Errors:", form.errors)
-            print("="*60 + "\n")
+    elif request.method == 'POST':
+        print(f"\nFORM VALIDATION FAILED WITH ERRORS: {form.errors}\n")
 
-    # fallback: render the registration page.
-    # This happens on the initial GET request and after a failed POST.
     return render_template(
         'security/custom_signup.html',
-        register_user_form=form # Pass the form object to the template
+        register_user_form=form
     )
 
 # ==============================

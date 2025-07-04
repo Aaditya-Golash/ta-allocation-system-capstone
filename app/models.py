@@ -3,6 +3,7 @@ from sqlalchemy import (
     TIMESTAMP, JSON, LargeBinary, UniqueConstraint, Index
 )
 from sqlalchemy.orm import relationship
+from sqlalchemy.dialects.mysql import MEDIUMBLOB
 import enum
 from sqlalchemy.sql import func
 from . import db
@@ -58,7 +59,7 @@ class User(db.Model, UserMixin):
     student_number = db.Column(String(20))
     student_program = db.Column(String(100))
     student_year = db.Column(Integer)
-    profile_picture_data = db.Column(LargeBinary, nullable=True)
+    profile_picture_data = db.Column(LargeBinary().with_variant(MEDIUMBLOB, "mysql"), nullable=True)
     created_at = db.Column(TIMESTAMP, server_default=func.now())
     active = db.Column(Boolean, default=True)
     fs_uniquifier = db.Column(db.String(64), unique=True, nullable=False)
