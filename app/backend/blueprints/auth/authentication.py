@@ -22,16 +22,10 @@ def index():
 
 @auth_bp.route('/user_register', methods=['GET', 'POST'])
 def user_register():
-    """
-    A temporary, manual registration view for debugging the entire registration pipeline.
-    """
-    # Initialize the form we want to test
     form = ExtendedRegisterForm()
 
     # The validate_on_submit() method checks if it's a POST request AND if it's valid.
     if form.validate_on_submit():
-        # If we get inside this block, it means form validation has PASSED.
-        print("\n" + "="*20 + " MANUAL REGISTER: FORM VALIDATED " + "="*20)
 
         # We wrap the database operations in a try/except block to catch errors
         try:
@@ -43,23 +37,16 @@ def user_register():
             user = datastore.create_user(
                 email=form.email.data,
                 password=hash_password(form.password.data),
-                # Map the form fields to the User model attributes EXACTLY
                 firstname=form.firstname.data,
                 lastname=form.lastname.data,
                 student_number=form.student_number.data
                 # Note: We don't add program/year/files here. That's the handler's job.
             )
-            print(f"MANUAL REGISTER: User object created for {user.email}")
 
-            # Now, manually call your post-registration handler
-            # to assign roles and save custom data.
-            print("MANUAL REGISTER: About to call post_register_handler...")
             post_register_handler(form, user)
-            print("MANUAL REGISTER: Returned from post_register_handler.")
 
             # Commit the transaction to save the user, roles, and custom data to the DB
             datastore.commit()
-            print("MANUAL REGISTER: Database commit successful.")
 
             # Flash a simple success message and redirect to the login page
             flash("Registration successful! Please log in.", "success")
@@ -75,14 +62,14 @@ def user_register():
 
     # This 'else' block runs if it's a GET request OR if form validation failed on POST
     else:
-        # We only want to print errors on a failed POST submission, not a GET page load
+        # print errors on a failed POST submission, not a GET page load
         if request.method == 'POST':
             print("\n" + "="*20 + " FORM VALIDATION FAILED " + "="*20)
             # This dictionary contains all the validation errors. E.g., {'email': ['Invalid email.']}
             print("Validation Errors:", form.errors)
             print("="*60 + "\n")
 
-    # This is the fallback: render the registration page.
+    # fallback: render the registration page.
     # This happens on the initial GET request and after a failed POST.
     return render_template(
         'security/custom_signup.html',

@@ -39,11 +39,6 @@ def save_file(file, user_id, file_type):
     return file_path
 
 def post_register_handler(form, user):
-    """
-    Handles post-registration logic by manually creating the UserRole link.
-    This version correctly flushes the session to get the user.id first.
-    """
-    print("\n" + "*"*20 + "  HANDLER CALLED (Final Fix)  " + "*"*20)
 
     try:
         # --- STAGE 1: Get the necessary objects ---
@@ -63,13 +58,12 @@ def post_register_handler(form, user):
         print(f"HANDLER: User ID is now {user.id}")
 
         # --- STAGE 3: Manually create the link object ---
-        # Now that user.id has a value, we can create the link.
+        # Now that user.id has a value, create the link.
         new_user_role_link = UserRole(user_id=user.id, role_id=student_role.id)
         db.session.add(new_user_role_link)
         print(f"HANDLER: Manually created UserRole link for user_id={user.id} and role_id={student_role.id}")
 
         # --- STAGE 4: Handle any other data ---
-        # (e.g., saving profile pictures, which also needs user.id)
         user.student_profile_picture_path = save_file(form.student_profile_picture.data, user.id, 'profile')
 
 
@@ -81,7 +75,6 @@ def post_register_handler(form, user):
     except Exception as e:
         print(f"HANDLER: An exception occurred: {e}")
         db.session.rollback()
-        # might want to flash an error and redirect to the register page here
         
     # --- STAGE 6: Redirect on success ---
     return redirect(url_for('auth.post_login_router'))
