@@ -753,3 +753,126 @@ No clockify used
 * Work on revised route protection strategy using the new auth method
 
 * Continue contributing to team documentation and dev process cleanup
+
+# Cycle 14 Tuesday (01/07) ~ Thursday (03/07)
+
+## Tuesday (01/07)
+
+### Timesheet  
+![Clockify](image-27.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: Team meeting: Weekly sync on priorities and blockers
+* #2: Personal logs: Updated and reviewed daily time-tracking entries
+
+---
+
+## Wednesday (02/07)
+
+### Timesheet  
+![clockify](image-28.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: [Reviewed PR #267](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/267)
+* #2: [Reviewed PR #266](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/266)
+* #3: [Reviewed PR #269](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/269)
+* #4: Settings page, instructor backend, ta coordinator dev
+
+
+## Thursday (03/07)
+
+### Timesheet  
+![clockify](image-29.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Settings page, instructor backend, ta coordinator dev + testing
+* #2: team meeting
+* #3: [Reviewed PR #273](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/273)
+
+---
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- **What Was Done**  
+The /settings page was rebuilt, starting with a thorough cleanup of the tangled initial branch. A leaner feature was developed to better align with team conventions. Additionally, environment stabilisation was achieved by standardising on MYSQL_* environment variables and fixing Docker volume mounting to ensure that changes propagate reliably.
+Knowledge sharing also took place, where I walked the team through the new local setup and documented recurring pitfalls in our development documentation.
+
+- **What Didn’t Go As Planned**  
+Unfortunately, PR throughput slowed due to ongoing churn in the /settings feature, which delayed several outstanding pull requests. Both the frontend and backend required simultaneous updates, creating a bit of a bottleneck.
+There was also some frontend-backend drift, as specific UI tasks lagged, necessitating extra backend tweaks each time the frontend contract shifted. Lastly, the session-based authentication rewrite was deferred to the next cycle to maintain focus on finalising the /settings workflow.
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+
+*  Fix all reviews and errors on PRs
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Continue contributing to team documentation and dev process cleanup
+
+<!-- # Cycle 15 Friday(04/7) ~ Monday(08/07)
+
+## Friday(04/7)
+
+### Timesheet  
+![Clockify](image-26.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: Team meeting
+* #2: Dev (fixing merge conflicts)
+* #3: Did Peer Review
+* #4: Personal logs
+* #5: [Reviewed PR #256](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/256)
+
+---
+
+## Saturday(26/6)
+
+### Timesheet  
+![clockify](image-25.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Meeting with Joshua + dev
+* #2: Team log review
+
+
+## Sunday(26/6)
+
+### Timesheet  
+![clockify](image-24.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Settings page dev+ testing
+* #2: Personal logs
+* #3: [Reviewed PR #260](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/260)
+
+
+## Monday(30/6)
+
+### Timesheet  
+![clockify](image-23.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Dev + debugging
+* #2: [Reviewed PR #261](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/261)
+* #3: [Reviewed PR #254](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/254) 
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- Significant progress was made on finalizing the /settings page feature branch. This included fixing merge conflicts, cleaning up database logic, updating models to align with team expectations, and refining frontend Jinja2 integration. Feedback from both Joshua and Joy was addressed. Additional dev time was spent resolving volume mounting and .env consistency for Docker. The PR is now aligned with team-wide practices, and the DB connection has been restored to MYSQL_* conventions. Test coverage for /settings was validated.
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Finalize MVP features before the Friday deadline
+
+* Replace JWT with the new agreed-upon session-based authentication method
+
+* Finish reintegration of /settings features into production branch
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Work on revised route protection strategy using the new auth method
+
+* Continue contributing to team documentation and dev process cleanup -->
