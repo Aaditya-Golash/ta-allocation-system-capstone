@@ -147,35 +147,7 @@ def activate_user(user_id):
     )
 
 
-@admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
-def edit_user(user_id):
-    form = CreateUserForm(submit_label='Update User')
-    user = User.query.get_or_404(user_id)
-    form.firstname.data = user.firstname
-    form.lastname.data = user.lastname
-    form.email.data = user.email
-    role_id=UserRole.query.filter_by(user_id=user_id).first()
-    role = Role.query.filter_by(id=role_id.role_id).first()
 
-    if role.name == 'student':
-        form.student_number.data = user.student_number
-        form.student_program.data = user.student_program
-        form.student_year.data = str(user.student_year)
-
-    if form.validate_on_submit():
-        try:
-            updated_user = edit_user_profile(
-                firstname = form.firstname.data,
-                lastname = form.lastname.data,
-                email = form.email.data,
-                password = form.password.data,
-            )
-            flash(f"User '{updated_user.firstname} {updated_user.lastname}' created successfully.", "success")
-            return redirect('/admin')
-        except UserCreationError as e:
-            flash(str(e), "danger")
-            pass
-    return render_template('admin/edit_user.html', form=form, role=role)
 
 # ==========Courses==========
 
