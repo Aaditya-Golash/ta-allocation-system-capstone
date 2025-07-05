@@ -2,7 +2,8 @@
 
 We held a team meeting on Tuesday, July 1th to discuss current works done, fix issues in development and finalized the needs for MVP.
 
-<img width="1335" height="435" alt="Image" src="https://github.com/user-attachments/assets/47279fe3-36f2-481f-8375-4e732171735b" />
+<img width="1191" alt="Screenshot 2025-07-04 at 21 29 13" src="https://github.com/user-attachments/assets/fe50cdae-a00e-4302-9999-8f7d6a0bdbcc" />
+
 
 ## Date Range:
 
@@ -41,7 +42,7 @@ We held a team meeting on Tuesday, July 1th to discuss current works done, fix i
 | Team Member | Logged Hours |
 | ----------- | ------------ |
 | Aaditya      | 18h 23m |
-| Gabriel    |  0h 0m |
+| Gabriel    |  7h 0m |
 | Jessica     | 7h 00m    |
 | Joshua     |  29h 09m    |
 | Joy U     | 20h 50m   |
