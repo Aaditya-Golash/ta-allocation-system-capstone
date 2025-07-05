@@ -9,8 +9,7 @@
 
 ## Clockify Summary
 ### Team Summary
-<img width="1335" height="435" alt="Image" src="https://github.com/user-attachments/assets/47279fe3-36f2-481f-8375-4e732171735b" />
-
+<img width="1191" alt="Screenshot 2025-07-04 at 21 29 13" src="https://github.com/user-attachments/assets/fe50cdae-a00e-4302-9999-8f7d6a0bdbcc" />
 ### Summary:
 [Clockify_Time_Report_Summary_07_01_2025-07_03_2025.pdf](https://github.com/user-attachments/files/21068863/Clockify_Time_Report_Summary_07_01_2025-07_03_2025.pdf)
 
@@ -20,7 +19,7 @@
 <img width="1335" height="435" alt="Image" src="https://github.com/user-attachments/assets/0dad970f-16c3-4adf-97df-eb1c89758829" />
 
 ### Gabriel:
-<img width="1336" height="435" alt="Image" src="https://github.com/user-attachments/assets/31eed41a-45b5-4e9d-8822-3da65e86cdd0" />
+<img width="1335" alt="Screenshot 2025-07-05 at 10 35 45" src="https://github.com/user-attachments/assets/4d928b0d-ac13-456e-9c18-fdcef92c4dcd" />
 
 ### Jessica:
 <img width="1334" height="434" alt="Image" src="https://github.com/user-attachments/assets/cc83503a-30b1-4af4-b072-8b283b515ae5" />
