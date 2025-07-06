@@ -26,14 +26,14 @@ def seed():
         #TODO the seeding probably needs to be changed for Users to use the datastore.
         # 2. Insert users
         users = [
-            User(email='abc@gmail.com', firstname='Student', lastname='One', password=hash_password('dummyhash1'), student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(32)),
-            User(email='def@gmail.com', firstname='Instructor', lastname='One', password=hash_password('dummyhash2'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(32)),
-            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('dummyhash3'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(32)),
-            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password=hash_password('dummyhash4'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(32)),
-            User(email='mno@gmail.com', firstname='Student', lastname='Two', password=hash_password('dummyhash5'), student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(32)),
-            User(email='pqr@gmail.com', firstname='Instructor', lastname='Two', password=hash_password('dummyhash6'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(32)),
-            User(email='stu@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('dummyhash7'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(32)),
-            User(email='vwx@gmail.com', firstname='Admin', lastname='Two', password=hash_password('dummyhash8'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(32))
+            User(email='abc@gmail.com', firstname='Student', lastname='One', password=hash_password('dummyhash1'), student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='def@gmail.com', firstname='Instructor', lastname='One', password=hash_password('dummyhash2'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('dummyhash3'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password=hash_password('dummyhash4'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='mno@gmail.com', firstname='Student', lastname='Two', password=hash_password('dummyhash5'), student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='pqr@gmail.com', firstname='Instructor', lastname='Two', password=hash_password('dummyhash6'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='stu@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('dummyhash7'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='vwx@gmail.com', firstname='Admin', lastname='Two', password=hash_password('dummyhash8'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16))
         ]
         db.session.add_all(users)
         db.session.commit()
