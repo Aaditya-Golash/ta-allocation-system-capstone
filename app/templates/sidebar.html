@@ -28,8 +28,7 @@
                 <li><a href="#"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
                 <li><a href="#"><span class="icon">👤</span><span class="label">Candidate Home</span></a></li>
                 <li><a href="#"><span class="icon">📅</span><span class="label">Timetable</span></a></li>
-                <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
-
+                <li><a href="{{ url_for('settings.user_settings') }}">  <span class="icon">⚙️</span><span class="label">Settings</span></a></li>
                 {% endif %}
 
             </ul>
@@ -38,6 +37,7 @@
 
     <div class="bottom-section">
         <ul>
+            <li><a href="{{ url_for('settings.user_settings') }}">  <span class="icon">⚙️</span><span class="label">Settings</span></a></li>
             <li><a href="#"><span class="icon">↩️</span><span class="label">Logout</span></a></li>
             <li><a href="#"><span class="icon">ℹ️</span><span class="label">About</span></a></li>
             <li><a href="#"><span class="icon">❓</span><span class="label">Help</span></a></li>
