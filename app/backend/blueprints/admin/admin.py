@@ -96,8 +96,8 @@ def create_user():
 
 @admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
 def edit_user(user_id):
-    form = CreateUserForm(submit_label='Update User')
     user = User.query.get_or_404(user_id)
+    form = CreateUserForm(user_id=user.id, submit_label='Update User')
     
     if request.method == 'GET':
         form.firstname.data = user.firstname
