@@ -1,4 +1,4 @@
-from flask import Blueprint, redirect, render_template, request, url_for, abort
+from flask import Blueprint, redirect, render_template, request, url_for, abort, session
 from flask_login import login_required, current_user
 from flask_security import auth_required, current_user
 from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
@@ -13,9 +13,12 @@ def before_students_request():
 
     if not current_user.has_role('student'):
         abort(403)
+    else:
+        session['current_role'] = 'student'
 
 @students_bp.route('/dashboard')
 def student_dashboard():
+    session['current_role'] = 'student'
 
     courses = (
         db.session.query(Course, User)

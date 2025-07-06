@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, flash, abort, url_for
+from flask import Blueprint, render_template, request, redirect, flash, abort, url_for, session
 from app.models import User, UserRole, Role
 from app.backend.blueprints.admin.services import ( get_users, deactivate_user_account, activate_user_account,
                                                     edit_user_profile, 
@@ -22,6 +22,8 @@ def before_admin_request():
 
     if not current_user.has_role('admin'):
         abort(403)
+    else:
+        session['current_role'] = 'admin'
 
 
 @admin_bp.route('/')

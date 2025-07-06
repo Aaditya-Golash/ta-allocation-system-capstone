@@ -47,6 +47,9 @@ def seed():
         # Create UserRole entries
         user_roles = [
             UserRole(user_id=users[0].id, role_id=role_map['student']),
+            UserRole(user_id=users[0].id, role_id=role_map['instructor']),
+            UserRole(user_id=users[0].id, role_id=role_map['scheduler']),
+            UserRole(user_id=users[0].id, role_id=role_map['admin']),
             UserRole(user_id=users[1].id, role_id=role_map['instructor']),
             UserRole(user_id=users[2].id, role_id=role_map['scheduler']),
             UserRole(user_id=users[3].id, role_id=role_map['admin']),
