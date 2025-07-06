@@ -9,6 +9,7 @@ from sqlalchemy.sql import func
 from app.extensions import db
 from flask_security import UserMixin, RoleMixin
 
+
 # Enum definitions
 class DayOfWeek(enum.Enum):
     Monday = "Monday"
