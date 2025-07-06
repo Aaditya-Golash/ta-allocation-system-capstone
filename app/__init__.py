@@ -8,26 +8,22 @@ import json as _json
 import flask.json
 flask.json.JSONEncoder = _json.JSONEncoder
 
-from app.models import User
-from app.extensions import login_manager
-
 from dotenv import load_dotenv
 from app.backend.blueprints.routes import register_blueprints
 from app.extensions import db, jwt
 from app.seed import seed
 
-# Load blueprint‐specific env first, then root .env
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
-project_root = os.path.dirname(os.path.abspath(os.path.dirname(__file__)))
-load_dotenv(os.path.join(project_root, '.env'))
 
 basedir = os.path.abspath(os.path.dirname(__file__))
 css_path = os.path.join(basedir, 'static', 'css')
-js_path  = os.path.join(basedir, 'static', 'js')
+js_path = os.path.join(basedir, 'static', 'js')
 img_path = os.path.join(basedir, 'static', 'images')
-
+project_root = os.path.dirname(basedir)
+load_dotenv(os.path.join(project_root, '.env'))
 
 def create_app(test_config=None):
+
     app = Flask(
         __name__,
         static_folder=css_path,
@@ -47,37 +43,36 @@ def create_app(test_config=None):
     def img_static(filename):
         return send_from_directory(img_path, filename)
 
-    # Application config
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_secret')
 
-    user    = os.environ.get('MYSQL_USER')
-    password= os.environ.get('MYSQL_PASSWORD')
+    user = os.environ.get('MYSQL_USER')
+    password = os.environ.get('MYSQL_PASSWORD')
     db_name = os.environ.get('MYSQL_DATABASE')
     db_host = os.environ.get('MYSQL_HOST')
 
-    app.config['SQLALCHEMY_DATABASE_URI'] = (
-        f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
-    )
+    app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
+
+    #app.config['SQLALCHEMY_DATABASE_URI'] = (
+    #    f"mysql+pymysql://{os.environ.get('DB_USER', 'root')}:{os.environ.get('DB_PASSWORD', '')}"
+    #    f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '3306')}/{os.environ.get('DB_NAME', 'ta_allocation')}"
+    #)
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
+    # Apply test config if provided
     if test_config is not None:
         app.config.update(test_config)
 
-    # Initialize extensions
     db.init_app(app)
     jwt.init_app(app)
-    login_manager.init_app(app)
-
-    # Register all blueprints
     register_blueprints(app)
 
     @app.route("/tas")
     def get_tas():
         conn = mysql.connector.connect(
-            host=os.environ.get("MYSQL_HOST", "mysql-server"),
-            user=os.environ.get("MYSQL_USER", "root"),
-            password=os.environ.get("MYSQL_PASSWORD", ""),
-            database=os.environ.get("MYSQL_DATABASE", "ta_allocation"),
+            host=os.environ.get("DB_HOST", "localhost"),
+            user=os.environ.get("DB_USER", "root"),
+            password=os.environ.get("DB_PASSWORD", ""),
+            database=os.environ.get("DB_NAME", "ta_allocation"),
             port=int(os.environ.get("DB_PORT", 3306))
         )
         cursor = conn.cursor(dictionary=True)
@@ -86,21 +81,15 @@ def create_app(test_config=None):
         cursor.close()
         conn.close()
         return jsonify(tas)
-
-    # Create or reset database & seed
+    
     create_database(app)
 
     return app
 
-
 def create_database(app):
     with app.app_context():
-        db.drop_all()
-        print("Database dropped!")
-        db.create_all()
-        seed()
+            db.drop_all()
+            print("Database dropped!")
+            db.create_all()
+            seed()
     print("Database created!")
-    
-@login_manager.user_loader
-def load_user(user_id):
-    return User.query.get(int(user_id))

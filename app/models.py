@@ -5,7 +5,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import relationship
 import enum
 from sqlalchemy.sql import func
-from app.extensions import db
+from . import db
 
 # Enum definitions
 class DayOfWeek(enum.Enum):
