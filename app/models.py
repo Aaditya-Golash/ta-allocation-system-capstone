@@ -6,9 +6,8 @@ from sqlalchemy.orm import relationship
 from sqlalchemy.dialects.mysql import MEDIUMBLOB
 import enum
 from sqlalchemy.sql import func
-from . import db
+from app.extensions import db
 from flask_security import UserMixin, RoleMixin
-
 
 # Enum definitions
 class DayOfWeek(enum.Enum):

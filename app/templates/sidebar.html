@@ -12,6 +12,7 @@
         <nav>
             <ul>
                 {% if current_user.is_authenticated %}
+                <!-- admin sidebar -->
                 {% if 'admin' in current_user.roles and request.endpoint.startswith('admin') %}
                 <li><a href="{{ url_for('admin.admin_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
                 <li><a href="{{ url_for('admin.admin_user_accounts') }}"><span class="icon">👥</span><span class="label">User Accounts</span></a></li>
@@ -20,33 +21,29 @@
                 <li><a href="{{ url_for('admin.admin_requests') }}"><span class="icon">📩</span><span class="label">Requests</span></a></li>
                 <li><a href="{{ url_for('admin.admin_assignments') }}"><span class="icon">🗂️</span><span class="label">Assignments</span></a></li>
                 <li><a href="{{ url_for('admin.admin_reviews') }}"><span class="icon">🔍</span><span class="label">Reviews</span></a></li>
-                <!-- TODO fill in with Settings page-->
-                 <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
 
+                <!-- ta coordinator sidebar -->
                 {% elif 'scheduler' in current_user.roles and request.endpoint.startswith('ta_coordinator') %}
                 <li><a href="{{ url_for('ta_coordinator.dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
                 <!-- TODO fill in with view assignments page-->
                 <li><a href="#"><span class="icon">📁</span><span class="label">Assignments</span></a></li>
                 <li><a href="{{ url_for('ta_coordinator.issue_board') }}"><span class="icon">❗</span><span class="label">Issue Board</span></a></li>
-                <!-- TODO fill in with Settings page-->
-                <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
 
+                <!-- instructor sidebar -->
                 {% elif 'instructor' in current_user.roles and request.endpoint.startswith('instructors') %}
                 <li><a href="{{ url_for('instructors.index') }}"><span class="icon">🏠</span><span class="label">Instructor Home</span></a></li>
                 <li><a href="{{ url_for('instructors.instructor_requests') }}"><span class="icon">📩</span><span class="label">TA Requests</span></a></li>
-                <!-- TODO fill in with Settings page-->
-                <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
 
+                <!-- student sidebar -->
                 {% elif 'student' in current_user.roles and request.endpoint.startswith('students')%}
                 <li><a href="{{ url_for('students.student_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
                 <li><a href="{{ url_for('students.candidate_home') }}"><span class="icon">👤</span><span class="label">Candidate Home</span></a></li>
                 <!-- TODO fill in with Timetable page-->
                 <li><a href="#"><span class="icon">📅</span><span class="label">Timetable</span></a></li> 
-                <!-- TODO fill in with Settings page-->
-                <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
                 
                 {% endif %}
 
+                <!-- other dashboard routes -->
                 {% if 'admin' in current_user.roles and not request.endpoint.startswith('admin')%}
                 <li><a href="{{ url_for('admin.admin_dashboard')}}"><span class="icon">🏠</span><span class="label">To Admin Dashboard</span></a></li>
                 {% endif %}
@@ -68,9 +65,11 @@
             </ul>
         </nav>
     </div>
-
+    
+    <!-- sidebar footer -->
     <div class="bottom-section">
         <ul>
+            <li><a href="{{ url_for('settings.user_settings') }}">  <span class="icon">⚙️</span><span class="label">Settings</span></a></li>
             <li><a href="{{url_for('security.logout')}}"><span class="icon">↩️</span><span class="label">Logout</span></a></li>
             <li><a href="#"><span class="icon">ℹ️</span><span class="label">About</span></a></li>
             <li><a href="#"><span class="icon">❓</span><span class="label">Help</span></a></li>
