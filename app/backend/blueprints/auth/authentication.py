@@ -1,9 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
-from app.models import User
-from app.extensions import db
 from flask_security import current_user, login_required
-from flask_security.utils import hash_password, get_message
-import datetime
+from flask_security.utils import hash_password
 
 from app.backend.forms.signup_form import ExtendedRegisterForm
 from app.backend.blueprints.auth.services import post_register_handler
@@ -70,8 +67,8 @@ def user_register():
 # this function is responsible for routing users to the correct page after they sign in.
 # if someone has multiple roles, it will route them from the highest privilege role they have.
 # these privileges, in order, are admin, coordinator, instructor, student
-@login_required
 @auth_bp.route('/post-login-router')
+@login_required
 def post_login_router():
     if current_user.has_role('admin'):
         return redirect(url_for('admin.admin_dashboard'))
@@ -82,7 +79,3 @@ def post_login_router():
     if current_user.has_role('student'):
         return redirect(url_for('students.student_dashboard'))
     return redirect('/')
-
-# ==============================
-# LOGOUT
-# ==============================
