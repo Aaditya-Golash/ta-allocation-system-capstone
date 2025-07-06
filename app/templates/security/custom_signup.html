@@ -47,7 +47,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         {{ register_user_form.email.label(class="block text-xs font-medium text-gray-700") }}
-                        {{ register_user_form.email(class_="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500", placeholder="name@example.com") }}
+                        {{ register_user_form.email(class="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500", placeholder="name@example.com") }}
 
                         {% for error in register_user_form.email.errors %}
                             <p class="mt-1 text-xs text-red-600">{{ error }}</p>
@@ -55,7 +55,7 @@
                     </div>
                     <div>
                         {{ register_user_form.student_number.label(class="block text-xs font-medium text-gray-700") }}
-                        {{ register_user_form.student_number(class_="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
+                        {{ register_user_form.student_number(class="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
                         {% for error in register_user_form.student_number.errors %}
                             <p class="mt-1 text-xs text-red-600">{{ error }}</p>
                         {% endfor %}
@@ -64,14 +64,14 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         {{ register_user_form.password.label(class="block text-xs font-medium text-gray-700") }}
-                        {{ register_user_form.password(class_="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
+                        {{ register_user_form.password(class="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
                         {% for error in register_user_form.password.errors %}
                             <p class="mt-1 text-xs text-red-600">{{ error }}</p>
                         {% endfor %}
                     </div>
                     <div>
                         {{ register_user_form.password_confirm.label(class="block text-xs font-medium text-gray-700", text="Confirm Password") }}
-                        {{ register_user_form.password_confirm(class_="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
+                        {{ register_user_form.password_confirm(class="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
                         {% for error in register_user_form.password_confirm.errors %}
                             <p class="mt-1 text-xs text-red-600">{{ error }}</p>
                         {% endfor %}
@@ -80,14 +80,14 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         {{ register_user_form.student_program.label(class="block text-xs font-medium text-gray-700", text="Program") }}
-                        {{ register_user_form.student_program(class_="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
+                        {{ register_user_form.student_program(class="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
                         {% for error in register_user_form.student_program.errors %}
                             <p class="mt-1 text-xs text-red-600">{{ error }}</p>
                         {% endfor %}
                     </div>
                     <div>
                         {{ register_user_form.student_year.label(class="block text-xs font-medium text-gray-700", text="Year") }}
-                        {{ register_user_form.student_year(class_="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
+                        {{ register_user_form.student_year(class="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
                         {% for error in register_user_form.student_year.errors %}
                             <p class="mt-1 text-xs text-red-600">{{ error }}</p>
                         {% endfor %}
@@ -96,13 +96,13 @@
 
                 <div>
                     {{ register_user_form.student_profile_picture.label(class="block text-xs font-medium text-gray-700", text="Profile Photo (Optional)") }}
-                    {{ register_user_form.student_profile_picture(class_="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
+                    {{ register_user_form.student_profile_picture(class="mt-1 block w-full px-2 py-1.5 border border-gray-300 rounded-md shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500") }}
                     {% for error in register_user_form.student_profile_picture.errors %}
                         <p class="mt-1 text-xs text-red-600">{{ error }}</p>
                     {% endfor %}
                 </div>
                 <div class="pt-1">
-                    {{ register_user_form.submit(class_="w-full flex justify-center py-1.5 px-4 border border-transparent rounded-md shadow-sm text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700") }}
+                    {{ register_user_form.submit(class="w-full flex justify-center py-1.5 px-4 border border-transparent rounded-md shadow-sm text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700") }}
                 </div>
                 <div class="text-center pt-1">
                     <p class="text-xs text-gray-500 font-normal">
