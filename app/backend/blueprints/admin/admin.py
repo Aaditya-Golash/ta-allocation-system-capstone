@@ -220,6 +220,7 @@ def remove_applications(app_id):
         applications=applications
     )
 
+
 # ==============Requests==============
 
 @admin_bp.route('/requests', methods=['GET', 'POST'])

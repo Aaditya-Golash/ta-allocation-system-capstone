@@ -41,7 +41,17 @@
                 {% for review in active_ta_reviews %}
                     {% if review.is_active %}
                         <tr>
-                            <td>{{ review.id }}</td><td>{{ review.student_name }}</td><td>{{ review.instructor_name }}</td><td>{{ review.course_code }}: {{ review.title }}</td>
+                            <td>{{ review.id }}</td>
+                            <td>
+                                <a href="{{ url_for('admin.user_profile', user_id=review.student_id) }}">
+                                    {{ review.student_name }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('admin.user_profile', user_id=review.reviewer_id) }}">
+                                    {{ review.instructor_name }}
+                            </a>
+                            </td><td>{{ review.course_code }}: {{ review.title }}</td>
                                 <td>
                                     <button>Edit</button>
                                     <form method="POST" action="{{ url_for('admin.remove_reviews', review_id=review.id) }}" style="display:inline;">

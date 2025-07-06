@@ -245,6 +245,7 @@ def get_courses(name=None):
                 Course.title,
                 Course.section,
                 Course.is_active,
+                Course.instructor_id,
                 User.firstname,
                 User.lastname
             )
@@ -269,6 +270,7 @@ def get_courses(name=None):
                 'course_code': course.course_code,
                 'title': course.title,
                 'section': course.section,
+                'instructor_id': course.instructor_id,
                 'instructor_name': f"{course.firstname} {course.lastname}",
                 'is_active': 1 if course.is_active else 0
             }
@@ -318,6 +320,7 @@ def get_applications(name=None):
                 TAApplication.is_active,
                 Student.firstname.label('student_firstname'),
                 Student.lastname.label('student_lastname'),
+                Student.id.label('student_id'),
                 Course.course_code,
                 Course.title,
                 Course.section,
@@ -346,6 +349,7 @@ def get_applications(name=None):
         for app in application_data:
             application_info = {
                 'id': app.id,
+                'student_id': app.student_id,
                 'student_name': f"{app.student_firstname} {app.student_lastname}",
                 'course_code': app.course_code,
                 'title': app.title,
@@ -418,6 +422,7 @@ def get_requests(name=None):
                 'course_code': request.course_code,
                 'title': request.title,
                 'section': request.section,
+                'instructor_id': request.instructor_id,
                 'instructor_name': f"{request.firstname} {request.lastname}",
                 'is_active': 1 if request.is_active else 0
             }
@@ -485,6 +490,7 @@ def get_assignments(name=None):
                 'course_code': assignment.course_code,
                 'title': assignment.title,
                 'section': assignment.section,
+                'student_id': assignment.student_id,
                 'student_name': f"{assignment.firstname} {assignment.lastname}",
                 'is_active': 1 if assignment.is_active else 0
             }
@@ -521,6 +527,7 @@ def get_reviews(name=None):
             db.session.query(
                 TAReview.id,
                 TAReview.student_id,
+                TAReview.reviewer_id,
                 TAReview.course_id,
                 TAReview.is_active,
                 Course.course_code,
@@ -555,6 +562,8 @@ def get_reviews(name=None):
         for review in review_data:
             review_info = {
                 'id': review.id,
+                'student_id': review.student_id,
+                'reviewer_id': review.reviewer_id,
                 'student_name': f"{review.student_firstname} {review.student_lastname}",
                 'course_code': review.course_code,
                 'title': review.title,

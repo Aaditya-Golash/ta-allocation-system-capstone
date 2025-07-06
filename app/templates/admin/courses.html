@@ -42,7 +42,11 @@
                 {% for course in active_courses %}
                     <tr>
                         <td>{{ course.course_code }}: {{ course.title }}</td>
-                        <td>{{ course.instructor_name }}</td>
+                        <td>
+                            <a href="{{ url_for('admin.user_profile', user_id=course.instructor_id) }}">
+                                {{ course.instructor_name }}
+                            </a>
+                        </td>
                         <td>
                             <button>Edit</button>
                             <form method="POST" action="{{ url_for('admin.remove_courses', course_id=course.id) }}" style="display:inline;">
