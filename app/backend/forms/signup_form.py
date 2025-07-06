@@ -2,6 +2,7 @@ from flask_security.forms import RegisterForm
 from wtforms import StringField, SelectField
 from flask_wtf.file import FileField, FileAllowed
 from wtforms.validators import DataRequired, Length, Regexp
+from .validators.validators import FileSizeLimit
 
 # this form extends flask-security's built-in register form
 class ExtendedRegisterForm(RegisterForm):
@@ -34,7 +35,8 @@ class ExtendedRegisterForm(RegisterForm):
     ], validators=[DataRequired()])
 
     student_profile_picture = FileField('Profile Photo (Optional)', validators=[
-        FileAllowed(['jpg', 'jpeg', 'png'], 'Only jpg, jpeg, or png images are allowed.')
+        FileAllowed(['jpg', 'jpeg', 'png'], 'Only jpg, jpeg, or png images are allowed.'),
+        FileSizeLimit(max_size_in_mb=5)
     ])
 
     # printing to see if the form validates properly
