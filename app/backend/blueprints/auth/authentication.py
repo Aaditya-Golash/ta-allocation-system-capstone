@@ -1,10 +1,10 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
-from app.backend.blueprints.auth.services import create_user
-from werkzeug.security import check_password_hash
-from flask_jwt_extended import create_access_token, jwt_required, unset_jwt_cookies, set_access_cookies
-from app.models import User
-from app.extensions import db
-import datetime
+from flask_security import current_user, login_required
+from flask_security.utils import hash_password
+
+from app.backend.forms.signup_form import ExtendedRegisterForm
+from app.backend.blueprints.auth.services import post_register_handler
+from app.extensions import security, db
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -13,84 +13,69 @@ auth_bp = Blueprint('auth', __name__)
 def index():
     return render_template('index.html')
 
-
 # ==============================
 # SIGNUP
 # ==============================
-@auth_bp.route('/signup', methods=['GET', 'POST'])
-def signup():
-    if request.method == 'POST':
-        
-        email = request.form['email'] 
 
-        # Check if the user already exists
-        existing_user = User.query.filter_by(email=email).first()
-        if existing_user:
-            flash('User already exists', 'danger')
-            return render_template('signup.html')
-        
+@auth_bp.route('/user_register', methods=['GET', 'POST'])
+def user_register():
+    form = ExtendedRegisterForm()
+
+    if form.validate_on_submit():
         try:
-            user, errors = create_user(request.form, request.files)
-            if errors:
-                for error in errors:
-                    flash(error, 'danger')
-                return render_template('signup.html')
+            datastore = security.datastore
+
+            hashed_password = hash_password(form.password.data)
+            
+            # This creates the user object IN MEMORY and adds it to the session.
+            # It does NOT commit to the database yet.
+            user = datastore.create_user(
+                email=form.email.data,
+                password=hashed_password, 
+                firstname=form.firstname.data,
+                lastname=form.lastname.data,
+                student_number=form.student_number.data,
+                student_program=form.student_program.data,
+                student_year=form.student_year.data
+            )
+            
+            post_register_handler(form, user)
+
+            flash("Registration successful! Please log in.", "success")
+            return redirect(url_for('security.login'))
+
         except Exception as e:
-            db.session.rollback()
-            print(e)
-            flash('An unexpected error occurred. Please try again.', 'danger')
-            return render_template('signup.html')
-        
-        flash('Signup successful!', 'success')
-        return redirect(url_for('auth.index'))
+            # The handler already rolled back, but we catch the exception
+            # to prevent a server crash and show an error message.
+            print(f"REGISTER VIEW: An exception was caught from the handler: {e}")
+            print(f"\n--- FORM VALIDATION FAILED WITH ERRORS: {form.errors} ---\n")
+            flash("An error occurred during registration. Please try again.", "error")
+            # Fall through to re-render the form
 
-    return render_template('signup.html')
+    elif request.method == 'POST':
+        print(f"\nFORM VALIDATION FAILED WITH ERRORS: {form.errors}\n")
 
-
+    return render_template(
+        'security/custom_signup.html',
+        register_user_form=form
+    )
 
 # ==============================
 # LOGIN
 # ==============================
-@auth_bp.route('/login', methods=['GET', 'POST'])
-def login():
-    if request.method == 'POST':
-        email = request.form.get('email')
-        password = request.form.get('password')
 
-        user = User.query.filter_by(email=email).first()
-
-        if not user or not check_password_hash(user.password_hash, password):
-            flash("Invalid email or password.", "danger")
-            return render_template('login.html')
-
-        access_token = create_access_token(
-            identity=str(user.id),
-            additional_claims={
-                "email": user.email
-            },
-            expires_delta=datetime.timedelta(days=1)
-        )
-
-        response = redirect(url_for('auth.login'))
-        set_access_cookies(response, access_token)
-        flash("Logged in successfully.", "success")
-        return response
-
-    return render_template('login.html')
-
-
-# ==============================
-# LOGOUT
-# ==============================
-@auth_bp.route('/logout')
-@jwt_required()
-def logout():
-    response = redirect(url_for('auth.login'))
-    unset_jwt_cookies(response)
-    flash("You have been logged out.", "info")
-    return response
-
-
-def role_redirect_url(role):
-    if role == 'student':
-        return url_for('students.index')
+# this function is responsible for routing users to the correct page after they sign in.
+# if someone has multiple roles, it will route them from the highest privilege role they have.
+# these privileges, in order, are admin, coordinator, instructor, student
+@auth_bp.route('/post-login-router')
+@login_required
+def post_login_router():
+    if current_user.has_role('admin'):
+        return redirect(url_for('admin.admin_dashboard'))
+    if current_user.has_role('scheduler'):
+        return redirect(url_for('ta_coordinator.dashboard'))
+    if current_user.has_role('instructor'):
+        return redirect(url_for('instructors.index'))
+    if current_user.has_role('student'):
+        return redirect(url_for('students.student_dashboard'))
+    return redirect('/')

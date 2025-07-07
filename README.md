@@ -8,6 +8,8 @@ Please use the provided folder structure for your work on the project. The team 
 │   │   ├── blueprints      # contains the blueprints for the pages and routes
 │   │   │   ├── ...         # the various different blueprints and their related code goes here. TODO backend services might need their own folder
 │   │   │   └── routes.py   # defines the routes for the app
+│   │   ├── forms           # contains forms that the app uses
+│   │   │   └── ...
 │   │   ├── tests           # folder that contains test for code
 │   │   │   └── ...         # each module should have its own test code
 │   │   └── __init__.py     
@@ -21,7 +23,7 @@ Please use the provided folder structure for your work on the project. The team 
 │   │   └── uploads         
 │   │        └── ...        
 │   ├── templates           # folder contains the html templates for the site
-│   │   └── ...             # TODO further file breakdown might be needed                           
+│   │   └── ...             # further file subfoldering, each user gets a subfolder as well as any grouped components                       
 │   ├── __init__.py                       
 │   ├── export.py           
 │   ├── extensions.py        

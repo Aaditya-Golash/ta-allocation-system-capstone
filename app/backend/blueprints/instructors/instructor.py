@@ -1,6 +1,16 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, abort, session
+from flask_security import auth_required, current_user
 
 instructors_bp = Blueprint('instructors', __name__, url_prefix='/instructors')
+
+@instructors_bp.before_request
+def before_instructors_request():
+    auth_required('session', 'token')
+
+    if not current_user.has_role('instructor'):
+        abort(403)
+    else:
+        session['current_role'] = 'instructor'
 
 @instructors_bp.route('/')
 def index():

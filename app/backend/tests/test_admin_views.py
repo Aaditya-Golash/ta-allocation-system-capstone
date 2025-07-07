@@ -21,8 +21,19 @@ def client(app):
     return app.test_client()
 
 
+'''
+TODO The way that this is currently set up is not ideal, as we have to call the same code again for each testing suite.
+We should implement a testing suite that is equipped for this: one that creates a testing environment outside of each testing file through a conftest.py
+'''
+
 # ============ Dashboard ============
 def test_admin_dashboard(client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     response = client.get('/admin/')
     assert response.status_code == 200
     assert b'Dashboard' in response.data
@@ -31,6 +42,12 @@ def test_admin_dashboard(client):
 # ============ User Accounts ============
 @patch('app.backend.blueprints.admin.admin.get_users')
 def test_admin_user_accounts(mock_get_users, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_get_users.return_value = [{'id': 1, 'firstname': 'John'}]
     response = client.get('/admin/user-accounts')
     assert response.status_code == 200
@@ -40,6 +57,12 @@ def test_admin_user_accounts(mock_get_users, client):
 @patch('app.backend.blueprints.admin.admin.create_new_user')
 @patch('app.backend.blueprints.admin.forms.CreateUserForm')
 def test_create_user_post(mock_create_user, mock_form_cls, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+    
     mock_form = mock_form_cls.return_value
     mock_form.validate_on_submit.return_value = True
     mock_form.firstname.data = 'Jane'
@@ -57,6 +80,12 @@ def test_create_user_post(mock_create_user, mock_form_cls, client):
 
 
 def test_create_user_get(client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     response = client.get('/admin/create')
     assert response.status_code == 200
     assert b'Create' in response.data
@@ -64,6 +93,12 @@ def test_create_user_get(client):
 
 @patch('app.backend.blueprints.admin.services.deactivate_user_account')
 def test_deactivate_user(mock_deactivate, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_deactivate.return_value = []
     response = client.post('/admin/deactivate/1')
     assert response.status_code == 200
@@ -71,6 +106,12 @@ def test_deactivate_user(mock_deactivate, client):
 
 @patch('app.backend.blueprints.admin.services.activate_user_account')
 def test_activate_user(mock_activate, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_activate.return_value = []
     response = client.post('/admin/activate/1')
     assert response.status_code == 200
@@ -79,6 +120,12 @@ def test_activate_user(mock_activate, client):
 # ============ Courses ============
 @patch('app.backend.blueprints.admin.services.get_courses')
 def test_admin_courses(mock_get_courses, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_get_courses.return_value = [{'id': 1, 'title': 'COSC101'}]
     response = client.get('/admin/courses/')
     assert response.status_code == 200
@@ -87,6 +134,12 @@ def test_admin_courses(mock_get_courses, client):
 
 @patch('app.backend.blueprints.admin.services.remove_courses_info')
 def test_remove_courses(mock_remove, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_remove.return_value = []
     response = client.post('/admin/remove-courses/1')
     assert response.status_code == 200
@@ -95,6 +148,12 @@ def test_remove_courses(mock_remove, client):
 # ============ Applications ============
 @patch('app.backend.blueprints.admin.services.get_applications')
 def test_admin_applications(mock_get_apps, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_get_apps.return_value = [{'id': 1, 'title': 'COSC101'}]
     response = client.get('/admin/applications')
     assert response.status_code == 200
@@ -103,6 +162,12 @@ def test_admin_applications(mock_get_apps, client):
 
 @patch('app.backend.blueprints.admin.services.remove_applications_info')
 def test_remove_applications(mock_remove_apps, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_remove_apps.return_value = []
     response = client.post('/admin/remove-apps/1')
     assert response.status_code == 200
@@ -111,6 +176,12 @@ def test_remove_applications(mock_remove_apps, client):
 # ============ Requests ============
 @patch('app.backend.blueprints.admin.admin.get_requests')
 def test_admin_requests(mock_get_requests, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_get_requests.return_value = [{'id': 1,
             'instructor_name': 'Ramon Lawrence',
             'course_code': 'COSC101',
@@ -127,6 +198,12 @@ def test_admin_requests(mock_get_requests, client):
 
 @patch('app.backend.blueprints.admin.services.remove_requests_info')
 def test_remove_requests(mock_remove_requests, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+    
     mock_remove_requests.return_value = []
     response = client.post('/admin/remove-requests/1')
     assert response.status_code == 200
@@ -135,6 +212,12 @@ def test_remove_requests(mock_remove_requests, client):
 # ============ Assignments ============
 @patch('app.backend.blueprints.admin.admin.get_assignments')
 def test_admin_assignments(mock_get_assignments, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_get_assignments.return_value = [{'id': 1, 'student_name': 'Alice',
                     'course_code': 'COSC101',
                     'title': 'Intro to Programming',
@@ -149,6 +232,12 @@ def test_admin_assignments(mock_get_assignments, client):
 
 @patch('app.backend.blueprints.admin.services.remove_assignments_info')
 def test_remove_assignments(mock_remove_assignments, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_remove_assignments.return_value = []
     response = client.post('/admin/remove-assignments/1')
     assert response.status_code == 200
@@ -157,6 +246,12 @@ def test_remove_assignments(mock_remove_assignments, client):
 # ============ Reviews ============
 @patch('app.backend.blueprints.admin.admin.get_reviews')
 def test_admin_reviews(mock_get_reviews, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_get_reviews.return_value = [{'id': 1, 'student_name': 'Alice Smith',
         'instructor_name': 'Ramon Lawrence',
         'course_code': 'COSC101',
@@ -169,6 +264,12 @@ def test_admin_reviews(mock_get_reviews, client):
 
 @patch('app.backend.blueprints.admin.services.remove_reviews_info')
 def test_remove_reviews(mock_remove_reviews, client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     mock_remove_reviews.return_value = []
     response = client.post('/admin/remove-reviews/1')
     assert response.status_code == 200
