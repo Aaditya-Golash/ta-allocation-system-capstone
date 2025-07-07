@@ -128,11 +128,6 @@ def seed():
                 status=TARequestStatus.Filled
             ),
             TARequest(
-                instructor_id=2,
-                course_id=3,
-                status=TARequestStatus.InProgress
-            ),
-            TARequest(
                 instructor_id=6,
                 course_id=2,
                 status=TARequestStatus.Pending
@@ -220,11 +215,11 @@ def seed():
                 course_id=2,
                 status=ApplicationStatus.Hired
             ),
-            TAApplication(
-                student_id=1,
-                course_id=3,
-                status=ApplicationStatus.Rejected
-            ),
+            # TAApplication(
+            #     student_id=1,
+            #     course_id=3,
+            #     status=ApplicationStatus.Rejected
+            # ),
             TAApplication(
                 student_id=5,
                 course_id=3,
@@ -263,34 +258,6 @@ def seed():
                 expired_by_admin=False,
                 status=AssignmentStatus.Accepted
             ),
-            TAAssignment(
-                student_id=1,
-                course_id=3,
-                scheduler_id=3,
-                admin_id=4,
-                staff_email="student103@example.com",
-                assignment_start_date=date(2025, 9, 1),
-                assignment_end_date=date(2025, 12, 15),
-                lab_section="Lab3",
-                is_active=True,
-                auto_expire=True,
-                expired_by_admin=True,
-                status=AssignmentStatus.Declined
-            ),
-            TAAssignment(
-                student_id=5,
-                course_id=3,
-                scheduler_id=3,
-                admin_id=4,
-                staff_email="student104@example.com",
-                assignment_start_date=date(2025, 9, 1),
-                assignment_end_date=date(2025, 12, 15),
-                lab_section="Lab3",
-                is_active=True,
-                auto_expire=True,
-                expired_by_admin=False,
-                status=AssignmentStatus.Pending
-            ), 
         ]
         db.session.add_all(ta_assignments)
         db.session.commit()

@@ -1,10 +1,10 @@
 from flask import Blueprint, flash, jsonify, render_template, request, redirect, url_for, abort
 from app.extensions import db
-from app.models import DayOfWeek, InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment
+from app.models import DayOfWeek, InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, AssignmentStatus
 from flask_login import current_user
 from flask_security import auth_required
 from datetime import date
-from sqlalchemy import func, case
+from sqlalchemy import func, case, or_
 from flask import request as flask_request 
 from datetime import datetime
 
@@ -42,6 +42,12 @@ def dashboard():
         ).label('assigned_tas_count')
     )
     .join(User, Course.instructor_id == User.id)
+    .filter(
+        or_(
+            TARequest.status == 'In Progress',
+            TARequest.status == 'Pending'
+        )
+    )
     .outerjoin(TARequest, TARequest.course_id == Course.id)
     .outerjoin(TAAssignment, TAAssignment.course_id == Course.id)
     .group_by(Course.id, User.id, TARequest.id)
@@ -64,8 +70,8 @@ def dashboard():
     )
 
     declined_applications_count = (
-        db.session.query(TAApplication)
-        .filter(TAApplication.status == ApplicationStatus.Rejected)
+        db.session.query(TAAssignment)
+        .filter(TAAssignment.status == AssignmentStatus.Declined)
         .count()
     )
 
@@ -207,7 +213,7 @@ def request_details(course_id):
         'coordinator/request_details.html',
         course=course,
         instructor=instructor,
-        request=request_data
+        requests=request_data
     )
 
 # Editting a request from coordinator pov

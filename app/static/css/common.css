@@ -173,6 +173,7 @@ textarea {
     display: flex;                /* Flexible layout */
     flex-direction: column;       /* Vertical stacking */
     overflow-y: auto;             /* Allow vertical scrolling */
+    padding: 1rem;
     justify-content: flex-start;  /* Align content to top */
 }
 

@@ -15,14 +15,14 @@
 
     <div class="course-container">
         <h2>TA Requirements</h2>
-        <p><strong>Number of Requested TAs:</strong> {{ request.num_tas }}</p>
-        <p><strong>Student must have taken course before:</strong> {{ request.must_have_taken }}</p>
-        <p><strong>Minimum Grade in Course:</strong> {{ request.min_grade }}</p>
-        <p><strong>Recency (taken within):</strong> {{ request.how_recent }}</p>
-        <p><strong>Academic Level:</strong> {{ request.academic_level }}</p>
-        <p><strong>TA Experience Preferred:</strong> {{ request.has_tad_before }}</p>
-        <p><strong>Preferred Students:</strong> {{ request.preferred_students }}</p>
-        <p><strong>Minimum TA Rating:</strong> {{ request.min_rating }}</p>
+        <p><strong>Number of Requested TAs:</strong> {{ requests.num_tas }}</p>
+        <p><strong>Student must have taken course before:</strong> {{ requests.must_have_taken }}</p>
+        <p><strong>Minimum Grade in Course:</strong> {{ requests.min_grade }}</p>
+        <p><strong>Recency (taken within):</strong> {{ requests.how_recent }}</p>
+        <p><strong>Academic Level:</strong> {{ requests.academic_level }}</p>
+        <p><strong>TA Experience Preferred:</strong> {{ requests.has_tad_before }}</p>
+        <p><strong>Preferred Students:</strong> {{ requests.preferred_students }}</p>
+        <p><strong>Minimum TA Rating:</strong> {{ requests.min_rating }}</p>
     </div>
 
     <div class="button-group">

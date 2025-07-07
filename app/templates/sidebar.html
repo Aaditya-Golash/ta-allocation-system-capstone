@@ -33,7 +33,7 @@
 
                 {% elif 'instructor' in current_user.roles and request.endpoint.startswith('instructors') %}
                 <li><a href="{{ url_for('instructors.index') }}"><span class="icon">🏠</span><span class="label">Instructor Home</span></a></li>
-                <li><a href="{{ url_for('instructors.instructor_requests') }}"><span class="icon">📩</span><span class="label">TA Requests</span></a></li>
+                <li><a href="{{ url_for('instructors.instructor_requests', course_id=0) }}"><span class="icon">📩</span><span class="label">TA Requests</span></a></li>
                 <!-- TODO fill in with Settings page-->
                 <li><a href="#"><span class="icon">⚙️</span><span class="label">Settings</span></a></li>
 
