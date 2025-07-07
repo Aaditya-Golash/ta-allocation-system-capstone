@@ -419,6 +419,7 @@ def get_requests(name=None):
         for request in request_data:
             request_info = {
                 'id': request.id,
+                'course_id': request.course_id,
                 'course_code': request.course_code,
                 'title': request.title,
                 'section': request.section,
@@ -487,6 +488,7 @@ def get_assignments(name=None):
         for assignment in assignment_data:
             assignment_info = {
                 'id': assignment.id,
+                'course_id': assignment.course_id,
                 'course_code': assignment.course_code,
                 'title': assignment.title,
                 'section': assignment.section,

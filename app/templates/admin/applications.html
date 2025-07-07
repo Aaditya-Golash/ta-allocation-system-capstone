@@ -41,7 +41,11 @@
                 {% for app in active_applications %}
                     {% if app.is_active %}
                         <tr>
-                            <td>{{ app.id }}</td>
+                            <td>
+                                <a href="{{ url_for('ta_coordinator.view_application', application_id=app.id) }}">
+                                {{ app.id }}
+                                </a>
+                            </td>
                             <td>
                                 <a href="{{ url_for('admin.user_profile', user_id=app.student_id) }}">
                                     {{ app.student_name }}

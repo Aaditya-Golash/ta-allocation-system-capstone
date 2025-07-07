@@ -41,7 +41,11 @@
                 {% for assignment in active_assignments %}
                     {% if assignment.is_active %}
                         <tr>
-                            <td>{{ assignment.id }}</td>
+                            <td>
+                                <a href="{{ url_for('ta_coordinator.view_assignment', course_id=assignment.course_id) }}">
+                                {{ assignment.id }}
+                                </a>
+                            </td>
                             <td>
                                 <a href="{{ url_for('admin.user_profile', user_id=assignment.student_id) }}">
                                     {{ assignment.student_name }}
