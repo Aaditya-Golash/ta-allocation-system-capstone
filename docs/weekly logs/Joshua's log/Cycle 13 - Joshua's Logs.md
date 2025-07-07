@@ -41,8 +41,8 @@
     * [#252](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/252)
     * [#253](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/253)
     * [#261](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/261)
-    * Researching JWT
-    * Researching other route protection and RBAC methods
+ * Researching JWT
+ * Researching other route protection and RBAC methods
 
 ---
 
