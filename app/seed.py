@@ -385,7 +385,7 @@ def seed():
 
         dates = [
             Date(
-                name="Fall 2025 Semester",
+                name="Winter T1 2025",
                 academic_start=date(2025, 9, 1),
                 academic_end=date(2025, 12, 15),
                 application_start=date(2025, 7, 1),
@@ -393,7 +393,7 @@ def seed():
                 coordinator_id=3
             ),
             Date(
-                name="Winter 2026 Semester",
+                name="Winter T2 2026",
                 academic_start=date(2026, 1, 5),
                 academic_end=date(2026, 4, 20),
                 application_start=date(2025, 11, 1),

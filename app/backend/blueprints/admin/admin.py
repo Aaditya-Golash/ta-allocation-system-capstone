@@ -1,7 +1,7 @@
-from flask import Blueprint, render_template, request, redirect, flash, abort, url_for, session
-from app.models import User, UserRole, Role
-from app.backend.blueprints.admin.services import ( get_users, deactivate_user_account, activate_user_account,
-                                                    edit_user_profile, 
+from flask import Blueprint, render_template, request, redirect, flash, url_for
+from app.models import User, UserRole, Role, Date
+from app.backend.blueprints.admin.services import ( set_term_date, get_dates, manage_term_dates,
+                                                   get_users, deactivate_user_account, activate_user_account, edit_user_profile, 
                                                    get_courses, remove_courses_info,get_applications,
                                                    remove_applications_info, get_requests, remove_requests_info,
                                                    get_assignments, remove_assignments_info, get_reviews, remove_reviews_info)
@@ -26,11 +26,37 @@ def before_admin_request():
         session['current_role'] = 'admin'
 
 
-@admin_bp.route('/')
+@admin_bp.route('/', methods=["GET", "POST"])
 def admin_dashboard():
+    terms = get_dates()
     return render_template(
         'admin/dashboard.html',
-        current_year=datetime.now().year
+        current_year=datetime.now().year,
+        terms=terms
+    )
+
+# ==============Dates==============
+
+@admin_bp.route("/term-dates", methods=["GET", "POST"])
+def term_dates():
+    if request.method == "POST":
+        success, message = set_term_date(request.form)
+        flash(message, "success" if success else "danger")
+        return redirect(url_for("admin.admin_dashboard"))
+
+    return render_template("admin/dashboard.html")
+
+@admin_bp.route("/manage-term", methods=["GET", "POST"])
+def manage_term():
+    term_id = request.form.get("term_id")
+    term = manage_term_dates(term_id)
+    terms=get_dates()
+    status = 'activated' if term.is_active else 'deactivated'    
+    flash(f"Term: {term.name} {status} successfully.", "success")
+    return render_template(
+        'admin/dashboard.html',
+        current_year=datetime.now().year,
+        terms=terms
     )
 
 # ==============Users==============
