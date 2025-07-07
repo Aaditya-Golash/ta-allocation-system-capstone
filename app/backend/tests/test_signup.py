@@ -14,7 +14,8 @@ def app():
         "TESTING": True,
         "WTF_CSRF_ENABLED": False,
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-        "SECURITY_REGISTER_FORM": ExtendedRegisterForm
+        "SECURITY_REGISTER_FORM": ExtendedRegisterForm,
+        "SECURITY_PASSWORD_SALT": "testsalt",
     })
     with app.app_context():
         db.create_all()
