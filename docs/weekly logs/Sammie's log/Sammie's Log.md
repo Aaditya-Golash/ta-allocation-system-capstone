@@ -1,43 +1,83 @@
-
-# Cycle 12
-  ## Tuesday (24/06)
+# Cycle 13
+  ## Friday (27/06)
 
   ### Timesheet
-  ![alt text](image-29.png)
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Reviewed PR [235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235#issuecomment-3003422289), [245](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/245#pullrequestreview-2956060395)
-    * #2: Adjusted my pull requests after merging Joshua's work in
-    
-  ---
-  ## Wednesday (25/06)
-  ![alt text](image-30.png)
-  ### Timesheet
+  ![alt text](image-32.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: Still working on getting my branches fixed after the merge from yesterday
+    * #1: Working on coordinator and student portals
   ---
 
-  ## Thursday (26/06)
-  ![alt text](image-31.png)
-  ### Timesheet
+  ## Saturday (28/06)
 
+  ### Timesheet
+  N/A - Away
+  ---
+
+  ## Sunday (29/06)
+
+  ### Timesheet
+  N/A - Away
+  ---
+
+  ## Monday (30/06)
+
+  ### Timesheet
+  N/A - Away
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This was a very quite cycle on my part as I went away through most of it
+
+  Retrospective
+  The process is still slower than we need it to be to fully meet deadlines
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Finalize small details before MVP
+
+
+
+# Cycle 14
+  ## Tuesday (01/07)
+
+  ### Timesheet
+  N/A - Away
+  ---
+  ## Wednesday (02/07)
+
+  ### Timesheet
+  ![alt text](image-33.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Reviewed PR's [266](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/266), [267](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/273). [270](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/270#pullrequestreview-2981781194), [273](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/273#pullrequestreview-2981788339) and filled out evaluation
+    * #2: Took care of a css error on our develop branch
+    * #3: Continued work on student and coordiantor portals
+  ---
+
+  ## Thursday (03/07)
+
+  ### Timesheet
+  ![alt text](image-34.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: Continued front end development
+    * #1: Reviewed PR's: [270](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/270#pullrequestreview-2981781194), [274](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/274#pullrequestreview-2984266510)
+    * #2: Discussed my own PR with Joy: [277](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/277)
+    * #3: Put up 2 PR's to correct some bugs found on coordinator portal
 
   ---
 
     ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-    This cycle I made progress on several pieces of functionality, but experienced delays due to my PRs not being reviewed in a timely manner. This created significant merge conflicts that took extra time to resolve. We also had to briefly pause development to set up Docker, but that is now operational. The system is about halfway functional, with frontend work actively progressing.
-
+  Relatively slow cycle still, we weren't able to accomplish as much as we needed to for the MVP deadline. We faced issues with RBAC, settings page and security
 
   Retrospective
-  Reviews need to happen faster so we can avoid costly merge conflicts. The pause to set up Docker was worth it. Overall, progress is steady, but we need more responsiveness from the group moving forward.
+  I think I'm learning lots about project and how much planning goes into it and why its necessary. I finally understand why my partner whos a software dev seems to have more meetings than he has development hours lol
   
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * I will be away for the next cycle
+    * Continue pushing towards a clean useable MVP
 
 # Cycle 2 and 3
   ## Sunday (18/5)
@@ -527,6 +567,45 @@
     * Finish off my portals
     * Get testing started 
 
+# Cycle 12
+  ## Tuesday (24/06)
+
+  ### Timesheet
+  ![alt text](image-29.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Reviewed PR [235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235#issuecomment-3003422289), [245](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/245#pullrequestreview-2956060395)
+    * #2: Adjusted my pull requests after merging Joshua's work in
+    
+  ---
+  ## Wednesday (25/06)
+  ![alt text](image-30.png)
+  ### Timesheet
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Still working on getting my branches fixed after the merge from yesterday
+  ---
+
+  ## Thursday (26/06)
+  ![alt text](image-31.png)
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Continued front end development
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+    This cycle I made progress on several pieces of functionality, but experienced delays due to my PRs not being reviewed in a timely manner. This created significant merge conflicts that took extra time to resolve. We also had to briefly pause development to set up Docker, but that is now operational. The system is about halfway functional, with frontend work actively progressing.
+
+
+  Retrospective
+  Reviews need to happen faster so we can avoid costly merge conflicts. The pause to set up Docker was worth it. Overall, progress is steady, but we need more responsiveness from the group moving forward.
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * I will be away for the next cycle
 
 ___________________________________________________________________________________________________
 
