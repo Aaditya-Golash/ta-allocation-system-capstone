@@ -41,7 +41,6 @@
 </div>
 
 <script>
-    // get available slots array of [dow,hour] pairs
     const availableSlots = {{ available_slots|list|tojson }};
 
     function makeDraggable(el) {
@@ -51,20 +50,20 @@
         });
     }
 
-    // initialize list items
+    // Initialize draggables
     document.querySelectorAll('#applicantsUl .draggable').forEach(makeDraggable);
 
-    // drop-back zone
+    // Drop back to remove
     const applicantList = document.getElementById('applicantList');
     applicantList.addEventListener('dragover', e => e.preventDefault());
     applicantList.addEventListener('drop', e => {
         e.preventDefault();
         const userId = e.dataTransfer.getData('text/plain');
-        document.querySelectorAll(`.schedule-cell .scheduled[data-id="${userId}"]`)
+        document.querySelectorAll(`.scheduled[data-id="${userId}"]`)
             .forEach(node => node.remove());
     });
 
-    // handle drops into the grid
+    // Handle drops into grid
     document.querySelectorAll('.schedule-cell.droppable').forEach(cell => {
         cell.addEventListener('dragover', e => {
             if (cell.classList.contains('available')) {
@@ -72,52 +71,56 @@
                 cell.classList.add('drag-over');
             }
         });
-        cell.addEventListener('dragleave', () => cell.classList.remove('drag-over'));
+        cell.addEventListener('dragleave', () => {
+            cell.classList.remove('drag-over');
+        });
         cell.addEventListener('drop', e => {
             e.preventDefault();
             cell.classList.remove('drag-over');
             if (!cell.classList.contains('available')) return;
 
             const userId = e.dataTransfer.getData('text/plain');
-            const day   = parseInt(cell.dataset.day, 10);
-            const hour0 = parseInt(cell.dataset.hour, 10);
+            const day    = parseInt(cell.dataset.day, 10);
+            const hour0  = parseInt(cell.dataset.hour, 10);
 
             // remove any previous placement
-            document.querySelectorAll(`.schedule-cell .scheduled[data-id="${userId}"]`)
+            document.querySelectorAll(`.scheduled[data-id="${userId}"]`)
                 .forEach(old => old.remove());
 
-            // determine how many contiguous hours from hour0
+            // determine span length
             let span = 0;
-            while ( availableSlots.some(([d,h]) => d===day && h===hour0+span) ) {
+            while (
+                availableSlots.some(([d,h]) => d === day && h === hour0 + span)
+                ) {
                 span++;
             }
 
-            // for each hour in that span, insert a box
+            // clear out any old boxes in the span, but leave the "available" class intact
             for (let i = 0; i < span; i++) {
-                const h = hour0 + i;
+                const h      = hour0 + i;
                 const target = document.querySelector(
                     `.schedule-cell[data-day="${day}"][data-hour="${h}"]`
                 );
-                if (!target) continue;
-                // clear cell
-                target.innerHTML = '';
-
-                // build full-cell div
-                const orig = document.querySelector(`.draggable[data-id="${userId}"]`);
-                const box = document.createElement('div');
-                box.classList.add('scheduled');
-                box.dataset.id = userId;
-                box.textContent = orig.textContent.trim();
-                makeDraggable(box);
-
-                target.appendChild(box);
+                if (target) target.innerHTML = '';
             }
+
+            // only append the box in the first cell
+            const firstCell = document.querySelector(
+                `.schedule-cell[data-day="${day}"][data-hour="${hour0}"]`
+            );
+            const orig = document.querySelector(`.draggable[data-id="${userId}"]`);
+            const box  = document.createElement('div');
+            box.classList.add('scheduled');
+            box.dataset.id  = userId;
+            box.textContent = orig.textContent.trim();
+            makeDraggable(box);
+            firstCell.appendChild(box);
         });
     });
 
     function saveSchedule() {
         const assignments = [];
-        document.querySelectorAll('.schedule-cell .scheduled').forEach(el => {
+        document.querySelectorAll('.scheduled').forEach(el => {
             const cell = el.parentNode;
             assignments.push({
                 student_id: el.dataset.id,
