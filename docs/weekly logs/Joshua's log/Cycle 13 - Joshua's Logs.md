@@ -31,10 +31,19 @@
 
 ### Timesheet
 
-
+![image](https://github.com/user-attachments/assets/4ff1e5da-be20-4c34-9bc0-4b62cadabbfa)
 
 ### Current Tasks (Provide sufficient detail)
-  * 
+  * Reviewed PRs
+    * [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240)
+    * [#248](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/248)
+    * [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250)
+    * [#252](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/252)
+    * [#253](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/253)
+    * [#261](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/261)
+    * Researching JWT
+    * Researching other route protection and RBAC methods
+
 ---
 
 ### Misc. Tasks from the cycle (27/6-30/6)
@@ -49,24 +58,6 @@
     <tr>
         <td><strong> TASK/ISSUE # </strong></td>
         <td><strong> STATUS </strong></td>
-    </tr>
-    <tr>
-        <!-- Task/Issue # -->
-        <td> Task A </td>
-        <!-- Status -->
-        <td> Complete </td>
-    </tr>
-    <tr>
-        <!-- Task/Issue # -->
-        <td> Task B </td>
-        <!-- Status -->
-        <td> In Progress </td>
-    </tr>
-    <tr>
-        <!-- Task/Issue # -->
-        <td> Task C </td>
-        <!-- Status -->
-        <td> In Progress </td>
     </tr>
 </table>
 
