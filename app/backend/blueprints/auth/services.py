@@ -1,8 +1,9 @@
 import os
-from werkzeug.security import generate_password_hash
+from flask import current_app, redirect, url_for
 from werkzeug.utils import secure_filename
 from app.models import User
 from app.extensions import db
+from app.models import UserRole
 
 UPLOAD_FOLDER = 'backend/uploads'
 
@@ -19,93 +20,71 @@ ALLOWED_EXTENSIONS = {
     'student_profile_picture': {'png', 'jpg', 'jpeg'}
 }
 
-def get_file_bytes(file):
-    if file and file.filename:
-        return file.read()
-    return None
-
-def create_user(form, files):
-    #TO DO: Check Signup Form for name of the fields
-    first_name = form['firstName']
-    last_name = form['lastName'] 
-    email = form['email']
-    password = form['password'] 
-    student_number = form['student_number'] 
-    student_program = form['student_program'] 
-    student_year = form['student_year'] 
-    password_hash = generate_password_hash(password)
-
-    # Create a new user
-    new_user = User(
-                    firstname=first_name,
-                    lastname=last_name,
-                    email=email,
-                    password_hash=password_hash,
-                    student_number=student_number,
-                    student_program=student_program,
-                    student_year=student_year)
-    db.session.add(new_user)
-    db.session.commit()
-
-    error_messages = []
-    uploaded_files = []
-
-    #TO DO: Check Signup Form for name of the fields
-    student_academic_record = files.get('academic_record')
-    student_schedule = files.get('student_schedule')
-    student_profile_picture = files.get('student_profile_picture')
-
-    # Check extensions and save files
-    if student_academic_record and student_academic_record.filename != '':
-        ext = student_academic_record.filename.rsplit('.', 1)[-1].lower()
-        if ext in ALLOWED_EXTENSIONS['student_academic_record']:
-            new_user.student_academic_record = get_file_bytes(student_academic_record)
-            # filename = f"{new_user.id}_record.{ext}"
-            # filepath = os.path.join(UPLOAD_FOLDER, filename)
-            # student_academic_record.save(filepath)
-            # new_user.student_academic_record = filename
-            # uploaded_files.append(filepath)
-        else:
-            error_messages.append("Invalid file type for academic record. Please upload a PDF.")
-    else:
-        error_messages.append("Academic record file is missing.")
-
-    if student_schedule and student_schedule.filename != '':
-        ext = student_schedule.filename.rsplit('.', 1)[-1].lower()
-        if ext in ALLOWED_EXTENSIONS['student_schedule']:
-            new_user.student_schedule = get_file_bytes(student_schedule)
-            # filename = f"{new_user.id}_schedule.{ext}"
-            # filepath = os.path.join(UPLOAD_FOLDER, filename)
-            # student_schedule.save(filepath)
-            # new_user.student_schedule = filename
-            # uploaded_files.append(filepath)
-        else:
-            error_messages.append("Invalid file type for schedule. Please upload a PDF.")
-    else:
-        error_messages.append("Schedule file is missing.")
-
-    if student_profile_picture and student_profile_picture.filename != '':
-        ext = student_profile_picture.filename.rsplit('.', 1)[-1].lower()
-        if ext in ALLOWED_EXTENSIONS['student_profile_picture']:
-            new_user.profile_picture = get_file_bytes(student_profile_picture)
-            # filename = f"{new_user.id}_profile.{ext}"
-            # filepath = os.path.join(UPLOAD_FOLDER, filename)
-            # student_profile_picture.save(filepath)
-            # new_user.student_profile_picture = filename
-            # uploaded_files.append(filepath)
-        else:
-            allowed = "', '".join(sorted(ALLOWED_EXTENSIONS['student_profile_picture']))
-            error_messages.append(f"Invalid file type for profile picture. Allowed types: '{allowed}'.")
-
-
-    if error_messages:
-            for fpath in uploaded_files:
-                if os.path.exists(fpath):
-                    os.remove(fpath)
-                
-            db.session.delete(new_user)  # rollback
-            db.session.commit()
-            return None, error_messages
+# helper function to ensure that files are saved and uploaded securely
+def save_file(file, user_id, file_type):
+    if not file:
+        return None
     
-    db.session.commit()
-    return new_user, None
+    upload_folder = current_app.config['UPLOAD_FOLDER']
+
+    filename = secure_filename(f"{user_id}_{file_type}_{file.filename}")
+
+    user_upload_dir = os.path.join(upload_folder, str(user_id))
+    os.makedirs(user_upload_dir, exist_ok=True)
+
+    file_path = os.path.join(user_upload_dir, filename)
+    file.save(file_path)
+
+    return file_path
+
+def post_register_handler(form, user):
+    """
+    Handles all post-registration tasks as a self-contained transaction.
+    """
+    try:
+        # --- STAGE 1: Get the student role ---
+        datastore = current_app.extensions['security'].datastore
+        student_role = datastore.find_role("student")
+
+        if not student_role:
+            raise RuntimeError("FATAL: The 'student' role was not found in the database.")
+        
+        # --- STAGE 2: Set custom student attributes ---
+        # Do this BEFORE the flush, attaching the data to the pending user object.
+        user.student_program = form.student_program.data
+        user.student_year = form.student_year.data
+        print(f"HANDLER: Set program='{user.student_program}' and year='{user.student_year}'")
+
+        # --- STAGE 3: Handle the profile picture ---
+        if form.student_profile_picture.data:
+            f = form.student_profile_picture.data
+            image_bytes = f.read()
+            user.profile_picture_data = image_bytes
+            print(f"HANDLER: Read {len(image_bytes)} bytes from profile picture.")
+        else:
+            user.profile_picture_data = None
+            print("HANDLER: No profile picture uploaded.")
+
+        # --- STAGE 4: Flush the session to get the new user's ID ---
+        # forces the User object (with all its new data) to be sent to the DB, which assigns it a primary key (user.id).
+        print("HANDLER: Flushing session to get user ID...")
+        db.session.flush()
+        print(f"HANDLER: User ID is now {user.id}")
+
+        # --- STAGE 5: Manually create the link object ---
+        new_user_role_link = UserRole(user_id=user.id, role_id=student_role.id)
+        db.session.add(new_user_role_link)
+        print(f"HANDLER: Manually created UserRole link for user_id={user.id} and role_id={student_role.id}")
+
+        # --- STAGE 6: Commit the entire transaction ---
+        # This saves everything that has been added or changed in the session:
+        # the user, their custom data, and the UserRole link.
+        db.session.commit()
+        print("HANDLER: Final commit successful.")
+
+    except Exception as e:
+        # If anything goes wrong, log it and roll back THIS transaction.
+        print(f"HANDLER: An exception occurred: {e}")
+        db.session.rollback()
+        # Re-raise the exception so the view knows something went wrong.
+        raise e

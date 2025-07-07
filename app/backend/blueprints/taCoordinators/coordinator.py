@@ -1,15 +1,26 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, abort, session
 from app.extensions import db
 from app.models import InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment
 from flask_login import current_user
+from flask_security import auth_required
 from datetime import date
 
 
 ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordinator')
 
+@ta_coordinators_bp.before_request
+def before_ta_coordinators_request():
+    auth_required('session', 'token')
+
+    if not current_user.has_role('scheduler'):
+        abort(403)
+    else:
+        session['current_role'] = 'scheduler'
+
 # Coordinator Dashboard showing course requests and applications summary
 @ta_coordinators_bp.route('/')
 def dashboard():
+    session['current_role'] = 'scheduler'
     courses = (
         db.session.query(Course, User, TARequest)
         .join(User, Course.instructor_id == User.id)
