@@ -26,12 +26,18 @@
     </div>
 
     <div class="button-group">
-        <form method="POST" action="{{ url_for('ta_coordinator.delete_full_request', course_id=course.id) }}">
-            <button type="submit" class="btn-primary">Delete Request</button>
+        {% if course.is_active %}
+        <form method="POST" action="{{ url_for('ta_coordinator.deactivate_request', course_id=course.id) }}">
+            <button type="submit" class="btn-primary" onclick="return confirm('Deactivate this request and course?')">Deactivate Request</button>
         </form>
-        <a href="mailto:{{ instructor.email }}" class="btn-primary">Contact Professor</a>
-        <a href="{{ url_for('ta_coordinator.edit_request', course_id=course.id) }}" class="btn-primary">Edit Request</a>
-        <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">Assign TAs</a>
+        {% else %}
+        <form method="POST" action="{{ url_for('ta_coordinator.activate_request', course_id=course.id) }}">
+            <button type="submit" class="btn-primary" onclick="return confirm('Reactivate this request and course?')">Activate Request</button>
+        </form>
+        {% endif %}
+        <button class="btn-primary">Contact Professor</button>
+        <button class="btn-primary">Edit Request</button>
+        <button class="btn-primary">Assign TAs</button>
     </div>
 </div>
 {% endblock %}

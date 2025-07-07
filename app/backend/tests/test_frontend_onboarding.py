@@ -1,7 +1,14 @@
 import pytest
-from flask import Flask, render_template_string, url_for, render_template
-from jinja2 import TemplateNotFound
+from flask import Flask, render_template_string, render_template
 import os
+from app import db
+from flask_security import Security, SQLAlchemyUserDatastore
+from app.models import User, Role
+from app.backend.blueprints.auth.authentication import auth_bp
+
+
+user_datastore = SQLAlchemyUserDatastore(db, User, Role)
+security = Security()
 
 @pytest.fixture
 def app():
@@ -14,16 +21,17 @@ def app():
     app.config['APPLICATION_ROOT'] = '/'
     app.config['PREFERRED_URL_SCHEME'] = 'http'
 
-   
+    app.register_blueprint(auth_bp)
+
     @app.route('/login', methods=['GET', 'POST'])
     def login():
         return 'login page'
-    app.add_url_rule('/login', endpoint='auth.login', view_func=login)
+    app.add_url_rule('/login', endpoint='security.login', view_func=login)
 
     @app.route('/signup', methods=['GET', 'POST'])
     def signup():
         return 'signup page'
-    app.add_url_rule('/signup', endpoint='auth.signup', view_func=signup)
+    app.add_url_rule('/signup', endpoint='security.user_register', view_func=signup)
 
     return app
 
@@ -38,7 +46,7 @@ def test_login_template(app):
                             Enter your credentials to access your account
                         </p>
                     </div>
-                    <form method="POST" action="{{ url_for('auth.login') }}" class="space-y-4 p-6">
+                    <form method="POST" action="{{ url_for('security.login') }}" class="space-y-4 p-6">
                         {% with messages = get_flashed_messages(with_categories=true) %}
                             {% if messages %}
                                 {% for category, message in messages %}
@@ -67,7 +75,7 @@ def test_signup_template(app):
                             Fill in your details to register as a Teaching Assistant
                         </p>
                     </div>
-                    <form method="POST" action="{{ url_for('auth.signup') }}" enctype="multipart/form-data" class="space-y-3 p-6">
+                    <form method="POST" action="{{ url_for('auth.user_register') }}" enctype="multipart/form-data" class="space-y-3 p-6">
                         {% with messages = get_flashed_messages(with_categories=true) %}
                             {% if messages %}
                                 {% for category, message in messages %}
@@ -127,5 +135,5 @@ def test_home_template(app):
         assert "LOG IN" in rendered
         assert "SIGN UP" in rendered
         assert "ubc-logo.png" in rendered
-        assert "/login" in rendered or "auth.login" in rendered
-        assert "/signup" in rendered or "auth.signup" in rendered 
+        assert "/login" in rendered or "security.login" in rendered
+        assert "/user_register" in rendered or "auth.user_register" in rendered 

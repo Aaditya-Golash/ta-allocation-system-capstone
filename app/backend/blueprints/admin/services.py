@@ -1,14 +1,77 @@
 from app.extensions import db
 from flask import flash, abort
-from app.models import (User, UserRole, Role, Course, TAApplication, 
-                        TARequest, TAAssignment, TAReview)
-from werkzeug.security import generate_password_hash
+import secrets
+from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview)
+from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
 from sqlalchemy import or_
+from datetime import datetime
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
 # get the user role as a part of the query
+
+# ==========Dates==========
+
+def set_term_date(data):
+
+    check_term = db.session.query(Date).filter_by(
+        year=int(data.get("year")),
+        session=data.get("session"),
+        term=data.get("term")
+    ).first()
+
+    if check_term:
+        try:
+            check_term.academic_start = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
+            check_term.academic_end = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
+            check_term.application_start = datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None
+            check_term.application_end = datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None
+            check_term.is_active = False
+            db.session.commit()
+            return True, f"Term {data.get('term_name')} updated successfully!"
+
+        except Exception as e:
+            db.session.rollback()
+            return False, str(e)
+    else:
+        try:
+            new_term = Date(
+                name=data.get("session") + " " + data.get("term") + " " + str(data.get("year")),
+                year=int(data.get("year")),
+                session=data.get("session"),
+                term=data.get("term"),
+                academic_start=datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None,
+                academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
+                application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
+                application_end=datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None,
+                is_active=False
+            )
+            db.session.add(new_term)
+            db.session.commit()
+            return True, f"Term {data.get('term_name')} saved successfully!"
+        except Exception as e:
+            db.session.rollback()
+            return False, str(e)
+        
+def get_dates():
+    dates = db.session.query(Date).all()
+    return dates
+
+def manage_term_dates(term_id):
+    term_to_manage = db.session.query(Date).filter_by(id=term_id).first()
+    if term_to_manage is None:
+            abort(404)
+    try:
+        if term_to_manage.is_active:
+            term_to_manage.is_active = False
+        else:
+            term_to_manage.is_active = True
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(e)
+    return term_to_manage
 
 # ==========User==========
 
@@ -20,15 +83,15 @@ def get_users(role=None, name=None):
                 User.firstname,
                 User.lastname,
                 User.email,
-                User.is_active,
-                Role.role_name
+                User.active,
+                Role.name
             )
             .outerjoin(UserRole, User.id == UserRole.user_id)
             .outerjoin(Role, UserRole.role_id == Role.id)
         )
 
         if role:
-            query = query.filter(Role.role_name == role)
+            query = query.filter(Role.name == role)
 
         if name:
             name_like = f"%{name}%"
@@ -48,8 +111,8 @@ def get_users(role=None, name=None):
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
-                'role': user.role_name,
-                'is_active': 1 if user.is_active else 0
+                'role': user.name,
+                'active': 1 if user.active else 0
             }
             for user in users_data
         ]
@@ -67,7 +130,7 @@ def deactivate_user_account(user_id):
     if user_to_deactivate is None:
             abort(404)
     try:
-        user_to_deactivate.is_active = False
+        user_to_deactivate.active = False
         db.session.commit()
     except Exception as e:
         db.session.rollback()
@@ -83,7 +146,7 @@ def activate_user_account(user_id):
     if user_to_activate is None:
             abort(404)
     try:
-        user_to_activate.is_active = True
+        user_to_activate.active = True
         db.session.commit()
     except Exception as e:
         db.session.rollback()
@@ -107,7 +170,9 @@ def create_new_user(firstname, lastname, email, password, role, student_number=N
             firstname=firstname,
             lastname=lastname,
             email=email,
-            password_hash = generate_password_hash(password),
+            password = hash_password(password),
+            fs_uniquifier = secrets.token_hex(32)
+            # role=RoleEnum[role]
         )
 
         if role == '1':
@@ -142,7 +207,7 @@ def edit_user_profile(user_id, firstname, lastname, email, password, role, stude
         user_to_edit.firstname = firstname
         user_to_edit.lastname = lastname
         user_to_edit.email = email
-        user_to_edit.password_hash = generate_password_hash(password)
+        user_to_edit.password = hash_password(password)
 
         user_role = UserRole.query.filter_by(user_id=user_id).first()
 
