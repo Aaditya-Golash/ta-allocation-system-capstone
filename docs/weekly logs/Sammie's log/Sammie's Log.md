@@ -1,43 +1,43 @@
-
-# Cycle 12
-  ## Tuesday (24/06)
+# Cycle 13
+  ## Friday (27/06)
 
   ### Timesheet
-  ![alt text](image-29.png)
+  ![alt text](image-32.png)
+
   ### Current Tasks (Provide sufficient detail)
-    * #1: Reviewed PR [235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235#issuecomment-3003422289), [245](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/245#pullrequestreview-2956060395)
-    * #2: Adjusted my pull requests after merging Joshua's work in
-    
+    * #1: Working on coordinator and student portals
   ---
-  ## Wednesday (25/06)
-  ![alt text](image-30.png)
+
+  ## Saturday (28/06)
+
   ### Timesheet
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Still working on getting my branches fixed after the merge from yesterday
+  N/A - Away
   ---
 
-  ## Thursday (26/06)
-  ![alt text](image-31.png)
+  ## Sunday (29/06)
+
   ### Timesheet
-
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Continued front end development
-
+  N/A - Away
   ---
 
-    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+  ## Monday (30/06)
+
+  ### Timesheet
+  N/A - Away
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-    This cycle I made progress on several pieces of functionality, but experienced delays due to my PRs not being reviewed in a timely manner. This created significant merge conflicts that took extra time to resolve. We also had to briefly pause development to set up Docker, but that is now operational. The system is about halfway functional, with frontend work actively progressing.
-
+  This was a very quite cycle on my part as I went away through most of it
 
   Retrospective
-  Reviews need to happen faster so we can avoid costly merge conflicts. The pause to set up Docker was worth it. Overall, progress is steady, but we need more responsiveness from the group moving forward.
-  
+  The process is still slower than we need it to be to fully meet deadlines
+
+
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * I will be away for the next cycle
+    * Finalize small details before MVP
+
 
 # Cycle 2 and 3
   ## Sunday (18/5)
@@ -527,6 +527,45 @@
     * Finish off my portals
     * Get testing started 
 
+# Cycle 12
+  ## Tuesday (24/06)
+
+  ### Timesheet
+  ![alt text](image-29.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Reviewed PR [235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235#issuecomment-3003422289), [245](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/245#pullrequestreview-2956060395)
+    * #2: Adjusted my pull requests after merging Joshua's work in
+    
+  ---
+  ## Wednesday (25/06)
+  ![alt text](image-30.png)
+  ### Timesheet
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Still working on getting my branches fixed after the merge from yesterday
+  ---
+
+  ## Thursday (26/06)
+  ![alt text](image-31.png)
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Continued front end development
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+    This cycle I made progress on several pieces of functionality, but experienced delays due to my PRs not being reviewed in a timely manner. This created significant merge conflicts that took extra time to resolve. We also had to briefly pause development to set up Docker, but that is now operational. The system is about halfway functional, with frontend work actively progressing.
+
+
+  Retrospective
+  Reviews need to happen faster so we can avoid costly merge conflicts. The pause to set up Docker was worth it. Overall, progress is steady, but we need more responsiveness from the group moving forward.
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * I will be away for the next cycle
 
 ___________________________________________________________________________________________________
 
