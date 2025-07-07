@@ -22,8 +22,10 @@ Follow these steps to get your development environment running:
 
     ```
     SECRET_KEY=[YOUR_KEY_HERE]
+    SECURITY_PASSWORD_SALT=[YOUR_SALT_HERE]
     DB_TEST_NAME=ta_allocation_test
 
+    MYSQL_HOST=mysql-server
     MYSQL_ROOT_PASSWORD=[YOUR_PASSWORD_HERE]
     MYSQL_DATABASE=ta_allocation
     MYSQL_USER=[YOUR_USER_HERE]
@@ -31,6 +33,12 @@ Follow these steps to get your development environment running:
     ```
 
     MYSQL_USER and DB_TEST_NAME should not be changed, and should stay as these values. As for the other variables, you are free to input your own passwords and users. It is arbitrary, as you are setting them here. I would recommend something like "user" for MYSQL_USER.
+
+    For the salt, it is recommended to get a proper salt string. You can generate one easily by running
+    ```
+    python import secrets; print(secrets.token_hex(64))
+    ```
+    in your terminal if you have python installed
 
 3.  **Build and run the application:**
     This command will build the Docker images for the services and start the containers.

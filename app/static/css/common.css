@@ -49,6 +49,9 @@ button,
   display: flex; 
   justify-content: flex-end; 
   align-items: center;
+  display: flex; 
+  justify-content: flex-end; 
+  align-items: center;
 }
 
 /* Button hover state */
@@ -334,6 +337,23 @@ textarea {
   margin-top: 0.5rem;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
+#session-picker,
+#term-picker,
+#dates-table-container{
+    margin-left: 1rem;
+}
+#date-row{
+    margin-top:1rem;
+}
+#dates-second-table-container{
+    margin-top: 2rem;
+    overflow-y: scroll;
+}
+#term-actions{
+    display: inline;
+}
+
+
 
 
 /* Course list container */

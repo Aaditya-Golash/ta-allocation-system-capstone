@@ -1,3 +1,4 @@
+import secrets
 from app.models import db 
 from datetime import time, date, datetime, timezone
 from app.models import (
@@ -7,36 +8,38 @@ from app.models import (
     StudentApplicationResponse, Date, StudentProfile, StudentAvailability,
     ExportLog, DayOfWeek, TARequestStatus, ApplicationStatus, AssignmentStatus, QuestionType, ExportType
 )
+from flask_security.utils import hash_password
 
 def seed():
 
     try:
 
         roles = [
-            Role(role_name='student'),
-            Role(role_name='instructor'),
-            Role(role_name='scheduler'),
-            Role(role_name='admin'),
+            Role(name='student'),
+            Role(name='instructor'),
+            Role(name='scheduler'),
+            Role(name='admin'),
         ]
         db.session.add_all(roles)
         db.session.commit()  # Commit so roles get IDs assigned
 
+        #TODO the seeding probably needs to be changed for Users to use the datastore.
         # 2. Insert users
         users = [
-            User(email='abc@gmail.com', firstname='Student', lastname='One', password_hash='dummyhash1', student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, is_active=True),
-            User(email='def@gmail.com', firstname='Instructor', lastname='One', password_hash='dummyhash2', profile_picture_data=None, is_active=True),
-            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password_hash='dummyhash3', profile_picture_data=None, is_active=True),
-            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password_hash='dummyhash4', profile_picture_data=None, is_active=True),
-            User(email='mno@gmail.com', firstname='Student', lastname='Two', password_hash='dummyhash5', student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, is_active=True),
-            User(email='pqr@gmail.com', firstname='Instructor', lastname='Two', password_hash='dummyhash6', profile_picture_data=None, is_active=True),
-            User(email='stu@gmail.com', firstname='Scheduler', lastname='Two', password_hash='dummyhash7', profile_picture_data=None, is_active=True),
-            User(email='vwx@gmail.com', firstname='Admin', lastname='Two', password_hash='dummyhash8', profile_picture_data=None, is_active=True)
+            User(email='abc@gmail.com', firstname='Student', lastname='One', password=hash_password('dummyhash1'), student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='def@gmail.com', firstname='Instructor', lastname='One', password=hash_password('dummyhash2'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('dummyhash3'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password=hash_password('dummyhash4'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='mno@gmail.com', firstname='Student', lastname='Two', password=hash_password('dummyhash5'), student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='pqr@gmail.com', firstname='Instructor', lastname='Two', password=hash_password('dummyhash6'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='stu@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('dummyhash7'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='vwx@gmail.com', firstname='Admin', lastname='Two', password=hash_password('dummyhash8'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16))
         ]
         db.session.add_all(users)
         db.session.commit()
 
-        # Map role_name -> role_id
-        role_map = {role.role_name: role.id for role in db.session.query(Role).all()}
+        # Map name -> role_id
+        role_map = {role.name: role.id for role in db.session.query(Role).all()}
 
         # Map users
         users = db.session.query(User).all()
@@ -44,6 +47,9 @@ def seed():
         # Create UserRole entries
         user_roles = [
             UserRole(user_id=users[0].id, role_id=role_map['student']),
+            UserRole(user_id=users[0].id, role_id=role_map['instructor']),
+            UserRole(user_id=users[0].id, role_id=role_map['scheduler']),
+            UserRole(user_id=users[0].id, role_id=role_map['admin']),
             UserRole(user_id=users[1].id, role_id=role_map['instructor']),
             UserRole(user_id=users[2].id, role_id=role_map['scheduler']),
             UserRole(user_id=users[3].id, role_id=role_map['admin']),
@@ -379,7 +385,7 @@ def seed():
 
         dates = [
             Date(
-                name="Fall 2025 Semester",
+                name="Winter T1 2025",
                 academic_start=date(2025, 9, 1),
                 academic_end=date(2025, 12, 15),
                 application_start=date(2025, 7, 1),
@@ -387,7 +393,7 @@ def seed():
                 coordinator_id=3
             ),
             Date(
-                name="Winter 2026 Semester",
+                name="Winter T2 2026",
                 academic_start=date(2026, 1, 5),
                 academic_end=date(2026, 4, 20),
                 application_start=date(2025, 11, 1),

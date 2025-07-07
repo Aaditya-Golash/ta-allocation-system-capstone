@@ -1,17 +1,29 @@
-from flask import Blueprint, jsonify, redirect, render_template, request, url_for
+from flask import Blueprint, redirect, render_template, request, url_for, abort, session
 from flask_login import login_required, current_user
+from flask_security import auth_required, current_user
 from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
 from datetime import datetime, timedelta
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
 
+@students_bp.before_request
+def before_students_request():
+    auth_required('session', 'token')
+
+    if not current_user.has_role('student'):
+        abort(403)
+    else:
+        session['current_role'] = 'student'
+
 @students_bp.route('/dashboard')
 def student_dashboard():
+    session['current_role'] = 'student'
 
     courses = (
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
+        .filter(Course.is_active == True)
         .all()
     )
 
@@ -32,6 +44,11 @@ def apply_to_course(course_id):
 
     # THIS IS TEMPORARY AND NEEDS RBA
     student_id = 1  # TODO TEMPORARY
+    
+    course = Course.query.get_or_404(course_id)
+    if not course.is_active:
+        return "This course is no longer accepting applications.", 403
+
     new_application = TAApplication(
         student_id=student_id,
         course_id=course_id,
@@ -51,6 +68,7 @@ def view_position(course_id):
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
         .filter(Course.id == course_id)
+        .filter(Course.id == course_id, Course.is_active == True)
         .first()
     )
 
@@ -125,6 +143,8 @@ def candidate_home():
         .join(User, Course.instructor_id == User.id)
         .filter(TAApplication.student_id == student_id)
         .filter(TAApplication.status.in_([ApplicationStatus.Pending]))
+        .filter(TAApplication.is_active == True)
+        .filter(Course.is_active == True)
         .all()
     )
 
@@ -150,6 +170,8 @@ def candidate_home():
         )
         .filter(TAAssignment.student_id == student_id)
         .filter(TAAssignment.status.in_(['Pending', 'Accepted', 'Confirmed']))
+        .filter(TAAssignment.is_active == True)
+        .filter(Course.is_active == True)
         .all()
     )
 

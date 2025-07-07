@@ -1,5 +1,7 @@
 from flask_sqlalchemy import SQLAlchemy # type: ignore
-from flask_jwt_extended import JWTManager
+from flask_security import Security
+from flask_login import LoginManager
 
-jwt = JWTManager()
 db = SQLAlchemy()
+security = Security()
+login_manager = LoginManager()
