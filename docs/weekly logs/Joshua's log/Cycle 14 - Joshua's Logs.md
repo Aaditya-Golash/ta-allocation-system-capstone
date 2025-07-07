@@ -76,7 +76,7 @@
 </table>
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
-
+The past few cycles have been rough. The break in classes made me lazy with keeping track of my time on Clockify and my weekly logs. I also feel like the team has slowed down considerably in work being done and the speed at which code is being reviewed. I'm feeling quite defeated in regards to the project as a whole, and getting morale back to continue to push on and finish the app is going to have to be a conscious and deliberate process. 
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
   * Get back to staying consistent with tracking time in Clockify and keeping logs
