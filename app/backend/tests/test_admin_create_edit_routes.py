@@ -1,6 +1,7 @@
 import pytest
+import secrets
 from app.models import User, UserRole, Role
-from werkzeug.security import check_password_hash
+from flask_security import verify_password
 from app import create_app, db
 
 
@@ -26,21 +27,33 @@ def client(app):
 @pytest.fixture
 def sample_roles(app):
     # Insert roles only if they do not exist already
-    if not Role.query.filter_by(role_name='student').first():
-        db.session.add(Role(role_name='student'))
-    if not Role.query.filter_by(role_name='instructor').first():
-        db.session.add(Role(role_name='instructor'))
+    if not Role.query.filter_by(name='student').first():
+        db.session.add(Role(name='student'))
+    if not Role.query.filter_by(name='instructor').first():
+        db.session.add(Role(name='instructor'))
     db.session.commit()
-    return Role.query.filter(Role.role_name.in_(['student', 'instructor'])).all()
+    return Role.query.filter(Role.name.in_(['student', 'instructor'])).all()
 
 
 def test_create_user_page_get(client):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     res = client.get('/admin/create')
     assert res.status_code == 200
     assert b'Create User' in res.data
 
 
 def test_create_user_success(client, sample_roles):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     res = client.post('/admin/create', data={
         'firstname': 'John',
         'lastname': 'Doe',
@@ -61,11 +74,17 @@ def test_create_user_success(client, sample_roles):
     assert user is not None
     assert user.firstname == 'John'
     assert user.student_program == 'Computer Science'
-    assert check_password_hash(user.password_hash, 'Password123!')
+    assert verify_password('Password123!', user.password)
 
 
 def test_create_user_duplicate_email(client, sample_roles):
-    user = User(firstname='Jane', lastname='Doe', email='jane@example.com', password_hash='hashed')
+    
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
+    user = User(firstname='Jane', lastname='Doe', email='jane@example.com', password='hashed', fs_uniquifier=secrets.token_hex(32))
     db.session.add(user)
     db.session.commit()
 
@@ -84,14 +103,21 @@ def test_create_user_duplicate_email(client, sample_roles):
 
 
 def test_edit_user_get(client, sample_roles):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     user = User(
         firstname='Sam',
         lastname='Smith',
         email='samsmith@example.com',
-        password_hash='hashed',
+        password='hashed',
         student_number='321321',
         student_program='Mathematics',
-        student_year=1
+        student_year=1,
+        fs_uniquifier=secrets.token_hex(32)
     )
     db.session.add(user)
     db.session.flush()
@@ -105,14 +131,21 @@ def test_edit_user_get(client, sample_roles):
 
 
 def test_edit_user_post(client, sample_roles):
+
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     user = User(
         firstname='Kilo',
         lastname='Meter',
         email='kilometer2@example.com',
-        password_hash='oldhash',
+        password='oldhash',
         student_number='00000000',
         student_program='Physics',
-        student_year=1
+        student_year=1,
+        fs_uniquifier=secrets.token_hex(32)
     )
     db.session.add(user)
     db.session.flush()
@@ -137,5 +170,5 @@ def test_edit_user_post(client, sample_roles):
     updated = db.session.get(User, user.id)
     assert updated.firstname == 'Emily'
     assert updated.student_program == 'Statistics'
-    assert check_password_hash(updated.password_hash, 'NewPassword123!')
+    assert verify_password('NewPassword123!', updated.password)
 

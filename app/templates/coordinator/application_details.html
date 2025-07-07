@@ -41,12 +41,20 @@
                             {{ course.course_code }} - {{ course.title }}
                         </a>
                     </td>
-                    <td>{{ app.status.value }}</td>
+                    <td>
+                        <span class="status-badge {{ 'active' if app.is_active else 'inactive' }}">
+                            {{ 'Active' if app.is_active else 'Inactive' }}
+                        </span>
+                    </td>
                     <td>{{ app.application_date }}</td>
                     <td>
-                        {% if app.status.value == 'Rejected' %}
-                            <form method="POST" action="{{ url_for('ta_coordinator.delete_application', application_id=app.id, return_to=application.id) }}" class="delete-form" style="display:inline;">
-                                <button type="submit" class="btn-primary">Delete</button>
+                        {% if app.is_active %}
+                            <form method="POST" action="{{ url_for('ta_coordinator.deactivate_application', application_id=app.id) }}" style="display:inline;">
+                            <button type="submit" onclick="return confirm('Deactivate this application?')" class="btn-primary">Deactivate</button>
+                            </form>
+                        {% else %}
+                            <form method="POST" action="{{ url_for('ta_coordinator.activate_application', application_id=app.id) }}" style="display:inline;">
+                            <button type="submit" onclick="return confirm('Activate this application?')" class="btn-primary">Activate</button>
                             </form>
                         {% endif %}
                     </td>

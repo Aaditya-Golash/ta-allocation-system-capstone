@@ -1,27 +1,54 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, session
 from app.extensions import db
 from app.models import Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment
 from flask_login import current_user
+from flask_security import auth_required
 from datetime import date, datetime
 from markupsafe import escape
 import re
+from sqlalchemy import func, case
+from flask import request as flask_request 
+
 
 ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordinator')
+
+@ta_coordinators_bp.before_request
+def before_ta_coordinators_request():
+    auth_required('session', 'token')
+
+    if not current_user.has_role('scheduler'):
+        abort(403)
+    else:
+        session['current_role'] = 'scheduler'
 
 # Coordinator Dashboard showing course requests and applications summary
 @ta_coordinators_bp.route('/')
 def dashboard():
+    session['current_role'] = 'scheduler'
     courses = (
-        db.session.query(Course, User, TARequest)
-        .join(User, Course.instructor_id == User.id)
-        .outerjoin(TARequest, TARequest.course_id == Course.id)
-        .all()
+        db.session.query(
+        Course,
+        User,
+        TARequest,
+        func.sum(
+            case(
+                ((TAAssignment.is_active == True) & (TAAssignment.status == 'Accepted'),1),
+                else_=0
+            )
+        ).label('assigned_tas_count')
     )
+    .join(User, Course.instructor_id == User.id)
+    .outerjoin(TARequest, TARequest.course_id == Course.id)
+    .outerjoin(TAAssignment, TAAssignment.course_id == Course.id)
+    .group_by(Course.id, User.id, TARequest.id)
+    .all()
+)
 
     applications = (
         db.session.query(TAApplication, User, Course)
         .join(User, TAApplication.student_id == User.id)
         .join(Course, TAApplication.course_id == Course.id)
+        .filter(TAApplication.is_active == True)
         .all()
     )
 
@@ -267,14 +294,19 @@ def issue_board():
         db.session.query(Course)
         .outerjoin(TAApplication, TAApplication.course_id == Course.id)
         .filter(TAApplication.id.is_(None))
+        .filter(Course.is_active == True)
         .all()
     )
 
     declined_assignments = (
         db.session.query(TAAssignment)
-        .filter(TAApplication.status == ApplicationStatus.Rejected)
+        .join(Course, TAAssignment.course_id == Course.id)
+        .filter(TAAssignment.status == 'Declined')
+        .filter(TAAssignment.is_active == True)
+        .filter(Course.is_active == True)
         .all()
     )
+
 
     return render_template(
         'coordinator/issue_board.html',
