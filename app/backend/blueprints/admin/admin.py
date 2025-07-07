@@ -9,9 +9,21 @@ from .forms import CreateUserForm
 from .services import create_new_user, UserCreationError
 from app.extensions import db
 from datetime import datetime, timezone
+from flask_security import auth_required, current_user
 
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
+
+# This function runs before any view is run in the blueprint. Ensures login and the required role
+# TODO alter this to land to specific error pages
+@admin_bp.before_request
+def before_admin_request():
+    auth_required('session', 'token')
+
+    if not current_user.has_role('admin'):
+        abort(403)
+    else:
+        session['current_role'] = 'admin'
 
 
 @admin_bp.route('/', methods=["GET", "POST"])
@@ -107,7 +119,7 @@ def edit_user(user_id):
         user_role = UserRole.query.filter_by(user_id=user_id).first()
         form.role.data = str(user_role.role_id)
         role = Role.query.filter_by(id=user_role.role_id).first()
-        if role.role_name == 'student':
+        if role.name == 'student':
             form.student_number.data = user.student_number
             form.student_program.data = user.student_program
             form.student_year.data = str(user.student_year)
@@ -161,6 +173,8 @@ def activate_user(user_id):
         current_year=datetime.now().year,
         users=users
     )
+
+
 
 
 # ==========Courses==========

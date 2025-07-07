@@ -1,8 +1,8 @@
 from app.extensions import db
 from flask import flash, abort
-from app.models import (User, UserRole, Role, Date, Course, TAApplication, 
-                        TARequest, TAAssignment, TAReview)
-from werkzeug.security import generate_password_hash
+import secrets
+from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview)
+from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
 from sqlalchemy import or_
 from datetime import datetime
@@ -83,15 +83,15 @@ def get_users(role=None, name=None):
                 User.firstname,
                 User.lastname,
                 User.email,
-                User.is_active,
-                Role.role_name
+                User.active,
+                Role.name
             )
             .outerjoin(UserRole, User.id == UserRole.user_id)
             .outerjoin(Role, UserRole.role_id == Role.id)
         )
 
         if role:
-            query = query.filter(Role.role_name == role)
+            query = query.filter(Role.name == role)
 
         if name:
             name_like = f"%{name}%"
@@ -111,8 +111,8 @@ def get_users(role=None, name=None):
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
-                'role': user.role_name,
-                'is_active': 1 if user.is_active else 0
+                'role': user.name,
+                'active': 1 if user.active else 0
             }
             for user in users_data
         ]
@@ -130,7 +130,7 @@ def deactivate_user_account(user_id):
     if user_to_deactivate is None:
             abort(404)
     try:
-        user_to_deactivate.is_active = False
+        user_to_deactivate.active = False
         db.session.commit()
     except Exception as e:
         db.session.rollback()
@@ -146,7 +146,7 @@ def activate_user_account(user_id):
     if user_to_activate is None:
             abort(404)
     try:
-        user_to_activate.is_active = True
+        user_to_activate.active = True
         db.session.commit()
     except Exception as e:
         db.session.rollback()
@@ -170,7 +170,9 @@ def create_new_user(firstname, lastname, email, password, role, student_number=N
             firstname=firstname,
             lastname=lastname,
             email=email,
-            password_hash = generate_password_hash(password),
+            password = hash_password(password),
+            fs_uniquifier = secrets.token_hex(32)
+            # role=RoleEnum[role]
         )
 
         if role == '1':
@@ -205,7 +207,7 @@ def edit_user_profile(user_id, firstname, lastname, email, password, role, stude
         user_to_edit.firstname = firstname
         user_to_edit.lastname = lastname
         user_to_edit.email = email
-        user_to_edit.password_hash = generate_password_hash(password)
+        user_to_edit.password = hash_password(password)
 
         user_role = UserRole.query.filter_by(user_id=user_id).first()
 

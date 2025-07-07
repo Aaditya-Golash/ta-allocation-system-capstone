@@ -1,8 +1,9 @@
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify, send_from_directory, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
-from flask_jwt_extended import JWTManager
+from flask_security import SQLAlchemyUserDatastore, current_user
 import os
 import mysql.connector
+from pprint import pformat
 
 import json as _json
 import flask.json
@@ -10,8 +11,10 @@ flask.json.JSONEncoder = _json.JSONEncoder
 
 from dotenv import load_dotenv
 from app.backend.blueprints.routes import register_blueprints
-from app.extensions import db, jwt
+from app.extensions import db, security
 from app.seed import seed
+from app.models import User, Role
+from app.backend.forms.signup_form import ExtendedRegisterForm
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
@@ -20,7 +23,7 @@ css_path = os.path.join(basedir, 'static', 'css')
 js_path = os.path.join(basedir, 'static', 'js')
 img_path = os.path.join(basedir, 'static', 'images')
 project_root = os.path.dirname(basedir)
-load_dotenv(os.path.join(project_root, '.env'))
+
 
 def create_app(test_config=None):
 
@@ -30,6 +33,8 @@ def create_app(test_config=None):
         static_url_path='/static',
         template_folder='templates'
     )
+
+    
 
     @app.route('/static/css/<path:filename>')
     def css_static(filename):
@@ -51,19 +56,45 @@ def create_app(test_config=None):
     db_host = os.environ.get('MYSQL_HOST')
 
     app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
-
-    #app.config['SQLALCHEMY_DATABASE_URI'] = (
-    #    f"mysql+pymysql://{os.environ.get('DB_USER', 'root')}:{os.environ.get('DB_PASSWORD', '')}"
-    #    f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '3306')}/{os.environ.get('DB_NAME', 'ta_allocation')}"
-    #)
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+    app.config['UPLOAD_FOLDER'] = 'app/static/uploads'
+
+
+    # ============ Flask-Security Configuration ============
+
+    # set the system pepper and hashing
+    app.config['SECURITY_PASSWORD_SALT'] = os.environ.get('SECURITY_PASSWORD_SALT')
+    app.config['SECURITY_PASSWORD_HASH'] = 'pbkdf2_sha256'
+
+    app.config['REMEMBER_COOKIE_SAMESITE'] = "strict"
+    app.config['SESSION_COOKIE_SAMESITE'] = "strict"
+
+    # Flask-Security service configs. Currently set to false for now
+    app.config['SECURITY_SEND_REGISTER_EMAIL'] = False
+    app.config['SECURITY_RECOVERABLE'] = False
+    app.config['SECURITY_CHANGEABLE'] = False
+
+    # Specifying custom templates
+    app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'security/custom_login.html'
+    app.config['SECURITY_POST_LOGIN_VIEW'] = 'auth.post_login_router'
+
+    app.config['SECURITY_REGISTERABLE'] = True
+    app.config['SECURITY_REGISTER_USER_TEMPLATE'] = 'security/custom_signup.html'
+    app.config['SECURITY_REGISTER_FORM'] = ExtendedRegisterForm
+    app.config['SECURITY_POST_REGISTER_HANDLER'] = 'app.backend.blueprints.auth.services.post_register_handler'
+
+
+    # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
+    user_datastore = SQLAlchemyUserDatastore(db, User, Role)
+    # register user handler is being called in the init and not in the app config because the handler needs to interact with the user before it is saved
+    security.init_app(app, user_datastore)
 
     # Apply test config if provided
     if test_config is not None:
         app.config.update(test_config)
 
     db.init_app(app)
-    jwt.init_app(app)
     register_blueprints(app)
 
     @app.route("/tas")
@@ -88,8 +119,9 @@ def create_app(test_config=None):
 
 def create_database(app):
     with app.app_context():
-            db.drop_all()
-            print("Database dropped!")
-            db.create_all()
-            seed()
+        db.drop_all()
+        print("Database dropped!")
+        db.create_all()
+        seed()
+
     print("Database created!")
