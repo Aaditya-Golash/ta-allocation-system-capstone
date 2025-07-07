@@ -528,7 +528,53 @@ Clockify tracking remained consistent on active days. The team meeting helped cl
 - Conduct regular PR reviews and assist teammates  
 - Continue internal testing for layout, validation, and responsiveness  
 - Maintain daily time tracking via Clockify  
-- Aim for PR submissions for at least one full new page set  
+- Aim for PR submissions for at least one full new page set
+
+# **Cycle 14: Tuesday (1/7) ~ Thursday (3/7)**
+
+### **Tuesday (1/7)**  
+**Timesheet**  
+**Clockify Report:** 04:09:08 – Logged via Clockify  
+
+**Current Tasks**  
+- Participated in a team debugging session where multiple errors were identified and resolved  
+- Reviewed 1 pull request and provided feedback [#263](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/263) 
+- Continued development of the "Create/Edit Course" page for the TA Coordinator portal  
+
+### **Wednesday (2/7)**  
+**Timesheet**  
+**Clockify Report:** 01:17:36 – Logged via Clockify  
+
+**Current Tasks**  
+- Reviewed 4 pull requests from teammates[#264](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/264) ,[#267](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/267) ,[#269](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/269),[#271](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/271)
+- Identified issues in previously submitted PR and planned necessary fixes  
+- Continued improving the layout and logic of the TA Coordinator page based on feedback  
+
+### **Thursday (3/7)**  
+**Timesheet**  
+**Clockify Report:** 01:33:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Attended team meeting where everyone shared their final progress  
+- Participated in MVP presentation prep meeting and provided structural input on the slide deck (no direct edits made this cycle)
+- Finalize and merge TA Coordinator "Create/Edit Course" pages
+  
+<img width="805" alt="Screenshot 2025-07-05 at 19 15 26" src="https://github.com/user-attachments/assets/6d158803-009e-42c0-8cbe-3ab763fc1bff" />
+
+## **Cycle 14 – Goal Review**
+
+### **Reflection**  
+This cycle was essential in tying together the MVP. From implementing final features to preparing the demo presentation, focus shifted toward both polish and clarity in communication.
+
+### **Retrospective**  
+Frontend progress on the TA Coordinator pages moved forward strongly. Clockify tracking was consistent, and the team worked well under time pressure. Collaboration during meetings and presentation prep was efficient and aligned with goals.
+
+## **Next Cycle Goals (Cycle 15: Friday 4/7 ~ Monday 7/7)**  
+- Deliver the MVP presentation   
+- Continue reviewing teammate PRs and testing merged features  
+- Maintain daily Clockify logs  
+  
+
 
 
 
