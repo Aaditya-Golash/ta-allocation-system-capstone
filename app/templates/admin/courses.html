@@ -41,7 +41,11 @@
             {% if active_courses %}
                 {% for course in active_courses %}
                     <tr>
-                        <td>{{ course.course_code }}: {{ course.title }}</td>
+                        <td>
+                            <a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}">
+                            {{ course.course_code }}: {{ course.title }}
+                            </a>
+                        </td>
                         <td>
                             <a href="{{ url_for('admin.user_profile', user_id=course.instructor_id) }}">
                                 {{ course.instructor_name }}

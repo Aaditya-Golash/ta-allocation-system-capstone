@@ -51,7 +51,11 @@
                                     {{ request.instructor_name }}
                                 </a>
                             </td>
-                            <td>{{ request.course_code }}: {{ request.title }}</td>
+                            <td>
+                                <a href="{{ url_for('ta_coordinator.request_details', course_id=request.course_id) }}">
+                                {{ request.course_code }}: {{ request.title }}
+                                </a>
+                            </td>
                             
                                 <td>
                                     <button>Edit</button>

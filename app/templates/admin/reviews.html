@@ -55,7 +55,11 @@
                                 <a href="{{ url_for('admin.user_profile', user_id=review.reviewer_id) }}">
                                     {{ review.instructor_name }}
                             </a>
-                            </td><td>{{ review.course_code }}: {{ review.title }}</td>
+                            </td><td>
+                                <a href="{{ url_for('ta_coordinator.request_details', course_id=review.course_id) }}">
+                                {{ review.course_code }}: {{ review.title }}
+                                </a>
+                            </td>
                                 <td>
                                     <button>Edit</button>
                                     <form method="POST" action="{{ url_for('admin.remove_reviews', review_id=review.id) }}" style="display:inline;">
