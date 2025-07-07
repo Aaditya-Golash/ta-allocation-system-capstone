@@ -39,7 +39,7 @@ def dashboard():
     )
 
     return render_template(
-        'ta_coordinator_dashboard.html',
+        'coordinator/ta_coordinator_dashboard.html',
         courses=courses,
         applications=applications,
         no_applications_count=no_applications_count,
@@ -285,66 +285,67 @@ def issue_board():
 
 @ta_coordinators_bp.route('/manage-term', methods=['POST'])
 def manage_term():
-    action = request.form.get('action')
-    
-    # Sanitize inputs
-    term_code = request.form['term_code'].strip()
-    term_name = request.form['term_name'].strip()
-    start_date = request.form['start_date']
-    end_date = request.form['end_date']
+    action     = request.form.get('action')
+    term_code  = request.form.get('term_code', '').strip()
+    term_name  = request.form.get('term_name', '').strip()
+    start_date = request.form.get('start_date')
+    end_date   = request.form.get('end_date')
 
-    # Term format validation
-    VALID_TERM_REGEX = re.compile(r"^\d{4}(S[12]|W[12])$")
-
-    if not VALID_TERM_REGEX.match(term_code):
-        flash("Invalid term code. Use format like '2025S1', '2025S2', '2025W1', or '2026W2'.", "danger")
+    # 0) Year consistency
+    year = term_code[:4]
+    if start_date[:4] != year or end_date[:4] != year:
+        flash("Start/End dates must be in the same year as your term code.", "danger")
         return redirect(url_for('ta_coordinator.terms_courses'))
 
-    # Empty input check
+    # 1) Blank/whitespace check
     if not term_code or not term_name:
-        flash("Term code and name cannot be empty or whitespace.", "danger")
+        flash("Term code and name cannot be blank.", "danger")
         return redirect(url_for('ta_coordinator.terms_courses'))
 
-    # Date logic check
+    # 2) Date logic
     if start_date > end_date:
-        flash("Start date cannot be after end date.", "danger")
+        flash("Start date must be on or before end date.", "danger")
         return redirect(url_for('ta_coordinator.terms_courses'))
 
+    # 3) Term-format validation
+    VALID_TERM_REGEX = re.compile(r"^\d{4}(S[12]|W[12])$")
+    if not VALID_TERM_REGEX.match(term_code):
+        flash("Invalid term code. Use format like '2025S1', '2025W1', etc.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    # 4) Branch on action
     if action == 'add_term':
         if Term.query.get(term_code):
             flash("This term already exists.", "danger")
             return redirect(url_for('ta_coordinator.terms_courses'))
-
-        term = Term(
-            code=str(escape(term_code)),
-            name=str(escape(term_name)),
+        db.session.add(Term(
+            code=escape(term_code),
+            name=escape(term_name),
             start_date=start_date,
             end_date=end_date,
             is_active=True
-        )
-        db.session.add(term)
-        flash(f"Term {term.code} added successfully.", 'success')
+        ))
+        flash(f"Term {term_code} added.", "success")
 
     elif action == 'edit_term':
-        original_code = request.form.get('original_code')
-        term = Term.query.get(original_code)
-        if term:
-            term.code = str(escape(term_code))
-            term.name = str(escape(term_name))
-            term.start_date = start_date
-            term.end_date = end_date
-            flash(f"Term {term.code} updated successfully.", 'success')
+        term = Term.query.get(request.form['original_code'])
+        if not term:
+            flash("Term not found.", "danger")
         else:
-            flash(f"Term not found.", 'danger')
+            term.code, term.name = escape(term_code), escape(term_name)
+            term.start_date, term.end_date = start_date, end_date
+            flash(f"Term {term_code} updated.", "success")
 
     elif action == 'toggle_term':
         term = Term.query.get(term_code)
         if term:
             term.is_active = not term.is_active
-            status = "activated" if term.is_active else "deactivated"
-            flash(f"Term {term.code} has been {status}.", 'info')
+            flash(f"Term {term_code} {'activated' if term.is_active else 'deactivated'}.", "info")
         else:
-            flash(f"Term not found.", 'danger')
+            flash("Term not found.", "danger")
+
+    else:
+        flash("Unknown action.", "warning")
 
     db.session.commit()
     return redirect(url_for('ta_coordinator.terms_courses'))
@@ -352,13 +353,19 @@ def manage_term():
 
 @ta_coordinators_bp.route('/terms-courses')
 def terms_courses():
-    terms = Term.query.order_by(Term.start_date).all()
+    # only include real UBCO terms (S1, S2, W1, W2)
+    VALID_TERM_REGEX = re.compile(r'^\d{4}(S[12]|W[12])$')
+    all_terms = Term.query.order_by(Term.start_date).all()
+    terms = [t for t in all_terms if VALID_TERM_REGEX.match(t.code)]
+
     courses = Course.query.order_by(Course.course_code).all()
-    instructors = User.query.filter(User.roles.any(role_name="Instructor")).all()
+    instructors = User.query.filter(
+        User.roles.any(role_name="Instructor")
+    ).all()
 
     # Get distinct categories from DB (or fallback to default)
     default_categories = ["Computer Science", "Mathematics", "Physics", "Statistics"]
-    existing = set(course.category for course in courses if course.category)
+    existing = {c.category for c in courses if c.category}
     categories = sorted(existing.union(default_categories))
 
     return render_template(
@@ -372,37 +379,45 @@ def terms_courses():
 
 @ta_coordinators_bp.route('/manage-course', methods=['POST'])
 def manage_course():
-    action = request.form.get('action')
-    
-    # Sanitize and validate inputs
-    course_code = str(escape(course_code))
-    title = str(escape(title))
-    section = str(escape(section))
-    term = str(escape(term))
-    category = str(escape(category))
+    action        = request.form.get('action')
+    # raw values and trimming (aligned to your <input name="…">s)
+    raw_code      = request.form.get('course_code',    '').strip()
+    raw_title     = request.form.get('course_title',   '').strip()
+    raw_section   = request.form.get('course_section', '').strip()
+    raw_term      = request.form.get('course_term',    '').strip()
+    raw_category  = request.form.get('course_category','').strip()
+    raw_instructor= request.form.get('instructor_id',  '').strip()
 
-    
+    # 1) validate empties
+    if not raw_code or not raw_title or not raw_section:
+        flash("Course code, title, and section cannot be blank.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    # 2) only COSC allowed
+    if not raw_code.upper().startswith("COSC"):
+        flash("Only COSC courses are supported.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    # 3) check duplicates for add_course
     if action == 'add_course':
-        if Course.query.filter_by(course_code=course_code, section=section, term=term).first():
-            flash("This course with the same section already exists for that term.", "danger")
+        dup = Course.query.filter_by(
+            course_code=raw_code,
+            section=raw_section,
+            term=raw_term
+        ).first()
+        if dup:
+            flash("This course/section already exists for that term.", "danger")
             return redirect(url_for('ta_coordinator.terms_courses'))
 
-    if not course_code or not title or not section:
-        flash("Course code, title, and section cannot be empty or just whitespace.", "danger")
-        return redirect(url_for('ta_coordinator.terms_courses'))
-    if not course_code.startswith("COSC"):
-        flash("Only COSC (Computer Science) courses are supported.", "danger")
-        return redirect(url_for('ta_coordinator.terms_courses'))
+    # 4) now escape & convert once, for all branches
+    course_code   = escape(raw_code)
+    title         = escape(raw_title)
+    section       = escape(raw_section)
+    term          = escape(raw_term)
+    category      = escape(raw_category)
+    instructor_id = int(raw_instructor) if raw_instructor.isdigit() else None
 
-
-    # Escape for safety
-    course_code = escape(course_code)
-    title = escape(title)
-    section = escape(section)
-    term = escape(term)
-    category = escape(category)
-    instructor_id = int(instructor_id) if instructor_id.isdigit() else None
-
+    # 5) the unified if/elif chain
     if action == 'add_course':
         new_course = Course(
             course_code=course_code,
@@ -410,33 +425,36 @@ def manage_course():
             term=term,
             section=section,
             category=category,
-            instructor_id=instructor_id,
-            is_active=True
+            instructor_id=instructor_id
         )
         db.session.add(new_course)
-        flash(f"Course {new_course.course_code} added successfully.", 'success')
+        flash(f"Course {course_code} added successfully.", "success")
 
     elif action == 'edit_course':
         course = Course.query.get(request.form['course_id'])
         if course:
-            course.course_code = course_code
-            course.title = title
-            course.term = term
-            course.section = section
-            course.category = category
-            course.instructor_id = instructor_id
-            flash(f"Course {course.course_code} updated successfully.", 'success')
+            course.course_code  = course_code
+            course.title        = title
+            course.term         = term
+            course.section      = section
+            course.category     = category
+            course.instructor_id= instructor_id
+            flash(f"Course {course_code} updated successfully.", "success")
         else:
-            flash(f"Course not found.", 'danger')
+            flash("Course not found.", "danger")
 
     elif action == 'toggle_course':
         course = Course.query.get(request.form['course_id'])
         if course:
             course.is_active = not course.is_active
-            status = "activated" if course.is_active else "deactivated"
-            flash(f"Course {course.course_code} has been {status}.", 'info')
+            state = "activated" if course.is_active else "deactivated"
+            flash(f"Course {course_code} has been {state}.", "info")
         else:
-            flash("Course not found.", 'danger')
+            flash("Course not found.", "danger")
 
+    else:
+        flash("Unknown action.", "warning")
+
+    # 6) commit once and return
     db.session.commit()
     return redirect(url_for('ta_coordinator.terms_courses'))

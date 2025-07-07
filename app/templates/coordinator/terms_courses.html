@@ -27,11 +27,25 @@
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="term_code" class="form-label">Term Code:</label>
-                        <input type="text" id="term_code" name="term_code" class="form-input" placeholder="e.g., 2025W1" required>
+                        <select id="term_code" name="term_code" class="form-input" required>
+                            <option value="" disabled selected>— Select Term —</option>
+                            {% for term in terms %}
+                            <option value="{{ term.code }}">{{ term.name }} ({{ term.code }})</option>
+                            {% endfor %}
+                        </select>
                     </div>
                     <div class="form-group">
                         <label for="term_name" class="form-label">Term Name:</label>
-                        <input type="text" id="term_name" name="term_name" class="form-input" placeholder="e.g., Winter 2025" required>
+                        <input
+                          type="text"
+                          id="term_name"
+                          name="term_name"
+                          class="form-input"
+                          placeholder="e.g., Winter 2025"
+                          required
+                          pattern=".*\S.*"
+                          title="Term name cannot be blank or just spaces."
+                        >
                     </div>
                     <div class="form-group">
                         <label for="start_date" class="form-label">Start Date:</label>
@@ -106,11 +120,29 @@
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="course_code" class="form-label">Course Code:</label>
-                        <input type="text" id="course_code" name="course_code" class="form-input" placeholder="e.g., COSC101" required>
+                        <input
+                          type="text"
+                          id="course_code"
+                          name="course_code"
+                          class="form-input"
+                          placeholder="e.g., COSC101"
+                          required
+                          pattern=".*\S.*"
+                          title="Course code cannot be blank or just spaces."
+                        >
                     </div>
                     <div class="form-group">
                         <label for="course_title" class="form-label">Course Title:</label>
-                        <input type="text" id="course_title" name="course_title" class="form-input" placeholder="e.g., Intro to Programming" required>
+                        <input
+                          type="text"
+                          id="course_title"
+                          name="course_title"
+                          class="form-input"
+                          placeholder="e.g., Intro to Programming"
+                          required
+                          pattern=".*\S.*"
+                          title="Course title cannot be blank or just spaces."
+                        >
                     </div>
                     <div class="form-group">
                         <label for="course_term" class="form-label">Term:</label>
@@ -133,7 +165,16 @@
                     </div>
                     <div class="form-group">
                         <label for="course_section" class="form-label">Section:</label>
-                        <input type="text" id="course_section" name="course_section" class="form-input" placeholder="e.g., 001" required>
+                        <input
+                          type="text"
+                          id="course_section"
+                          name="course_section"
+                          class="form-input"
+                          placeholder="e.g., 001"
+                          required
+                          pattern=".*\S.*"
+                          title="Section cannot be blank or just spaces."
+                        >
                     </div>
                     <div class="form-group">
                         <label for="course_category" class="form-label">Category:</label>
@@ -224,11 +265,27 @@
             <input type="hidden" id="edit_term_original_code" name="original_code">
             <div class="form-group">
                 <label for="edit_term_code" class="form-label">Term Code:</label>
-                <input type="text" id="edit_term_code" name="term_code" class="form-input" required>
+                <input
+                  type="text"
+                  id="edit_term_code"
+                  name="term_code"
+                  class="form-input"
+                  required
+                  pattern=".*\S.*"
+                  title="Term code cannot be blank or just spaces."
+                >
             </div>
             <div class="form-group">
                 <label for="edit_term_name" class="form-label">Term Name:</label>
-                <input type="text" id="edit_term_name" name="term_name" class="form-input" required>
+                <input
+                  type="text"
+                  id="edit_term_name"
+                  name="term_name"
+                  class="form-input"
+                  required
+                  pattern=".*\S.*"
+                  title="Term name cannot be blank or just spaces."
+                >
             </div>
             <div class="form-group">
                 <label for="edit_start_date" class="form-label">Start Date:</label>
@@ -255,11 +312,27 @@
             <div class="form-grid">
                 <div class="form-group">
                     <label for="edit_course_code" class="form-label">Course Code:</label>
-                    <input type="text" id="edit_course_code" name="course_code" class="form-input" required>
+                    <input
+                      type="text"
+                      id="edit_course_code"
+                      name="course_code"
+                      class="form-input"
+                      required
+                      pattern=".*\S.*"
+                      title="Course code cannot be blank or just spaces."
+                    >
                 </div>
                 <div class="form-group">
                     <label for="edit_course_title" class="form-label">Course Title:</label>
-                    <input type="text" id="edit_course_title" name="course_title" class="form-input" required>
+                    <input
+                      type="text"
+                      id="edit_course_title"
+                      name="course_title"
+                      class="form-input"
+                      required
+                      pattern=".*\S.*"
+                      title="Course title cannot be blank or just spaces."
+                    >
                 </div>
                 <div class="form-group">
                     <label for="edit_course_term" class="form-label">Term:</label>
@@ -274,7 +347,15 @@
                 </div>
                 <div class="form-group">
                     <label for="edit_course_section" class="form-label">Section:</label>
-                    <input type="text" id="edit_course_section" name="course_section" class="form-input" required>
+                    <input
+                      type="text"
+                      id="edit_course_section"
+                      name="course_section"
+                      class="form-input"
+                      required
+                      pattern=".*\S.*"
+                      title="Section cannot be blank or just spaces."
+                    >
                 </div>
                 <div class="form-group">
                     <label for="edit_course_category" class="form-label">Category:</label>
@@ -286,83 +367,3 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="edit_instructor_id" class="form-label">Instructor:</label>
-                    <select id="edit_instructor_id" name="instructor_id" class="form-input" required>
-                        <option value="">-- Select Instructor --</option>
-                        {% for instructor in instructors %}
-                        <option value="{{ instructor.id }}">{{ instructor.firstname }} {{ instructor.lastname }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-            </div>
-            <div class="modal-actions button-center">
-                <button type="submit" name="action" value="edit_course" class="blue-btn">Update Course</button>
-                <button type="button" id="close-course-modal" class="blue-btn">Cancel</button>
-            </div>
-        </form>
-    </div>
-</div>
-
-
-
-<script>
-// Term management
-document.querySelectorAll('.edit-term-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-        const modal = document.getElementById('edit-term-modal');
-        document.getElementById('edit_term_original_code').value = this.dataset.code;
-        document.getElementById('edit_term_code').value = this.dataset.code;
-        document.getElementById('edit_term_name').value = this.dataset.name;
-        document.getElementById('edit_start_date').value = this.dataset.start;
-        document.getElementById('edit_end_date').value = this.dataset.end;
-        modal.style.display = 'flex';
-    });
-});
-
-document.getElementById('close-term-modal').addEventListener('click', function() {
-    document.getElementById('edit-term-modal').style.display = 'none';
-});
-
-// Course management
-document.querySelectorAll('.edit-course-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-        const modal = document.getElementById('edit-course-modal');
-        document.getElementById('edit_course_id').value = this.dataset.id;
-        document.getElementById('edit_course_code').value = this.dataset.code;
-        document.getElementById('edit_course_title').value = this.dataset.title;
-        document.getElementById('edit_course_term').value = this.dataset.term;
-        document.getElementById('edit_course_section').value = this.dataset.section;
-        document.getElementById('edit_course_category').value = this.dataset.category;
-        document.getElementById('edit_instructor_id').value = this.dataset.instructor;
-        modal.style.display = 'flex';
-    });
-});
-
-document.getElementById('close-course-modal').addEventListener('click', function() {
-    document.getElementById('edit-course-modal').style.display = 'none';
-});
-
-document.getElementById('clear-course-form').addEventListener('click', function() {
-    document.querySelector('.course-form').reset();
-});
-
-document.getElementById('clear-term-form').addEventListener('click', function() {
-    document.querySelector('.term-form').reset();
-});
-
-
-
-// Modal click outside to close
-window.addEventListener('click', function(event) {
-    const termModal = document.getElementById('edit-term-modal');
-    const courseModal = document.getElementById('edit-course-modal');
-    
-    if (event.target === termModal) {
-        termModal.style.display = 'none';
-    }
-    if (event.target === courseModal) {
-        courseModal.style.display = 'none';
-    }
-});
-</script>
-{% endblock %} 
