@@ -21,7 +21,7 @@
                 </tr>
             </thead>
             <tbody>
-                {% for course, instructor, request in courses %}
+                {% for course, instructor, request, assigned_tas in courses %}
                 <tr>
                     <td>
                         <a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}" class="clickable-link">
@@ -31,12 +31,24 @@
                     <td>{{ course.course_code }}</td>
                     <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
                     <td>{{ course.category }}</td>
-                    <td>{{ request.status.value if request else 'Not Requested' }}</td>
-                    <td>{{ request.assigned_tas if request and request.assigned_tas else 0 }}</td>
                     <td>
-                        <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">
-                            Assign TA's
-                        </a>
+                        {% if course.is_active %}
+                            <span class="status-badge active">Active</span>
+                        {% else %}
+                            <span class="status-badge inactive">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ assigned_tas }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('ta_coordinator.deactivate_request', course_id=course.id) }}" style="display:inline;">
+                            {% if course.is_active %}
+                                <button type="submit" class="btn-primary" onclick="return confirm('Deactivate this course and request?')">Deactivate</button>
+                            {% else %}
+                        </form>
+                        <form method="POST" action="{{ url_for('ta_coordinator.activate_request', course_id=course.id) }}" style="display:inline;">
+                                <button type="submit" class="btn-primary" onclick="return confirm('Reactivate this course and request?')">Activate</button>
+                            {% endif %}
+                        </form>
                     </td>
                 </tr>
                 {% endfor %}
