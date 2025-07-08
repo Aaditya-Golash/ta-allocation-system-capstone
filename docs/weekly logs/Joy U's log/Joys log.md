@@ -873,19 +873,19 @@ Overall, progress has been steady, and tasks were completed on time. However, PR
 ### Current Tasks (Provide sufficient detail)
 * #1: Attended a meeting with team.
 * #2: Attended a meeting with Sam(TA) to show MVP features.
-* #3: Refactoring Instructor backend (based on Aaditya's PR [#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275)).
+* #3: Refactoring Instructor backend (based on Aaditya's PR: [#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275)).
 * #4: Did a PR Review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240), [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#262](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/262).
 
 --- 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
-Reflection: Took over and completed the Admin Portal frontend work, including the Create/Edit User pages, and addressed feedback effectively. Also implemented and tested the Admin Portal delete functionality. However, integration was delayed due to a long turnaround on the frontend PR review, which blocked further progress as the integration depended on it being merged. Additionally, some PRs required multiple rounds of review, indicating rework or clarifications during the process.
+This cycle focused heavily on backend refinement and cross-team support. I contributed to the Instructor backend by refactoring based on Aaditya’s earlier PR and helped move integration efforts forward. I also investigated and identified the root cause of a key issue in PR #276, supporting another teammate’s debugging process. Additionally, I conducted extensive PR reviews across multiple components (Admin, Instructor, Student), helping ensure consistent quality and unblock others. While I made progress on Admin Portal backend integration and testing preparation, some functionality refactoring is still ongoing. My work was also impacted by delayed PR merges, which blocked integration and testing timelines.
 
 Retrospective:
-The development process is progressing, but there are noticeable communication gaps affecting efficiency. PRs are often left unreviewed for extended periods, which blocks dependent work like integration, as seen with the Admin Portal frontend. When team members are unavailable to review, there’s little follow-up or delegation, which slows progress. Additionally, the daily-check-in channel on Discord is underutilized, leading to missed opportunities for syncing up. Improving responsiveness and encouraging more active communication, especially around PRs and task status, would help the team move more smoothly and avoid unnecessary delays.
+The process is improving in terms of collaboration, but challenges remain. A large portion of time was spent reviewing PRs—many of which had multiple iterations—suggesting that code clarity or requirements alignment could be improved early in the dev cycle. Meetings were productive (e.g., MVP presentation and Sam’s walkthrough), but async communication is still lacking. The Discord daily check-in remains underused, and dependencies between branches continue to slow down momentum when merges are delayed. We need better coordination around critical paths and reviews to keep velocity steady.
+
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-- Finishing up implementing all functionality for Admin Portal.
-- Support development of the Student and TA Coordinator portals as needed.
-- Complete automated testing.
-- Prepare for the upcoming presentation.
+Since this week is the clean-up week for our 
+- Support feature development and debugging for the .
+- Expand automated test coverage across user roles and workflows.
