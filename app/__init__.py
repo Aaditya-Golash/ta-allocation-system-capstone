@@ -98,12 +98,13 @@ def create_app(test_config=None):
     register_blueprints(app)
 
 
-    # This decorator runs after every request. It is responsible for ensuring that the login page is not cached
-    # This may need to be changed to include the entire app, as user info might be caching in browsers, leaving it open for
-    # anyone with access to the computer to view
+    # This decorator runs after every request. It is responsible for ensuring that pages that contain sensitive info, like
+    # routes that require authentication and the login page, are not cached in the browser.
+    # Pages stored in browser cache leave it open for anyone with access to the computer to view and is accessible through browser
+    # back and forward buttons, so this prevents "access" (view) of pages that should be restricted from the user
     @app.after_request
     def add_nocache_header(response):
-        if request.endpoint == 'security.login':
+        if current_user and current_user.is_authenticated or request.endpoint == 'security.login':
             response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
             response.headers["Pragma"] = 'no-cache'
             response.headers["Expires"] = '0'
