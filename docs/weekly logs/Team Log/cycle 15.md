@@ -2,7 +2,7 @@
 
 We had a team meeting on July 4th and we also watched the MVP presentations. We had our presentation as well. There was little development this cycle with most time being clocked for logs, prs, and the presentation.
 
-<img width="1191" alt="Screenshot 2025-07-04 at 21 29 13" src="https://github.com/user-attachments/assets/fe50cdae-a00e-4302-9999-8f7d6a0bdbcc" />
+<img width="1191" alt="Screenshot 2025-07-04 at 21 29 13" src="https://github.com/user-attachments/assets/![alt text](image-2.png)
 
 
 ## Date Range:
@@ -14,47 +14,50 @@ We had a team meeting on July 4th and we also watched the MVP presentations. We 
 - Focused on adjusting the backend for:
     - TA Coordinator portal
     - Admin Portal
+    - Instructor
 - Worked on getting RBAC/Security merged
+- Planning cleanup for the next cycle
 
 ## Associated Tasks from Project Board and Tasks for next cycle:
 
 | Task ID | Description                                      | Feature | Assigned To | Status      |
 |---------|--------------------------------------------------|---------|-------------|-------------|
-| [#129](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/129) | Role Based Action Control |  | Joshua | Under Review |
-|[#165](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/165)  | Automated Testing | | Joy |Under Review |
-| [#186](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/186) | Admin Setting Date functionality |  | Joy | Under Review |
-|[#188](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/188)  | Create/Edit Academic Terms and Course Offerings | | Jessica & Aaditya |Under Review |
-|[#189](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/189)  | Assign Instructors to Courses | | Gabriel | Under Review |
-| [#212](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/212) | Build Settings Page | | Aaditya & Gabriel |Under Review |
-| [#219](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/219) | Route Protection |  | Joshua |Under Review |
+| [#291](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/291) | Refactor Instructor backend |  | Joy | Draft PR |
+|[#272](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/165)  | Add GitHub Action: Full Test Suite (Python + Node.js) | | Joy |Under Review/Waiting for branch fixes |
+| [#277](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/277) | Update Coordinator Buttons |  | Sammie | Under Review/Making changes |
+|[#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275)  |Feature instructor portal backend | |  Aaditya & Joy |Under Review/Making changes |
+|[#274](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/274)  | Backend feature create edit academic terms and course offerings | | Aaditya | Under Review/Making changes |
+
 
 
 ## Burn-up Chart (Velocity):
 ### July 4 - July 7
+![alt text](image-3.png)
 
 ## Times for Team/Individual:
 
 | Team Member | Logged Hours |
 | ----------- | ------------ |
-| Aaditya      | 18h 23m |
+| Aaditya      | 16h 23m |
 | Gabriel    |  7h 0m |
-| Jessica     | 7h 00m    |
-| Joshua     |  29h 09m    |
-| Joy U     | 20h 50m   |
-| Sammie     | 11h 14m    |
+| Jessica     | 4h 13m    |
+| Joshua     |  8h 38m    |
+| Joy U     | 17h 16m   |
+| Sammie     | 10h 08m    |
 
 ## Completed Tasks:
 
 | Task ID | Description        | Completed By |
 | ------- | ------------------ | ------------ |
-| [#281](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/281) | Logs| Jessica & Joy |
-| [#185](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/185), [#217](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/217)| Admin Create/Edit Users (Backend) | Joy |
-| [#199](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/199) | Student time table | Sammie |
-| [#265](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/265) | Admin Create and Edit Users Pages (Frontend) | Joy |
-| [#271](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/271) | Nav bar overflow fix | Sammie |
+| [#278](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/278) | Update coordinator deactivate| Sammie |
+| [#276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276)| Refactor Authorization, Route Protection, RBAC |Joshua |
+| [#280](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/280) | TA Coordinator Scheduling Page | Gabriel |
 
 
 ## Test Report / Testing Status:
 
-
+- The automated testing framework is under review [#272](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/272).
+- TA Coordinator and Student portals both have tests currently being written and will be up for review shortly.
 ## Overview:
+
+This cycle focused on identifing issues and trying to wrap up MVP. We had to hit pause on development as we worked through issues with testing and an accidental merge breaking our development branch. The next cycle will continue to focus on fixing these issues with development hoprefully starting back up on Friday.
