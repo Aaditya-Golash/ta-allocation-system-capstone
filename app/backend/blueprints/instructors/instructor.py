@@ -16,9 +16,99 @@ def before_instructors_request():
     if not current_user.has_role('instructor'):
         abort(403)
 
+
 @instructors_bp.route('/', endpoint='index')
-def index():
-    return redirect(url_for('instructors.instructor_dashboard'))
+def instructor_dashboard():
+    instructor_id = request.args.get('instructor_id', type=int, default=2)
+    courses = Course.query.filter_by(instructor_id=instructor_id).all()
+
+    course_info = []
+    for course in courses:
+        assignments = TAAssignment.query.filter_by(course_id=course.id).all()
+        lab_count = LabSchedule.query.filter_by(course_id=course.id).count()
+        assigned_tas = len(assignments)
+
+        # Determine request status
+        all_requests = TARequest.query.filter_by(
+            course_id=course.id,
+            instructor_id=instructor_id
+        ).all()
+        if not all_requests:
+            status = "Not Requested"
+        elif all(r.status == TARequestStatus.Filled for r in all_requests):
+            status = "Filled"
+        elif any(r.status == TARequestStatus.Pending for r in all_requests):
+            status = "Pending"
+        else:
+            status = "In Progress"
+
+        assigned_students = [
+            User.query.get(a.student_id) or None
+            for a in assignments
+        ]
+
+        # Grab newest request + response
+        latest_req = (
+            TARequest
+            .query
+            .filter_by(course_id=course.id, instructor_id=instructor_id)
+            .order_by(TARequest.id.desc())
+            .first()
+        )
+        requested_count = 0
+        response_data = {}
+        if latest_req:
+            latest_resp = (
+                InstructorRequestResponse
+                .query
+                .filter_by(request_id=latest_req.id)
+                .order_by(InstructorRequestResponse.id.desc())
+                .first()
+            )
+            if latest_resp and latest_resp.r_responses_details:
+                response_data = latest_resp.r_responses_details
+                try:
+                    requested_count = int(response_data.get("num_tas", 0))
+                except (TypeError, ValueError):
+                    requested_count = 0
+
+        course_info.append({
+            "course": course,
+            "lab_count": lab_count,
+            "assigned_count": assigned_tas,
+            "request_status": status,
+            "assigned_students": assigned_students,
+            "requested_count": requested_count,
+            "request_data": response_data
+        })
+
+    return render_template('instructor/instructor_dashboard.html', courses=course_info)
+
+
+@instructors_bp.route('/student/<string:name>')
+def get_student_by_name(name):
+    return render_template('instructor/instructor_dashboard.html', name=name)
+
+@instructors_bp.route('/course/<string:course_name>')
+def get_course_by_name(course_name):
+    return render_template('instructor/instructor_dashboard.html', course_name=course_name)
+
+@instructors_bp.route('/student/<string:name>/id/<int:id>')
+def get_student_by_name_and_id(name, id):
+    return render_template('instructor/instructor_dashboard.html', name=name, id=id)
+
+@instructors_bp.route('/profile/<int:ta_id>')
+def ta_profile(ta_id):
+    # Placeholder for fetching TA data
+    tas = {
+        1: {"id": 1, "name": "Alice Smith", "email": "alice.smith@example.com", "program": "Computer Science", "year": "4th", "rating": 4.5, "comments": "Alice is a great TA."},
+        2: {"id": 2, "name": "Bob Lee", "email": "bob.lee@example.com", "program": "Data Science", "year": "3rd", "rating": 4.2, "comments": "Bob is very helpful."},
+        3: {"id": 3, "name": "Charlie Brown", "email": "charlie.brown@example.com", "program": "Computer Science", "year": "2nd", "rating": 4.8, "comments": "Excellent TA."},
+    }
+    ta = tas.get(ta_id)
+    if not ta:
+        return "TA not found", 404
+    return render_template('instructor/ta_profile.html', ta=ta)
 
 @instructors_bp.route(
     '/requests/<int:course_id>',
@@ -133,99 +223,6 @@ def instructor_requests(course_id):
         existing=existing_response_data,
         requests=all_reqs
     )
-
-@instructors_bp.route('/dashboard')
-def instructor_dashboard():
-    instructor_id = request.args.get('instructor_id', type=int, default=2)
-    courses = Course.query.filter_by(instructor_id=instructor_id).all()
-
-    course_info = []
-    for course in courses:
-        assignments = TAAssignment.query.filter_by(course_id=course.id).all()
-        lab_count = LabSchedule.query.filter_by(course_id=course.id).count()
-        assigned_tas = len(assignments)
-
-        # Determine request status
-        all_requests = TARequest.query.filter_by(
-            course_id=course.id,
-            instructor_id=instructor_id
-        ).all()
-        if not all_requests:
-            status = "Not Requested"
-        elif all(r.status == TARequestStatus.Filled for r in all_requests):
-            status = "Filled"
-        elif any(r.status == TARequestStatus.Pending for r in all_requests):
-            status = "Pending"
-        else:
-            status = "In Progress"
-
-        assigned_students = [
-            User.query.get(a.student_id) or None
-            for a in assignments
-        ]
-
-        # Grab newest request + response
-        latest_req = (
-            TARequest
-            .query
-            .filter_by(course_id=course.id, instructor_id=instructor_id)
-            .order_by(TARequest.id.desc())
-            .first()
-        )
-        requested_count = 0
-        response_data = {}
-        if latest_req:
-            latest_resp = (
-                InstructorRequestResponse
-                .query
-                .filter_by(request_id=latest_req.id)
-                .order_by(InstructorRequestResponse.id.desc())
-                .first()
-            )
-            if latest_resp and latest_resp.r_responses_details:
-                response_data = latest_resp.r_responses_details
-                try:
-                    requested_count = int(response_data.get("num_tas", 0))
-                except (TypeError, ValueError):
-                    requested_count = 0
-
-        course_info.append({
-            "course": course,
-            "lab_count": lab_count,
-            "assigned_count": assigned_tas,
-            "request_status": status,
-            "assigned_students": assigned_students,
-            "requested_count": requested_count,
-            "request_data": response_data
-        })
-
-    return render_template('instructor/instructor_dashboard.html', courses=course_info)
-
-
-@instructors_bp.route('/student/<string:name>')
-def get_student_by_name(name):
-    return render_template('instructor/instructor_dashboard.html', name=name)
-
-@instructors_bp.route('/course/<string:course_name>')
-def get_course_by_name(course_name):
-    return render_template('instructor/instructor_dashboard.html', course_name=course_name)
-
-@instructors_bp.route('/student/<string:name>/id/<int:id>')
-def get_student_by_name_and_id(name, id):
-    return render_template('instructor/instructor_dashboard.html', name=name, id=id)
-
-@instructors_bp.route('/profile/<int:ta_id>')
-def ta_profile(ta_id):
-    # Placeholder for fetching TA data
-    tas = {
-        1: {"id": 1, "name": "Alice Smith", "email": "alice.smith@example.com", "program": "Computer Science", "year": "4th", "rating": 4.5, "comments": "Alice is a great TA."},
-        2: {"id": 2, "name": "Bob Lee", "email": "bob.lee@example.com", "program": "Data Science", "year": "3rd", "rating": 4.2, "comments": "Bob is very helpful."},
-        3: {"id": 3, "name": "Charlie Brown", "email": "charlie.brown@example.com", "program": "Computer Science", "year": "2nd", "rating": 4.8, "comments": "Excellent TA."},
-    }
-    ta = tas.get(ta_id)
-    if not ta:
-        return "TA not found", 404
-    return render_template('instructor/ta_profile.html', ta=ta)
 
 @instructors_bp.route('/reviews/<int:ta_id>', methods=['GET', 'POST'])
 def ta_reviews(ta_id):
