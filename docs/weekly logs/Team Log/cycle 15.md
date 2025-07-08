@@ -39,7 +39,7 @@ We had a team meeting on July 4th and we also watched the MVP presentations. We 
 | Team Member | Logged Hours |
 | ----------- | ------------ |
 | Aaditya      | 16h 23m |
-| Gabriel    |  7h 0m |
+| Gabriel    |  18h 03m |
 | Jessica     | 4h 13m    |
 | Joshua     |  8h 38m    |
 | Joy U     | 17h 16m   |
