@@ -85,31 +85,6 @@ def instructor_dashboard():
     return render_template('instructor/instructor_dashboard.html', courses=course_info)
 
 
-@instructors_bp.route('/student/<string:name>')
-def get_student_by_name(name):
-    return render_template('instructor/instructor_dashboard.html', name=name)
-
-@instructors_bp.route('/course/<string:course_name>')
-def get_course_by_name(course_name):
-    return render_template('instructor/instructor_dashboard.html', course_name=course_name)
-
-@instructors_bp.route('/student/<string:name>/id/<int:id>')
-def get_student_by_name_and_id(name, id):
-    return render_template('instructor/instructor_dashboard.html', name=name, id=id)
-
-@instructors_bp.route('/profile/<int:ta_id>')
-def ta_profile(ta_id):
-    # Placeholder for fetching TA data
-    tas = {
-        1: {"id": 1, "name": "Alice Smith", "email": "alice.smith@example.com", "program": "Computer Science", "year": "4th", "rating": 4.5, "comments": "Alice is a great TA."},
-        2: {"id": 2, "name": "Bob Lee", "email": "bob.lee@example.com", "program": "Data Science", "year": "3rd", "rating": 4.2, "comments": "Bob is very helpful."},
-        3: {"id": 3, "name": "Charlie Brown", "email": "charlie.brown@example.com", "program": "Computer Science", "year": "2nd", "rating": 4.8, "comments": "Excellent TA."},
-    }
-    ta = tas.get(ta_id)
-    if not ta:
-        return "TA not found", 404
-    return render_template('instructor/ta_profile.html', ta=ta)
-
 @instructors_bp.route(
     '/requests/<int:course_id>',
     methods=['GET', 'POST']
@@ -224,6 +199,7 @@ def instructor_requests(course_id):
         requests=all_reqs
     )
 
+
 @instructors_bp.route('/reviews/<int:ta_id>', methods=['GET', 'POST'])
 def ta_reviews(ta_id):
     tas = {
@@ -248,3 +224,29 @@ def ta_reviews(ta_id):
         return redirect(url_for('instructors.index'))
 
     return render_template('instructor/ta_reviews.html', ta_id=ta_id, ta_name=ta['name']) 
+
+
+@instructors_bp.route('/student/<string:name>')
+def get_student_by_name(name):
+    return render_template('instructor/instructor_dashboard.html', name=name)
+
+@instructors_bp.route('/course/<string:course_name>')
+def get_course_by_name(course_name):
+    return render_template('instructor/instructor_dashboard.html', course_name=course_name)
+
+@instructors_bp.route('/student/<string:name>/id/<int:id>')
+def get_student_by_name_and_id(name, id):
+    return render_template('instructor/instructor_dashboard.html', name=name, id=id)
+
+@instructors_bp.route('/profile/<int:ta_id>')
+def ta_profile(ta_id):
+    # Placeholder for fetching TA data
+    tas = {
+        1: {"id": 1, "name": "Alice Smith", "email": "alice.smith@example.com", "program": "Computer Science", "year": "4th", "rating": 4.5, "comments": "Alice is a great TA."},
+        2: {"id": 2, "name": "Bob Lee", "email": "bob.lee@example.com", "program": "Data Science", "year": "3rd", "rating": 4.2, "comments": "Bob is very helpful."},
+        3: {"id": 3, "name": "Charlie Brown", "email": "charlie.brown@example.com", "program": "Computer Science", "year": "2nd", "rating": 4.8, "comments": "Excellent TA."},
+    }
+    ta = tas.get(ta_id)
+    if not ta:
+        return "TA not found", 404
+    return render_template('instructor/ta_profile.html', ta=ta)
