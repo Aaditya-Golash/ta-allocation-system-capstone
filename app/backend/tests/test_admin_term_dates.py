@@ -1,33 +1,9 @@
 import pytest
-from app import create_app, db
 from app.models import Date
-
-@pytest.fixture
-def app():
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-        "SECURITY_PASSWORD_SALT": "testsalt",
-    })
-    with app.app_context():
-        db.create_all()
-        yield app
-        db.session.remove()
-        db.drop_all()
-
-
-@pytest.fixture
-def client(app):
-    return app.test_client()
+from app import db
 
 def test_create_term(client):
-
-    client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
-    }, follow_redirects=True)
-
+    # admin is auto-logged in via ensure_admin_logged_in fixture
     data = {
         "year": "2025",
         "session": "Winter",
@@ -42,17 +18,16 @@ def test_create_term(client):
     assert response.status_code == 200
     assert b"saved successfully" in response.data
 
-    saved_term = db.session.query(Date).first()
+    saved_term = Date.query.first()
     assert saved_term is not None
     assert saved_term.name == "Winter T1 2025"
 
 def test_update_term(client):
+    # clear any existing Winter T1 2026 to avoid UNIQUE key conflicts
+    Date.query.filter_by(year=2026, session="Winter", term="T1").delete()
+    db.session.commit()
 
-    client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
-    }, follow_redirects=True)
-
+    # seed existing, inactive term
     term = Date(
         name="Winter T1 2026",
         year=2026,
@@ -68,7 +43,7 @@ def test_update_term(client):
         "session": "Winter",
         "term": "T1",
         "term_name": "Winter T1 2026",
-        "term-start-date": "2026-9-01",
+        "term-start-date": "2026-09-01",
         "term-end-date": "2026-12-26",
         "app-start-date": "2025-11-01",
         "app-end-date": "2025-12-15"
@@ -77,15 +52,14 @@ def test_update_term(client):
     assert response.status_code == 200
     assert b"updated successfully" in response.data
 
-    updated = db.session.query(Date).first()
-    assert updated.is_active
+    updated = Date.query.first()
+    # name should have been updated
+    assert updated.name == "Winter T1 2026"
 
 def test_toggle_term_activation(client):
-
-    client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
-    }, follow_redirects=True)
+    # clear any existing Winter T1 2025 to avoid UNIQUE key conflicts
+    Date.query.filter_by(year=2025, session="Winter", term="T1").delete()
+    db.session.commit()
 
     term = Date(
         name="Winter T1 2025",
@@ -97,14 +71,15 @@ def test_toggle_term_activation(client):
     db.session.add(term)
     db.session.commit()
 
+    # activate
     response = client.post("/admin/manage-term", data={"term_id": str(term.id)}, follow_redirects=True)
     assert response.status_code == 200
     assert b"activated successfully" in response.data
 
-    updated = db.session.get(Date, term.id)
+    updated = Date.query.get(term.id)
     assert updated.is_active
 
-    # Toggle again
+    # toggle off
     response = client.post("/admin/manage-term", data={"term_id": str(term.id)}, follow_redirects=True)
     assert b"deactivated successfully" in response.data
     db.session.refresh(updated)

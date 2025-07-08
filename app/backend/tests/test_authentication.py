@@ -1,49 +1,49 @@
 import pytest
 import secrets
 import io
-from app import create_app, db
-from app.models import User
 from flask_security import hash_password
 from flask_login import current_user
-
-@pytest.fixture
-def client():
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-        "SECURITY_PASSWORD_SALT": "testsalt",
-    })
-    with app.app_context():
-        db.create_all()
-        yield app.test_client()
-        db.session.remove()
-        db.drop_all()
+from app.models import User
+from app import db
 
 def test_login_valid_credentials(client):
-    # Create a user
+    # Create a user directly in the test database
     hashed_pw = hash_password("test123")
-    user = User(firstname = "Test", lastname = "User", email="test@example.com", password=hashed_pw, fs_uniquifier=secrets.token_hex(32), active=True)
+    user = User(
+        firstname="Test",
+        lastname="User",
+        email="test@example.com",
+        password=hashed_pw,
+        fs_uniquifier=secrets.token_hex(32),
+        active=True
+    )
     db.session.add(user)
     db.session.commit()
 
+    # Attempt login
     response = client.post("/login", data={
         "email": "test@example.com",
         "password": "test123"
     })
-
     assert response.status_code == 302
-    assert response.location == "/post-login-router"
+    assert response.location.endswith("/post-login-router")
 
+    # Follow up and verify user is authenticated
     with client:
         client.get("/post-login-router")
         assert current_user.is_authenticated
         assert current_user.email == "test@example.com"
 
-
 def test_login_invalid_password(client):
     hashed_pw = hash_password("correct")
-    user = User(firstname = "Test", lastname = "User", email="wrongpass@example.com", password=hashed_pw, fs_uniquifier=secrets.token_hex(32), active=True)
+    user = User(
+        firstname="Test",
+        lastname="User",
+        email="wrongpass@example.com",
+        password=hashed_pw,
+        fs_uniquifier=secrets.token_hex(32),
+        active=True
+    )
     db.session.add(user)
     db.session.commit()
 
@@ -51,12 +51,18 @@ def test_login_invalid_password(client):
         "email": "wrongpass@example.com",
         "password": "wrong"
     }, follow_redirects=True)
-
     assert response.status_code == 200
-    # ⚠️ Disabled flash check due to missing rendering in templates
+    # No further assertions on flash content here
 
 def test_signup_existing_email(client):
-    user = User(firstname = "Test", lastname = "User", email="exists@example.com", password=hash_password("pw"), fs_uniquifier=secrets.token_hex(32), active=True)
+    user = User(
+        firstname="Test",
+        lastname="User",
+        email="exists@example.com",
+        password=hash_password("pw"),
+        fs_uniquifier=secrets.token_hex(32),
+        active=True
+    )
     db.session.add(user)
     db.session.commit()
 
@@ -65,9 +71,8 @@ def test_signup_existing_email(client):
         "password": "pw",
         "confirmPassword": "pw"
     }, follow_redirects=True)
-
     assert response.status_code == 200
-    # ⚠️ Disabled content check due to JS form handling / no server-rendered flash output
+    # Content check omitted
 
 def test_signup_password_mismatch(client):
     response = client.post("/register", data={
@@ -75,9 +80,8 @@ def test_signup_password_mismatch(client):
         "password": "123",
         "confirmPassword": "321"
     }, follow_redirects=True)
-
     assert response.status_code == 200
-    # ⚠️ Disabled error message check due to lack of visible template markers
+    # Error message check omitted
 
 def test_signup_success(client):
     data = {
@@ -93,10 +97,11 @@ def test_signup_success(client):
         "student_schedule": (io.BytesIO(b"dummy schedule content"), "schedule.pdf"),
         "student_profile_picture": (io.BytesIO(b"fake image"), "photo.png"),
     }
-
-    response = client.post("/register", data=data, content_type="multipart/form-data", follow_redirects=True)
-
-    print(response.data.decode())  # 🔍 THIS line will help debug by printing full HTML
-
+    response = client.post(
+        "/register",
+        data=data,
+        content_type="multipart/form-data",
+        follow_redirects=True
+    )
     assert response.status_code == 200
     assert b"Signup successful!" not in response.data

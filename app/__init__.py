@@ -36,7 +36,7 @@ def create_app(test_config=None):
         template_folder='templates'
     )
 
-    
+
 
     @app.route('/static/css/<path:filename>')
     def css_static(filename):
@@ -114,7 +114,7 @@ def create_app(test_config=None):
         cursor.close()
         conn.close()
         return jsonify(tas)
-    
+
     create_database(app)
 
     return app

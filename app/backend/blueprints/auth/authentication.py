@@ -29,19 +29,19 @@ def user_register():
             datastore = security.datastore
 
             hashed_password = hash_password(form.password.data)
-            
+
             # This creates the user object IN MEMORY and adds it to the session.
             # It does NOT commit to the database yet.
             user = datastore.create_user(
                 email=form.email.data,
-                password=hashed_password, 
+                password=hashed_password,
                 firstname=form.firstname.data,
                 lastname=form.lastname.data,
                 student_number=form.student_number.data,
                 student_program=form.student_program.data,
                 student_year=form.student_year.data
             )
-            
+
             post_register_handler(form, user)
 
             flash("Registration successful! Please log in.", "success")

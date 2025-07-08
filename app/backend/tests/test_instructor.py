@@ -1,65 +1,109 @@
 import pytest
-from flask import url_for
-from app import create_app, db
-from app.models import TARequest, InstructorRequestResponse, Course, User, TAAssignment, TARequestStatus
+from flask_login import login_user
+from app.models import (
+    User,
+    Course,
+    TARequest,
+    TAAssignment,
+    TARequestStatus,
+)
+from app.extensions import security
+from app import db
 
 @pytest.fixture
-def client():
-    app = create_app()
-    app.config["TESTING"] = True
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
-    with app.app_context():
-        db.create_all()
+def instructor_and_course(app):
+    # ensure the "instructor" role exists
+    instructor_role = security.datastore.find_or_create_role("instructor")
+    db.session.commit()
 
-        # Seed instructor
-        instructor = User(id=1, full_name="Dr. Smith", role="Instructor")
-        db.session.add(instructor)
+    # seed an instructor user
+    instr = User(
+        firstname="Dr",
+        lastname="Smith",
+        email="smith@example.com",
+        password="unused",
+        fs_uniquifier="instrhex",
+        active=True
+    )
+    instr.roles.append(instructor_role)
+    db.session.add(instr)
+    db.session.commit()
 
-        # Seed course
-        course = Course(
-            id=1,
-            instructor_id=1,
-            course_code="COSC 499",
-            title="Capstone",
-            term="Summer",
-            section="001"
-        )
-        db.session.add(course)
-        db.session.commit()
+    # seed a course under that instructor
+    course = Course(
+        instructor_id=instr.id,
+        course_code="COSC 499",
+        title="Capstone",
+        term="Summer",
+        section="001",
+        is_active=True
+    )
+    db.session.add(course)
+    db.session.commit()
 
-    with app.test_client() as client:
-        yield client
+    # log in the instructor for protected routes
+    with app.test_request_context():
+        login_user(instr)
 
-def test_instructor_requests_and_dashboard(client):
-    # Submit form
-    response = client.post("/instructors/requests", data={
-        "course_id": 1,
-        "numTAs": "2",
-        "minGPA": "3.2",
-        "minGrade": "A-",
-        "howRecent": "Within 1 year",
-        "academicLevel": "Year 4",
-        "mustHaveTaken": "on",
-        "hasTAdBefore": "on",
-        "minRating": "4.2",
-        "roles": ["Grading", "Office Hours"]
-    }, follow_redirects=True)
+    return instr, course
 
+def test_instructor_requests_and_dashboard(client, instructor_and_course):
+    instr, course = instructor_and_course
+
+    # submit a new TA request
+    response = client.post(
+        "/instructors/requests",
+        data={
+            "course_id": course.id,
+            "numTAs": "2",
+            "minGPA": "3.2",
+            "minGrade": "A-",
+            "howRecent": "Within 1 year",
+            "academicLevel": "Year 4",
+            "mustHaveTaken": "on",
+            "hasTAdBefore": "on",
+            "minRating": "4.2",
+            "roles": ["Grading", "Office Hours"]
+        },
+        follow_redirects=True
+    )
     assert response.status_code == 200
-    assert b"Grading" in response.data
-    assert b"4.2" in response.data
+    html = response.get_data(as_text=True)
+    assert "Grading" in html
+    assert "4.2" in html
 
-    # Dashboard
+    # dashboard should show the new request
     dash = client.get("/instructors/dashboard")
     assert dash.status_code == 200
-    assert b"COSC 499" in dash.data
-    assert b"Pending" in dash.data
+    dash_html = dash.get_data(as_text=True)
+    assert "COSC 499" in dash_html
+    assert TARequestStatus.Pending.value in dash_html
 
-    # Add a TA and simulate assignment
-    with db.session.begin():
-        ta = User(id=2, full_name="Jane Doe", role="TA")
-        db.session.add(ta)
-        db.session.add(TAAssignment(course_id=1, ta_id=2, status="Accepted"))
+    # seed a TA and create an assignment
+    ta_role = security.datastore.find_or_create_role("TA")
+    db.session.commit()
+    ta = User(
+        firstname="Jane",
+        lastname="Doe",
+        email="jane.doe@example.com",
+        password="unused",
+        fs_uniquifier="tahex",
+        active=True
+    )
+    ta.roles.append(ta_role)
+    db.session.add(ta)
+    db.session.commit()
 
-    dash = client.get("/instructors/dashboard")
-    assert b"Jane Doe" in dash.data
+    assign = TAAssignment(
+        course_id=course.id,
+        ta_id=ta.id,
+        status="Accepted",
+        is_active=True
+    )
+    db.session.add(assign)
+    db.session.commit()
+
+    # dashboard now lists the assigned TA
+    dash2 = client.get("/instructors/dashboard")
+    assert dash2.status_code == 200
+    assert "Jane Doe" in dash2.get_data(as_text=True)

@@ -1,31 +1,5 @@
 import pytest
-from flask import Flask, render_template_string, url_for, render_template
-from jinja2 import TemplateNotFound
-import os
-
-@pytest.fixture
-def app():
-   
-    project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-    app = Flask(__name__,
-                template_folder=os.path.join(project_root, 'app', 'templates'),
-                static_folder=os.path.join(project_root, 'app', 'static'))
-    app.config['SERVER_NAME'] = 'localhost'
-    app.config['APPLICATION_ROOT'] = '/'
-    app.config['PREFERRED_URL_SCHEME'] = 'http'
-
-   
-    @app.route('/login', methods=['GET', 'POST'])
-    def login():
-        return 'login page'
-    app.add_url_rule('/login', endpoint='auth.login', view_func=login)
-
-    @app.route('/signup', methods=['GET', 'POST'])
-    def signup():
-        return 'signup page'
-    app.add_url_rule('/signup', endpoint='auth.signup', view_func=signup)
-
-    return app
+from flask import render_template_string, render_template, url_for
 
 def test_login_template(app):
     with app.test_request_context():
@@ -52,9 +26,9 @@ def test_login_template(app):
                 </div>
             </div>
         ''')
-        assert "Login" in rendered
-        assert "Enter your credentials to access your account" in rendered
-        assert "form" in rendered.lower()
+    assert "Login" in rendered
+    assert "Enter your credentials to access your account" in rendered
+    assert "form" in rendered.lower()
 
 def test_signup_template(app):
     with app.test_request_context():
@@ -81,12 +55,12 @@ def test_signup_template(app):
                 </div>
             </div>
         ''')
-        assert "Create an Account" in rendered
-        assert "Fill in your details to register as a Teaching Assistant" in rendered
-        assert "form" in rendered.lower()
+    assert "Create an Account" in rendered
+    assert "Fill in your details to register as a Teaching Assistant" in rendered
+    assert "form" in rendered.lower()
 
 def test_layout_template(app):
-    with app.app_context():
+    with app.test_request_context():
         rendered = render_template_string('''
             <!DOCTYPE html>
             <html lang="en">
@@ -114,18 +88,19 @@ def test_layout_template(app):
             </body>
             </html>
         ''')
-        assert "TA Allocation System" in rendered
-        assert "TA Allocation system" in rendered
-        assert "tailwindcss" in rendered
-        assert "main.css" in rendered
-        assert "main.js" in rendered
+    assert "TA Allocation System" in rendered
+    assert "TA Allocation system" in rendered
+    assert "tailwindcss" in rendered
+    assert "main.css" in rendered
+    assert "main.js" in rendered
 
 def test_home_template(app):
     with app.test_request_context():
         rendered = render_template('index.html')
-        assert "Streamlining TA assignments for UBCO" in rendered
-        assert "LOG IN" in rendered
-        assert "SIGN UP" in rendered
-        assert "ubc-logo.png" in rendered
-        assert "/login" in rendered or "auth.login" in rendered
-        assert "/signup" in rendered or "auth.signup" in rendered 
+    assert "Streamlining TA assignments for UBCO" in rendered
+    assert "LOG IN" in rendered
+    assert "SIGN UP" in rendered
+    assert "ubc-logo.png" in rendered
+    # ensure the template points to the correct endpoints
+    assert "/login" in rendered or "auth.login" in rendered
+    assert "/signup" in rendered or "auth.signup" in rendered

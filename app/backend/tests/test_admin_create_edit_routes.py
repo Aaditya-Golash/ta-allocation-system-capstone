@@ -1,92 +1,77 @@
 import pytest
 import secrets
-from app.models import User, UserRole, Role
-from flask_security import verify_password
-from app import create_app, db
-
-
-@pytest.fixture
-def app():
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-        "SECURITY_PASSWORD_SALT": "testsalt",
-    })
-    with app.app_context():
-        db.create_all()
-        yield app
-        db.session.remove()
-        db.drop_all()
-
-
-@pytest.fixture
-def client(app):
-    return app.test_client()
-
+from flask_security import verify_password, hash_password
+from flask_login import login_user
+from app.models import User
+from app.extensions import security
+from app import db
+from app.models import UserRole
 
 @pytest.fixture
 def sample_roles(app):
-    # Insert roles only if they do not exist already
-    if not Role.query.filter_by(name='student').first():
-        db.session.add(Role(name='student'))
-    if not Role.query.filter_by(name='instructor').first():
-        db.session.add(Role(name='instructor'))
+    # Ensure roles exist
+    for role_name in ("student", "instructor"):
+        security.datastore.find_or_create_role(role_name)
     db.session.commit()
-    return Role.query.filter(Role.name.in_(['student', 'instructor'])).all()
 
+@pytest.fixture(autouse=True)
+def ensure_admin_logged_in(app):
+    """Log in the seeded scheduler user for all /admin routes."""
+    user = security.datastore.find_user(email="sched@example.com")
+    if not user:
+        user = User(
+            firstname="Scheduler",
+            lastname="One",
+            email="sched@example.com",
+            password=hash_password("pass"),
+            fs_uniquifier="testscheduler",
+            active=True
+        )
+        user.roles.append(security.datastore.find_or_create_role("scheduler"))
+        db.session.add(user)
+        db.session.commit()
+    with app.test_request_context():
+        login_user(user)
+    yield
 
 def test_create_user_page_get(client):
-
-    client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
-    }, follow_redirects=True)
-
     res = client.get('/admin/create')
     assert res.status_code == 200
     assert b'Create User' in res.data
 
-
 def test_create_user_success(client, sample_roles):
-
-    client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
-    }, follow_redirects=True)
-
     res = client.post('/admin/create', data={
         'firstname': 'John',
         'lastname': 'Doe',
         'email': 'john@example.com',
-        'confirm_email': 'john@example.com',  # <-- Must include this
+        'confirm_email': 'john@example.com',
         'password': 'Password123!',
-        'confirm_password': 'Password123!',  # <-- Correct field name
+        'confirm_password': 'Password123!',
         'role': '1',
         'student_number': '12345678',
         'student_program': 'Computer Science',
         'student_year': '2',
         'submit': True
     }, follow_redirects=True)
-
     assert res.status_code == 200
+
     user = User.query.filter_by(email='john@example.com').first()
-    print(user)
     assert user is not None
     assert user.firstname == 'John'
     assert user.student_program == 'Computer Science'
     assert verify_password('Password123!', user.password)
 
-
 def test_create_user_duplicate_email(client, sample_roles):
-    
-    client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
-    }, follow_redirects=True)
-
-    user = User(firstname='Jane', lastname='Doe', email='jane@example.com', password='hashed', fs_uniquifier=secrets.token_hex(32))
-    db.session.add(user)
+    # seed existing user
+    existing = User(
+        firstname='Jane',
+        lastname='Doe',
+        email='jane@example.com',
+        password=hash_password('pw'),
+        fs_uniquifier=secrets.token_hex(32),
+        active=True
+    )
+    db.session.add(existing)
     db.session.commit()
 
     res = client.post('/admin/create', data={
@@ -99,26 +84,20 @@ def test_create_user_duplicate_email(client, sample_roles):
         'role': '2',
         'submit': True
     }, follow_redirects=True)
-
     assert b"That email is already in use." in res.data
 
-
 def test_edit_user_get(client, sample_roles):
-
-    client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
-    }, follow_redirects=True)
-
+    # seed user
     user = User(
         firstname='Sam',
         lastname='Smith',
         email='samsmith@example.com',
-        password='hashed',
+        password=hash_password('pw'),
         student_number='321321',
         student_program='Mathematics',
         student_year=1,
-        fs_uniquifier=secrets.token_hex(32)
+        fs_uniquifier=secrets.token_hex(32),
+        active=True
     )
     db.session.add(user)
     db.session.flush()
@@ -130,23 +109,18 @@ def test_edit_user_get(client, sample_roles):
     assert b'Sam' in res.data
     assert b'Smith' in res.data
 
-
 def test_edit_user_post(client, sample_roles):
-
-    client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
-    }, follow_redirects=True)
-
+    # seed user
     user = User(
         firstname='Kilo',
         lastname='Meter',
         email='kilometer2@example.com',
-        password='oldhash',
+        password=hash_password('old'),
         student_number='00000000',
         student_program='Physics',
         student_year=1,
-        fs_uniquifier=secrets.token_hex(32)
+        fs_uniquifier=secrets.token_hex(32),
+        active=True
     )
     db.session.add(user)
     db.session.flush()
@@ -166,10 +140,9 @@ def test_edit_user_post(client, sample_roles):
         'student_year': '3',
         'submit': True
     }, follow_redirects=True)
-
     assert res.status_code == 200
-    updated = db.session.get(User, user.id)
+
+    updated = User.query.get(user.id)
     assert updated.firstname == 'Emily'
     assert updated.student_program == 'Statistics'
     assert verify_password('NewPassword123!', updated.password)
-
