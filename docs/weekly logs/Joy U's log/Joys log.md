@@ -826,3 +826,66 @@ Overall, progress has been steady, and tasks were completed on time. However, PR
   - email issue on Edit User Page
   - css issue on User Edit Page (box doesn't fill screen width)
 - Devide work among the team.
+
+# Cycle 15 Fri(7/4) ~ Mon(7/7)
+
+## Friday (7/4)
+
+### Timesheet
+<img width="1334" height="246" alt="Image" src="https://github.com/user-attachments/assets/187d424d-7bea-4c3e-91c9-deb5333c4da3" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended MVP Presentation.
+* #2: Creates team log and Dashboard.
+* #3: Did a PR Review for [#278](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/278) and [#252](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/252).
+* #4: Did a peer evaluation.
+
+--- 
+
+## Saturday (7/5)
+
+### Timesheet
+<img width="1334" height="61" alt="Image" src="https://github.com/user-attachments/assets/07e5ea98-1d8f-4f8e-afb2-e314b9c899ad" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Did a PR Review for [#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275), [#280](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/280), [#281](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/281), [#286](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/286).
+* #2: Found the root cause of the error and shared that with Joshua [#276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276).
+
+--- 
+
+## Sunday (7/6)
+
+### Timesheet
+<img width="1334" height="185" alt="Image" src="https://github.com/user-attachments/assets/db63b589-0ae2-4926-817e-fbdb962ca83d" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Worked on backend of Admin Portal deleting functionality.
+* #2: Tested backend of Admin Portal.
+* #3: Started implementing Create User Page for Admin Portal.
+* #2: Did a PR Review for [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#252](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/252).
+
+--- 
+
+## Monday (7/7)
+
+### Timesheet
+<img width="1336" height="185" alt="Image" src="https://github.com/user-attachments/assets/439e4590-387c-41b4-a3de-9a03133d6c05" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Improved Admin Portal frontend based on feedback from Joshua.
+* #2: Completed Create/Edit User Profile Page frontend for Admin Portal.
+* #3: Did a PR Review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240), [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#262](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/262).
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection: Took over and completed the Admin Portal frontend work, including the Create/Edit User pages, and addressed feedback effectively. Also implemented and tested the Admin Portal delete functionality. However, integration was delayed due to a long turnaround on the frontend PR review, which blocked further progress as the integration depended on it being merged. Additionally, some PRs required multiple rounds of review, indicating rework or clarifications during the process.
+
+Retrospective:
+The development process is progressing, but there are noticeable communication gaps affecting efficiency. PRs are often left unreviewed for extended periods, which blocks dependent work like integration, as seen with the Admin Portal frontend. When team members are unavailable to review, there’s little follow-up or delegation, which slows progress. Additionally, the daily-check-in channel on Discord is underutilized, leading to missed opportunities for syncing up. Improving responsiveness and encouraging more active communication, especially around PRs and task status, would help the team move more smoothly and avoid unnecessary delays.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Finishing up implementing all functionality for Admin Portal.
+- Support development of the Student and TA Coordinator portals as needed.
+- Complete automated testing.
+- Prepare for the upcoming presentation.
