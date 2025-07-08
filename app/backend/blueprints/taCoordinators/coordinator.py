@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, session
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
 from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role
 from flask_login import current_user
@@ -387,7 +387,6 @@ def applicant_info(user_id):
         "id": user.id,
         "name": f"{user.firstname} {user.lastname}",
     })
-=======
 @ta_coordinators_bp.route('/applications/<int:application_id>/deactivate', methods=['POST'])
 def deactivate_application(application_id):
     application = TAApplication.query.get_or_404(application_id)
@@ -642,7 +641,7 @@ def manage_course():
         else:
             course.is_active = not course.is_active
             state = "activated" if course.is_active else "deactivated"
-            flash(f"Course {course.course_code} has been {state}.", "info")
+            flash(f"Course {course.course_code} has been {state}", "info")
 
     else:
         flash("Unknown action.", "warning")
