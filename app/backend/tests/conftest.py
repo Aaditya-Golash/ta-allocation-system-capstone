@@ -46,7 +46,7 @@ def app():
             security.datastore.find_or_create_role(role)
         db.session.commit()
 
-        # Seed an admin user (tests handle student login themselves)
+        # Seed an admin user (tests will log in via the client session)
         admin = User(
             firstname="Scheduler",
             lastname="One",
@@ -84,4 +84,35 @@ def disable_all_blueprint_guards(app):
     for bp_name, funcs in list(app.before_request_funcs.items()):
         if bp_name is not None:
             funcs.clear()
+    yield
+
+@pytest.fixture(autouse=True)
+def ensure_admin_logged_in(client, app):
+    """
+    Ensure that the seeded admin user is actually in the test client's session
+    so admin routes resolve correctly.
+    """
+    user = security.datastore.find_user(email="sched@example.com")
+    if not user:
+        # shouldn't happen because we seeded above, but just in case
+        user = User(
+            firstname="Scheduler",
+            lastname="One",
+            email="sched@example.com",
+            password=hash_password("pass"),
+            fs_uniquifier="admin-uniq",
+            active=True,
+        )
+        user.roles.extend([
+            security.datastore.find_or_create_role("scheduler"),
+            security.datastore.find_or_create_role("admin"),
+        ])
+        db.session.add(user)
+        db.session.commit()
+
+    # Log the admin into the test client session
+    with client.session_transaction() as sess:
+        sess['_user_id'] = str(user.id)
+        sess['_fresh'] = True
+
     yield

@@ -347,42 +347,6 @@ def seed():
                     "interaction": "Disagree"
                 },
                 created_at=datetime.now(timezone.utc)
-            ),
-            TAReview(
-                student_id=1,
-                course_id=3,
-                ta_assignment_id=3,
-                reviewer_id=2,
-                action="",
-                content="Student did not fulfill responsibilities.",
-                review_date=datetime.now(timezone.utc),
-                rating=1,
-                review_details={
-                    "timeliness": "Strongly Disagree",
-                    "understanding": "Disagree",
-                    "communication": "Disagree",
-                    "recommendation": "Strongly Disagree",
-                    "interaction": "Disagree"
-                },
-                created_at=datetime.now(timezone.utc)
-            ),
-            TAReview(
-                student_id=5,
-                course_id=3,
-                ta_assignment_id=4,
-                reviewer_id=2,
-                action="",
-                content="Student did not fulfill responsibilities.",
-                review_date=datetime.now(timezone.utc),
-                rating=1,
-                review_details={
-                    "timeliness": "Strongly Disagree",
-                    "understanding": "Disagree",
-                    "communication": "Disagree",
-                    "recommendation": "Strongly Disagree",
-                    "interaction": "Disagree"
-                },
-                created_at=datetime.now(timezone.utc)
             )
 
         ]
