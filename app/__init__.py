@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, send_from_directory, redirect, url_for
+from flask import Flask, jsonify, send_from_directory, redirect, url_for, request
 from flask_sqlalchemy import SQLAlchemy
 from flask_security import SQLAlchemyUserDatastore, current_user
 import os
@@ -96,6 +96,21 @@ def create_app(test_config=None):
 
     db.init_app(app)
     register_blueprints(app)
+
+
+    # This decorator runs after every request. It is responsible for ensuring that the login page is not cached
+    # This may need to be changed to include the entire app, as user info might be caching in browsers, leaving it open for
+    # anyone with access to the computer to view
+    @app.after_request
+    def add_nocache_header(response):
+        if request.endpoint == 'security.login':
+            response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+            response.headers["Pragma"] = 'no-cache'
+            response.headers["Expires"] = '0'
+
+        return response
+
+
 
     @app.route("/tas")
     def get_tas():

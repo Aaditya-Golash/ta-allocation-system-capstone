@@ -64,12 +64,6 @@ def user_register():
 # LOGIN
 # ==============================
 
-@auth_bp.route('/login')
-def login():
-    resp = make_response(render_template('security/login_user.html'))
-    resp.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
-
-
 # this function is responsible for routing users to the correct page after they sign in.
 # if someone has multiple roles, it will route them from the highest privilege role they have.
 # these privileges, in order, are admin, coordinator, instructor, student
