@@ -811,63 +811,62 @@ There was also some frontend-backend drift, as specific UI tasks lagged, necessi
 
 * Continue contributing to team documentation and dev process cleanup
 
-<!-- # Cycle 15 Friday(04/7) ~ Monday(08/07)
+# Cycle 15 Friday(04/7) ~ Monday(07/07)
 
 ## Friday(04/7)
 
 ### Timesheet  
-![Clockify](image-26.png)
-### Current Tasks (Provide sufficient detail)  
+![Clockify](image-30.png)
+### Current Tasks (Provide sufficient deta  il)  
 * #1: Team meeting
-* #2: Dev (fixing merge conflicts)
+* #2: Debugging
 * #3: Did Peer Review
 * #4: Personal logs
-* #5: [Reviewed PR #256](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/256)
+* #5: [Reviewed PR #282](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/282)
+* #6: dev
 
 ---
 
-## Saturday(26/6)
+## Saturday(05/7)
 
 ### Timesheet  
-![clockify](image-25.png)
+![clockify](image-31.png)
 
 ### Current Tasks (Provide sufficient detail)  
-* #1: Meeting with Joshua + dev
-* #2: Team log review
+* #1: dev
+* #2: [Reviewed PR #284](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/284)
+* #3: [Reviewed PR #276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276)
 
 
-## Sunday(26/6)
+## Sunday(06/07)
 
 ### Timesheet  
-![clockify](image-24.png)
+![clockify](image-32.png)
 
 ### Current Tasks (Provide sufficient detail)  
-* #1: Settings page dev+ testing
-* #2: Personal logs
-* #3: [Reviewed PR #260](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/260)
+* #1: refactor PR
+* #2: debug instructor portal
+* #3: [Reviewed PR #287](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/287)
 
 
-## Monday(30/6)
+## Monday(07/07)
 
 ### Timesheet  
-![clockify](image-23.png)
+![clockify](image-33.png)
 
 ### Current Tasks (Provide sufficient detail)  
 * #1: Dev + debugging
-* #2: [Reviewed PR #261](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/261)
-* #3: [Reviewed PR #254](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/254) 
+* #2: TA meeting + debugging and issue/fixing
 ---
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
 
-- Significant progress was made on finalizing the /settings page feature branch. This included fixing merge conflicts, cleaning up database logic, updating models to align with team expectations, and refining frontend Jinja2 integration. Feedback from both Joshua and Joy was addressed. Additional dev time was spent resolving volume mounting and .env consistency for Docker. The PR is now aligned with team-wide practices, and the DB connection has been restored to MYSQL_* conventions. Test coverage for /settings was validated.
+- This week we were racing to finish feature tests and untangle a few accidental PR merges. We hit a few bumps merging teammates’ branches, but we’re getting back on schedule and are steadily clearing conflicts and cleaning up the CI pipeline as we head deeper into this sprint.
 ---
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)   
-* Finalize MVP features before the Friday deadline
+* Plan next goals
 
-* Replace JWT with the new agreed-upon session-based authentication method
-
-* Finish reintegration of /settings features into production branch
+* Finish reintegration and cleanup and testing for current PRs
 
 * Help review and unblock open PRs
 
@@ -875,4 +874,4 @@ There was also some frontend-backend drift, as specific UI tasks lagged, necessi
 
 * Work on revised route protection strategy using the new auth method
 
-* Continue contributing to team documentation and dev process cleanup -->
+* Continue contributing to team documentation and dev process cleanup 
