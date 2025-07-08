@@ -65,7 +65,7 @@
             <td class="text-center">
               {% if item.assigned_students %}
                 {% for student in item.assigned_students %}
-                  <a href="#" class="clickable-link">{{ student }}</a>{% if not loop.last %}, {% endif %}
+                  <a href="" class="clickable-link">{{ student.firstname }} {{ student.lastname }}</a>{% if not loop.last %}, {% endif %}
                 {% endfor %}
               {% else %}
                 No TAs assigned

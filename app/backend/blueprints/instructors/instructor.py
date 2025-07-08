@@ -160,8 +160,7 @@ def instructor_dashboard():
             status = "In Progress"
 
         assigned_students = [
-            f"{User.query.get(a.student_id).firstname} {User.query.get(a.student_id).lastname}"
-            if User.query.get(a.student_id) else "Unknown"
+            User.query.get(a.student_id) or None
             for a in assignments
         ]
 
