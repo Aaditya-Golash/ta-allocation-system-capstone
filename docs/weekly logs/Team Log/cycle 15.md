@@ -2,7 +2,7 @@
 
 We had a team meeting on July 4th and we also watched the MVP presentations. We had our presentation as well. There was little development this cycle with most time being clocked for logs, prs, and the presentation.
 
-<img width="1191" alt="Screenshot 2025-07-04 at 21 29 13" src="https://github.com/user-attachments/assets/![alt text](image-2.png)
+<img width="1335" height="436" alt="Image" src="https://github.com/user-attachments/assets/d5356a30-aa42-4810-8314-475911490d6d" />
 
 
 ## Date Range:
