@@ -113,7 +113,7 @@ def instructor_requests(course_id):
         )
 
     return render_template(
-        'instructor_requests.html',
+        'instructor/instructor_requests.html',
         course_id=course_id,
         existing=existing_response_data,
         requests=all_reqs
@@ -185,7 +185,7 @@ def instructor_dashboard():
             "request_data": response_data
         })
 
-    return render_template('instructor_dashboard.html', courses=course_info)
+    return render_template('instructor/instructor_dashboard.html', courses=course_info)
 
 # @instructors_bp.route('/requests', methods=['GET', 'POST'])
 # def instructor_requests():
@@ -242,15 +242,15 @@ def instructor_dashboard():
 
 @instructors_bp.route('/student/<string:name>')
 def get_student_by_name(name):
-    return render_template('instructor_dashboard.html', name=name)
+    return render_template('instructor/instructor_dashboard.html', name=name)
 
 @instructors_bp.route('/course/<string:course_name>')
 def get_course_by_name(course_name):
-    return render_template('instructor_dashboard.html', course_name=course_name)
+    return render_template('instructor/instructor_dashboard.html', course_name=course_name)
 
 @instructors_bp.route('/student/<string:name>/id/<int:id>')
 def get_student_by_name_and_id(name, id):
-    return render_template('instructor_dashboard.html', name=name, id=id)
+    return render_template('instructor/instructor_dashboard.html', name=name, id=id)
 
 @instructors_bp.route('/profile/<int:ta_id>')
 def ta_profile(ta_id):
@@ -263,7 +263,7 @@ def ta_profile(ta_id):
     ta = tas.get(ta_id)
     if not ta:
         return "TA not found", 404
-    return render_template('ta_profile.html', ta=ta)
+    return render_template('instructor/ta_profile.html', ta=ta)
 
 @instructors_bp.route('/reviews/<int:ta_id>', methods=['GET', 'POST'])
 def ta_reviews(ta_id):
@@ -288,4 +288,4 @@ def ta_reviews(ta_id):
         print(f"Comments: {request.form.get('comments')}")
         return redirect(url_for('instructors.index'))
 
-    return render_template('ta_reviews.html', ta_id=ta_id, ta_name=ta['name']) 
+    return render_template('instructor/ta_reviews.html', ta_id=ta_id, ta_name=ta['name']) 
