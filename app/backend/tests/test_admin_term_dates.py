@@ -2,6 +2,7 @@ import pytest
 from app import create_app, db
 from app.models import Date
 
+
 @pytest.fixture
 def app():
     app = create_app({
@@ -21,6 +22,11 @@ def client(app):
     return app.test_client()
 
 def test_create_term(client):
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     data = {
         "year": "2025",
         "session": "Winter",
@@ -40,6 +46,11 @@ def test_create_term(client):
     assert saved_term.name == "Winter T1 2025"
 
 def test_update_term(client):
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     term = Date(
         name="Winter T1 2026",
         year=2026,
@@ -68,6 +79,11 @@ def test_update_term(client):
     assert updated.is_active
 
 def test_toggle_term_activation(client):
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
     term = Date(
         name="Winter T1 2025",
         year=2025,
