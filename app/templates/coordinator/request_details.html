@@ -15,29 +15,23 @@
 
     <div class="course-container">
         <h2>TA Requirements</h2>
-        <p><strong>Number of Requested TAs:</strong> {{ request.num_requested_tas }}</p>
-        <p><strong>Student must have taken course before:</strong> {{ request.prior_course_taken }}</p>
-        <p><strong>Minimum Grade in Course:</strong> {{ request.minimum_grade }}</p>
-        <p><strong>Recency (taken within):</strong> {{ request.course_taken_within }}</p>
+        <p><strong>Number of Requested TAs:</strong> {{ request.num_tas }}</p>
+        <p><strong>Student must have taken course before:</strong> {{ request.must_have_taken }}</p>
+        <p><strong>Minimum Grade in Course:</strong> {{ request.min_grade }}</p>
+        <p><strong>Recency (taken within):</strong> {{ request.how_recent }}</p>
         <p><strong>Academic Level:</strong> {{ request.academic_level }}</p>
-        <p><strong>TA Experience Preferred:</strong> {{ request.ta_experience_preferred }}</p>
+        <p><strong>TA Experience Preferred:</strong> {{ request.has_tad_before }}</p>
         <p><strong>Preferred Students:</strong> {{ request.preferred_students }}</p>
-        <p><strong>Minimum TA Rating:</strong> {{ request.minimum_ta_rating }}</p>
+        <p><strong>Minimum TA Rating:</strong> {{ request.min_rating }}</p>
     </div>
 
     <div class="button-group">
-        {% if course.is_active %}
-        <form method="POST" action="{{ url_for('ta_coordinator.deactivate_request', course_id=course.id) }}">
-            <button type="submit" class="btn-primary" onclick="return confirm('Deactivate this request and course?')">Deactivate Request</button>
+        <form method="POST" action="{{ url_for('ta_coordinator.delete_full_request', course_id=course.id) }}">
+            <button type="submit" class="btn-primary">Delete Request</button>
         </form>
-        {% else %}
-        <form method="POST" action="{{ url_for('ta_coordinator.activate_request', course_id=course.id) }}">
-            <button type="submit" class="btn-primary" onclick="return confirm('Reactivate this request and course?')">Activate Request</button>
-        </form>
-        {% endif %}
-        <button class="btn-primary">Contact Professor</button>
-        <button class="btn-primary">Edit Request</button>
-        <button class="btn-primary">Assign TAs</button>
+        <a href="mailto:{{ instructor.email }}" class="btn-primary">Contact Professor</a>
+        <a href="{{ url_for('ta_coordinator.edit_request', course_id=course.id) }}" class="btn-primary">Edit Request</a>
+        <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">Assign TAs</a>
     </div>
 </div>
 {% endblock %}
