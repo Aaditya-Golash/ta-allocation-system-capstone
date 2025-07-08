@@ -12,6 +12,17 @@
     <input type="hidden" name="course_id" value="{{ course_id }}">
 
     <div class="form-grid">
+      {% if course_id == 0 %}
+      <div class="form-group">
+        <label class="form-label">Course</label>
+        <select name="selected_course_id" class="form-select" required>
+          <option value="">Select course</option>
+          {% for course in courses %}
+          <option value="{{ course.id }}">{{ course.course_code }} - {{ course.title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endif %}
       <div class="form-group">
         <label class="form-label">Number of TAs Required</label>
         <input type="number"

@@ -25,7 +25,7 @@ def index():
     methods=['GET', 'POST']
 )
 def instructor_requests(course_id):
-    instructor_id = request.args.get('instructor_id', type=int, default=2)
+    instructor_id = current_user.id
     ta_request = TARequest.query.filter_by(
         course_id=course_id,
         instructor_id=instructor_id
@@ -33,7 +33,13 @@ def instructor_requests(course_id):
 
     if request.method == 'POST':
         # Parse form data
-        course_id = request.form.get('course_id')
+        course_id_str = request.form.get('course_id')
+        try:
+            course_id = int(course_id_str)
+        except (TypeError, ValueError):
+            course_id = 0
+        if course_id == 0:
+            course_id = request.form.get('selected_course_id')
         num_tas = request.form.get('numTAs')
         min_gpa = request.form.get('minGPA')
         min_grade = request.form.get('minGrade')
@@ -112,9 +118,18 @@ def instructor_requests(course_id):
             .all()
         )
 
+    courses_without_requests = (
+        Course.query
+        .filter_by(instructor_id=instructor_id)
+        .outerjoin(TARequest, TARequest.course_id == Course.id)
+        .filter(TARequest.id == None)  # No TARequest linked to course
+        .all()
+    )
+
     return render_template(
         'instructor/instructor_requests.html',
         course_id=course_id,
+        courses=courses_without_requests,
         existing=existing_response_data,
         requests=all_reqs
     )
