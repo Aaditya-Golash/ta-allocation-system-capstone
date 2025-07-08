@@ -826,3 +826,67 @@ Overall, progress has been steady, and tasks were completed on time. However, PR
   - email issue on Edit User Page
   - css issue on User Edit Page (box doesn't fill screen width)
 - Devide work among the team.
+
+# Cycle 15 Fri(7/4) ~ Mon(7/7)
+
+## Friday (7/4)
+
+### Timesheet
+<img width="1334" height="246" alt="Image" src="https://github.com/user-attachments/assets/187d424d-7bea-4c3e-91c9-deb5333c4da3" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended MVP Presentation.
+* #2: Creates team log and Dashboard.
+* #3: Did a PR Review for [#278](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/278) and [#252](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/252).
+* #4: Did a peer evaluation.
+
+--- 
+
+## Saturday (7/5)
+
+### Timesheet
+<img width="1334" height="61" alt="Image" src="https://github.com/user-attachments/assets/07e5ea98-1d8f-4f8e-afb2-e314b9c899ad" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Did a PR Review for [#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275), [#280](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/280), [#281](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/281), [#286](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/286).
+* #2: Found the root cause of the error and shared that with Joshua [#276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276).
+
+--- 
+
+## Sunday (7/6)
+
+### Timesheet
+<img width="1334" height="185" alt="Image" src="https://github.com/user-attachments/assets/db63b589-0ae2-4926-817e-fbdb962ca83d" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Refactored Admin Portal based on tge Sammie's feedback (not on PR yet).
+* #2: Merging a branch to test branch for demo.
+* #3: Did a PR Review for [#276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276).
+
+--- 
+
+## Monday (7/7)
+
+### Timesheet
+<img width="1336" height="185" alt="Image" src="https://github.com/user-attachments/assets/439e4590-387c-41b4-a3de-9a03133d6c05" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended a meeting with team.
+* #2: Attended a meeting with Sam(TA) to show MVP features.
+* #3: Refactoring Instructor backend (based on Aaditya's PR: [#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275)).
+* #4: Did a PR Review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240), [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#262](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/262).
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+This cycle focused heavily on backend refinement and cross-team support. I contributed to the Instructor backend by refactoring based on Aaditya’s earlier PR and helped move integration efforts forward. I also investigated and identified the root cause of a key issue in PR #276, supporting another teammate’s debugging process. Additionally, I conducted extensive PR reviews across multiple components (Instructor, TA Coordinator), helping ensure consistent quality and unblock others. While I made progress on testing preparation, some functionality refactoring is still ongoing. My work was also impacted by delayed PR merges, which blocked integration and testing timelines.
+
+Retrospective:
+The process is improving in terms of collaboration, but challenges remain. A large portion of time was spent reviewing PRs—many of which had multiple iterations—suggesting that code clarity or requirements alignment could be improved early in the dev cycle. Meetings were productive (e.g. MVP presentation and Sam’s walkthrough), but we really need testing for all features. Dependencies between branches continue to slow down momentum when merges are delayed. We need better coordination around critical paths and reviews to keep velocity steady.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+Since this week is the clean-up week for our team, I will mainly
+- Review PRs currently open.
+- Expand automated test coverage across user roles and workflows.
+- Also, support feature development and debugging for the app.
