@@ -387,6 +387,8 @@ def applicant_info(user_id):
         "id": user.id,
         "name": f"{user.firstname} {user.lastname}",
     })
+
+
 @ta_coordinators_bp.route('/applications/<int:application_id>/deactivate', methods=['POST'])
 def deactivate_application(application_id):
     application = TAApplication.query.get_or_404(application_id)
