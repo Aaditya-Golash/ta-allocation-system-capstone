@@ -201,58 +201,6 @@ def instructor_dashboard():
 
     return render_template('instructor/instructor_dashboard.html', courses=course_info)
 
-# @instructors_bp.route('/requests', methods=['GET', 'POST'])
-# def instructor_requests():
-#     instructor_id = request.args.get('instructor_id', type=int, default=2)
-
-#     if request.method == 'POST':
-#         course_id = request.form.get('course_id')
-#         num_tas = request.form.get('numTAs')
-#         min_gpa = request.form.get('minGPA')
-#         min_grade = request.form.get('minGrade')
-#         how_recent = request.form.get('howRecent')
-#         academic_level = request.form.get('academicLevel')
-#         must_have_taken = bool(request.form.get('mustHaveTaken'))
-#         has_tad_before = bool(request.form.get('hasTAdBefore'))
-#         min_rating = request.form.get('minRating')
-#         roles = request.form.getlist('roles')  # multiple checkbox values
-
-#         ta_request = TARequest(
-#             course_id=course_id,
-#             instructor_id=instructor_id,
-#             status=TARequestStatus.Pending
-#         )
-#         db.session.add(ta_request)
-#         db.session.flush()
-
-#         response_data = {
-#             "num_tas": num_tas,
-#             "min_gpa": min_gpa,
-#             "min_grade": min_grade,
-#             "how_recent": how_recent,
-#             "academic_level": academic_level,
-#             "must_have_taken": must_have_taken,
-#             "has_tad_before": has_tad_before,
-#             "min_rating": min_rating,
-#             "preferred_roles": roles
-#         }
-
-#         response = InstructorRequestResponse(
-#             request_id=ta_request.id,
-#             r_question_id=999,  # temporary dummy
-#             r_responses_details=response_data
-#         )
-#         db.session.add(response)
-#         db.session.commit()
-#         return redirect(url_for('instructors.instructor_requests'))
-
-#     # For GET: show current requests + course list
-#     courses = Course.query.filter_by(instructor_id=instructor_id).all()
-#     course_ids = [c.id for c in courses]
-#     requests = TARequest.query.filter(TARequest.course_id.in_(course_ids)).all()
-
-#     return render_template('instructor_requests.html', courses=courses, requests=requests)
-
 
 @instructors_bp.route('/student/<string:name>')
 def get_student_by_name(name):
