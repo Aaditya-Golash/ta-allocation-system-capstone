@@ -53,7 +53,7 @@
                 {% endif %}
 
                 {% if 'instructor' in current_user.roles and not session['current_role'] == 'instructor' %}
-                <li><a href="{{ url_for('instructors.index')}}"><span class="icon">🏠</span><span class="label">To Instructor Dashboard</span></a></li>
+                <li><a href="{{ url_for('instructors.dashboard')}}"><span class="icon">🏠</span><span class="label">To Instructor Dashboard</span></a></li>
                 {% endif %}
 
                 {% if 'student' in current_user.roles and not session['current_role'] == 'student' %}

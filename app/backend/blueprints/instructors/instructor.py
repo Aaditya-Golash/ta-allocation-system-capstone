@@ -155,7 +155,7 @@ def instructor_requests(course_id):
             db.session.add(new_resp)
 
         db.session.commit()
-        return redirect(url_for('instructors.instructor_dashboard'))
+        return redirect(url_for('instructors.dashboard'))
 
     # GET: prefill form if existing
     existing_response_data = {}
