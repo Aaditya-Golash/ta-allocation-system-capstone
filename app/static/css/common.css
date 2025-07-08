@@ -50,6 +50,9 @@ button,
   display: flex; 
   justify-content: flex-end; 
   align-items: center;
+  display: flex; 
+  justify-content: flex-end; 
+  align-items: center;
 }
 
 /* Button hover state */
@@ -335,6 +338,23 @@ textarea {
   margin-top: 0.5rem;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
+#session-picker,
+#term-picker,
+#dates-table-container{
+    margin-left: 1rem;
+}
+#date-row{
+    margin-top:1rem;
+}
+#dates-second-table-container{
+    margin-top: 2rem;
+    overflow-y: scroll;
+}
+#term-actions{
+    display: inline;
+}
+
+
 
 
 /* Course list container */
@@ -1483,3 +1503,159 @@ textarea {
     border: 1px solid #ffe0b2;
 }
 
+/*TA Coordinator page CSS*/
+
+/* Scheduler Layout */
+.scheduler-container {
+    display: flex; gap: 1rem;
+    height: calc(100vh - 100px);
+}
+
+/* Applicants sidebar */
+.applicant-list {
+    width: 200px;
+    background: #fafafa;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow-y: auto;
+    padding: 1rem;
+}
+.applicant-list ul { list-style: none; }
+.applicant-list li {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.applicant-list li:hover { background-color: #e3f2fd; }
+
+/* Popup overlay */
+.popup-overlay {
+    position: fixed; top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index:1000;
+}
+.popup-overlay.visible { display: flex; }
+.popup-window {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    max-width: 400px; width: 100%;
+}
+
+/* Schedule grid */
+.schedule-grid { flex:1; overflow:auto; }
+.grid-header, .grid-row {
+    display: grid;
+    grid-template-columns: 80px repeat(5, 1fr);
+}
+.grid-header div {
+    padding: .5rem; font-weight:500; text-align:center;
+    background:#f5f5f5; border:1px solid #e0e0e0;
+}
+.grid-row .time-label {
+    padding: .25rem .5rem; text-align:right;
+    background:#f9f9f9; border:1px solid #e0e0e0;
+}
+.schedule-cell {
+    height:40px; border:1px dashed #ccc;
+}
+.schedule-cell.scheduled {
+    border-style: solid; background:#c8e6c9;
+}
+
+/* Draggable clone */
+.scheduled {
+    padding:.25rem; background:#fff;
+    border:1px solid #999; border-radius:3px;
+    cursor:move;
+}
+
+/* Save button */
+.btn-primary { float: right; }
+
+/* Block out slots where the course meets */
+.schedule-cell.blocked {
+    background: rgba(200, 200, 200, 0.4);
+    cursor: not-allowed;
+}
+
+/* all cells default light gray */
+.schedule-cell {
+    background: #f0f0f0;
+    cursor: default;
+}
+
+/* only available cells baby-green and droppable */
+.schedule-cell.available {
+    background: #d0f0c0;    /* baby green */
+    cursor: pointer;
+}
+
+/* highlight on drag‐over */
+.schedule-cell.available.drag-over {
+    background: #b0e0a8;
+}
+
+/* Default: light gray all cells */
+.schedule-cell {
+    background: #f0f0f0;
+    cursor: default;
+}
+
+/* Only available cells are baby green */
+.schedule-cell.available {
+    background: #d0f0c0;
+    cursor: pointer;
+}
+
+/* Highlight on drag-over */
+.schedule-cell.available.drag-over {
+    background: #b0e0a8;
+}
+
+/* Ensure the schedule cells are positioned relative */
+.schedule-cell {
+    position: relative;
+    padding: 0;
+}
+
+/* Style for the dropped “scheduled” box */
+.schedule-cell .scheduled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;               /* remove any default margins */
+    list-style: none;        /* no bullet */
+    display: flex;
+    align-items: center;     /* vertically center the name */
+    justify-content: center; /* horizontally center */
+    background-color: #c8e6c9;
+    border-radius: 4px;
+    cursor: move;
+    font-weight: 500;
+}
+
+.schedule-cell {
+    position: relative;
+    padding: 0;
+}
+
+.schedule-cell .scheduled {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #c8e6c9;
+    border-radius: 4px;
+    cursor: move;
+    font-weight: 500;
+}

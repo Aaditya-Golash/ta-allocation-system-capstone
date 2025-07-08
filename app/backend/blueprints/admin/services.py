@@ -1,15 +1,77 @@
 from app.extensions import db
 from flask import flash, abort
 import secrets
-from app.models import (User, UserRole, Role, Course, TAApplication, 
-                        TARequest, TAAssignment, TAReview)
+from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview)
 from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
 from sqlalchemy import or_
+from datetime import datetime
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
 # get the user role as a part of the query
+
+# ==========Dates==========
+
+def set_term_date(data):
+
+    check_term = db.session.query(Date).filter_by(
+        year=int(data.get("year")),
+        session=data.get("session"),
+        term=data.get("term")
+    ).first()
+
+    if check_term:
+        try:
+            check_term.academic_start = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
+            check_term.academic_end = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
+            check_term.application_start = datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None
+            check_term.application_end = datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None
+            check_term.is_active = False
+            db.session.commit()
+            return True, f"Term {data.get('term_name')} updated successfully!"
+
+        except Exception as e:
+            db.session.rollback()
+            return False, str(e)
+    else:
+        try:
+            new_term = Date(
+                name=data.get("session") + " " + data.get("term") + " " + str(data.get("year")),
+                year=int(data.get("year")),
+                session=data.get("session"),
+                term=data.get("term"),
+                academic_start=datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None,
+                academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
+                application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
+                application_end=datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None,
+                is_active=False
+            )
+            db.session.add(new_term)
+            db.session.commit()
+            return True, f"Term {data.get('term_name')} saved successfully!"
+        except Exception as e:
+            db.session.rollback()
+            return False, str(e)
+        
+def get_dates():
+    dates = db.session.query(Date).all()
+    return dates
+
+def manage_term_dates(term_id):
+    term_to_manage = db.session.query(Date).filter_by(id=term_id).first()
+    if term_to_manage is None:
+            abort(404)
+    try:
+        if term_to_manage.is_active:
+            term_to_manage.is_active = False
+        else:
+            term_to_manage.is_active = True
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        print(e)
+    return term_to_manage
 
 # ==========User==========
 

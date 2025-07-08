@@ -2,6 +2,27 @@
 
 {% block content %}
 <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<style>
+/* Restore your base font and sizes */
+body, h1, h2, h3, h4, h5, h6, label, input, select, textarea, button, p, a, span {
+  font-family: 'Roboto', sans-serif !important;
+  font-size: 16px; /* or your base size */
+  font-weight: normal;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Restore heading weights/sizes individually */
+h1 {
+  font-family: 'Roboto', sans-serif !important;
+  font-size: 2em;
+  font-weight: 700;
+}
+
+</style>
+
 <div class="max-w-6xl mt-10 px-20 py-12 bg-white rounded-2xl shadow-lg border border-gray-10 ml-6">
     <h2 class="text-3xl font-bold text-[#002145] mb-4">Create New User</h2>
     <!-- Flash Messages -->

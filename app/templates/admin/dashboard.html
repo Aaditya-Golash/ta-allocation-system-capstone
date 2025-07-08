@@ -3,11 +3,20 @@
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
-<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('css_static', filename='common.css') }}">
 <div class="dashboard-container">
-    <h2 class="page-title">Recent Activities</h2>
-
+    <div class="flex items-center gap-4">
+    <h2 class="section-title">Recent Activities</h2>
+        <!-- Display Flashed Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
     <div class="search-bar">
         <select>
             <option>All Actions</option>
@@ -20,7 +29,6 @@
         <input type="date">
         <button>Apply</button>
     </div>
-
     <div class="course-container">
         <table>
             <thead>
@@ -34,15 +42,17 @@
             </tbody>
         </table>
     </div>
-    <div class="download-container">
-        <h2 class="page-title" id="date-title">Date Setting</h2>
-        <button class="blue-btn" id="download-btn">Download</button>
+    
+    <div id="download-btn">
+        <button class="blue-btn">Download</button>
     </div>
+    <h2 class="section-title" id="date-title">Date Setting</h2>
+    
     <div class="form-box">
-    <form method="POST" action="/term-dates">
+    <form method="POST" action="{{ url_for('admin.term_dates') }}">
         <div class="year-row">
         <label for="year-picker">Year:</label>
-        <select id="year-picker" name="year">
+        <select id="year-picker" name="year" required>
             <option value="2025">2025</option>
             <option value="2026">2026</option>
             <option value="2027">2027</option>
@@ -51,40 +61,133 @@
             <option value="2030">2030</option>
         </select>
 
-        <label for="session-picker" style="margin-left: 1rem;">Session:</label>
-        <select id="session-picker" name="session">
-            <option value="W">Winter (W)</option>
-            <option value="S">Spring (S)</option>
+        <label for="session-picker">Session:</label>
+        <select id="session-picker" name="session" required>
+            <option value="Winter">Winter (W)</option>
+            <option value="Summer">Summer (S)</option>
         </select>
 
-        <label for="term-picker" style="margin-left: 1rem;">Term:</label>
-        <select id="term-picker" name="term">
-            <option value="W">Term 1</option>
-            <option value="S">Term 2</option>
+        <label for="term-picker">Term:</label>
+        <select id="term-picker" name="term" required>
+            <option value="T1">Term 1</option>
+            <option value="T2">Term 2</option>
         </select>
+
         </div>
-        <div class="date-row" style="margin-top:1rem;">
+
+        <div class="date-row">
             <label>Academic Term Start Date:</label>
             <input type="date" name="term-start-date">
             <label>Academic Term End Date:</label>
             <input type="date" name="term-end-date">
         </div>
-        <div class="date-row" style="margin-top:1rem;">
+        <div class="date-row">
             <label>Application Start Date:</label>
             <input type="date" name="app-start-date">
             <label>Application End Date:</label>
             <input type="date" name="app-end-date">
-            <button>Save Changes</button>
+            <button onclick="return confirm('Are you sure you want to add/update the term?')">Save Changes</button>
         </div>
     </form>
     </div>
-    <!-- <div class="toggle-row" style="margin-top:1rem;">
-        <label>Application Period</label>
-
-        <label class="switch">
-            <input type="checkbox" id="app-period-toggle" checked>
-            <span class="slider"></span>
-        </label>
-    </div> -->
+    <!-- Existing Terms Table -->
+    <div id="dates-table-container">
+        <div class="table-container term-date-table">
+            <div id="dates-second-table-container">
+                <div class="table-container">
+                    <table class="data-table" >
+                        <thead>
+                            <tr>
+                                <th>Term Name</th>
+                                <th>Term Start Date</th>
+                                <th>Term End Date</th>
+                                <th>Application Start Date</th>
+                                <th>Application End Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for term in terms %}
+                            <tr>
+                                <td>{{ term.name }}</td>
+                                <td>{{ term.academic_start }}</td>
+                                <td>{{ term.academic_end }}</td>
+                                <td>{{ term.application_start }}</td>
+                                <td>{{ term.application_end }}</td>
+                                <td>
+                                    <span class="status-badge {{ 'active' if term.is_active else 'inactive' }}">
+                                        {{ 'Active' if term.is_active else 'Inactive' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div id="term-actions">
+                                        <form method="POST" action="{{ url_for('admin.manage_term') }}">
+                                            <input type="hidden" name="term_id" value="{{ term.id }}">
+                                            <button type="submit" name="action" value="toggle_term" class="btn-primary btn-small" onclick="return confirm('Are you sure you want to change the status of {{ term.name }}?')">
+                                                {{ 'Deactivate' if term.is_active else 'Activate' }}
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+<script>
+    document.querySelector("form").addEventListener("submit", function(event) {
+        const termStart = new Date(document.querySelector("[name='term-start-date']").value);
+        const termEnd = new Date(document.querySelector("[name='term-end-date']").value);
+        const appStart = new Date(document.querySelector("[name='app-start-date']").value);
+        const appEnd = new Date(document.querySelector("[name='app-end-date']").value);
+        const selectedYear = parseInt(document.querySelector("[name='year']").value);
+        const selected_year = document.querySelector("[name='year']").value;
+
+        // term end dates should be after term start dates
+        let error = "";
+        if (termStart && termEnd && termEnd <= termStart) {
+            error += "Academic term end date must be after start date.\n";
+        }
+        // application end dates should be after application start dates
+        if (appStart && appEnd && appEnd <= appStart) {
+            error += "Application end date must be after start date.\n";
+        }
+        // term dates should be within the selected year
+        if (
+            termStart.getFullYear() !== selectedYear ||
+            termEnd.getFullYear() !== selectedYear
+        ) {
+            error += `Academic term dates must be within the selected year (${selectedYear}).\n`;
+        }
+        // application dates should be in the selected year or the previous year
+        const appStartYear = appStart.getFullYear();
+        const appEndYear = appEnd.getFullYear();
+        // term/application year should align with the year selected with dropdown
+        if (
+            (appStartYear !== selectedYear && appStartYear !== selectedYear - 1) ||
+            (appEndYear !== selectedYear && appEndYear !== selectedYear - 1)
+        ) {
+            error += `Application years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
+        }
+        
+        function stripTime(date) {
+            return (date.getFullYear() + "-" + ("0" + (date.getMonth() + 1)).slice(-2) + "-" + ("0" + (date.getDate()+1)).slice(-2));
+        }
+        //
+        if (
+            (appEnd >= termStart)
+        )  {
+            error += `Application end dates must be before ${stripTime(termStart)}.\n`;
+        }
+        if (error) {
+            alert(error);
+            event.preventDefault();
+        }
+    });
+</script>
 {% endblock %}
