@@ -859,10 +859,9 @@ Overall, progress has been steady, and tasks were completed on time. However, PR
 <img width="1334" height="185" alt="Image" src="https://github.com/user-attachments/assets/db63b589-0ae2-4926-817e-fbdb962ca83d" />
 
 ### Current Tasks (Provide sufficient detail)
-* #1: Worked on backend of Admin Portal deleting functionality.
-* #2: Tested backend of Admin Portal.
-* #3: Started implementing Create User Page for Admin Portal.
-* #2: Did a PR Review for [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#252](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/252).
+* #1: Refactored Admin Portal based on tge Sammie's feedback (not on PR yet).
+* #2: Merging a branch to test branch for demo.
+* #3: Did a PR Review for [#276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276).
 
 --- 
 
@@ -872,9 +871,10 @@ Overall, progress has been steady, and tasks were completed on time. However, PR
 <img width="1336" height="185" alt="Image" src="https://github.com/user-attachments/assets/439e4590-387c-41b4-a3de-9a03133d6c05" />
 
 ### Current Tasks (Provide sufficient detail)
-* #1: Improved Admin Portal frontend based on feedback from Joshua.
-* #2: Completed Create/Edit User Profile Page frontend for Admin Portal.
-* #3: Did a PR Review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240), [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#262](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/262).
+* #1: Attended a meeting with team.
+* #2: Attended a meeting with Sam(TA) to show MVP features.
+* #3: Refactoring Instructor backend (based on Aaditya's PR [#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275)).
+* #4: Did a PR Review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240), [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#262](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/262).
 
 --- 
 
