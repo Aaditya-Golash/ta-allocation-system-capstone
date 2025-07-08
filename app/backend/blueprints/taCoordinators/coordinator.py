@@ -1,12 +1,21 @@
 from flask import Blueprint, render_template, request, redirect, url_for, abort, session
 from app.extensions import db
-from app.models import InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment
+from app.models import DayOfWeek, InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment
 from flask_login import current_user
 from flask_security import auth_required
 from datetime import date
+from datetime import datetime
 from sqlalchemy import func, case
 from flask import request as flask_request 
 
+# Map DayOfWeek enum members directly to 0–4
+DAY_TO_INDEX = {
+    DayOfWeek.Monday:    0,
+    DayOfWeek.Tuesday:   1,
+    DayOfWeek.Wednesday: 2,
+    DayOfWeek.Thursday:  3,
+    DayOfWeek.Friday:    4
+}
 
 ta_coordinators_bp = Blueprint('ta_coordinator', __name__, url_prefix='/coordinator')
 
@@ -329,6 +338,72 @@ def issue_board():
         no_applicants=no_applicants,
         declined_assignments=declined_assignments
     )
+
+
+@ta_coordinators_bp.route('/select', methods=['GET', 'POST'])
+def select_course():
+    courses = Course.query.order_by(Course.course_code).all()
+    if request.method == 'POST':
+        course_id = request.form.get('course_id')
+        if not course_id:
+            flash("Please select a course to schedule.", "danger")
+            return redirect(url_for('ta_coordinator.select_course'))
+        return redirect(url_for('ta_coordinator.schedule', course_id=course_id))
+    return render_template('coordinator/select_course.html', courses=courses)
+
+
+@ta_coordinators_bp.route('/schedule/<int:course_id>')
+def schedule(course_id):
+    course = Course.query.get_or_404(course_id)
+
+    # load applicants
+    applications = (
+        db.session.query(TAApplication, User)
+          .join(User, TAApplication.student_id == User.id)
+          .filter(TAApplication.course_id == course_id)
+          .all()
+    )
+    ta_list = [u for _, u in applications]
+
+    # load schedule rows
+    schedules = CourseSchedule.query.filter_by(course_id=course_id).all()
+    print(f">>> found {len(schedules)} schedule rows for course {course_id}")
+    for s in schedules:
+        print("   ", s.id, s.day_of_week, s.start_time, s.end_time)
+
+    # build available_slots
+    available_slots = set()
+    for slot in schedules:
+        di = DAY_TO_INDEX.get(slot.day_of_week)
+        if di is None:
+            print(f"  ! unknown day_of_week enum: {slot.day_of_week}")
+            continue
+
+        # slot.start_time and end_time are time objects already
+        st = slot.start_time
+        et = slot.end_time
+        start_hour = st.hour
+        end_hour   = et.hour + (1 if et.minute > 0 else 0)
+
+        for h in range(start_hour, end_hour):
+            available_slots.add((di, h))
+
+    print(">>> available_slots:", available_slots)
+
+    return render_template(
+        'coordinator/schedule.html',
+        course=course,
+        applicants=ta_list,
+        available_slots=available_slots
+    )
+
+@ta_coordinators_bp.route('/applicant/<int:user_id>')
+def applicant_info(user_id):
+    user = User.query.get_or_404(user_id)
+    return jsonify({
+        "id": user.id,
+        "name": f"{user.firstname} {user.lastname}",
+    })
 
 
 @ta_coordinators_bp.route('/applications/<int:application_id>/deactivate', methods=['POST'])

@@ -1,7 +1,7 @@
 from app.extensions import db
 from flask import flash, abort
 import secrets
-from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview)
+from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview, Date)
 from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
 from sqlalchemy import or_
