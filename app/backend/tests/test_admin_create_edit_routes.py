@@ -38,7 +38,7 @@ def sample_roles(app):
 def test_create_user_page_get(client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -50,7 +50,7 @@ def test_create_user_page_get(client):
 def test_create_user_success(client, sample_roles):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -80,7 +80,7 @@ def test_create_user_success(client, sample_roles):
 def test_create_user_duplicate_email(client, sample_roles):
     
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -105,7 +105,7 @@ def test_create_user_duplicate_email(client, sample_roles):
 def test_edit_user_get(client, sample_roles):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -133,7 +133,7 @@ def test_edit_user_get(client, sample_roles):
 def test_edit_user_post(client, sample_roles):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 

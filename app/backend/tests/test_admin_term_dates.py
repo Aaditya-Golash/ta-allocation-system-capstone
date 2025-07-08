@@ -23,7 +23,7 @@ def client(app):
 
 def test_create_term(client):
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -47,7 +47,7 @@ def test_create_term(client):
 
 def test_update_term(client):
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -80,7 +80,7 @@ def test_update_term(client):
 
 def test_toggle_term_activation(client):
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 

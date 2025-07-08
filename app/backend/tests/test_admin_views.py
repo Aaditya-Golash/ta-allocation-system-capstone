@@ -30,7 +30,7 @@ We should implement a testing suite that is equipped for this: one that creates 
 def test_admin_dashboard(client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -44,7 +44,7 @@ def test_admin_dashboard(client):
 def test_admin_user_accounts(mock_get_users, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -59,7 +59,7 @@ def test_admin_user_accounts(mock_get_users, client):
 def test_create_user_post(mock_create_user, mock_form_cls, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
     
@@ -82,7 +82,7 @@ def test_create_user_post(mock_create_user, mock_form_cls, client):
 def test_create_user_get(client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -95,7 +95,7 @@ def test_create_user_get(client):
 def test_deactivate_user(mock_deactivate, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -108,7 +108,7 @@ def test_deactivate_user(mock_deactivate, client):
 def test_activate_user(mock_activate, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -122,7 +122,7 @@ def test_activate_user(mock_activate, client):
 def test_admin_courses(mock_get_courses, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -136,7 +136,7 @@ def test_admin_courses(mock_get_courses, client):
 def test_remove_courses(mock_remove, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -150,7 +150,7 @@ def test_remove_courses(mock_remove, client):
 def test_admin_applications(mock_get_apps, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -164,7 +164,7 @@ def test_admin_applications(mock_get_apps, client):
 def test_remove_applications(mock_remove_apps, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -178,7 +178,7 @@ def test_remove_applications(mock_remove_apps, client):
 def test_admin_requests(mock_get_requests, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -200,7 +200,7 @@ def test_admin_requests(mock_get_requests, client):
 def test_remove_requests(mock_remove_requests, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
     
@@ -214,7 +214,7 @@ def test_remove_requests(mock_remove_requests, client):
 def test_admin_assignments(mock_get_assignments, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -234,7 +234,7 @@ def test_admin_assignments(mock_get_assignments, client):
 def test_remove_assignments(mock_remove_assignments, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -248,7 +248,7 @@ def test_remove_assignments(mock_remove_assignments, client):
 def test_admin_reviews(mock_get_reviews, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -266,7 +266,7 @@ def test_admin_reviews(mock_get_reviews, client):
 def test_remove_reviews(mock_remove_reviews, client):
 
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
+        'email': 'admin@gmail.com',
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
