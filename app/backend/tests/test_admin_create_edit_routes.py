@@ -39,7 +39,7 @@ def test_create_user_page_get(client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.get('/admin/create')
@@ -51,7 +51,7 @@ def test_create_user_success(client, sample_roles):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -81,7 +81,7 @@ def test_create_user_duplicate_email(client, sample_roles):
     
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     user = User(firstname='Jane', lastname='Doe', email='jane@example.com', password='hashed', fs_uniquifier=secrets.token_hex(32))
@@ -106,7 +106,7 @@ def test_edit_user_get(client, sample_roles):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     user = User(
@@ -134,7 +134,7 @@ def test_edit_user_post(client, sample_roles):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     user = User(

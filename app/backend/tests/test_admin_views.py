@@ -31,7 +31,7 @@ def test_admin_dashboard(client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     response = client.get('/admin/')
@@ -45,7 +45,7 @@ def test_admin_user_accounts(mock_get_users, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_users.return_value = [{'id': 1, 'firstname': 'John'}]
@@ -60,7 +60,7 @@ def test_create_user_post(mock_create_user, mock_form_cls, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
     
     mock_form = mock_form_cls.return_value
@@ -83,7 +83,7 @@ def test_create_user_get(client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     response = client.get('/admin/create')
@@ -96,7 +96,7 @@ def test_deactivate_user(mock_deactivate, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_deactivate.return_value = []
@@ -109,7 +109,7 @@ def test_activate_user(mock_activate, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_activate.return_value = []
@@ -123,7 +123,7 @@ def test_admin_courses(mock_get_courses, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_courses.return_value = [{'id': 1, 'title': 'COSC101'}]
@@ -137,7 +137,7 @@ def test_remove_courses(mock_remove, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_remove.return_value = []
@@ -151,7 +151,7 @@ def test_admin_applications(mock_get_apps, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_apps.return_value = [{'id': 1, 'title': 'COSC101'}]
@@ -165,7 +165,7 @@ def test_remove_applications(mock_remove_apps, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_remove_apps.return_value = []
@@ -179,7 +179,7 @@ def test_admin_requests(mock_get_requests, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_requests.return_value = [{'id': 1,
@@ -201,7 +201,7 @@ def test_remove_requests(mock_remove_requests, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
     
     mock_remove_requests.return_value = []
@@ -215,7 +215,7 @@ def test_admin_assignments(mock_get_assignments, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_assignments.return_value = [{'id': 1, 'student_name': 'Alice',
@@ -235,7 +235,7 @@ def test_remove_assignments(mock_remove_assignments, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_remove_assignments.return_value = []
@@ -249,7 +249,7 @@ def test_admin_reviews(mock_get_reviews, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_reviews.return_value = [{'id': 1, 'student_name': 'Alice Smith',
@@ -267,7 +267,7 @@ def test_remove_reviews(mock_remove_reviews, client):
 
     client.post('/login', data={
         'email': 'admin@gmail.com',
-        'password': 'dummyhash4'
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_remove_reviews.return_value = []
