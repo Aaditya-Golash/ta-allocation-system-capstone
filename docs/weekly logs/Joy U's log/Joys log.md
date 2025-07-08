@@ -879,13 +879,14 @@ Overall, progress has been steady, and tasks were completed on time. However, PR
 --- 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
-This cycle focused heavily on backend refinement and cross-team support. I contributed to the Instructor backend by refactoring based on Aaditya’s earlier PR and helped move integration efforts forward. I also investigated and identified the root cause of a key issue in PR #276, supporting another teammate’s debugging process. Additionally, I conducted extensive PR reviews across multiple components (Admin, Instructor, Student), helping ensure consistent quality and unblock others. While I made progress on Admin Portal backend integration and testing preparation, some functionality refactoring is still ongoing. My work was also impacted by delayed PR merges, which blocked integration and testing timelines.
+This cycle focused heavily on backend refinement and cross-team support. I contributed to the Instructor backend by refactoring based on Aaditya’s earlier PR and helped move integration efforts forward. I also investigated and identified the root cause of a key issue in PR #276, supporting another teammate’s debugging process. Additionally, I conducted extensive PR reviews across multiple components (Instructor, TA Coordinator), helping ensure consistent quality and unblock others. While I made progress on testing preparation, some functionality refactoring is still ongoing. My work was also impacted by delayed PR merges, which blocked integration and testing timelines.
 
 Retrospective:
-The process is improving in terms of collaboration, but challenges remain. A large portion of time was spent reviewing PRs—many of which had multiple iterations—suggesting that code clarity or requirements alignment could be improved early in the dev cycle. Meetings were productive (e.g., MVP presentation and Sam’s walkthrough), but async communication is still lacking. The Discord daily check-in remains underused, and dependencies between branches continue to slow down momentum when merges are delayed. We need better coordination around critical paths and reviews to keep velocity steady.
+The process is improving in terms of collaboration, but challenges remain. A large portion of time was spent reviewing PRs—many of which had multiple iterations—suggesting that code clarity or requirements alignment could be improved early in the dev cycle. Meetings were productive (e.g. MVP presentation and Sam’s walkthrough), but we really need testing for all features. Dependencies between branches continue to slow down momentum when merges are delayed. We need better coordination around critical paths and reviews to keep velocity steady.
 
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-Since this week is the clean-up week for our 
-- Support feature development and debugging for the .
+Since this week is the clean-up week for our team, I will mainly
+- Review PRs currently open.
 - Expand automated test coverage across user roles and workflows.
+- Also, support feature development and debugging for the app.
