@@ -4,367 +4,367 @@
 
 {% block content %}
 <div class="dashboard-container">
-    
 
-    <!-- Display Flash Messages -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            {% for category, message in messages %}
-                <div class="flash-message flash-{{ category }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
-
-    <!-- Terms Management Section -->
-    <div class="management-section">
-        <h2 class="section-title">Academic Terms</h2>
-        
-        <!-- Add/Edit Term Form -->
-        <div class="form-container">
-            <form method="POST" action="{{ url_for('ta_coordinator.manage_term') }}" class="term-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="term_code" class="form-label">Term Code:</label>
-                        <select id="term_code" name="term_code" class="form-input" required>
-                            <option value="" disabled selected>— Select Term —</option>
-                            {% for term in terms %}
-                            <option value="{{ term.code }}">{{ term.name }} ({{ term.code }})</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="term_name" class="form-label">Term Name:</label>
-                        <input
-                          type="text"
-                          id="term_name"
-                          name="term_name"
-                          class="form-input"
-                          placeholder="e.g., Winter 2025"
-                          required
-                          pattern=".*\S.*"
-                          title="Term name cannot be blank or just spaces."
-                        >
-                    </div>
-                    <div class="form-group">
-                        <label for="start_date" class="form-label">Start Date:</label>
-                        <input type="date" id="start_date" name="start_date" class="form-input" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="end_date" class="form-label">End Date:</label>
-                        <input type="date" id="end_date" name="end_date" class="form-input" required>
-                    </div>
-                </div>
-                <div class="form-actions button-center">
-                    <button type="submit" name="action" value="add_term" class="blue-btn">Add Term</button>
-                    <button type="button" id="clear-term-form" class="blue-btn">Clear Form</button>
-                </div>
-            </form>
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-message flash-{{ category }}">
+          {{ message }}
         </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
 
-        <!-- Existing Terms Table -->
-        <div class="table-container">
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Term Code</th>
-                        <th>Term Name</th>
-                        <th>Start Date</th>
-                        <th>End Date</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for term in terms %}
-                    <tr>
-                        <td>{{ term.code }}</td>
-                        <td>{{ term.name }}</td>
-                        <td>{{ term.start_date }}</td>
-                        <td>{{ term.end_date }}</td>
-                        <td>
-                            <span class="status-badge {{ 'active' if term.is_active else 'inactive' }}">
-                                {{ 'Active' if term.is_active else 'Inactive' }}
-                            </span>
-                        </td>
-                        <td class="text-center">
-                            <button class="blue-btn btn-small edit-term-btn" 
-                                    data-code="{{ term.code }}" 
-                                    data-name="{{ term.name }}"
-                                    data-start="{{ term.start_date }}"
-                                    data-end="{{ term.end_date }}">
-                                Edit
-                            </button>
-                            <form method="POST" action="{{ url_for('ta_coordinator.manage_term') }}" style="display: inline;">
-                                <input type="hidden" name="term_code" value="{{ term.code }}">
-                                <button type="submit" name="action" value="toggle_term" class="blue-btn btn-small">
-                                    {{ 'Deactivate' if term.is_active else 'Activate' }}
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+  <!-- Terms Management -->
+  <div class="management-section">
+    <h2 class="section-title">Academic Terms</h2>
+    <div class="form-container">
+      <form method="POST" action="{{ url_for('ta_coordinator.manage_term') }}" class="term-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="term_code" class="form-label">Term Code:</label>
+            <select id="term_code" name="term_code" class="form-input" required>
+              <option value="" disabled selected>— Select Term —</option>
+              {% for term in terms %}
+                <option value="{{ term.code }}">{{ term.name }} ({{ term.code }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="term_name" class="form-label">Term Name:</label>
+            <input
+              type="text" id="term_name" name="term_name"
+              class="form-input" placeholder="e.g., Winter 2025"
+              required pattern=".*\S.*"
+              title="Term name cannot be blank or just spaces."
+            >
+          </div>
+          <div class="form-group">
+            <label for="start_date" class="form-label">Start Date:</label>
+            <input type="date" id="start_date" name="start_date" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="end_date" class="form-label">End Date:</label>
+            <input type="date" id="end_date" name="end_date" class="form-input" required>
+          </div>
         </div>
+        <div class="form-actions button-center">
+          <button type="submit" name="action" value="add_term" class="blue-btn">Add Term</button>
+          <button type="button" id="clear-term-form" class="blue-btn">Clear Form</button>
+        </div>
+      </form>
     </div>
 
-    <!-- Course Offerings Management Section -->
-    <div class="management-section">
-        <h2 class="section-title">Course Offerings</h2>
-        
-        <!-- Add/Edit Course Form -->
-        <div class="form-container">
-            <form method="POST" action="{{ url_for('ta_coordinator.manage_course') }}" class="course-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="course_code" class="form-label">Course Code:</label>
-                        <input
-                          type="text"
-                          id="course_code"
-                          name="course_code"
-                          class="form-input"
-                          placeholder="e.g., COSC101"
-                          required
-                          pattern=".*\S.*"
-                          title="Course code cannot be blank or just spaces."
-                        >
-                    </div>
-                    <div class="form-group">
-                        <label for="course_title" class="form-label">Course Title:</label>
-                        <input
-                          type="text"
-                          id="course_title"
-                          name="course_title"
-                          class="form-input"
-                          placeholder="e.g., Intro to Programming"
-                          required
-                          pattern=".*\S.*"
-                          title="Course title cannot be blank or just spaces."
-                        >
-                    </div>
-                    <div class="form-group">
-                        <label for="course_term" class="form-label">Term:</label>
-                        <select id="course_term" name="course_term" class="form-input" required>
-                            <option value="">-- Select Term --</option>
-                            {% for term in terms %}
-                                {% if term.is_active %}
-                                {% set label_map = {
-                                'S1': 'Summer Term 1',
-                                'S2': 'Summer Term 2',
-                                'W1': 'Winter Term 1 (Fall)',
-                                'W2': 'Winter Term 2 (Jan–Apr)'
-                                } %}
-                                <option value="{{ term.code }}">
-                                {{ label_map.get(term.code[-2:], term.name) }} ({{ term.code }})
-                                </option>
-                                {% endif %}
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="course_section" class="form-label">Section:</label>
-                        <input
-                          type="text"
-                          id="course_section"
-                          name="course_section"
-                          class="form-input"
-                          placeholder="e.g., 001"
-                          required
-                          pattern=".*\S.*"
-                          title="Section cannot be blank or just spaces."
-                        >
-                    </div>
-                    <div class="form-group">
-                        <label for="course_category" class="form-label">Category:</label>
-                        <select id="course_category" name="course_category" class="form-input" required>
-                            <option value="">-- Select Category --</option>
-                            {% for category in categories %}
-                            <option value="{{ category }}">{{ category }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="instructor_id" class="form-label">Instructor:</label>
-                        <select id="instructor_id" name="instructor_id" class="form-input" required>
-                            <option value="">-- Select Instructor --</option>
-                            {% for instructor in instructors %}
-                            <option value="{{ instructor.id }}">{{ instructor.firstname }} {{ instructor.lastname }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                </div>
-                <div class="form-actions button-center">
-                    <button type="submit" name="action" value="add_course" class="blue-btn">Add Course</button>
-                    <button type="button" id="clear-course-form" class="blue-btn">Clear Form</button>
-                </div>
-            </form>
-        </div>
-
-        <!-- Existing Courses Table -->
-        <div class="table-container">
-            <table class="data-table" id="courses-table">
-                <thead>
-                    <tr>
-                        <th>Course Code</th>
-                        <th>Title</th>
-                        <th>Term</th>
-                        <th>Section</th>
-                        <th>Category</th>
-                        <th>Instructor</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for course in courses %}
-                    <tr data-term="{{ course.term }}">
-                        <td>{{ course.course_code }}</td>
-                        <td>{{ course.title }}</td>
-                        <td>{{ course.term }}</td>
-                        <td>{{ course.section }}</td>
-                        <td>{{ course.category }}</td>
-                        <td>{{ course.instructor.firstname }} {{ course.instructor.lastname if course.instructor else 'Unassigned' }}</td>
-                        <td>
-                            <span class="status-badge {{ 'active' if course.is_active else 'inactive' }}">
-                                {{ 'Active' if course.is_active else 'Inactive' }}
-                            </span>
-                        </td>
-                        <td class="text-center">
-                            <button class="blue-btn btn-small edit-course-btn"
-                                    data-id="{{ course.id }}"
-                                    data-code="{{ course.course_code }}"
-                                    data-title="{{ course.title }}"
-                                    data-term="{{ course.term }}"
-                                    data-section="{{ course.section }}"
-                                    data-category="{{ course.category }}"
-                                    data-instructor="{{ course.instructor_id }}">
-                                Edit
-                            </button>
-                            <form method="POST" action="{{ url_for('ta_coordinator.manage_course') }}" style="display: inline;">
-                                <input type="hidden" name="course_id" value="{{ course.id }}">
-                                <button type="submit" name="action" value="toggle_course" class="blue-btn btn-small">
-                                    {{ 'Deactivate' if course.is_active else 'Activate' }}
-                                </button>
-                            </form>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Term Code</th>
+            <th>Term Name</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for term in terms %}
+          <tr>
+            <td>{{ term.code }}</td>
+            <td>{{ term.name }}</td>
+            <td>{{ term.start_date }}</td>
+            <td>{{ term.end_date }}</td>
+            <td>
+              <span class="status-badge {{ 'active' if term.is_active else 'inactive' }}">
+                {{ 'Active' if term.is_active else 'Inactive' }}
+              </span>
+            </td>
+            <td class="text-center">
+              <button
+                class="blue-btn btn-small edit-term-btn"
+                data-code="{{ term.code }}"
+                data-name="{{ term.name }}"
+                data-start="{{ term.start_date }}"
+                data-end="{{ term.end_date }}">
+                Edit
+              </button>
+              <form method="POST" action="{{ url_for('ta_coordinator.manage_term') }}" style="display:inline;">
+                <input type="hidden" name="term_code" value="{{ term.code }}">
+                <button type="submit" name="action" value="toggle_term" class="blue-btn btn-small">
+                  {{ 'Deactivate' if term.is_active else 'Activate' }}
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
+  </div>
+
+  <!-- Course Management -->
+  <div class="management-section">
+    <h2 class="section-title">Course Offerings</h2>
+    <div class="form-container">
+      <form method="POST" action="{{ url_for('ta_coordinator.manage_course') }}" class="course-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="course_code" class="form-label">Course Code:</label>
+            <input
+              type="text" id="course_code" name="course_code"
+              class="form-input" placeholder="e.g., COSC101"
+              required pattern=".*\S.*"
+              title="Course code cannot be blank or just spaces."
+            >
+          </div>
+          <div class="form-group">
+            <label for="course_title" class="form-label">Course Title:</label>
+            <input
+              type="text" id="course_title" name="course_title"
+              class="form-input" placeholder="e.g., Intro to Programming"
+              required pattern=".*\S.*"
+              title="Course title cannot be blank or just spaces."
+            >
+          </div>
+          <div class="form-group">
+            <label for="course_term" class="form-label">Term:</label>
+            <select id="course_term" name="course_term" class="form-input" required>
+              <option value="">-- Select Term --</option>
+              {% for term in terms if term.is_active %}
+                {% set map = {
+                  'S1':'Summer Term 1','S2':'Summer Term 2',
+                  'W1':'Winter Term 1','W2':'Winter Term 2'
+                } %}
+                <option value="{{ term.code }}">
+                  {{ map.get(term.code[-2:], term.name) }} ({{ term.code }})
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="course_section" class="form-label">Section:</label>
+            <input
+              type="text" id="course_section" name="course_section"
+              class="form-input" placeholder="e.g., 001"
+              required pattern=".*\S.*"
+              title="Section cannot be blank or just spaces."
+            >
+          </div>
+          <div class="form-group">
+            <label for="course_category" class="form-label">Category:</label>
+            <select id="course_category" name="course_category" class="form-input" required>
+              <option value="">-- Select Category --</option>
+              {% for cat in categories %}
+                <option value="{{ cat }}">{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="instructor_id" class="form-label">Instructor:</label>
+            <select id="instructor_id" name="instructor_id" class="form-input" required>
+              <option value="">-- Select Instructor --</option>
+              {% for i in instructors %}
+                <option value="{{ i.id }}">{{ i.firstname }} {{ i.lastname }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        <div class="form-actions button-center">
+          <button type="submit" name="action" value="add_course" class="blue-btn">Add Course</button>
+          <button type="button" id="clear-course-form" class="blue-btn">Clear Form</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="table-container">
+      <table class="data-table" id="courses-table">
+        <thead>
+          <tr>
+            <th>Course Code</th><th>Title</th><th>Term</th>
+            <th>Section</th><th>Category</th><th>Instructor</th>
+            <th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for course in courses %}
+          <tr data-term="{{ course.term }}">
+            <td>{{ course.course_code }}</td>
+            <td>{{ course.title }}</td>
+            <td>{{ course.term }}</td>
+            <td>{{ course.section }}</td>
+            <td>{{ course.category }}</td>
+            <td>
+              {{ course.instructor.firstname }} {{ course.instructor.lastname }}
+              {% if not course.instructor %}(Unassigned){% endif %}
+            </td>
+            <td>
+              <span class="status-badge {{ 'active' if course.is_active else 'inactive' }}">
+                {{ 'Active' if course.is_active else 'Inactive' }}
+              </span>
+            </td>
+            <td class="text-center">
+              <button
+                class="blue-btn btn-small edit-course-btn"
+                data-id="{{ course.id }}"
+                data-code="{{ course.course_code }}"
+                data-title="{{ course.title }}"
+                data-term="{{ course.term }}"
+                data-section="{{ course.section }}"
+                data-category="{{ course.category }}"
+                data-instructor="{{ course.instructor_id }}">
+                Edit
+              </button>
+              <form method="POST" action="{{ url_for('ta_coordinator.manage_course') }}" style="display:inline;">
+                <input type="hidden" name="course_id" value="{{ course.id }}">
+                <button type="submit" name="action" value="toggle_course" class="blue-btn btn-small">
+                  {{ 'Deactivate' if course.is_active else 'Activate' }}
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>
 
 <!-- Edit Term Modal -->
-<div id="edit-term-modal" class="modal" style="display: none;">
-    <div class="modal-content">
-        <h3>Edit Academic Term</h3>
-        <form method="POST" action="{{ url_for('ta_coordinator.manage_term') }}">
-            <input type="hidden" id="edit_term_original_code" name="original_code">
-            <div class="form-group">
-                <label for="edit_term_code" class="form-label">Term Code:</label>
-                <input
-                  type="text"
-                  id="edit_term_code"
-                  name="term_code"
-                  class="form-input"
-                  required
-                  pattern=".*\S.*"
-                  title="Term code cannot be blank or just spaces."
-                >
-            </div>
-            <div class="form-group">
-                <label for="edit_term_name" class="form-label">Term Name:</label>
-                <input
-                  type="text"
-                  id="edit_term_name"
-                  name="term_name"
-                  class="form-input"
-                  required
-                  pattern=".*\S.*"
-                  title="Term name cannot be blank or just spaces."
-                >
-            </div>
-            <div class="form-group">
-                <label for="edit_start_date" class="form-label">Start Date:</label>
-                <input type="date" id="edit_start_date" name="start_date" class="form-input" required>
-            </div>
-            <div class="form-group">
-                <label for="edit_end_date" class="form-label">End Date:</label>
-                <input type="date" id="edit_end_date" name="end_date" class="form-input" required>
-            </div>
-            <div class="modal-actions button-center">
-                <button type="submit" name="action" value="edit_term" class="blue-btn">Update Term</button>
-                <button type="button" id="close-term-modal" class="blue-btn">Cancel</button>
-            </div>
-        </form>
-    </div>
+<div id="edit-term-modal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Edit Academic Term</h3>
+    <form method="POST" action="{{ url_for('ta_coordinator.manage_term') }}">
+      <input type="hidden" id="edit_term_original_code" name="original_code">
+      <div class="form-group">
+        <label for="edit_term_code">Term Code:</label>
+        <input type="text" id="edit_term_code" name="term_code" class="form-input"
+               required pattern=".*\S.*" title="Cannot be blank.">
+      </div>
+      <div class="form-group">
+        <label for="edit_term_name">Term Name:</label>
+        <input type="text" id="edit_term_name" name="term_name" class="form-input"
+               required pattern=".*\S.*" title="Cannot be blank.">
+      </div>
+      <div class="form-group">
+        <label for="edit_start_date">Start Date:</label>
+        <input type="date" id="edit_start_date" name="start_date" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <label for="edit_end_date">End Date:</label>
+        <input type="date" id="edit_end_date" name="end_date" class="form-input" required>
+      </div>
+      <div class="modal-actions button-center">
+        <button type="submit" name="action" value="edit_term" class="blue-btn">Update Term</button>
+        <button type="button" id="close-term-modal" class="blue-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <!-- Edit Course Modal -->
-<div id="edit-course-modal" class="modal" style="display: none;">
-    <div class="modal-content">
-        <h3>Edit Course Offering</h3>
-        <form method="POST" action="{{ url_for('ta_coordinator.manage_course') }}">
-            <input type="hidden" id="edit_course_id" name="course_id">
-            <div class="form-grid">
-                <div class="form-group">
-                    <label for="edit_course_code" class="form-label">Course Code:</label>
-                    <input
-                      type="text"
-                      id="edit_course_code"
-                      name="course_code"
-                      class="form-input"
-                      required
-                      pattern=".*\S.*"
-                      title="Course code cannot be blank or just spaces."
-                    >
-                </div>
-                <div class="form-group">
-                    <label for="edit_course_title" class="form-label">Course Title:</label>
-                    <input
-                      type="text"
-                      id="edit_course_title"
-                      name="course_title"
-                      class="form-input"
-                      required
-                      pattern=".*\S.*"
-                      title="Course title cannot be blank or just spaces."
-                    >
-                </div>
-                <div class="form-group">
-                    <label for="edit_course_term" class="form-label">Term:</label>
-                    <select id="edit_course_term" name="course_term" class="form-input" required>
-                        <option value="">-- Select Term --</option>
-                        {% for term in terms %}
-                            {% if term.is_active %}
-                            <option value="{{ term.code }}">{{ term.name }} ({{ term.code }})</option>
-                            {% endif %}
-                        {% endfor %}
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="edit_course_section" class="form-label">Section:</label>
-                    <input
-                      type="text"
-                      id="edit_course_section"
-                      name="course_section"
-                      class="form-input"
-                      required
-                      pattern=".*\S.*"
-                      title="Section cannot be blank or just spaces."
-                    >
-                </div>
-                <div class="form-group">
-                    <label for="edit_course_category" class="form-label">Category:</label>
-                    <select id="edit_course_category" name="course_category" class="form-input" required>
-                        <option value="">-- Select Category --</option>
-                        {% for category in categories %}
-                        <option value="{{ category }}">{{ category }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-                <div class="form-group">
+<div id="edit-course-modal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Edit Course Offering</h3>
+    <form method="POST" action="{{ url_for('ta_coordinator.manage_course') }}">
+      <input type="hidden" id="edit_course_id" name="course_id">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="edit_course_code">Course Code:</label>
+          <input type="text" id="edit_course_code" name="course_code" class="form-input"
+                 required pattern=".*\S.*" title="Cannot be blank.">
+        </div>
+        <div class="form-group">
+          <label for="edit_course_title">Course Title:</label>
+          <input type="text" id="edit_course_title" name="course_title" class="form-input"
+                 required pattern=".*\S.*" title="Cannot be blank.">
+        </div>
+        <div class="form-group">
+          <label for="edit_course_term">Term:</label>
+          <select id="edit_course_term" name="course_term" class="form-input" required>
+            <option value="">-- Select Term --</option>
+            {% for term in terms if term.is_active %}
+              <option value="{{ term.code }}">{{ term.name }} ({{ term.code }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit_course_section">Section:</label>
+          <input type="text" id="edit_course_section" name="course_section" class="form-input"
+                 required pattern=".*\S.*" title="Cannot be blank.">
+        </div>
+        <div class="form-group">
+          <label for="edit_course_category">Category:</label>
+          <select id="edit_course_category" name="course_category" class="form-input" required>
+            <option value="">-- Select Category --</option>
+            {% for cat in categories %}
+              <option value="{{ cat }}">{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit_instructor_id">Instructor:</label>
+          <select id="edit_instructor_id" name="instructor_id" class="form-input" required>
+            <option value="">-- Select Instructor --</option>
+            {% for i in instructors %}
+              <option value="{{ i.id }}">{{ i.firstname }} {{ i.lastname }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions button-center">
+        <button type="submit" name="action" value="edit_course" class="blue-btn">Update Course</button>
+        <button type="button" id="close-course-modal" class="blue-btn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// Term modal logic
+document.querySelectorAll('.edit-term-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const m=document.getElementById('edit-term-modal');
+    document.getElementById('edit_term_original_code').value=btn.dataset.code;
+    document.getElementById('edit_term_code').value=btn.dataset.code;
+    document.getElementById('edit_term_name').value=btn.dataset.name;
+    document.getElementById('edit_start_date').value=btn.dataset.start;
+    document.getElementById('edit_end_date').value=btn.dataset.end;
+    m.style.display='flex';
+  });
+});
+document.getElementById('close-term-modal').addEventListener('click',()=>{
+  document.getElementById('edit-term-modal').style.display='none';
+});
+
+// Course modal logic
+document.querySelectorAll('.edit-course-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const m=document.getElementById('edit-course-modal');
+    document.getElementById('edit_course_id').value      =btn.dataset.id;
+    document.getElementById('edit_course_code').value    =btn.dataset.code;
+    document.getElementById('edit_course_title').value   =btn.dataset.title;
+    document.getElementById('edit_course_term').value    =btn.dataset.term;
+    document.getElementById('edit_course_section').value =btn.dataset.section;
+    document.getElementById('edit_course_category').value=btn.dataset.category;
+    document.getElementById('edit_instructor_id').value  =btn.dataset.instructor;
+    m.style.display='flex';
+  });
+});
+document.getElementById('close-course-modal').addEventListener('click',()=>{
+  document.getElementById('edit-course-modal').style.display='none';
+});
+
+// Clear forms
+document.getElementById('clear-term-form').addEventListener('click',()=>document.querySelector('.term-form').reset());
+document.getElementById('clear-course-form').addEventListener('click',()=>document.querySelector('.course-form').reset());
+
+// Click‐outside to close
+window.addEventListener('click',e=>{
+  const t=document.getElementById('edit-term-modal'),
+        c=document.getElementById('edit-course-modal');
+  if(e.target===t) t.style.display='none';
+  if(e.target===c) c.style.display='none';
+});
+</script>
 {% endblock %}
