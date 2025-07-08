@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Schedule TA – {{ course.course_code }}{% endblock %}
+
+{% block content %}
+<div class="scheduler-container">
+    <aside id="applicantList" class="applicant-list">
+        <h3>Applicants</h3>
+        <ul id="applicantsUl">
+            {% for ta in applicants %}
+            <li class="draggable" data-id="{{ ta.id }}">{{ ta.firstname }} {{ ta.lastname }}</li>
+            {% endfor %}
+        </ul>
+    </aside>
+
+    <section class="schedule-grid">
+        <div class="grid-header">
+            <div></div>
+            {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday'] %}
+            <div>{{ day }}</div>
+            {% endfor %}
+        </div>
+
+        {% for hour in range(7, 21) %}
+        <div class="grid-row">
+            <div class="time-label">{{ "%02d:00" % hour }}</div>
+            {% for dow in range(5) %}
+            {% set avail = (dow, hour) in available_slots %}
+            <div
+                    class="schedule-cell droppable{% if avail %} available{% endif %}"
+                    data-day="{{ dow }}"
+                    data-hour="{{ hour }}"
+            ></div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </section>
+</div>
+
+<div class="button-container" style="margin-top:1rem;">
+    <button class="btn-primary" onclick="saveSchedule()">Save Schedule</button>
+</div>
+
+<script>
+    const availableSlots = {{ available_slots|list|tojson }};
+
+    function makeDraggable(el) {
+        el.draggable = true;
+        el.addEventListener('dragstart', e => {
+            e.dataTransfer.setData('text/plain', el.dataset.id);
+        });
+    }
+
+    // Initialize draggables
+    document.querySelectorAll('#applicantsUl .draggable').forEach(makeDraggable);
+
+    // Drop back to remove
+    const applicantList = document.getElementById('applicantList');
+    applicantList.addEventListener('dragover', e => e.preventDefault());
+    applicantList.addEventListener('drop', e => {
+        e.preventDefault();
+        const userId = e.dataTransfer.getData('text/plain');
+        document.querySelectorAll(`.scheduled[data-id="${userId}"]`)
+            .forEach(node => node.remove());
+    });
+
+    // Handle drops into grid
+    document.querySelectorAll('.schedule-cell.droppable').forEach(cell => {
+        cell.addEventListener('dragover', e => {
+            if (cell.classList.contains('available')) {
+                e.preventDefault();
+                cell.classList.add('drag-over');
+            }
+        });
+        cell.addEventListener('dragleave', () => {
+            cell.classList.remove('drag-over');
+        });
+        cell.addEventListener('drop', e => {
+            e.preventDefault();
+            cell.classList.remove('drag-over');
+            if (!cell.classList.contains('available')) return;
+
+            const userId = e.dataTransfer.getData('text/plain');
+            const day    = parseInt(cell.dataset.day, 10);
+            const hour0  = parseInt(cell.dataset.hour, 10);
+
+            // remove any previous placement
+            document.querySelectorAll(`.scheduled[data-id="${userId}"]`)
+                .forEach(old => old.remove());
+
+            // determine span length
+            let span = 0;
+            while (
+                availableSlots.some(([d,h]) => d === day && h === hour0 + span)
+                ) {
+                span++;
+            }
+
+            // clear out any old boxes in the span, but leave the "available" class intact
+            for (let i = 0; i < span; i++) {
+                const h      = hour0 + i;
+                const target = document.querySelector(
+                    `.schedule-cell[data-day="${day}"][data-hour="${h}"]`
+                );
+                if (target) target.innerHTML = '';
+            }
+
+            // only append the box in the first cell
+            const firstCell = document.querySelector(
+                `.schedule-cell[data-day="${day}"][data-hour="${hour0}"]`
+            );
+            const orig = document.querySelector(`.draggable[data-id="${userId}"]`);
+            const box  = document.createElement('div');
+            box.classList.add('scheduled');
+            box.dataset.id  = userId;
+            box.textContent = orig.textContent.trim();
+            makeDraggable(box);
+            firstCell.appendChild(box);
+        });
+    });
+
+    function saveSchedule() {
+        const assignments = [];
+        document.querySelectorAll('.scheduled').forEach(el => {
+            const cell = el.parentNode;
+            assignments.push({
+                student_id: el.dataset.id,
+                day:        cell.dataset.day,
+                hour:       cell.dataset.hour
+            });
+        });
+        console.log('Assignments to save:', assignments);
+        alert('See console for assignments.');
+    }
+</script>
+{% endblock %}
