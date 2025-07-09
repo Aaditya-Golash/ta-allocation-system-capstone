@@ -115,6 +115,7 @@ def test_non_instructor_access_denied(app, client):
     assert response.status_code == 403
 
 
+# ============ UR3.2 ============
 def test_view_assigned_courses(app, client):
     app, instructor_id, _ = app
     # Login
@@ -245,6 +246,7 @@ def test_instructor_request_form_invalid_data(app, client):
 
     assert response.status_code == 200
     assert b"Request TAs" in response.data  # Still on request page
+
 
 def test_request_vs_update_links(app, client):
     app, instructor_id, course_id = app
