@@ -85,10 +85,7 @@ def instructor_dashboard():
     return render_template('instructor/instructor_dashboard.html', courses=course_info)
 
 
-@instructors_bp.route(
-    '/requests/<int:course_id>',
-    methods=['GET', 'POST']
-)
+@instructors_bp.route('/requests/<int:course_id>', methods=['GET', 'POST'])
 def instructor_requests(course_id):
     instructor_id = current_user.id
     ta_request = TARequest.query.filter_by(
