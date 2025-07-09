@@ -875,3 +875,69 @@ There was also some frontend-backend drift, as specific UI tasks lagged, necessi
 * Work on revised route protection strategy using the new auth method
 
 * Continue contributing to team documentation and dev process cleanup 
+
+# Cycle 16 Tuesday (08/07) ~ Thursday (10/07)
+
+## Tuesday (08/07)
+
+### Timesheet  
+![Clockify](image-34.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: Team meeting: Weekly sync on priorities and blockers
+* #2: Personal logs: Updated and reviewed daily time-tracking entries
+* #3: [Reviewed PR #294](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/294)
+* #4: [Reviewed PR #292](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/292)
+* #5: [Reviewed PR #296](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/296)
+* #6: [Reviewed PR #295](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/295)
+* #7: [Reviewed PR #301](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/301)
+* #8: dev refactor create/edit course offerings
+* #9: meeting with TA
+
+---
+
+## Wednesday (09/07)
+
+### Timesheet  
+![clockify](image-28.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: [Reviewed PR #299](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/299)
+* #2: [Reviewed PR #300](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/300)
+* #3: [Reviewed PR #269](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/269)
+* #4: Settings page dev
+* #5: Personal logs
+
+
+## Thursday (10/07)
+
+### Timesheet  
+![clockify](image-29.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Settings page, instructor backend, ta coordinator dev + testing
+* #2: team meeting
+* #3: [Reviewed PR #273](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/273)
+
+---
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- **What Was Done**  
+The /settings page was rebuilt, starting with a thorough cleanup of the tangled initial branch. A leaner feature was developed to better align with team conventions. Additionally, environment stabilisation was achieved by standardising on MYSQL_* environment variables and fixing Docker volume mounting to ensure that changes propagate reliably.
+Knowledge sharing also took place, where I walked the team through the new local setup and documented recurring pitfalls in our development documentation.
+
+- **What Didn’t Go As Planned**  
+Unfortunately, PR throughput slowed due to ongoing churn in the /settings feature, which delayed several outstanding pull requests. Both the frontend and backend required simultaneous updates, creating a bit of a bottleneck.
+There was also some frontend-backend drift, as specific UI tasks lagged, necessitating extra backend tweaks each time the frontend contract shifted. Lastly, the session-based authentication rewrite was deferred to the next cycle to maintain focus on finalising the /settings workflow.
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+
+*  Fix all reviews and errors on PRs
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Continue contributing to team documentation and dev process cleanup
+
