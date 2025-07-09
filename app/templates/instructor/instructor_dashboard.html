@@ -34,10 +34,10 @@
             <td class="text-center">{{ item.request_status }}</td>
             <td class="text-center">
               {% if item.request_status == "Not Requested" %}
-                <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id) }}" class="btn-course-card-like">Request TAs</a>
+                <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id, course_code=item.course.course_code, course_title=item.course.title) }}" class="btn-course-card-like">Request TAs</a>
 
               {% else %}
-                <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id) }}" class="btn-course-card-like">Update Request</a>
+                <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id, course_code=item.course.course_code, course_title=item.course.title) }}" class="btn-course-card-like">Update Request</a>
 
               {% endif %}
             </td>

@@ -92,6 +92,9 @@ def instructor_requests(course_id):
         course_id=course_id,
         instructor_id=instructor_id
     ).first()
+    
+    course_code = request.args.get("course_code", default="")
+    course_title = request.args.get("course_title", default="")
 
     if request.method == 'POST':
         # Parse form data
@@ -191,6 +194,8 @@ def instructor_requests(course_id):
     return render_template(
         'instructor/instructor_requests.html',
         course_id=course_id,
+        course_code=course_code,
+        course_title=course_title,
         courses=courses_without_requests,
         existing=existing_response_data,
         requests=all_reqs

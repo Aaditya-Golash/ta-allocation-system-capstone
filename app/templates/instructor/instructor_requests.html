@@ -161,10 +161,16 @@ function validateForm(evt) {
   }
 
   const courseSelect = document.querySelector('select[name="selected_course_id"]');
-  const request_course_name = courseSelect ? courseSelect.options[courseSelect.selectedIndex].text : '';
 
+  if (courseSelect) {
+    // course from dropdown
+    request_course_name = courseSelect ? courseSelect.options[courseSelect.selectedIndex].text : '';
+  } else {
+    // course is passed in
+    request_course_name = "{{ course_code }} - {{ course_title }}";
+  }
 
-  // Confirmation prompt before submitting
+  // Confirmation
   const confirmMsg = "Are you sure you want to submit/update TA request for " + request_course_name + "?";
   if (!confirm(confirmMsg)) {
     evt.preventDefault();
