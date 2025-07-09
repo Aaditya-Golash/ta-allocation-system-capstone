@@ -61,7 +61,7 @@ def test_add_course_success(auth):
 
 def test_add_course_duplicate(auth):
     term = f"{date.today().year}W1"
-    # pre-insert one
+    # pre‐insert one
     with auth.application.app_context():
         db.session.add(Course(
             course_code="COSC123",
@@ -93,16 +93,16 @@ def test_add_course_bad_prefix(auth):
         "/coordinator/manage-course",
         data={
             "action":         "add_course",
-            "course_code":    "MATH101",
+            "course_code":    "GEOG101",   # now truly unsupported
             "course_title":   "Nope",
             "course_term":    term,
             "course_section": "001",
-            "course_category":"Mathematics",
+            "course_category":"Geography",
             "instructor_id":  ""
         },
         follow_redirects=True
     )
-    assert b"Only COSC courses are supported." in rv.data
+    assert b"Only COSC, DATA, MATH, PHYS or STAT courses are supported." in rv.data
 
 def test_edit_course(auth):
     term = f"{date.today().year}W1"
