@@ -5,7 +5,9 @@ def register_blueprints(app):
     from app.backend.blueprints.taCoordinators.coordinator import ta_coordinators_bp
     from app.backend.blueprints.admin.admin import admin_bp
     from app.backend.blueprints.students.blank import blank_bp
-
+    # from app.backend.blueprints.settings import settings_bp
+    
+    # app.register_blueprint(settings_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(students_bp)
     app.register_blueprint(instructors_bp)

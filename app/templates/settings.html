@@ -1,0 +1,22 @@
+<!-- Profile form -->
+<form method="post" action="{{ url_for('settings.settings') }}">
+  <label>First name</label>
+  <input type="text" name="firstname" value="{{ user.firstname }}">
+
+  <label>Last name</label>
+  <input type="text" name="lastname" value="{{ user.lastname }}">
+
+  <label>Email</label>
+  <input type="email" name="email" value="{{ user.email }}">
+
+  <button type="submit" name="update_profile">Update Profile</button>
+</form>
+
+<!-- Password form -->
+<form method="post" action="{{ url_for('settings.settings') }}">
+  <input type="password" name="old_password" placeholder="Current Password">
+  <input type="password" name="new_password" placeholder="New Password">
+  <input type="password" name="confirm_password" placeholder="Confirm New Password">
+  <button type="submit" name="change_password">Change Password</button>
+</form>
+
