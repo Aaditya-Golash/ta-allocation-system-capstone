@@ -4,7 +4,7 @@ from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequ
 from flask_login import current_user
 from flask_security import auth_required
 from datetime import date, datetime
-from markupsafe import escape
+# from markupsafe import escape
 import re
 from sqlalchemy import func, case
 from flask import request as flask_request 
@@ -509,54 +509,52 @@ def manage_term():
 
 @ta_coordinators_bp.route('/terms-courses')
 def terms_courses():
-    # 1. fetch all stored terms matching the UBCO pattern
-    VALID = re.compile(r'^\d{4}(W1|W2|S1|S2)$')
-    stored = {
-        t.code: t
-        for t in Term.query.filter(Term.code.op('regexp')(VALID.pattern)).all()
-    }
+    # 1. fetch persisted terms matching UBCO pattern
+    VALID = r'^\d{4}(W1|W2|S1|S2)$'
+    stored = { t.code: t for t in Term.query
+               .filter(Term.code.op('regexp')(VALID))
+               .all() }
 
-    # 2. configure the date windows for each suffix
+    # 2. build a 3-year rolling window of all term codes (existing or placeholders)
     windows = {
-        'W1': ((9, 1),  (12, 31)),  # Sep 1 – Dec 31
-        'W2': ((1, 1),  (4, 30)),    # Jan 1 – Apr 30
-        'S1': ((5, 1),  (6, 30)),    # May 1 – Jun 30
-        'S2': ((7, 1),  (8, 31)),    # Jul 1 – Aug 31
+      'W1': ((9,1),(12,31)), 'W2': ((1,1),(4,30)),
+      'S1': ((5,1),(6,30)), 'S2': ((7,1),(8,31)),
     }
-
-    # 3. build codes for year-range you care about
     this_year = date.today().year
-    years     = range(this_year, this_year + 3)
     all_terms = []
-    for y in years:
-        for suffix in ('W1', 'W2', 'S1', 'S2'):
+    for y in range(this_year, this_year + 3):
+        for suffix in ('W1','W2','S1','S2'):
             code = f"{y}{suffix}"
             if code in stored:
                 all_terms.append(stored[code])
             else:
                 mn, mx = windows[suffix]
-                # lightweight placeholder (not persisted)
-                placeholder = Term(
+                # placeholder (non-persisted)
+                all_terms.append(Term(
                     code       = code,
-                    name       = (
-                        'Winter 1 (Fall)'   if suffix=='W1' else
-                        'Winter 2 (Jan–Apr)' if suffix=='W2' else
-                        'Summer 1 (May-June)'          if suffix=='S1' else
-                        'Summer 2 (July-August)'
-                    ) + f" {y}",
+                    name       = {
+                        'W1':'Winter 1 (Fall)','W2':'Winter 2 (Jan–Apr)',
+                        'S1':'Summer 1 (May–Jun)','S2':'Summer 2 (Jul–Aug)'
+                    }[suffix] + f" {y}",
                     start_date = date(y, mn[0], mn[1]),
                     end_date   = date(y, mx[0], mx[1]),
                     is_active  = False,
-                )
-                all_terms.append(placeholder)
+                ))
 
-    # 4. pull instructors & categories exactly as before
-    instructor_role = Role.query.filter_by(name="Instructor").first()
-    instructors     = instructor_role.users if instructor_role else []
-    courses         = Course.query.order_by(Course.course_code).all()
-    categories      = sorted(
-        {c.category for c in courses if c.category} |
-        {"Computer Science","Mathematics","Physics","Statistics","Data"}
+    # 3. pull all instructors (role-filtered)
+    instructors = (
+        db.session.query(User)
+        .join(User.roles)
+        .filter(Role.name == 'Instructor')
+        .order_by(User.lastname)
+        .all()
+    )
+
+    # 4. courses + categories for dropdowns
+    courses    = Course.query.order_by(Course.course_code).all()
+    categories = sorted(
+      {c.category for c in courses if c.category} |
+      {"Computer Science","Mathematics","Physics","Statistics","Data"}
     )
 
     return render_template(
@@ -567,83 +565,103 @@ def terms_courses():
         categories  = categories
     )
 
-
 @ta_coordinators_bp.route('/manage-course', methods=['POST'])
 def manage_course():
     action         = request.form.get('action')
-    raw_code       = request.form.get('course_code', '').strip()
-    raw_title      = request.form.get('course_title', '').strip()
-    raw_section    = request.form.get('course_section', '').strip()
-    raw_term       = request.form.get('course_term', '').strip()
-    raw_category   = request.form.get('course_category', '').strip()
-    raw_instructor = request.form.get('instructor_id', '').strip()
+    raw_code       = request.form.get('course_code','').strip().upper()
+    raw_title      = request.form.get('course_title','').strip()
+    raw_section    = request.form.get('course_section','').strip()
+    raw_term       = request.form.get('course_term','').strip()
+    raw_category   = request.form.get('course_category','').strip()
+    raw_instructor = request.form.get('instructor_id','').strip()
 
-    # Branch per action
+    ALLOWED = ("COSC","DATA","MATH","PHYS","STAT")
+    prefix_to_category = {
+        'COSC': 'Computer Science',
+        'DATA': 'Data Science',
+        'MATH': 'Mathematics',
+        'PHYS': 'Physics',
+        'STAT': 'Statistics'
+    }
+
     if action == 'add_course':
-        # 1) validate empties
-        if not raw_code or not raw_title or not raw_section:
+        # 1) non-empty
+        if not (raw_code and raw_title and raw_section):
             flash("Course code, title, and section cannot be blank.", "danger")
             return redirect(url_for('ta_coordinator.terms_courses'))
 
-        # 2) only COSC allowed
-        if not raw_code.upper().startswith("COSC"):
-            flash("Only COSC courses are supported.", "danger")
+        # 2) prefix check
+        if not raw_code.startswith(ALLOWED):
+            flash("Only COSC, DATA, MATH, PHYS or STAT courses are supported.", "danger")
             return redirect(url_for('ta_coordinator.terms_courses'))
 
-        # 3) duplicate check
-        dup = Course.query.filter_by(
+        # 3) category coherence
+        prefix = raw_code[:4]
+        expect = prefix_to_category.get(prefix)
+        if expect and raw_category != expect:
+            flash(f"{prefix} courses must be categorized as “{expect}.”", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 4) duplicate
+        if Course.query.filter_by(
             course_code=raw_code,
             section=raw_section,
             term=raw_term
-        ).first()
-        if dup:
+        ).first():
             flash("This course/section already exists for that term.", "danger")
             return redirect(url_for('ta_coordinator.terms_courses'))
 
-        # 4) all good—create
+        # 5) create
         new_course = Course(
-            course_code    = escape(raw_code),
-            title          = escape(raw_title),
-            term           = escape(raw_term),
-            section        = escape(raw_section),
-            category       = escape(raw_category),
-            instructor_id  = int(raw_instructor) if raw_instructor.isdigit() else None
+            course_code   = raw_code,
+            title         = raw_title,
+            term          = raw_term,
+            section       = raw_section,
+            category      = raw_category,
+            instructor_id = int(raw_instructor) if raw_instructor.isdigit() else None
         )
         db.session.add(new_course)
-        flash(f"Course {new_course.course_code} added successfully.", "success")
+        flash(f"Course {raw_code} added successfully.", "success")
 
     elif action == 'edit_course':
-        # 1) validate empties
-        if not raw_code or not raw_title or not raw_section:
+        # 1) non-empty
+        if not (raw_code and raw_title and raw_section):
             flash("Course code, title, and section cannot be blank.", "danger")
             return redirect(url_for('ta_coordinator.terms_courses'))
 
-        # 2) only COSC allowed
-        if not raw_code.upper().startswith("COSC"):
-            flash("Only COSC courses are supported.", "danger")
+        # 2) prefix check
+        if not raw_code.startswith(ALLOWED):
+            flash("Only COSC, DATA, MATH, PHYS or STAT courses are supported.", "danger")
             return redirect(url_for('ta_coordinator.terms_courses'))
 
-        course = Course.query.get(request.form['course_id'])
+        # 3) category coherence
+        prefix = raw_code[:4]
+        expect = prefix_to_category.get(prefix)
+        if expect and raw_category != expect:
+            flash(f"{prefix} courses must be categorized as “{expect}.”", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 4) update
+        course = Course.query.get(request.form.get('course_id'))
         if not course:
             flash("Course not found.", "danger")
         else:
-            course.course_code   = escape(raw_code)
-            course.title         = escape(raw_title)
-            course.term          = escape(raw_term)
-            course.section       = escape(raw_section)
-            course.category      = escape(raw_category)
+            course.course_code   = raw_code
+            course.title         = raw_title
+            course.term          = raw_term
+            course.section       = raw_section
+            course.category      = raw_category
             course.instructor_id = int(raw_instructor) if raw_instructor.isdigit() else None
-            flash(f"Course {course.course_code} updated successfully.", "success")
+            flash(f"Course {raw_code} updated successfully.", "success")
 
     elif action == 'toggle_course':
-        # Toggle: skip all the blank/prefix checks
-        course = Course.query.get(request.form['course_id'])
+        course = Course.query.get(request.form.get('course_id'))
         if not course:
             flash("Course not found.", "danger")
         else:
             course.is_active = not course.is_active
             state = "activated" if course.is_active else "deactivated"
-            flash(f"Course {course.course_code} has been {state}", "info")
+            flash(f"Course {course.course_code} has been {state}.", "info")
 
     else:
         flash("Unknown action.", "warning")
