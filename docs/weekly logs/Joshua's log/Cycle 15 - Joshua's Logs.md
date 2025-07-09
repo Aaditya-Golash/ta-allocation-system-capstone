@@ -35,7 +35,7 @@
 ## Monday (07/7)
 
 ### Current Tasks (Provide sufficient detail)
-  * researching bug and how to fi: [Issue #298](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/298)
+  * researching bug and how to fix it: [Issue #298](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/298)
 ---
 
 ### Timesheet
