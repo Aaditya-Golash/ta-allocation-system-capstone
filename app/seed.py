@@ -165,39 +165,45 @@ def seed():
         db.session.add_all(instructor_request_questions)
         db.session.commit()
 
-        instructor_request_responses = [
+        sample_question = InstructorRequestQuestion.query.filter_by(
+            question_text="Number of Teaching Assistant Requested"
+        ).first()
+
+        instructor_responses = [
             InstructorRequestResponse(
                 request_id=1,
-                r_question_id=1,
+                r_question_id=sample_question.id,
                 r_responses_details={
-                    "min_gpa": "4",
-                    "num_tas": "4",
-                    "min_grade": "B+",
+                    "num_tas": "2",
+                    "min_gpa": "3.2",
+                    "min_grade": "A-",
                     "how_recent": "Within 2 years",
-                    "min_rating": "4",
-                    "academic_level": "Year 2",
-                    "has_tad_before": False,
+                    "academic_level": "Year 3",
                     "must_have_taken": True,
-                    "preferred_roles": ["Office Hours", "Marking"]
+                    "has_tad_before": False,
+                    "min_rating": "4.0",
+                    "preferred_roles": ["Grading", "Office Hours"],
+                    "preferred_students": "Student One" 
                 }
             ),
             InstructorRequestResponse(
                 request_id=2,
-                r_question_id=2,
+                r_question_id=sample_question.id,
                 r_responses_details={
-                    "min_gpa": "3.7",
-                    "num_tas": "2",
-                    "min_grade": "A",
+                    "num_tas": "1",
+                    "min_gpa": "3.0",
+                    "min_grade": "B+",
                     "how_recent": "Within 1 year",
-                    "min_rating": "3.5",
-                    "academic_level": "Year 3",
-                    "has_tad_before": True,
+                    "academic_level": "Year 4",
                     "must_have_taken": False,
-                    "preferred_roles": ["Office Hours", "Discussion Facilitation"]
+                    "has_tad_before": True,
+                    "min_rating": "3.5",
+                    "preferred_roles": ["Lab Support"]
                 }
             )
         ]
-        db.session.add_all(instructor_request_responses)
+
+        db.session.add_all(instructor_responses)
         db.session.commit()
 
 
