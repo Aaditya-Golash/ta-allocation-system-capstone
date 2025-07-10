@@ -177,3 +177,67 @@ def test_instructor_with_coordinator_role(app, client):
     assert response.status_code == 200  # accessible as coordinator
     with client.session_transaction() as sess:
         assert sess.get('current_role') == 'scheduler'
+
+
+# ============ Coordinator Dashboard ============
+def test_coordinator_dashboard(client):
+    
+    client.post('/login', data={
+        'email': 'bbb@gmail.com',
+        'password': 'dummyhash3'
+    }, follow_redirects=True)
+
+    response = client.get('/coordinator/')
+    assert response.status_code == 200
+    with client.session_transaction() as sess:
+        assert sess.get('current_role') == 'scheduler'
+    assert b'Coordinator Dashboard' in response.data
+
+
+def test_coordinator_access_student_dashboard(client):
+
+    client.post('/login', data={
+        'email': 'bbb@gmail.com',
+        'password': 'dummyhash3'
+    }, follow_redirects=True)
+
+    response = client.get('/students/dashboard')
+    assert response.status_code == 403  # Forbidden
+
+
+def test_coordinator_access_instructor_dashboard(client):
+
+    client.post('/login', data={
+        'email': 'bbb@gmail.com',
+        'password': 'dummyhash3'
+    }, follow_redirects=True)
+
+    response = client.get('/instructors/')
+    assert response.status_code == 403  # Forbidden
+
+
+def test_coordinator_access_admin_dashboard(client):
+
+    client.post('/login', data={
+        'email': 'bbb@gmail.com',
+        'password': 'dummyhash3'
+    }, follow_redirects=True)
+
+    response = client.get('/admin/')
+    assert response.status_code == 403  # Forbidden
+
+def test_coordinator_with_admin_role(app, client):
+    app, _, _, coordinator_id, _ = app
+
+    # Assign admin role to coordinator
+    add_admin = UserRole(user_id=coordinator_id, role_id=4)
+    db.session.add(add_admin)
+    db.session.commit()
+
+    client.post('/login', data={
+        'email': 'bbb@gmail.com',
+        'password': 'dummyhash3'
+    }, follow_redirects=True)
+
+    response = client.get('/admin/')
+    assert response.status_code == 200  # accessible as admin
