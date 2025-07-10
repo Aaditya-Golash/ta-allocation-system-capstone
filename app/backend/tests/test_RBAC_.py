@@ -241,3 +241,72 @@ def test_coordinator_with_admin_role(app, client):
 
     response = client.get('/admin/')
     assert response.status_code == 200  # accessible as admin
+
+
+# ============ Admin Dashboard ============
+def test_admin_dashboard(client):
+    
+    client.post('/login', data={
+        'email': 'ccc@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
+    response = client.get('/admin/')
+    assert response.status_code == 200
+    with client.session_transaction() as sess:
+        assert sess.get('current_role') == 'admin'
+    assert b'Recent Activities' in response.data
+    assert b'Date Setting' in response.data
+
+def test_admin_access_student_dashboard(client):
+
+    client.post('/login', data={
+        'email': 'ccc@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
+    response = client.get('/students/dashboard')
+    assert response.status_code == 403  # Forbidden
+
+
+def test_admin_access_instructor_dashboard(client):
+
+    client.post('/login', data={
+        'email': 'ccc@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
+    response = client.get('/instructors/')
+    assert response.status_code == 403  # Forbidden
+
+
+def test_admin_access_coordinator_dashboard(client):
+
+    client.post('/login', data={
+        'email': 'ccc@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
+    response = client.get('/coordinator/')
+    assert response.status_code == 403  # Forbidden
+
+
+def test_admin_with_coordinator_role(app, client):
+    app, _, _, _, admin_id = app
+
+    # Assign coordinator role to admin
+    add_coordinator = UserRole(user_id=admin_id, role_id=3)
+    db.session.add(add_coordinator)
+    db.session.commit()
+
+    client.post('/login', data={
+        'email': 'ccc@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
+    response = client.get('/admin/')
+    assert response.status_code == 200  # still accessible as admin
+    with client.session_transaction() as sess:
+        assert sess.get('current_role') == 'admin'
+    assert b'Recent Activities' in response.data
+    assert b'Date Setting' in response.data
