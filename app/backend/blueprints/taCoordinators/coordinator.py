@@ -593,6 +593,16 @@ def manage_course():
     raw_category   = request.form.get('course_category','').strip()
     raw_instructor = request.form.get('instructor_id','').strip()
 
+        #  — New validation for code format —
+    if not re.match(r'^[A-Z]{4}\d{3}$', raw_code):
+        flash("Course code must be 4 letters followed by 3 digits (e.g. COSC101).", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    #  — New validation for section format —
+    if not re.match(r'^\d{3}$', raw_section):
+        flash("Section must be exactly 3 digits (e.g. 001).", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+    
     ALLOWED = ("COSC","DATA","MATH","PHYS","STAT")
     prefix_to_category = {
         'COSC': 'Computer Science',
