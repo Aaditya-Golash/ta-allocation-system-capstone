@@ -45,7 +45,7 @@ def client(app):
     return app.test_client()
 
 
-# ============ Student Dashboard ============
+# ============ Student Role ============
 
 def test_student_dashboard(client):
     
@@ -106,13 +106,13 @@ def test_student_with_instructor_role(app, client):
 
     # Check if student can access instructor dashboard
     response = client.get('/instructors/')
-    assert response.status_code == 200
+    assert response.status_code == 200 # first page is instructor dashboard
     with client.session_transaction() as sess:
         assert sess.get('current_role') == 'instructor'
     assert b'Instructor Dashboard' in response.data
 
 
-# ============ Instructor Dashboard ============
+# ============ Instructor Role ============
 
 def test_instructor_dashboard(client):
     
@@ -160,6 +160,7 @@ def test_instructor_access_admin_dashboard(client):
     response = client.get('/admin/')
     assert response.status_code == 403  # Forbidden
 
+
 def test_instructor_with_coordinator_role(app, client):
     app, _, instructor_id, _, _ = app
 
@@ -174,12 +175,13 @@ def test_instructor_with_coordinator_role(app, client):
     }, follow_redirects=True)
 
     response = client.get('/coordinator/')
-    assert response.status_code == 200  # accessible as coordinator
+    assert response.status_code == 200  # first page is coordinator dashboard
     with client.session_transaction() as sess:
-        assert sess.get('current_role') == 'scheduler'
+        assert sess.get('current_role') == 'scheduler' 
 
 
-# ============ Coordinator Dashboard ============
+# ============ Coordinator Role ============
+
 def test_coordinator_dashboard(client):
     
     client.post('/login', data={
@@ -226,6 +228,7 @@ def test_coordinator_access_admin_dashboard(client):
     response = client.get('/admin/')
     assert response.status_code == 403  # Forbidden
 
+
 def test_coordinator_with_admin_role(app, client):
     app, _, _, coordinator_id, _ = app
 
@@ -240,10 +243,11 @@ def test_coordinator_with_admin_role(app, client):
     }, follow_redirects=True)
 
     response = client.get('/admin/')
-    assert response.status_code == 200  # accessible as admin
+    assert response.status_code == 200  # first page is admin dashboard
+    
 
+# ============ Admin Role ============
 
-# ============ Admin Dashboard ============
 def test_admin_dashboard(client):
     
     client.post('/login', data={
@@ -257,6 +261,7 @@ def test_admin_dashboard(client):
         assert sess.get('current_role') == 'admin'
     assert b'Recent Activities' in response.data
     assert b'Date Setting' in response.data
+
 
 def test_admin_access_student_dashboard(client):
 
@@ -305,8 +310,8 @@ def test_admin_with_coordinator_role(app, client):
     }, follow_redirects=True)
 
     response = client.get('/admin/')
-    assert response.status_code == 200  # still accessible as admin
+    assert response.status_code == 200  # first page is admin dashboard
     with client.session_transaction() as sess:
-        assert sess.get('current_role') == 'admin'
+        assert sess.get('current_role') == 'admin' # should still be admin
     assert b'Recent Activities' in response.data
     assert b'Date Setting' in response.data
