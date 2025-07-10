@@ -110,3 +110,70 @@ def test_student_with_instructor_role(app, client):
     with client.session_transaction() as sess:
         assert sess.get('current_role') == 'instructor'
     assert b'Instructor Dashboard' in response.data
+
+
+# ============ Instructor Dashboard ============
+
+def test_instructor_dashboard(client):
+    
+    client.post('/login', data={
+        'email': 'zzz@gmail.com',
+        'password': 'dummyhash2'
+    }, follow_redirects=True)
+
+    response = client.get('/instructors/')
+    assert response.status_code == 200
+    with client.session_transaction() as sess:
+        assert sess.get('current_role') == 'instructor'
+    assert b'Instructor Dashboard' in response.data
+
+
+def test_instructor_access_student_dashboard(client):
+
+    client.post('/login', data={
+        'email': 'zzz@gmail.com',
+        'password': 'dummyhash2'
+    }, follow_redirects=True)
+
+    response = client.get('/students/dashboard')
+    assert response.status_code == 403  # Forbidden
+
+
+def test_instructor_access_coordinator_dashboard(client):
+
+    client.post('/login', data={
+        'email': 'zzz@gmail.com',
+        'password': 'dummyhash2'
+    }, follow_redirects=True)
+
+    response = client.get('/coordinator/')
+    assert response.status_code == 403  # Forbidden
+
+
+def test_instructor_access_admin_dashboard(client):
+
+    client.post('/login', data={
+        'email': 'zzz@gmail.com',
+        'password': 'dummyhash2'
+    }, follow_redirects=True)
+
+    response = client.get('/admin/')
+    assert response.status_code == 403  # Forbidden
+
+def test_instructor_with_coordinator_role(app, client):
+    app, _, instructor_id, _, _ = app
+
+    # Assign coordinator role to instructor
+    add_coordinator = UserRole(user_id=instructor_id, role_id=3)
+    db.session.add(add_coordinator)
+    db.session.commit()
+
+    client.post('/login', data={
+        'email': 'zzz@gmail.com',
+        'password': 'dummyhash2'
+    }, follow_redirects=True)
+
+    response = client.get('/coordinator/')
+    assert response.status_code == 200  # accessible as coordinator
+    with client.session_transaction() as sess:
+        assert sess.get('current_role') == 'scheduler'
