@@ -898,7 +898,7 @@ There was also some frontend-backend drift, as specific UI tasks lagged, necessi
 ## Wednesday (09/07)
 
 ### Timesheet  
-![clockify](image-28.png)
+![clockify](image-35.png)
 
 ### Current Tasks (Provide sufficient detail)  
 * #1: [Reviewed PR #299](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/299)
@@ -911,29 +911,29 @@ There was also some frontend-backend drift, as specific UI tasks lagged, necessi
 ## Thursday (10/07)
 
 ### Timesheet  
-![clockify](image-29.png)
+![clockify](image-36.png)
 
 ### Current Tasks (Provide sufficient detail)  
-* #1: Settings page, instructor backend, ta coordinator dev + testing
-* #2: team meeting
-* #3: [Reviewed PR #273](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/273)
+* #1:  ta coordinator dev + testing 
+* #2: personal logs
+* #3: [Reviewed PR #305](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/305)
 
 ---
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
 
 - **What Was Done**  
-The /settings page was rebuilt, starting with a thorough cleanup of the tangled initial branch. A leaner feature was developed to better align with team conventions. Additionally, environment stabilisation was achieved by standardising on MYSQL_* environment variables and fixing Docker volume mounting to ensure that changes propagate reliably.
-Knowledge sharing also took place, where I walked the team through the new local setup and documented recurring pitfalls in our development documentation.
+Debugging, testing and clearing previous PRs which gave us a backlog. We cleared most of them and have gotten our brnaches working again and a lot of testing has now been covered
 
 - **What Didn’t Go As Planned**  
-Unfortunately, PR throughput slowed due to ongoing churn in the /settings feature, which delayed several outstanding pull requests. Both the frontend and backend required simultaneous updates, creating a bit of a bottleneck.
-There was also some frontend-backend drift, as specific UI tasks lagged, necessitating extra backend tweaks each time the frontend contract shifted. Lastly, the session-based authentication rewrite was deferred to the next cycle to maintain focus on finalising the /settings workflow.
+Unfortunately, we were lacking on testing and a few PRs had issues given new route protection etc. so we had to work on cleanup testing ad debugging this week which meant we couldn't focus on new features. 
 ---
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)   
 
-*  Fix all reviews and errors on PRs
+* Fix all reviews and errors on PRs
+
+* Work on next set of features and dev
 
 * Help review and unblock open PRs
 
