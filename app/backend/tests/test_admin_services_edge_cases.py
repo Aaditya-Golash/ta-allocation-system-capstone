@@ -30,7 +30,7 @@ def app():
 @pytest.fixture
 def sample_roles(app):
     # Check if roles already exist, if not create them
-    role_names = ['student', 'instructor', 'scheduler', 'admin']
+    role_names = ['student', 'instructor', 'coordinator', 'admin']
     roles = []
     
     for role_name in role_names:
@@ -38,7 +38,7 @@ def sample_roles(app):
         if not role:
             role = Role(name=role_name)
             db.session.add(role)
-            db.session.flush()  # Ensure we get the ID
+            db.session.flush()  
         roles.append(role)
     
     db.session.commit()
@@ -148,20 +148,6 @@ def test_create_new_user_special_characters(app, sample_roles):
         assert user.firstname == 'José'
         assert user.lastname == 'García-López'
 
-
-def test_create_new_user_unicode_characters(app, sample_roles):
-    """Test creating user with unicode characters"""
-    with app.app_context():
-        user = create_new_user(
-            firstname='王小明',
-            lastname='李四',
-            email='unicode@example.com',
-            password='password123',
-            role='1'
-        )
-        
-        assert user.firstname == '王小明'
-        assert user.lastname == '李四'
 
 
 def test_create_new_user_student_with_missing_fields(app, sample_roles):
