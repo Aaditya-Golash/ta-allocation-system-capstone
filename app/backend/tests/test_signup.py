@@ -1,3 +1,4 @@
+# test_signup.py
 import pytest
 import secrets
 import io
@@ -19,7 +20,6 @@ def app():
         yield app
         db.session.remove()
         db.drop_all()
-
 
 @pytest.fixture
 def client(app):
@@ -158,9 +158,7 @@ def test_signup_post_existing_user(client, app, new_user):
                 content_type='multipart/form-data'
             )
 
-
         assert response.status_code == 200
-
         error_message = response.get_data(as_text=True)
         assert "is already associated with an account" in error_message
 
@@ -251,8 +249,7 @@ def test_signup_no_profile_picture(client, app):
         'student_program': 'Computer Science',
         'student_year': '2',
     }
-    files = {
-    }
+    files = {}
 
     with app.app_context():
         with app.test_request_context():

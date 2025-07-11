@@ -1,18 +1,17 @@
+# test_frontend_onboarding.py
 import pytest
-from flask import Flask, render_template_string, render_template
 import os
+from flask import Flask, render_template_string, render_template
 from app import db
 from flask_security import Security, SQLAlchemyUserDatastore
 from app.models import User, Role
 from app.backend.blueprints.auth.authentication import auth_bp
-
 
 user_datastore = SQLAlchemyUserDatastore(db, User, Role)
 security = Security()
 
 @pytest.fixture
 def app():
-   
     project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
     app = Flask(__name__,
                 template_folder=os.path.join(project_root, 'app', 'templates'),
@@ -20,7 +19,6 @@ def app():
     app.config['SERVER_NAME'] = 'localhost'
     app.config['APPLICATION_ROOT'] = '/'
     app.config['PREFERRED_URL_SCHEME'] = 'http'
-
     app.register_blueprint(auth_bp)
 
     @app.route('/login', methods=['GET', 'POST'])
@@ -136,4 +134,4 @@ def test_home_template(app):
         assert "SIGN UP" in rendered
         assert "ubc-logo.png" in rendered
         assert "/login" in rendered or "security.login" in rendered
-        assert "/user_register" in rendered or "auth.user_register" in rendered 
+        assert "/user_register" in rendered or "auth.user_register" in rendered
