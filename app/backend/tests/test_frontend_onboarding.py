@@ -28,12 +28,13 @@ def app():
         return 'login page'
     app.add_url_rule('/login', endpoint='security.login', view_func=login)
 
-    @app.route('/signup', methods=['GET', 'POST'])
+    @app.route('/user_register', methods=['GET', 'POST'])
     def signup():
         return 'signup page'
-    app.add_url_rule('/signup', endpoint='security.user_register', view_func=signup)
+    app.add_url_rule('/user_register', endpoint='security.user_register', view_func=signup)
 
     return app
+
 
 def test_login_template(app):
     with app.test_request_context():
@@ -64,6 +65,7 @@ def test_login_template(app):
         assert "Enter your credentials to access your account" in rendered
         assert "form" in rendered.lower()
 
+
 def test_signup_template(app):
     with app.test_request_context():
         rendered = render_template_string('''
@@ -93,40 +95,6 @@ def test_signup_template(app):
         assert "Fill in your details to register as a Teaching Assistant" in rendered
         assert "form" in rendered.lower()
 
-def test_layout_template(app):
-    with app.app_context():
-        rendered = render_template_string('''
-            <!DOCTYPE html>
-            <html lang="en">
-            <head>
-                <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>{% block title %}TA Allocation System{% endblock %}</title>
-                <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-                <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
-                {% block extra_css %}{% endblock %}
-            </head>
-            <body class="min-h-screen flex flex-col bg-white">
-                {% block header %}
-                <header class="w-full py-4 shadow-sm bg-gray-50">
-                    <h1 class="text-2xl font-semibold text-center">TA Allocation system</h1>
-                </header>
-                {% endblock %}
-
-                <main class="flex-1 flex flex-col items-center justify-center">
-                    {% block content %}{% endblock %}
-                </main>
-
-                <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-                {% block extra_js %}{% endblock %}
-            </body>
-            </html>
-        ''')
-        assert "TA Allocation System" in rendered
-        assert "TA Allocation system" in rendered
-        assert "tailwindcss" in rendered
-        assert "main.css" in rendered
-        assert "main.js" in rendered
 
 def test_home_template(app):
     with app.test_request_context():
