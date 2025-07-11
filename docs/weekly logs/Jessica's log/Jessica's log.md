@@ -2,12 +2,12 @@
 ### **Sunday (18/5)**  
 **Timesheet**  
 **Clockify Report:** Not yet using Clockify – Estimate: ~40 minutes
-**Current Tasks (Provide sufficient detail)**  
+**Current Tasks**  
 - Participated in early discussions around the group charter and system objectives
 ### **Monday (19/5)**  
 **Timesheet**  
 **Clockify Report:** Not yet using Clockify – Estimated 30 minutes
-**Current Tasks (Provide sufficient detail)**  
+**Current Tasks**  
 - Contributed feedback via github pull request review
 - made changes and refined the charter a bit more
 - Investigated typical TA application processes and made a list of requirements that would be suitable for our system
@@ -30,19 +30,18 @@
 **Clockify Report:** No activity – 0 hours  
 ### **Saturday (24/5)**  
 **Timesheet**  
-**Clockify Report:** First active use of Clockify – Logged over 1 hour  
-> Logged time for log creation and proposal review  
-<img width="1090" alt="Screenshot 2025-05-24 at 16 04 23" src="https://github.com/user-attachments/assets/a8ef1566-4c3d-41e0-b028-d7c775e61539" />
+**Clockify Report:** First active use of Clockify – Logged over 1 hour   
 **Current Tasks (Provide sufficient detail)**  
 - Spent over an hour drafting individual log entry and reviewing group project proposal  
 - Reviewed and suggested changes for two pull requests
-  ### **Sunday (25/5)**  
+<img width="1090" alt="Screenshot 2025-05-24 at 16 04 23" src="https://github.com/user-attachments/assets/a8ef1566-4c3d-41e0-b028-d7c775e61539" />
+
+### **Sunday (25/5)**  
 **Timesheet**  
 **Clockify Report:** No activity – 0 hours  
 ### **Monday (26/5)**  
 **Timesheet**  
-**Clockify Report:** 04:00:25 – Logged via Clockify  
-> Team strategy meeting and proposal work  
+**Clockify Report:** 04:00:25 – Logged via Clockify   
 
 **Current Tasks (Provide sufficient detail)**  
 - Contributed to strategic planning discussions on proposal direction, design feedback, and PR reviews
@@ -572,8 +571,59 @@ Frontend progress on the TA Coordinator pages moved forward strongly. Clockify t
 ## **Next Cycle Goals (Cycle 15: Friday 4/7 ~ Monday 7/7)**  
 - Deliver the MVP presentation   
 - Continue reviewing teammate PRs and testing merged features  
-- Maintain daily Clockify logs  
-  
+- Maintain daily Clockify logs
+
+# **Cycle 15: Friday (4/7) ~ Monday (7/7)**
+
+### **Friday (4/7)**  
+**Timesheet**  
+**Clockify Report:** 04:06:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Participated in team meeting to finalize and align on MVP presentation  
+- Delivered the MVP presentation in front of the class  
+- Reviewed presentations from other groups for feedback and learning  
+- Reviewed 3 pull requests from teammates [#270](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/270) ,[#272](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/272) ,[#281](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/281) 
+
+### **Saturday (5/7)**  
+**Timesheet**  
+**Clockify Report:** 00:07:38 – Logged via Clockify  
+
+**Current Tasks**  
+- Submitted personal log for Cycle 14  
+- Reviewed 3 additional pull requests[#283](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/283),[#284](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/284),[#279](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/279)     
+
+### **Sunday (6/7)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+
+### **Monday (7/7)**  
+**Timesheet**  
+**Clockify Report:** 00:50:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Attended team meeting to share current progress and prepare for the TA meeting   
+- Discussed current status of feature implementation for review meeting
+ - Edited my personal log based on the feedback provided
+ 
+<img width="809" alt="Screenshot 2025-07-09 at 23 56 11" src="https://github.com/user-attachments/assets/4288ec7b-f7d8-4df4-97aa-8d4f779e935d" />
+
+## **Cycle 15 – Goal Review**
+
+### **Reflection**  
+The MVP presentation was a major milestone in the project. It showcased the collaborative effort and delivered key features to the class. The focus now naturally shifts to stability, validation, and readiness for final submission.
+
+### **Retrospective**  
+PR review volume stayed consistent, and collaboration remained high. Clockify logs were well maintained across active days. Sunday was a break, but the team still showed steady output and communication.
+
+## **Next Cycle Goals (Cycle 16: Tuesday 8/7 ~ Thursday 10/7)**  
+- Begin thorough testing of implemented features across roles  
+- Conduct bug fixes and cleanup for frontend inconsistencies  
+- Maintain daily Clockify tracking  
+- Continue active PR reviews and teammate support  
+- Document edge cases and UI behavior for QA reference  
+
+
 
 
 
