@@ -114,6 +114,7 @@ def test_edit_user_post(client):
         student_program='Physics',
         student_year=1,
         fs_uniquifier=secrets.token_hex(32)
+        
     )
     db.session.add(user)
     db.session.flush()
