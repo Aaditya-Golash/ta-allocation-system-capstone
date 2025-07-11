@@ -35,15 +35,13 @@
     ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-  
+  This cycle was slower than anticipated. While a few PRs were completed and bug identification began, overall progress was limited. I managed to contribute through several PRs, log updates, and initial bug fixes, but the team's overall momentum wasn't where it needed to be.
 
   Retrospective
-
+  We need to be more accountable to the timelines we set and communicate more proactively. Our process is solid in structure but isn’t being executed with the consistency required.
   
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * 
-    * 
-    * 
+    * Get through the list of bugs identified and get the site prepared for testing on Tuesday
 
 
 # Cycle 15
