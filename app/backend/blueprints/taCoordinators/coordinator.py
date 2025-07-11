@@ -668,18 +668,36 @@ def manage_course():
             flash(f"{prefix} courses must be categorized as “{expect}.”", "danger")
             return redirect(url_for('ta_coordinator.terms_courses'))
 
-        # 4) update
+        # 4) load the course we’re editing
         course = Course.query.get(request.form.get('course_id'))
         if not course:
             flash("Course not found.", "danger")
-        else:
-            course.course_code   = raw_code
-            course.title         = raw_title
-            course.term          = raw_term
-            course.section       = raw_section
-            course.category      = raw_category
-            course.instructor_id = int(raw_instructor) if raw_instructor.isdigit() else None
-            flash(f"Course {raw_code} updated successfully.", "success")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 5) DUPLICATE-CHECK: is there another course with same code/term/section?
+        existing = (
+            Course.query
+                .filter_by(
+                    course_code=raw_code,
+                    term       =raw_term,
+                    section    =raw_section
+                )
+                .filter(Course.id != course.id)   # ignore the record we’re editing
+                .first()
+        )
+        if existing:
+            flash("This course/section already exists for that term.", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 6) now safe to update
+        course.course_code   = raw_code
+        course.title         = raw_title
+        course.term          = raw_term
+        course.section       = raw_section
+        course.category      = raw_category
+        course.instructor_id = int(raw_instructor) if raw_instructor.isdigit() else None
+        flash(f"Course {raw_code} updated successfully.", "success")
+
 
     elif action == 'toggle_course':
         course = Course.query.get(request.form.get('course_id'))
