@@ -7,85 +7,34 @@ from app.models import User
 from flask_security import hash_password
 from flask_login import current_user
 
-@pytest.fixture
-def app():
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"
-    })
-    with app.app_context():
-        db.create_all()
-        yield app
-        db.session.remove()
-        db.drop_all()
-
-
-@pytest.fixture
-def client(app):
-    return app.test_client()
-
-
-@pytest.fixture
-def new_user(app, client):
-    data = {
-        'firstname': 'John',
-        'lastname': 'Doe',
-        'email': 'john.doe@gmail.com',
-        'password': 'password123',
-        'password_confirm': 'password123',
-        'student_number': '12345678',
-        'student_program': 'Computer Science',
-        'student_year': '4',
-    }
-    files = {
-        'student_profile_picture': (io.BytesIO(b"image content"), 'pic.jpg')
-    }
-
-    with app.app_context():
-        with app.test_request_context():
-            client.post(
-                url_for('auth.user_register'),
-                data={**data, **files},
-                content_type='multipart/form-data',
-                follow_redirects=False
-            )
-    return User.query.filter_by(email=data['email']).first()
-
 
 def test_login_valid_credentials(client):
-    # Create a user
-    hashed_pw = hash_password("test123")
-    user = User(firstname = "Test", lastname = "User", email="test@example.com", password=hashed_pw, fs_uniquifier=secrets.token_hex(32), active=True)
-    db.session.add(user)
-    db.session.commit()
 
     response = client.post("/login", data={
-        "email": "test@example.com",
-        "password": "test123"
+        "email": "aaa@gmail.com",
+        "password": "dummyhash1"
     })
 
-    assert response.status_code == 302
+    assert response.status_code == 200
     assert response.location == "/post-login-router"
 
     with client:
         client.get("/post-login-router")
         assert current_user.is_authenticated
-        assert current_user.email == "test@example.com"
+        assert current_user.email == "aaa@gmail.com"
 
 
 def test_login_invalid_password(client):
-    hashed_pw = hash_password("correct")
-    user = User(firstname = "Test", lastname = "User", email="wrongpass@example.com", password=hashed_pw, fs_uniquifier=secrets.token_hex(32), active=True)
-    db.session.add(user)
-    db.session.commit()
 
     response = client.post("/login", data={
-        "email": "wrongpass@example.com",
+        "email": "aaa@gmail.com",
         "password": "wrong"
     }, follow_redirects=True)
 
     assert response.status_code == 200
+    assert response.location is None
+    assert b"Invalid password" in response.data
+    print(response.data)  # For debugging purposes
 
 
 def test_login_nonexistent_user(client):
@@ -164,7 +113,6 @@ def test_logout(client, new_user):
 
     with client:
         client.get("/")  # Any route to load session
-        from flask_login import current_user
         assert current_user.is_authenticated
 
         # Logout

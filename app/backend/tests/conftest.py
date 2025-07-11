@@ -1,5 +1,7 @@
 # conftest.py
 import pytest
+import io
+from flask import url_for
 from app import create_app, db
 from app.models import User, Role, UserRole
 import secrets
@@ -40,6 +42,12 @@ def sample_roles(app):
 
 
 @pytest.fixture
+def db_session(app):
+    """Shortcut to the DB session."""
+    yield db.session
+
+
+@pytest.fixture
 def sample_users(app, sample_roles):
     """Create and return sample users with roles."""
     student = User(firstname="Jane", lastname="Doe", email="aaa@gmail.com", password=hash_password("dummyhash1"), fs_uniquifier=secrets.token_hex(16))
@@ -65,7 +73,29 @@ def sample_users(app, sample_roles):
         "admin": admin,
     }
 
+
 @pytest.fixture
-def db_session(app):
-    """Shortcut to the DB session."""
-    yield db.session
+def new_user(app, client):
+    data = {
+        'firstname': 'John',
+        'lastname': 'Doe',
+        'email': 'john.doe@gmail.com',
+        'password': 'password123',
+        'password_confirm': 'password123',
+        'student_number': '12345678',
+        'student_program': 'Computer Science',
+        'student_year': '4',
+    }
+    files = {
+        'student_profile_picture': (io.BytesIO(b"image content"), 'pic.jpg')
+    }
+
+    with app.app_context():
+        with app.test_request_context():
+            client.post(
+                url_for('auth.user_register'),
+                data={**data, **files},
+                content_type='multipart/form-data',
+                follow_redirects=False
+            )
+    return User.query.filter_by(email=data['email']).first()
