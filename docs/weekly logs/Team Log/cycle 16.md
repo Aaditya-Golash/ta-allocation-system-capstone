@@ -2,13 +2,11 @@
 
 This cycle we worked on implementing further testing and identifying bugs/issues on the current site as well as getting backlogged work merged in. While this significantly slowed development this was necessary to gain control of issues before we create more.
 
-# TODO
-<img width="1335" height="436" alt="Image" src="https://github.com/user-attachments/assets/d5356a30-aa42-4810-8314-475911490d6d" />
-
+ ![alt text](image-4.png) 
 
 ## Date Range:
 
-- [08-07] - [11-07]
+- [08-07] - [10-07]
 
 ## Features in the Project Plan Cycle:
 
@@ -28,22 +26,21 @@ This cycle we worked on implementing further testing and identifying bugs/issues
 |[#274](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/274)  | Backend feature create edit academic terms and course offerings | | Aaditya | Under Review/Making changes |
 
 
-# TODO
 ## Burn-up Chart (Velocity):
-### July 8 - July 11
-![alt text](image-3.png)
+### July 8 - July 10
+![alt text](image-5.png)
 
-# TODO
+
 ## Times for Team/Individual:
 
 | Team Member | Logged Hours |
 | ----------- | ------------ |
-| Aaditya      | 16h 23m |
+| Aaditya      | 7h 11m |
 | Gabriel    |  18h 03m |
-| Jessica     | 4h 13m    |
-| Joshua     |  8h 38m    |
-| Joy U     | 17h 16m   |
-| Sammie     | 10h 08m    |
+| Jessica     | 6h 01m    |
+| Joshua     |  7h 15m    |
+| Joy U     | 12h 26m   |
+| Sammie     | 8h 30m    |
 
 ## Completed Tasks:
 
