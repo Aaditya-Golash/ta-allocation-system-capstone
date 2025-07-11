@@ -2,7 +2,7 @@
 
 This cycle we worked on implementing further testing and identifying bugs/issues on the current site as well as getting backlogged work merged in. While this significantly slowed development this was necessary to gain control of issues before we create more.
 
- ![alt text](image-4.png) 
+ ![alt text](image-6.png) 
 
 ## Date Range:
 
@@ -14,16 +14,17 @@ This cycle we worked on implementing further testing and identifying bugs/issues
 - Identified all missing features from MVP
 - Furthered testing 
 
-# TODO
 ## Associated Tasks from Project Board and Tasks for next cycle:
 
 | Task ID | Description                                      | Feature | Assigned To | Status      |
 |---------|--------------------------------------------------|---------|-------------|-------------|
-| [#291](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/291) | Refactor Instructor backend |  | Joy | Draft PR |
-|[#272](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/165)  | Add GitHub Action: Full Test Suite (Python + Node.js) | | Joy |Under Review/Waiting for branch fixes |
-| [#277](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/277) | Update Coordinator Buttons |  | Sammie | Under Review/Making changes |
-|[#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275)  |Feature instructor portal backend | |  Aaditya & Joy |Under Review/Making changes |
-|[#274](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/274)  | Backend feature create edit academic terms and course offerings | | Aaditya | Under Review/Making changes |
+| [#315](https://github.com/orgs/UBCO-COSC499-S2025/projects/17/views/1?pane=issue&itemId=119540123&issue=UBCO-COSC499-S2025%7Cta-allocation-system-capstone-team-7%7C315) | Login/SignUp/Nav Bugs and Missing Features |  | Team | Just Opened |
+|[#316](https://github.com/orgs/UBCO-COSC499-S2025/projects/17/views/1?pane=issue&itemId=119540154&issue=UBCO-COSC499-S2025%7Cta-allocation-system-capstone-team-7%7C316)  | Admin Bugs and Missing Features | | Team |Just Opened |
+| [#317](https://github.com/orgs/UBCO-COSC499-S2025/projects/17/views/1?pane=issue&itemId=119540185&issue=UBCO-COSC499-S2025%7Cta-allocation-system-capstone-team-7%7C317) | Student Bugs and Missing Features |  | Team | Just Opened |
+|[#318](https://github.com/orgs/UBCO-COSC499-S2025/projects/17/views/1?pane=issue&itemId=119540226&issue=UBCO-COSC499-S2025%7Cta-allocation-system-capstone-team-7%7C318)  |Coordinator Bugs and Missing Features | |  Team |Just Opened|
+|[#319](https://github.com/orgs/UBCO-COSC499-S2025/projects/17/views/1?pane=issue&itemId=119543862&issue=UBCO-COSC499-S2025%7Cta-allocation-system-capstone-team-7%7C381)  | Instructor Bugs and Missing Features | | Team |Just Opened |
+|[#383](https://github.com/orgs/UBCO-COSC499-S2025/projects/17/views/1?pane=issue&itemId=119545166&issue=UBCO-COSC499-S2025%7Cta-allocation-system-capstone-team-7%7C383)  | General Bugs | | Team |Just Opened |
+|[#405](https://github.com/orgs/UBCO-COSC499-S2025/projects/17/views/1?pane=issue&itemId=119546155&issue=UBCO-COSC499-S2025%7Cta-allocation-system-capstone-team-7%7C405)  | General Features | | Team |Just Opened |
 
 
 ## Burn-up Chart (Velocity):
@@ -36,7 +37,7 @@ This cycle we worked on implementing further testing and identifying bugs/issues
 | Team Member | Logged Hours |
 | ----------- | ------------ |
 | Aaditya      | 7h 11m |
-| Gabriel    |  18h 03m |
+| Gabriel    |  9h 12m |
 | Jessica     | 6h 01m    |
 | Joshua     |  7h 15m    |
 | Joy U     | 12h 26m   |
