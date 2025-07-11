@@ -1,6 +1,7 @@
+# test_admin_term_dates.py
 import pytest
-from app import create_app, db
 from app.models import Date
+
 from datetime import datetime, date
 
 
@@ -23,10 +24,13 @@ def app():
 def client(app):
     return app.test_client()
 
+from app import db
+
+
 def test_create_term(client):
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -49,8 +53,8 @@ def test_create_term(client):
 
 def test_update_term(client):
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     term = Date(
@@ -82,8 +86,8 @@ def test_update_term(client):
 
 def test_toggle_term_activation(client):
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     term = Date(
@@ -107,6 +111,7 @@ def test_toggle_term_activation(client):
     response = client.post("/admin/manage-term", data={"term_id": str(term.id)}, follow_redirects=True)
     assert b"deactivated successfully" in response.data
     db.session.refresh(updated)
+
     assert not updated.is_active
 
 
@@ -556,3 +561,6 @@ def test_create_term_boundary_years(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
+
+    assert not updated.is_active
+
