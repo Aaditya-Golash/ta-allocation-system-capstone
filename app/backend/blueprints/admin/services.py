@@ -14,11 +14,26 @@ from datetime import datetime
 # ==========Dates==========
 
 def set_term_date(data):
+    # Input validation
+    year_str = data.get("year", "").strip()
+    if not year_str:
+        return False, "Year field is required"
+    
+    try:
+        year = int(year_str)
+    except ValueError:
+        return False, "Invalid year format"
+    
+    session = data.get("session", "").strip()
+    term = data.get("term", "").strip()
+    
+    if not session or not term:
+        return False, "Session and term fields are required"
 
     check_term = db.session.query(Date).filter_by(
-        year=int(data.get("year")),
-        session=data.get("session"),
-        term=data.get("term")
+        year=year,
+        session=session,
+        term=term
     ).first()
 
     if check_term:
@@ -37,10 +52,10 @@ def set_term_date(data):
     else:
         try:
             new_term = Date(
-                name=data.get("session") + " " + data.get("term") + " " + str(data.get("year")),
-                year=int(data.get("year")),
-                session=data.get("session"),
-                term=data.get("term"),
+                name=session + " " + term + " " + str(year),
+                year=year,
+                session=session,
+                term=term,
                 academic_start=datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None,
                 academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
                 application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
@@ -161,6 +176,17 @@ class UserCreationError(Exception):
 
 
 def create_new_user(firstname, lastname, email, password, role, student_number=None, student_program=None, student_year=None):
+    # Input validation
+    if not firstname or not firstname.strip():
+        raise UserCreationError("First name cannot be empty")
+    if not lastname or not lastname.strip():
+        raise UserCreationError("Last name cannot be empty")
+    if not email or not email.strip():
+        raise UserCreationError("Email cannot be empty")
+    if not password or not password.strip():
+        raise UserCreationError("Password cannot be empty")
+    if not role or not str(role).strip():
+        raise UserCreationError("Role cannot be empty")
      
     if User.query.filter_by(email=email).first():
          raise UserCreationError(f"A user with the email '{email}' already exists")
@@ -202,6 +228,11 @@ def edit_user_profile(user_id, firstname, lastname, email, password, role, stude
     user_to_edit = db.session.get(User, user_id)
     if user_to_edit is None:
         abort(404)
+    
+    # Validate role exists
+    role_obj = Role.query.filter_by(id=int(role)).first()
+    if not role_obj:
+        raise Exception(f"Invalid role ID: {role}")
 
     try:
         user_to_edit.firstname = firstname
