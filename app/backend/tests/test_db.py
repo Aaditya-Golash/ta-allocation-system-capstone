@@ -1,31 +1,6 @@
-import pytest
-from flask import Flask
+# test_db.py
 from datetime import date
-from app import db, create_app
 from app.models import Date
-
-
-@pytest.fixture
-def app():
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"
-    })
-    with app.app_context():
-        db.create_all()
-        yield app
-        db.session.remove()
-        db.drop_all()
-
-@pytest.fixture
-def client(app):
-    return app.test_client()
-
-@pytest.fixture(scope="function")
-def db_session(app):
-    with app.app_context():
-        yield db.session
 
 def test_date_insert_and_query(db_session):
     # Insert
