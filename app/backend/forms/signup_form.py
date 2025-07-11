@@ -9,11 +9,10 @@ class ExtendedRegisterForm(RegisterFormV2):
     firstname = StringField('First Name', [DataRequired()])
     lastname = StringField('Last Name', [DataRequired()])
 
-    password = PasswordField('Password', 
-        [DataRequired(message="You must create a password."),
-        Length(min=8, message="Password must be at least 8 characters long."),
-        Regexp(r'(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\W)',message="Password must contain at least one digit, one lowercase letter, one uppercase letter, and one special character.")
-    ])
+    password = PasswordField('Password', [
+            DataRequired(message="You must create a password."),
+            Regexp(r'(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\W)',message="Password must contain at least one digit, one lowercase letter, one uppercase letter, and one special character.")
+        ])
     
     password_confirm = PasswordField('Confirm Password', [
         DataRequired(message="You must confirm your password."),
@@ -22,7 +21,7 @@ class ExtendedRegisterForm(RegisterFormV2):
 
     student_number = StringField('Student Number', [ 
         DataRequired(),
-        Length(min=8, max=8, message="Student number must be 8 digits."),
+        Length(min=8, max=8, message="Student number must be exactly 8 digits."),
         Regexp(r'^\d+$', message="Student number must contain only digits.")
     ])
 
