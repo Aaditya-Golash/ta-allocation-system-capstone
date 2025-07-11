@@ -20,7 +20,7 @@ def before_instructors_request():
 
 @instructors_bp.route('/', endpoint='dashboard')
 def instructor_dashboard():
-    instructor_id = request.args.get('instructor_id', type=int, default=2)
+    instructor_id = current_user.id
     courses = Course.query.filter_by(instructor_id=instructor_id).all()
 
     course_info = []
