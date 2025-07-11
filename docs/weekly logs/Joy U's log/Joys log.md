@@ -897,7 +897,7 @@ Since this week is the clean-up week for our team, I will mainly
 ## Tuesday(7/1)
 
 ### Timesheet
-<img width="1333" height="124" alt="Image" src="https://github.com/user-attachments/assets/dd000393-a6fb-4f3b-8aeb-f601dc6e7716" />
+<img width="1334" height="187" alt="Image" src="https://github.com/user-attachments/assets/b7e433eb-0e97-464e-b2dd-9800035666ab" />
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Had a meeting with the team.
