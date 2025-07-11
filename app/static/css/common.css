@@ -175,6 +175,7 @@ textarea {
     flex-direction: column;       /* Vertical stacking */
     overflow-y: auto;             /* Allow vertical scrolling */
     justify-content: flex-start;  /* Align content to top */
+    padding: 1rem;
 }
 
 /* Toggle button inside sidebar */
