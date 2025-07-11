@@ -1,3 +1,50 @@
+
+# Cycle 16
+  ## Tuesday (8/7)
+
+  ### Timesheet
+  ![alt text](image-39.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PRs on [299](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/299), [300](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/300), [291](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/291)
+    * #2: Identifying bugs
+    
+  ---
+  ## Wednesday (9/7)
+
+  ### Timesheet
+  ![alt text](image-40.png)
+  ### Current Tasks (Provide sufficient detail)
+    Not Applicable
+  ---
+
+  ## Thursday (10/7)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PRs on [306](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/306), [305](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/305)
+    * #2: Team Logs
+    * #3: Personal Logs
+    * #4: Identifying bugs
+    * #5: Peer review
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  
+
+  Retrospective
+
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * 
+    * 
+    * 
+
+
 # Cycle 15
   ## Friday (04/07)
 
