@@ -6,7 +6,7 @@ from app.models import (
     InstructorRequestQuestion, InstructorRequestResponse, TAApplication,
     TAAssignment, InstructorReviewQuestion, TAReview, StudentApplicationQuestion,
     StudentApplicationResponse, Date, StudentProfile, StudentAvailability,
-    ExportLog, DayOfWeek, TARequestStatus, ApplicationStatus, AssignmentStatus, QuestionType, ExportType
+    ExportLog, DayOfWeek, TARequestStatus, ApplicationStatus, AssignmentStatus, QuestionType, ExportType, Term
 )
 from flask_security.utils import hash_password
 
@@ -60,12 +60,20 @@ def seed():
         ]
         db.session.add_all(user_roles)
         db.session.commit()
+        # 3. Insert terms
+        terms = [
+            Term(code='2025W2', name='Fall 2025', start_date=date(2025, 9, 1), end_date=date(2025, 12, 15)),
+            Term(code='2025W1', name='Winter 2025', start_date=date(2025, 1, 1), end_date=date(2025, 4, 30)),
+            Term(code='2025S', name='Summer 2025', start_date=date(2025, 5, 1), end_date=date(2025, 8, 31)),
+        ]
+        db.session.add_all(terms)
+        db.session.commit()
 
         # 4. Insert courses
         courses = [
-            Course(course_code='COSC101', title='Intro to Programming', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC222', title='Data Structures', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC304', title='Intro to Databases', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC101', title='Intro to Programming', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC222', title='Data Structures', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC304', title='Intro to Databases', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
         ]
         db.session.add_all(courses)
         db.session.commit()
@@ -445,6 +453,9 @@ def seed():
         ]
         db.session.add_all(dates)
         db.session.commit()
+
+    
+
 
         print("Seeding completed successfully.")
     except Exception as e:
