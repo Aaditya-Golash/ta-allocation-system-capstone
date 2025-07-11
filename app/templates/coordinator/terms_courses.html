@@ -309,50 +309,59 @@
   </div>
 </div>
 <script>
-// Term modal logic
-document.querySelectorAll('.edit-term-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const m=document.getElementById('edit-term-modal');
-    document.getElementById('edit_term_original_code').value=btn.dataset.code;
-    document.getElementById('edit_term_code').value=btn.dataset.code;
-    document.getElementById('edit_term_name').value=btn.dataset.name;
-    document.getElementById('edit_start_date').value=btn.dataset.start;
-    document.getElementById('edit_end_date').value=btn.dataset.end;
-    m.style.display='flex';
+document.addEventListener('DOMContentLoaded', () => {
+  // Term modal logic
+  document.querySelectorAll('.edit-term-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const m = document.getElementById('edit-term-modal');
+      document.getElementById('edit_term_original_code').value = btn.dataset.code;
+      document.getElementById('edit_term_code').value          = btn.dataset.code;
+      document.getElementById('edit_term_name').value          = btn.dataset.name;
+      document.getElementById('edit_start_date').value         = btn.dataset.start;
+      document.getElementById('edit_end_date').value           = btn.dataset.end;
+      m.style.display = 'flex';
+    });
   });
-});
-document.getElementById('close-term-modal').addEventListener('click',()=>{
-  document.getElementById('edit-term-modal').style.display='none';
-});
-
-// Course modal logic
-document.querySelectorAll('.edit-course-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const m=document.getElementById('edit-course-modal');
-    document.getElementById('edit_course_id').value      =btn.dataset.id;
-    document.getElementById('edit_course_code').value    =btn.dataset.code;
-    document.getElementById('edit_course_title').value   =btn.dataset.title;
-    document.getElementById('edit_course_term').value    =btn.dataset.term;
-    document.getElementById('edit_course_section').value =btn.dataset.section;
-    document.getElementById('edit_course_category').value=btn.dataset.category;
-    document.getElementById('edit_instructor_id').value  =btn.dataset.instructor;
-    m.style.display='flex';
+  document.getElementById('close-term-modal')
+          .addEventListener('click', () => {
+    document.getElementById('edit-term-modal').style.display = 'none';
   });
-});
-document.getElementById('close-course-modal').addEventListener('click',()=>{
-  document.getElementById('edit-course-modal').style.display='none';
-});
 
-// Clear forms
-document.getElementById('clear-term-form').addEventListener('click',()=>document.querySelector('.term-form').reset());
-document.getElementById('clear-course-form').addEventListener('click',()=>document.querySelector('.course-form').reset());
+  // Course modal logic
+  document.querySelectorAll('.edit-course-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const m = document.getElementById('edit-course-modal');
+      document.getElementById('edit_course_id').value       = btn.dataset.id;
+      document.getElementById('edit_course_code').value     = btn.dataset.code;
+      document.getElementById('edit_course_title').value    = btn.dataset.title;
+      document.getElementById('edit_course_term').value     = btn.dataset.term;
+      document.getElementById('edit_course_section').value  = btn.dataset.section;
+      document.getElementById('edit_course_category').value = btn.dataset.category;
+      document.getElementById('edit_instructor_id').value   = btn.dataset.instructor;
+      m.style.display = 'flex';
+    });
+  });
+  document.getElementById('close-course-modal')
+          .addEventListener('click', () => {
+    document.getElementById('edit-course-modal').style.display = 'none';
+  });
 
-// Click‐outside to close
-window.addEventListener('click',e=>{
-  const t=document.getElementById('edit-term-modal'),
-        c=document.getElementById('edit-course-modal');
-  if(e.target===t) t.style.display='none';
-  if(e.target===c) c.style.display='none';
+  // Clear forms
+  document.getElementById('clear-term-form')
+          .addEventListener('click', () =>
+    document.querySelector('.term-form').reset()
+  );
+  document.getElementById('clear-course-form')
+          .addEventListener('click', () =>
+    document.querySelector('.course-form').reset()
+  );
+
+  // Click‐outside to close
+  window.addEventListener('click', e => {
+    const t = document.getElementById('edit-term-modal'),
+          c = document.getElementById('edit-course-modal');
+    if (e.target === t) t.style.display = 'none';
+    if (e.target === c) c.style.display = 'none';
+  });
 });
 </script>
-{% endblock %}
