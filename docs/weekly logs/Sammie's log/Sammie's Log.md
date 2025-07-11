@@ -18,7 +18,7 @@
   ---
 
   ## Thursday (10/7)
-
+  ![alt text](image-42.png)
   ### Timesheet
 
 
@@ -28,6 +28,7 @@
     * #3: Personal Logs
     * #4: Identifying bugs
     * #5: Peer review
+    * #6: Started on bug fixing
 
   ---
 
