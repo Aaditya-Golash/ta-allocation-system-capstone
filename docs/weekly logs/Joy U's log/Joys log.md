@@ -890,3 +890,55 @@ Since this week is the clean-up week for our team, I will mainly
 - Review PRs currently open.
 - Expand automated test coverage across user roles and workflows.
 - Also, support feature development and debugging for the app.
+
+
+# Cycle 16 Tue(7/8) ~ Thu(7/10)
+
+## Tuesday(7/1)
+
+### Timesheet
+<img width="1334" height="187" alt="Image" src="https://github.com/user-attachments/assets/b7e433eb-0e97-464e-b2dd-9800035666ab" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Attended a meeting with TA.
+* #3: Completed backend work with testing for Instructor Portal.
+* #4: Wrote down my personal log
+
+--- 
+
+## Wednesday (7/2)
+
+### Timesheet
+<img width="1333" height="124" alt="Image" src="https://github.com/user-attachments/assets/d7d97a77-6dc4-4a62-b52c-288fb4b84514" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented testing for Role-Based-Access-Control
+* #2: Did a PR review for [#301](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/301), [#302](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/302) and [#303](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/303).
+
+--- 
+
+## Thursday (7/3)
+
+### Timesheet
+<img width="1334" height="247" alt="Image" src="https://github.com/user-attachments/assets/70291dd4-878c-41b5-950e-9073f76ac78e" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented testing for Authentication.
+* #2: Implemented testing for Database models.
+* #3: Researched isolated databases for testing and attempted to implement one, but it didn't work.
+* #4: Did a PR review for [#303](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/303).
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+Reflection:
+This week served as a clean-up phase for our team, allowing us to consolidate progress made so far and address technical debt. I successfully contributed by implementing tests for authentication, role-based access control, and database models. I also attempted to implement an isolated test database setup, but it didn’t work as expected.This highlighted some underlying challenges with our current test configuration.
+
+Retrospective:
+Overall, the development process is progressing steadily. Taking time this cycle to expand automated test coverage and refine existing functionality has positioned us well for the upcoming development phases. Moving forward, I plan to focus on reviewing the remaining open PRs and strengthening our testing infrastructure across various user roles and workflows. This should help ensure smoother, more confident iterations in future sprints.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Review PRs and help them merge to develop branch.
+- Devide work among the team.
+- Keep in mind to do testing for all features.
+- Refactor Admin Portal.
