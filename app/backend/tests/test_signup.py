@@ -1,12 +1,13 @@
+# test_signup.py
 import pytest
 import secrets
-from flask import url_for, Flask
+from flask import url_for
 from app.models import User
 from app import create_app, db
 from app.backend.blueprints.auth.authentication import auth_bp
 from app.backend.forms.signup_form import ExtendedRegisterForm
 from flask_security import verify_password
-import io, os
+import io
 
 @pytest.fixture
 def app():
@@ -21,7 +22,6 @@ def app():
         yield app
         db.session.remove()
         db.drop_all()
-
 
 @pytest.fixture
 def client(app):
@@ -103,12 +103,10 @@ def test_signup_post_existing_user(client, app, new_user):
                 content_type='multipart/form-data'
             )
 
-
         assert response.status_code == 200
-
         error_message = response.get_data(as_text=True)
         assert "is already associated with an account" in error_message
-       
+
 def test_signup_invalid_file_types(client, app):
     data = {
         'firstname': 'Jane',
@@ -148,8 +146,7 @@ def test_signup_no_profile_picture(client, app):
         'student_program': 'Computer Science',
         'student_year': '2',
     }
-    files = {
-    }
+    files = {}
 
     with app.app_context():
         with app.test_request_context():
