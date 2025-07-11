@@ -875,3 +875,69 @@ There was also some frontend-backend drift, as specific UI tasks lagged, necessi
 * Work on revised route protection strategy using the new auth method
 
 * Continue contributing to team documentation and dev process cleanup 
+
+# Cycle 16 Tuesday (08/07) ~ Thursday (10/07)
+
+## Tuesday (08/07)
+
+### Timesheet  
+![Clockify](image-34.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: Team meeting: Weekly sync on priorities and blockers
+* #2: Personal logs: Updated and reviewed daily time-tracking entries
+* #3: [Reviewed PR #294](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/294)
+* #4: [Reviewed PR #292](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/292)
+* #5: [Reviewed PR #296](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/296)
+* #6: [Reviewed PR #295](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/295)
+* #7: [Reviewed PR #301](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/301)
+* #8: dev refactor create/edit course offerings
+* #9: meeting with TA
+
+---
+
+## Wednesday (09/07)
+
+### Timesheet  
+![clockify](image-35.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: [Reviewed PR #299](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/299)
+* #2: [Reviewed PR #300](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/300)
+* #3: [Reviewed PR #269](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/269)
+* #4: Settings page dev
+* #5: Personal logs
+
+
+## Thursday (10/07)
+
+### Timesheet  
+![clockify](image-36.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1:  ta coordinator dev + testing 
+* #2: personal logs
+* #3: [Reviewed PR #305](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/305)
+
+---
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- **What Was Done**  
+Debugging, testing and clearing previous PRs which gave us a backlog. We cleared most of them and have gotten our brnaches working again and a lot of testing has now been covered
+
+- **What Didn’t Go As Planned**  
+Unfortunately, we were lacking on testing and a few PRs had issues given new route protection etc. so we had to work on cleanup testing ad debugging this week which meant we couldn't focus on new features. 
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+
+* Fix all reviews and errors on PRs
+
+* Work on next set of features and dev
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Continue contributing to team documentation and dev process cleanup
+
