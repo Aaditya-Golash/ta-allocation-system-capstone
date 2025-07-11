@@ -147,6 +147,7 @@ def test_edit_user_post(client, sample_roles):
         student_program='Physics',
         student_year=1,
         fs_uniquifier=secrets.token_hex(32)
+        
     )
     db.session.add(user)
     db.session.flush()
@@ -174,7 +175,7 @@ def test_edit_user_post(client, sample_roles):
     assert verify_password('NewPassword123!', updated.password)
 
 
-# ============ EDGE TESTS FOR USER MANAGEMENT ============
+
 
 def test_create_user_invalid_email_format(client, sample_roles):
     """Test creating user with invalid email format"""
@@ -195,7 +196,7 @@ def test_create_user_invalid_email_format(client, sample_roles):
     }, follow_redirects=True)
 
     assert res.status_code == 200
-    # Should show validation error
+ 
     user = User.query.filter_by(email='invalid-email-format').first()
     assert user is None
 
@@ -212,7 +213,7 @@ def test_create_user_weak_password(client, sample_roles):
         'lastname': 'Doe',
         'email': 'john.weak@example.com',
         'confirm_email': 'john.weak@example.com',
-        'password': '123',  # Too weak
+        'password': '123', 
         'confirm_password': '123',
         'role': '1',
         'submit': True
@@ -277,8 +278,8 @@ def test_create_user_empty_required_fields(client, sample_roles):
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
-        'firstname': '',  # Empty first name
-        'lastname': '',   # Empty last name
+        'firstname': '',  
+        'lastname': '',   
         'email': 'test@example.com',
         'confirm_email': 'test@example.com',
         'password': 'Password123!',
