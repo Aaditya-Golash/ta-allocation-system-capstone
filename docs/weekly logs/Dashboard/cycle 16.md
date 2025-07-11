@@ -1,36 +1,34 @@
-# Cycle 16 (8/7-11/7)
+# Cycle 16 (8/7-10/7)
 ---
 ## Burn-up Chart (Velocity)
 ### July 8 - July 11
-<img width="1000" height="456" alt="Image" src="" />
+![alt text](image-36.png)
 
 ## Tasks
-<img width="1440" alt="Image" src="" />
+![alt text](image-35.png)
 
 ## Clockify Summary
 ### Team Summary
-<img width="1191" alt="Screenshot 2025-07-04 at 21 29 13" src="" />
-### Summary:
-[Clockify_Time_Report_Summary_07_01_2025-07_03_2025.pdf](https://github.com/user-attachments/files/21068863/Clockify_Time_Report_Summary_07_01_2025-07_03_2025.pdf)
+![alt text](image-34.png)
 
 ### Individual Summary: 
 
 ### Aaditya:
-<img width="1335" height="435" alt="Image" src="" />
+![alt text](image-29.png)
 
 ### Gabriel:
-<img width="1335" alt="Screenshot 2025-07-05 at 10 35 45" src="" />
+![alt text](image-28.png)
 
 ### Jessica:
-<img width="1334" height="434" alt="Image" src="" />
+![alt text](image-30.png)
 
 ### Joshua:
-<img width="1336" height="436" alt="Image" src="" />
+![alt text](image-31.png)
 
 ### Joy:
-<img width="1335" height="433" alt="Image" src="" />
+![alt text](image-32.png)
 
 ### Sammie:
-<img width="1333" height="436" alt="Image" src="" />
+![alt text](image-33.png)
 
 
