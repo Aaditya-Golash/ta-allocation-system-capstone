@@ -592,7 +592,6 @@ Frontend progress on the TA Coordinator pages moved forward strongly. Clockify t
 **Current Tasks**  
 - Submitted personal log for Cycle 14  
 - Reviewed 3 additional pull requests[#283](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/283),[#284](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/284),[#279](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/279)     
-- Edited my personal log based on the feedback provided
 
 ### **Sunday (6/7)**  
 **Timesheet**  
@@ -605,6 +604,7 @@ Frontend progress on the TA Coordinator pages moved forward strongly. Clockify t
 **Current Tasks**  
 - Attended team meeting to share current progress and prepare for the TA meeting   
 - Discussed current status of feature implementation for review meeting
+ - Edited my personal log based on the feedback provided
  
 <img width="809" alt="Screenshot 2025-07-09 at 23 56 11" src="https://github.com/user-attachments/assets/4288ec7b-f7d8-4df4-97aa-8d4f779e935d" />
 
