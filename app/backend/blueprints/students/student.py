@@ -203,6 +203,15 @@ def withdraw_application(application_id):
 
     return redirect(url_for('students.candidate_home'))
 
+@students_bp.route('/withdraw_offer/<int:course_id>', methods=['POST'])
+def withdraw_offer(course_id):
+    assignment = TAAssignment.query.filter_by(student_id=1, course_id=course_id).first()
+    if assignment:
+        assignment.status = 'Withdrawn'
+        assignment.is_active = False
+        db.session.commit()
+    return redirect(url_for('students.candidate_home'))
+
 @students_bp.route('/accept_offer/<int:course_id>', methods=['POST'])
 def accept_offer(course_id):
     assignment = TAAssignment.query.filter_by(student_id=1, course_id=course_id).first()
