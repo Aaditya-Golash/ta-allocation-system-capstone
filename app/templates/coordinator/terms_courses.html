@@ -234,7 +234,15 @@
 
 <!-- Edit Term Modal (unchanged) -->
 <div id="edit-term-modal" class="modal" style="display:none;">
-  <!-- ... -->
+  <div class="modal-content">
+    <h3>Edit Academic Term</h3>
+    <form method="POST" action="{{ url_for('ta_coordinator.manage_term') }}">
+      <input type="hidden" id="edit_term_original_code" name="original_code">
+      <!-- term_code, term_name, start_date, end_date inputs… -->
+      <button type="submit" name="action" value="edit_term">Update Term</button>
+      <button type="button" id="close-term-modal">Cancel</button>
+    </form>
+  </div>
 </div>
 
 <!-- Edit Course Modal -->
