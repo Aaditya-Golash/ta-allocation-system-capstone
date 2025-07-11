@@ -5,36 +5,7 @@ import io
 from flask import url_for
 from app import create_app, db
 from app.models import User
-from flask_security import hash_password, verify_password
-from flask_login import current_user
-
-@pytest.fixture
-def app():
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"
-    })
-    with app.app_context():
-        db.create_all()
-        yield app
-        db.session.remove()
-        db.drop_all()
-
-@pytest.fixture
-def client(app):
-    return app.test_client()
-
-
-@pytest.fixture
-def new_user():
-    return User(
-        firstname='Existing',
-        lastname='User',
-        email='existing@gmail.com',
-        password='hashed_password',
-        fs_uniquifier=secrets.token_hex(32)
-    )
+from flask_security import verify_password
 
 
 def test_signup_password_mismatch(client):
@@ -134,8 +105,6 @@ def test_signup_missing_email(client):
 
 def test_signup_post_existing_user(client, app, new_user):
     with app.app_context():
-        db.session.add(new_user)
-        db.session.commit()
 
         data = {
             'firstname': 'Existing',
