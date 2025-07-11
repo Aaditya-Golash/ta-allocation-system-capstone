@@ -221,8 +221,13 @@ def admin_applications():
 
 @admin_bp.route('/remove-apps/<int:app_id>', methods=['POST'])
 def remove_applications(app_id):
-    applications = remove_applications_info(app_id)
-    flash(f"Application ID: {app_id} removed successfully.", "success")
+    try:
+        applications = remove_applications_info(app_id)
+        flash(f"Application ID: {app_id} removed successfully.", "success")
+    except Exception as e:
+        flash(f"Error removing application: {str(e)}", "error")
+        applications = get_applications()  # Get fresh list as fallback
+    
     return render_template(
         'admin/applications.html',
         current_year=datetime.now().year,

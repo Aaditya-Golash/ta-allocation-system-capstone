@@ -128,6 +128,20 @@ def test_admin_courses(client, sample_users, sample_course):
     assert sample_course.course_code.encode() in response.data
 
 
+@patch('app.backend.blueprints.admin.services.get_courses')
+def test_admin_courses_empty_search(mock_get_courses, client):
+    """Test courses page with empty search results"""
+    client.post('/login', data={
+        'email': 'jkl@gmail.com',
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
+    mock_get_courses.return_value = []
+    response = client.get('/admin/courses/?query=NONEXISTENT')
+    assert response.status_code == 200
+    # Should handle empty search results gracefully
+
+
 def test_remove_courses(
     client,
     sample_users,

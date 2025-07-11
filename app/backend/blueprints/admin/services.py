@@ -193,6 +193,17 @@ class UserCreationError(Exception):
 
 
 def create_new_user(firstname, lastname, email, password, role, student_number=None, student_program=None, student_year=None):
+    # Input validation
+    if not firstname or not firstname.strip():
+        raise UserCreationError("First name cannot be empty")
+    if not lastname or not lastname.strip():
+        raise UserCreationError("Last name cannot be empty")
+    if not email or not email.strip():
+        raise UserCreationError("Email cannot be empty")
+    if not password or not password.strip():
+        raise UserCreationError("Password cannot be empty")
+    if not role or not str(role).strip():
+        raise UserCreationError("Role cannot be empty")
      
     if User.query.filter_by(email=email).first():
          raise UserCreationError(f"A user with the email '{email}' already exists")
@@ -234,6 +245,11 @@ def edit_user_profile(user_id, firstname, lastname, email, role, student_program
     user_to_edit = db.session.get(User, user_id)
     if user_to_edit is None:
         abort(404)
+    
+    # Validate role exists
+    role_obj = Role.query.filter_by(id=int(role)).first()
+    if not role_obj:
+        raise Exception(f"Invalid role ID: {role}")
 
     try:
         user_to_edit.firstname = firstname
