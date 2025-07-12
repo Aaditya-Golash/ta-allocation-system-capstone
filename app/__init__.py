@@ -99,31 +99,29 @@ def create_app(test_config=None):
     
     @app.errorhandler(403)
     def forbidden(error):
-        from flask import url_for, render_template
         from flask_security import current_user
-
         role_map = {
             'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
             'instructor': ('instructors_bp.dashboard',  'Instructor'),
-            'student':    ('students_bp.dashboard',    'Student'),
+            'student':    ('students_bp.student_dashboard',    'Student'),
             'admin':      ('admin_bp.dashboard',       'Admin'),
         }
 
-        # find current user’s role
         for role, (endpoint, label) in role_map.items():
             if current_user.is_authenticated and current_user.has_role(role):
                 return render_template(
-                    'errors/403.html',
+                    'error_pages/403.html',
                     back_url  = url_for(endpoint),
                     role_name = label
                 ), 403
 
-        # fallback for anon or unknown
+        # anonymous (or unrecognised) users go to login
         return render_template(
-            'errors/403.html',
-            back_url  = url_for('auth_bp.login'),
-            role_name = 'Home'
+            'error_pages/403.html',
+            back_url  = url_for('security.login'),
+            role_name = 'Login'
         ), 403
+
 
 
     # This decorator runs after every request. It is responsible for ensuring that pages that contain sensitive info, like
