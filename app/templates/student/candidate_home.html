@@ -105,11 +105,11 @@
                             {{ task.course_code }}: {{ task.title }}
                         </a>
                     </td>
-                    <td>{{ task.instructor }}</td>
-                    <td>{{ task.lab_section }}</td>
-                    <td>{{ task.lab_day }}</td>
-                    <td>{{ task.lab_time }}</td>
-                    <td><span class="status-badge declined">Declined</span></td>
+                    <td class="text-center">{{ task.instructor }}</td>
+                    <td class="text-center">{{ task.lab_section }}</td>
+                    <td class="text-center">{{ task.lab_day }}</td>
+                    <td class="text-center">{{ task.lab_time }}</td>
+                    <td class="text-center"><span class="status-badge declined">Declined</span></td>
                 </tr>
                 {% endfor %}
             </tbody>
