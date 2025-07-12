@@ -102,9 +102,9 @@ def create_app(test_config=None):
         from flask_security import current_user
         role_map = {
             'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
-            'instructor': ('instructors_bp.dashboard',  'Instructor'),
-            'student':    ('students_bp.student_dashboard',    'Student'),
-            'admin':      ('admin_bp.dashboard',       'Admin'),
+            'instructor': ('instructors.dashboard',  'Instructor'),
+            'student':    ('students.student_dashboard',    'Student'),
+            'admin':      ('admin.dashboard',       'Admin'),
         }
 
         for role, (endpoint, label) in role_map.items():
