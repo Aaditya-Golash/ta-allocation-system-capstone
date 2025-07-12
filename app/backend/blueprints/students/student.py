@@ -231,8 +231,12 @@ def candidate_home():
 @students_bp.route('/withdraw/<int:application_id>', methods=['POST'])
 def withdraw_application(application_id):
     application = TAApplication.query.get_or_404(application_id)
-    application.status = ApplicationStatus.Withdrawn
-    application.is_active = False
+
+    assigned = TAAssignment.query.filter_by(student_id=application.student_id, course_id=application.course_id).first()
+    if assigned:
+        abort(403)
+
+    db.session.delete(application)
     db.session.commit()
     return redirect(url_for('students.candidate_home'))
 
