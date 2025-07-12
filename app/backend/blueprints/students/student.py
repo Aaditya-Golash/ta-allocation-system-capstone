@@ -3,6 +3,7 @@ from flask_login import login_required, current_user
 from flask_security import auth_required, current_user
 from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
+from sqlalchemy.orm import aliased
 from datetime import datetime, timedelta
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
@@ -136,17 +137,20 @@ def view_position(course_id):
 @students_bp.route('/home')
 def candidate_home():
     student_id = 1  ## TODO TEMPORARY
+    AssignmentAlias = aliased(TAAssignment)
 
     pending_applications = (
-    db.session.query(TAApplication, Course, User)
-    .join(Course, TAApplication.course_id == Course.id)
-    .join(User, Course.instructor_id == User.id)
-    .filter(TAApplication.student_id == student_id)
-    .filter(TAApplication.status == ApplicationStatus.Pending)
-    .filter(TAApplication.is_active == True)
-    .filter(Course.is_active == True)
-    .all()
-)
+        db.session.query(TAApplication, Course, User)
+        .join(Course, TAApplication.course_id == Course.id)
+        .join(User, Course.instructor_id == User.id)
+        .outerjoin(AssignmentAlias, (AssignmentAlias.course_id == Course.id) & (AssignmentAlias.student_id == student_id))
+        .filter(TAApplication.student_id == student_id)
+        .filter(TAApplication.status == ApplicationStatus.Pending)
+        .filter(AssignmentAlias.id.is_(None))
+        .filter(TAApplication.is_active == True)
+        .filter(Course.is_active == True)
+        .all()
+    )
 
     application_data = []
     for app, course, instructor in pending_applications:
