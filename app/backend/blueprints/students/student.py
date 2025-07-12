@@ -187,8 +187,42 @@ def candidate_home():
             'status': assignment.status.name
         })
 
+    declined_assignments = (
+        db.session.query(TAAssignment, Course, User, LabSchedule)
+        .join(Course, TAAssignment.course_id == Course.id)
+        .join(User, Course.instructor_id == User.id)
+        .outerjoin(LabSchedule, (LabSchedule.course_id == Course.id) & (LabSchedule.section == TAAssignment.lab_section))
+        .filter(TAAssignment.student_id == student_id)
+        .filter(TAAssignment.status == 'Declined')
+        .filter(TAAssignment.is_active == True)
+        .filter(Course.is_active == True)
+        .all()
+    )
 
-    return render_template('student/candidate_home.html', applications=application_data, tasks=task_data)
+    declined_data = []
+    for assignment, course, instructor, lab in declined_assignments:
+        lab_day = lab.day_of_week.name if lab else "N/A"
+        lab_time = f"{lab.start_time.strftime('%H:%M')} - {lab.end_time.strftime('%H:%M')}" if lab else "N/A"
+
+        declined_data.append({
+            'course_id': course.id,
+            'course_code': course.course_code,
+            'title': course.title,
+            'lab_section': assignment.lab_section,
+            'instructor': f"{instructor.firstname} {instructor.lastname}",
+            'lab_day': lab_day,
+            'lab_time': lab_time,
+            'status': assignment.status.name
+        })
+
+
+    return render_template(
+    'student/candidate_home.html',
+    applications=application_data,
+    tasks=task_data,
+    declined=declined_data
+)
+
 
 @students_bp.route('/withdraw/<int:application_id>', methods=['POST'])
 def withdraw_application(application_id):
