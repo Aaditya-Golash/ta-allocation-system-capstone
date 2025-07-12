@@ -137,19 +137,19 @@ def view_position(course_id):
 def candidate_home():
     student_id = 1  ## TODO TEMPORARY
 
-    applications = (
-        db.session.query(TAApplication, Course, User)
-        .join(Course, TAApplication.course_id == Course.id)
-        .join(User, Course.instructor_id == User.id)
-        .filter(TAApplication.student_id == student_id)
-        .filter(TAApplication.status.in_([ApplicationStatus.Pending]))
-        .filter(TAApplication.is_active == True)
-        .filter(Course.is_active == True)
-        .all()
-    )
+    pending_applications = (
+    db.session.query(TAApplication, Course, User)
+    .join(Course, TAApplication.course_id == Course.id)
+    .join(User, Course.instructor_id == User.id)
+    .filter(TAApplication.student_id == student_id)
+    .filter(TAApplication.status == ApplicationStatus.Pending)
+    .filter(TAApplication.is_active == True)
+    .filter(Course.is_active == True)
+    .all()
+)
 
     application_data = []
-    for app, course, instructor in applications:
+    for app, course, instructor in pending_applications:
         application_data.append({
             'id': app.id,
             'course_code': course.course_code,
@@ -159,15 +159,11 @@ def candidate_home():
             'date': app.application_date.strftime('%Y-%m-%d')
         })
 
-    assignments = (
+    active_assignments = (
         db.session.query(TAAssignment, Course, User, LabSchedule)
         .join(Course, TAAssignment.course_id == Course.id)
         .join(User, Course.instructor_id == User.id)
-        .outerjoin(
-            LabSchedule,
-            (LabSchedule.course_id == Course.id) &
-            (LabSchedule.section == TAAssignment.lab_section)
-        )
+        .outerjoin(LabSchedule, (LabSchedule.course_id == Course.id) & (LabSchedule.section == TAAssignment.lab_section))
         .filter(TAAssignment.student_id == student_id)
         .filter(TAAssignment.status.in_(['Pending', 'Accepted', 'Confirmed']))
         .filter(TAAssignment.is_active == True)
@@ -176,7 +172,7 @@ def candidate_home():
     )
 
     task_data = []
-    for assignment, course, instructor, lab in assignments:
+    for assignment, course, instructor, lab in active_assignments:
         lab_day = lab.day_of_week.name if lab else "N/A"
         lab_time = f"{lab.start_time.strftime('%H:%M')} - {lab.end_time.strftime('%H:%M')}" if lab else "N/A"
 
@@ -197,11 +193,11 @@ def candidate_home():
 @students_bp.route('/withdraw/<int:application_id>', methods=['POST'])
 def withdraw_application(application_id):
     application = TAApplication.query.get_or_404(application_id)
-
-    db.session.delete(application)
+    application.status = ApplicationStatus.Withdrawn
+    application.is_active = False
     db.session.commit()
-
     return redirect(url_for('students.candidate_home'))
+
 
 @students_bp.route('/withdraw_offer/<int:course_id>', methods=['POST'])
 def withdraw_offer(course_id):
