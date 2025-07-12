@@ -52,8 +52,8 @@ def test_signup_post_success(client, app):
         'firstname': 'John',
         'lastname': 'Doe',
         'email': 'john.doe@gmail.com',
-        'password': 'password123',
-        'password_confirm': 'password123',
+        'password': 'Password123!',
+        'password_confirm': 'Password123!',
         'student_number': '12345678',
         'student_program': 'Computer Science',
         'student_year': '4',
@@ -76,8 +76,8 @@ def test_signup_post_success(client, app):
         user = User.query.filter_by(email=data['email']).first()
         assert user is not None
         assert user.firstname == 'John'
-        assert user.password != 'password123'
-        assert verify_password('password123', user.password)
+        assert user.password != 'Password123!'
+        assert verify_password('Password123!', user.password)
         assert user.profile_picture_data is not None
 
 
@@ -110,8 +110,8 @@ def test_signup_post_existing_user(client, app, new_user):
             'firstname': 'Existing',
             'lastname': 'User',
             'email': new_user.email,
-            'password': 'password123',
-            'password_confirm': 'password123',
+            'password': 'Password123!',
+            'password_confirm': 'Password123!',
             'student_number': '12345678',
             'student_program': 'Computer Science',
             'student_year': '2',
@@ -160,8 +160,8 @@ def test_signup_invalid_file_types(client, app):
         'firstname': 'Jane',
         'lastname': 'Doe',
         'email': 'jane.doe@gmail.com',
-        'password': 'password456',
-        'password_confirm': 'password456',
+        'password': 'Password456!',
+        'password_confirm': 'Password456!',
         'student_number': '78912345',
         'student_program': 'Computer Science',
         'student_year': '1',
@@ -212,8 +212,8 @@ def test_signup_no_profile_picture(client, app):
         'firstname': 'Kilo',
         'lastname': 'Meter',
         'email': 'kilo.meter@gmail.com',
-        'password': 'password123456',
-        'password_confirm': 'password123456',
+        'password': 'Password123456!',
+        'password_confirm': 'Password123456!',
         'student_number': '98765432',
         'student_program': 'Computer Science',
         'student_year': '2',

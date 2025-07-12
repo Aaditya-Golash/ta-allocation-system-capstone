@@ -7,8 +7,8 @@ from app import db
 
 def test_create_user_page_get(client):
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.get('/admin/create')
@@ -17,8 +17,8 @@ def test_create_user_page_get(client):
 
 def test_create_user_success(client):
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -44,8 +44,8 @@ def test_create_user_success(client):
 
 def test_create_user_duplicate_email(client):
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     user = User(
@@ -73,8 +73,8 @@ def test_create_user_duplicate_email(client):
 
 def test_edit_user_get(client):
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     user = User(
@@ -99,8 +99,8 @@ def test_edit_user_get(client):
 
 def test_edit_user_post(client):
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     user = User(
