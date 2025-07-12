@@ -56,7 +56,7 @@ def dashboard():
         .join(User, TAApplication.student_id == User.id)
         .join(Course, TAApplication.course_id == Course.id)
         .outerjoin(TAAssignment, (TAAssignment.course_id == Course.id) & (TAAssignment.student_id == User.id))
-        .filter(TAApplication.is_active == True)
+        .filter(TAApplication.status != ApplicationStatus.Withdrawn)
         .all()
     )
 
