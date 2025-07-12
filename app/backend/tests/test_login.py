@@ -8,26 +8,25 @@ from flask_security import hash_password
 from flask_login import current_user
 
 
-def test_login_valid_credentials(client):
-
+def test_login_valid_credentials(client, new_user):
     response = client.post("/login", data={
-        "email": "aaa@gmail.com",
-        "password": "dummyhash1"
+        "email": new_user.email,
+        "password": "password123"
     })
 
-    assert response.status_code == 200
+    assert response.status_code == 302
     assert response.location == "/post-login-router"
 
     with client:
         client.get("/post-login-router")
         assert current_user.is_authenticated
-        assert current_user.email == "aaa@gmail.com"
+        assert current_user.email == new_user.email
 
 
-def test_login_invalid_password(client):
+def test_login_invalid_password(client, new_user):
 
     response = client.post("/login", data={
-        "email": "aaa@gmail.com",
+        "email": new_user.email,
         "password": "wrong"
     }, follow_redirects=True)
 
