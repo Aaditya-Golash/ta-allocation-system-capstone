@@ -13,8 +13,8 @@ def test_signup_password_mismatch(client):
         'firstname': 'Mismatch',
         'lastname': 'Test',
         'email': 'mismatch@example.com',
-        'password': 'password123',
-        'password_confirm': 'password321',
+        'password': 'Password123!',
+        'password_confirm': 'PassWord321!',
         'student_number': '12345678',
         'student_program': 'Computer Science',
         'student_year': '2',
@@ -30,7 +30,7 @@ def test_signup_password_mismatch(client):
     assert response.status_code == 200
 
     # The flash message
-    assert b"Passwords do not match" in response.data
+    assert b"Passwords must match" in response.data
     assert response.location is None # No redirect occurred
 
     # No user was created

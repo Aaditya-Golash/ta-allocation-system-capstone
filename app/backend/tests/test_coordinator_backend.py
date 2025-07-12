@@ -5,15 +5,6 @@ from app import create_app
 from app.extensions import db
 from app.models import Course
 
-@pytest.fixture
-def client():
-    # Create app with an in-memory DB; create_database(app) inside create_app()
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-    })
-    return app.test_client()
 
 @pytest.fixture(autouse=True)
 def initialize_database():
@@ -25,11 +16,12 @@ def initialize_database():
     yield
 
 @pytest.fixture
-def auth(client):
+def auth(client, sample_users):
+    schedular = sample_users["coordinator"]
     # Log in as the seeded scheduler (ghi@gmail.com / dummyhash3)
     rv = client.post(
         "/login",
-        data={"email": "ghi@gmail.com", "password": "dummyhash3"},
+        data={"email": schedular.email, "password": "dummyhash3"},
         follow_redirects=True
     )
     assert rv.status_code == 200

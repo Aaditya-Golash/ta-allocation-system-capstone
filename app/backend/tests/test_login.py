@@ -11,7 +11,7 @@ from flask_login import current_user
 def test_login_valid_credentials(client, new_user):
     response = client.post("/login", data={
         "email": new_user.email,
-        "password": "password123"
+        "password": "Password123!"
     })
 
     assert response.status_code == 302
@@ -106,7 +106,7 @@ def test_logout(client, new_user):
     # Login
     response = client.post("/login", data={
         "email": new_user.email,
-        "password": "password123"
+        "password": "Password123!"
     }, follow_redirects=True)
     assert response.status_code == 200
 
