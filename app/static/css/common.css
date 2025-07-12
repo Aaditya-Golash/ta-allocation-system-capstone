@@ -1318,6 +1318,13 @@ textarea {
     border: 1px solid #ffe0b2;
 }
 
+.status-badge.declined {
+    background: #fdecea;
+    color: #c62828;
+    border: 1px solid #f5c6cb;
+    text-align: center;
+}
+
 /*TA Coordinator page CSS*/
 
 /* Scheduler Layout */
