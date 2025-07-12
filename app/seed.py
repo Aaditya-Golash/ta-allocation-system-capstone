@@ -6,7 +6,7 @@ from app.models import (
     InstructorRequestQuestion, InstructorRequestResponse, TAApplication,
     TAAssignment, InstructorReviewQuestion, TAReview, StudentApplicationQuestion,
     StudentApplicationResponse, Date, StudentProfile, StudentAvailability,
-    ExportLog, DayOfWeek, TARequestStatus, ApplicationStatus, AssignmentStatus, QuestionType, ExportType
+    ExportLog, DayOfWeek, TARequestStatus, ApplicationStatus, AssignmentStatus, QuestionType, ExportType, Term
 )
 from flask_security.utils import hash_password
 
@@ -26,14 +26,14 @@ def seed():
         #TODO the seeding probably needs to be changed for Users to use the datastore.
         # 2. Insert users
         users = [
-            User(email='abc@gmail.com', firstname='Student', lastname='One', password=hash_password('dummyhash1'), student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='def@gmail.com', firstname='Instructor', lastname='One', password=hash_password('dummyhash2'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='ghi@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('dummyhash3'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='jkl@gmail.com', firstname='Admin', lastname='One', password=hash_password('dummyhash4'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='mno@gmail.com', firstname='Student', lastname='Two', password=hash_password('dummyhash5'), student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='pqr@gmail.com', firstname='Instructor', lastname='Two', password=hash_password('dummyhash6'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='stu@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('dummyhash7'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='vwx@gmail.com', firstname='Admin', lastname='Two', password=hash_password('dummyhash8'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16))
+            User(email='superuser@gmail.com', firstname='Student', lastname='One', password=hash_password('password'), student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='instructor@gmail.com', firstname='Instructor', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='scheduler@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='admin@gmail.com', firstname='Admin', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='student@gmail.com', firstname='Student', lastname='Two', password=hash_password('password'), student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='Instructor2@gmail.com', firstname='Instructor', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='scheduler2@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='admin2@gmail.com', firstname='Admin', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16))
         ]
         db.session.add_all(users)
         db.session.commit()
@@ -60,12 +60,20 @@ def seed():
         ]
         db.session.add_all(user_roles)
         db.session.commit()
+        # 3. Insert terms
+        terms = [
+            Term(code='2025W2', name='Fall 2025', start_date=date(2025, 9, 1), end_date=date(2025, 12, 15)),
+            Term(code='2025W1', name='Winter 2025', start_date=date(2025, 1, 1), end_date=date(2025, 4, 30)),
+            Term(code='2025S', name='Summer 2025', start_date=date(2025, 5, 1), end_date=date(2025, 8, 31)),
+        ]
+        db.session.add_all(terms)
+        db.session.commit()
 
         # 4. Insert courses
         courses = [
-            Course(course_code='COSC101', title='Intro to Programming', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC222', title='Data Structures', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC304', title='Intro to Databases', term='2025F', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC101', title='Intro to Programming', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC222', title='Data Structures', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC304', title='Intro to Databases', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
         ]
         db.session.add_all(courses)
         db.session.commit()
@@ -128,12 +136,7 @@ def seed():
             TARequest(
                 instructor_id=2,
                 course_id=2,
-                status=TARequestStatus.Filled
-            ),
-            TARequest(
-                instructor_id=2,
-                course_id=3,
-                status=TARequestStatus.InProgress
+                status=TARequestStatus.Pending
             ),
             TARequest(
                 instructor_id=6,
@@ -266,34 +269,6 @@ def seed():
                 expired_by_admin=False,
                 status=AssignmentStatus.Accepted
             ),
-            TAAssignment(
-                student_id=1,
-                course_id=3,
-                scheduler_id=3,
-                admin_id=4,
-                staff_email="student103@example.com",
-                assignment_start_date=date(2025, 9, 1),
-                assignment_end_date=date(2025, 12, 15),
-                lab_section="Lab3",
-                is_active=True,
-                auto_expire=True,
-                expired_by_admin=True,
-                status=AssignmentStatus.Declined
-            ),
-            TAAssignment(
-                student_id=5,
-                course_id=3,
-                scheduler_id=3,
-                admin_id=4,
-                staff_email="student104@example.com",
-                assignment_start_date=date(2025, 9, 1),
-                assignment_end_date=date(2025, 12, 15),
-                lab_section="Lab3",
-                is_active=True,
-                auto_expire=True,
-                expired_by_admin=False,
-                status=AssignmentStatus.Pending
-            ), 
         ]
         db.session.add_all(ta_assignments)
         db.session.commit()
@@ -384,43 +359,6 @@ def seed():
                 },
                 created_at=datetime.now(timezone.utc)
             ),
-            TAReview(
-                student_id=1,
-                course_id=3,
-                ta_assignment_id=3,
-                reviewer_id=2,
-                action="",
-                content="Student did not fulfill responsibilities.",
-                review_date=datetime.now(timezone.utc),
-                rating=1,
-                review_details={
-                    "timeliness": "Strongly Disagree",
-                    "understanding": "Disagree",
-                    "communication": "Disagree",
-                    "recommendation": "Strongly Disagree",
-                    "interaction": "Disagree"
-                },
-                created_at=datetime.now(timezone.utc)
-            ),
-            TAReview(
-                student_id=5,
-                course_id=3,
-                ta_assignment_id=4,
-                reviewer_id=2,
-                action="",
-                content="Student did not fulfill responsibilities.",
-                review_date=datetime.now(timezone.utc),
-                rating=1,
-                review_details={
-                    "timeliness": "Strongly Disagree",
-                    "understanding": "Disagree",
-                    "communication": "Disagree",
-                    "recommendation": "Strongly Disagree",
-                    "interaction": "Disagree"
-                },
-                created_at=datetime.now(timezone.utc)
-            )
-
         ]
         db.session.add_all(reviews)
         db.session.commit()
@@ -445,6 +383,9 @@ def seed():
         ]
         db.session.add_all(dates)
         db.session.commit()
+
+    
+
 
         print("Seeding completed successfully.")
     except Exception as e:

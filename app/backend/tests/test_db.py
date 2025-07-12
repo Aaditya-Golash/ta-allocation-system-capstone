@@ -1,5 +1,4 @@
-import pytest
-from flask import Flask
+# test_db.py
 from datetime import date
 from app import db, create_app
 from app.models import User, Course, TAAssignment, TAApplication, StudentProfile, Date, AssignmentStatus, ApplicationStatus
