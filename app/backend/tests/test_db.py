@@ -1,4 +1,5 @@
 # test_db.py
+import pytest
 from datetime import date
 from app import db, create_app
 from app.models import User, Course, TAAssignment, TAApplication, StudentProfile, Date, AssignmentStatus, ApplicationStatus
