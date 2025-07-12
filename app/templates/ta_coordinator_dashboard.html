@@ -68,7 +68,7 @@
                 </tr>
             </thead>
             <tbody>
-                {% for application, student, course in applications %}
+                {% for application, student, course, assignment in applications %}
                 <tr>
                     <td>
                         <a href="{{ url_for('ta_coordinator.view_application', application_id=application.id) }}" class="clickable-link">
@@ -77,7 +77,20 @@
                     </td>
                     <td>{{ student.student_number or 'None' }}</td>
                     <td>{{ course.course_code }}</td>
-                    <td>{{ application.status.value }}</td>
+                    <td>
+                    {% if assignment and assignment.status %}
+                        {% if assignment.status.value == 'Accepted' %}
+                            <span class="status-badge active">Hired</span>
+                        {% elif assignment.status.value == 'Declined' %}
+                            <span class="status-badge inactive">Declined</span>
+                        {% else %}
+                            <span class="status-badge inactive">{{ assignment.status.value }}</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="status-badge active">{{ application.status.value }}</span>
+                    {% endif %}
+                </td>
+
                 </tr>
                 {% endfor %}
             </tbody>
