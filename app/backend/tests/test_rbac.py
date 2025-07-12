@@ -1,56 +1,13 @@
 import pytest
-from app import create_app, db
-from app.models import User, UserRole
-import secrets
-
-
-@pytest.fixture
-def app():
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-    })
-    with app.app_context():
-        db.create_all()
-
-        # Create User
-        student = User(firstname="Jane", lastname="Doe", email="aaa@gmail.com", password="dummyhash1", fs_uniquifier=secrets.token_hex(16))
-        # Create Instructor
-        instructor = User(firstname="Alex", lastname="Smith", email="zzz@gmail.com", password="dummyhash2", fs_uniquifier=secrets.token_hex(16))
-        # Create Coordinator
-        coordinator = User(firstname="Sam", lastname="Brown", email="bbb@gmail.com", password="dummyhash3", fs_uniquifier=secrets.token_hex(16))
-        #Create Admin
-        admin = User(firstname="Admin", lastname="User", email="ccc@gmail.com", password="dummyhash4", fs_uniquifier=secrets.token_hex(16))
-        db.session.add_all([student, instructor, coordinator, admin])
-        db.session.flush()
-
-        # Assign Roles
-        student_role = UserRole(user_id=student.id, role_id=1)
-        instructor_role = UserRole(user_id=instructor.id, role_id=2)
-        coordinator_role = UserRole(user_id=coordinator.id, role_id=3)
-        admin_role = UserRole(user_id=admin.id, role_id=4)
-        db.session.add_all([student_role, instructor_role, coordinator_role, admin_role])
-
-        db.session.commit()
-
-        yield app, student.id, instructor.id, coordinator.id, admin.id
-        db.session.remove()
-        db.drop_all()
-
-
-@pytest.fixture
-def client(app):
-    app, _, _, _, _= app
-    return app.test_client()
-
+from app import db
+from app.models import UserRole
 
 # ============ Student Role ============
 
-def test_student_dashboard(client):
-    
+def test_student_dashboard(client, sample_users):
+    student = sample_users['student']
     client.post('/login', data={
-        'email': 'aaa@gmail.com',
+        'email': student.email,
         'password': 'dummyhash1'
     }, follow_redirects=True)
 
@@ -61,9 +18,10 @@ def test_student_dashboard(client):
     assert b'Available TA Positions' in response.data
 
 
-def test_student_access_instructor_dashboard(client):
+def test_student_access_instructor_dashboard(client, sample_users):
+    student = sample_users['student']
     client.post('/login', data={
-        'email': 'aaa@gmail.com',
+        'email': student.email,
         'password': 'dummyhash1'
     }, follow_redirects=True)
 
@@ -71,9 +29,10 @@ def test_student_access_instructor_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_student_access_coordinator_dashboard(client):
+def test_student_access_coordinator_dashboard(client, sample_users):
+    student = sample_users['student']
     client.post('/login', data={
-        'email': 'aaa@gmail.com',
+        'email': student.email,
         'password': 'dummyhash1'
     }, follow_redirects=True)
 
@@ -81,9 +40,10 @@ def test_student_access_coordinator_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_student_access_admin_dashboard(client):
+def test_student_access_admin_dashboard(client, sample_users):
+    student = sample_users['student']
     client.post('/login', data={
-        'email': 'aaa@gmail.com',
+        'email': student.email,
         'password': 'dummyhash1'
     }, follow_redirects=True)
 
@@ -91,16 +51,16 @@ def test_student_access_admin_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_student_with_instructor_role(app, client):
-    app, student_id, _, _, _ = app
-
+def test_student_with_instructor_role(client , sample_users):
+    student_id = sample_users['student'].id
+    student = sample_users['student']
     # Assign instructor role to student
     add_instructor = UserRole(user_id=student_id, role_id=2)
     db.session.add(add_instructor)
     db.session.commit()
 
     client.post('/login', data={
-        'email': 'aaa@gmail.com',
+        'email': student.email,
         'password': 'dummyhash1'
     }, follow_redirects=True)
 
@@ -114,10 +74,11 @@ def test_student_with_instructor_role(app, client):
 
 # ============ Instructor Role ============
 
-def test_instructor_dashboard(client):
+def test_instructor_dashboard(client, sample_users):
+    instructor = sample_users['instructor']
     
     client.post('/login', data={
-        'email': 'zzz@gmail.com',
+        'email': instructor.email,
         'password': 'dummyhash2'
     }, follow_redirects=True)
 
@@ -128,10 +89,10 @@ def test_instructor_dashboard(client):
     assert b'Instructor Dashboard' in response.data
 
 
-def test_instructor_access_student_dashboard(client):
-
+def test_instructor_access_student_dashboard(client, sample_users):
+    instructor = sample_users['instructor']
     client.post('/login', data={
-        'email': 'zzz@gmail.com',
+        'email': instructor.email,
         'password': 'dummyhash2'
     }, follow_redirects=True)
 
@@ -139,10 +100,10 @@ def test_instructor_access_student_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_instructor_access_coordinator_dashboard(client):
-
+def test_instructor_access_coordinator_dashboard(client, sample_users):
+    instructor = sample_users['instructor']
     client.post('/login', data={
-        'email': 'zzz@gmail.com',
+        'email': instructor.email,
         'password': 'dummyhash2'
     }, follow_redirects=True)
 
@@ -150,10 +111,10 @@ def test_instructor_access_coordinator_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_instructor_access_admin_dashboard(client):
-
+def test_instructor_access_admin_dashboard(client, sample_users):
+    instructor = sample_users['instructor']
     client.post('/login', data={
-        'email': 'zzz@gmail.com',
+        'email': instructor.email,
         'password': 'dummyhash2'
     }, follow_redirects=True)
 
@@ -161,16 +122,16 @@ def test_instructor_access_admin_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_instructor_with_coordinator_role(app, client):
-    app, _, instructor_id, _, _ = app
-
+def test_instructor_with_coordinator_role(client, sample_users):
+    instructor_id = sample_users['instructor'].id
+    instructor = sample_users['instructor']
     # Assign coordinator role to instructor
     add_coordinator = UserRole(user_id=instructor_id, role_id=3)
     db.session.add(add_coordinator)
     db.session.commit()
 
     client.post('/login', data={
-        'email': 'zzz@gmail.com',
+        'email': instructor.email,
         'password': 'dummyhash2'
     }, follow_redirects=True)
 
@@ -182,10 +143,10 @@ def test_instructor_with_coordinator_role(app, client):
 
 # ============ Coordinator Role ============
 
-def test_coordinator_dashboard(client):
-    
+def test_coordinator_dashboard(client, sample_users):
+    coordinator = sample_users['coordinator']
     client.post('/login', data={
-        'email': 'bbb@gmail.com',
+        'email': coordinator.email,
         'password': 'dummyhash3'
     }, follow_redirects=True)
 
@@ -196,10 +157,10 @@ def test_coordinator_dashboard(client):
     assert b'Coordinator Dashboard' in response.data
 
 
-def test_coordinator_access_student_dashboard(client):
-
+def test_coordinator_access_student_dashboard(client, sample_users):
+    coordinator = sample_users['coordinator']
     client.post('/login', data={
-        'email': 'bbb@gmail.com',
+        'email': coordinator.email,
         'password': 'dummyhash3'
     }, follow_redirects=True)
 
@@ -207,10 +168,10 @@ def test_coordinator_access_student_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_coordinator_access_instructor_dashboard(client):
-
+def test_coordinator_access_instructor_dashboard(client, sample_users):
+    coordinator = sample_users['coordinator']
     client.post('/login', data={
-        'email': 'bbb@gmail.com',
+        'email': coordinator.email,
         'password': 'dummyhash3'
     }, follow_redirects=True)
 
@@ -218,10 +179,10 @@ def test_coordinator_access_instructor_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_coordinator_access_admin_dashboard(client):
-
+def test_coordinator_access_admin_dashboard(client, sample_users):
+    coordinator = sample_users['coordinator']
     client.post('/login', data={
-        'email': 'bbb@gmail.com',
+        'email': coordinator.email,
         'password': 'dummyhash3'
     }, follow_redirects=True)
 
@@ -229,16 +190,16 @@ def test_coordinator_access_admin_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_coordinator_with_admin_role(app, client):
-    app, _, _, coordinator_id, _ = app
-
+def test_coordinator_with_admin_role(client, sample_users):
+    coordinator_id = sample_users['coordinator'].id
+    coordinator = sample_users['coordinator']
     # Assign admin role to coordinator
     add_admin = UserRole(user_id=coordinator_id, role_id=4)
     db.session.add(add_admin)
     db.session.commit()
 
     client.post('/login', data={
-        'email': 'bbb@gmail.com',
+        'email': coordinator.email,
         'password': 'dummyhash3'
     }, follow_redirects=True)
 
@@ -248,10 +209,10 @@ def test_coordinator_with_admin_role(app, client):
 
 # ============ Admin Role ============
 
-def test_admin_dashboard(client):
-    
+def test_admin_dashboard(client, sample_users):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'ccc@gmail.com',
+        'email': admin.email,
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -263,10 +224,10 @@ def test_admin_dashboard(client):
     assert b'Date Setting' in response.data
 
 
-def test_admin_access_student_dashboard(client):
-
+def test_admin_access_student_dashboard(client, sample_users):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'ccc@gmail.com',
+        'email': admin.email,
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -274,10 +235,10 @@ def test_admin_access_student_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_admin_access_instructor_dashboard(client):
-
+def test_admin_access_instructor_dashboard(client, sample_users):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'ccc@gmail.com',
+        'email': admin.email,
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -285,10 +246,10 @@ def test_admin_access_instructor_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_admin_access_coordinator_dashboard(client):
-
+def test_admin_access_coordinator_dashboard(client, sample_users):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'ccc@gmail.com',
+        'email': admin.email,
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
@@ -296,16 +257,16 @@ def test_admin_access_coordinator_dashboard(client):
     assert response.status_code == 403  # Forbidden
 
 
-def test_admin_with_coordinator_role(app, client):
-    app, _, _, _, admin_id = app
-
+def test_admin_with_coordinator_role(client, sample_users):
+    admin_id = sample_users['admin'].id
+    admin = sample_users['admin']
     # Assign coordinator role to admin
     add_coordinator = UserRole(user_id=admin_id, role_id=3)
     db.session.add(add_coordinator)
     db.session.commit()
 
     client.post('/login', data={
-        'email': 'ccc@gmail.com',
+        'email': admin.email,
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
