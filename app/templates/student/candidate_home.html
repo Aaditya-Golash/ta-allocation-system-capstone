@@ -47,12 +47,12 @@
         <table class="data-table">
             <thead>
                 <tr>
-                    <th>Course</th>
-                    <th>Instructor</th>
-                    <th>Lab Section</th>
-                    <th>Day</th>
-                    <th>Time</th>
-                    <th>Status</th>
+                    <th class="text-center">Course</th>
+                    <th class="text-center">Instructor</th>
+                    <th class="text-center">Lab Section</th>
+                    <th class="text-center">Day</th>
+                    <th class="text-center">Time</th>
+                    <th class="text-center">Status</th>
                 </tr>
             </thead>
             <tbody>
@@ -63,15 +63,19 @@
                             {{ task.course_code }}: {{ task.title }}
                         </a>
                     </td>
-                    <td>{{ task.instructor }}</td>
-                    <td>{{ task.lab_section }}</td>
-                    <td>{{ task.lab_day }}</td>
-                    <td>{{ task.lab_time }}</td>
-                    <td>
+                    <td class="text-center">{{ task.instructor }}</td>
+                    <td class="text-center">{{ task.lab_section }}</td>
+                    <td class="text-center">{{ task.lab_day }}</td>
+                    <td class="text-center">{{ task.lab_time }}</td>
+                    <td class="text-center">
                         {% if task.status == 'Pending' %}
-                            Offered
+                            <span class="status-badge inactive">Offered</span>
+                        {% elif task.status == 'Accepted' %}
+                            <span class="status-badge active">Accepted</span>
+                        {% elif task.status == 'Confirmed' %}
+                            <span class="status-badge active">Confirmed</span>
                         {% else %}
-                            {{ task.status }}
+                            <span class="status-badge">{{ task.status }}</span>
                         {% endif %}
                     </td>
                 </tr>
@@ -105,7 +109,7 @@
                     <td>{{ task.lab_section }}</td>
                     <td>{{ task.lab_day }}</td>
                     <td>{{ task.lab_time }}</td>
-                    <td><span class="status-badge inactive">Declined</span></td>
+                    <td><span class="status-badge declined">Declined</span></td>
                 </tr>
                 {% endfor %}
             </tbody>
