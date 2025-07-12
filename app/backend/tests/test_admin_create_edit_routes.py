@@ -15,7 +15,7 @@ def test_create_user_page_get(client):
     assert res.status_code == 200
     assert b'Create User' in res.data
 
-def test_create_user_success(client, sample_roles):
+def test_create_user_success(client):
     client.post('/login', data={
         'email': 'admin@gmail.com',
         'password': 'password'
@@ -42,7 +42,7 @@ def test_create_user_success(client, sample_roles):
     assert user.student_program == 'Computer Science'
     assert verify_password('Password123!', user.password)
 
-def test_create_user_duplicate_email(client, sample_roles):
+def test_create_user_duplicate_email(client):
     client.post('/login', data={
         'email': 'admin@gmail.com',
         'password': 'password'
@@ -71,7 +71,7 @@ def test_create_user_duplicate_email(client, sample_roles):
 
     assert b"That email is already in use." in res.data
 
-def test_edit_user_get(client, sample_roles):
+def test_edit_user_get(client):
     client.post('/login', data={
         'email': 'admin@gmail.com',
         'password': 'password'
@@ -97,7 +97,7 @@ def test_edit_user_get(client, sample_roles):
     assert b'Sam' in res.data
     assert b'Smith' in res.data
 
-def test_edit_user_post(client, sample_roles):
+def test_edit_user_post(client):
     client.post('/login', data={
         'email': 'admin@gmail.com',
         'password': 'password'
