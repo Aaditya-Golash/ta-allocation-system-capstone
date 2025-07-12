@@ -27,6 +27,8 @@
                     <form method="POST" action="{{ url_for('students.decline_offer', course_id=course.id) }}">
                         <button type="submit" class="btn-primary">Decline Offer</button>
                     </form>
+                {% elif course.assigned_status in ['Accepted', 'Confirmed'] %}
+                    <p><strong>You have already accepted this position.</strong></p>
                 {% elif course.has_applied %}
                     <form method="POST" action="{{ url_for('students.withdraw_application', application_id=course.id) }}">
                         <button type="submit" class="btn-primary">Withdraw Application</button>
