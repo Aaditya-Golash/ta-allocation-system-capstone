@@ -109,9 +109,11 @@ def view_position(course_id):
     has_applied = (
         TAApplication.query
         .filter_by(student_id=student_id, course_id=course_id)
-        .filter(TAApplication.status != ApplicationStatus.Withdrawn)
+        .filter(TAApplication.status == ApplicationStatus.Pending)
         .first()
     )
+
+    application = TAApplication.query.filter_by(student_id=student_id, course_id=course_id).first()
 
     assignment = (
         TAAssignment.query
@@ -129,6 +131,7 @@ def view_position(course_id):
         'description': 'We can change this later if we put this in',
         'has_applied': has_applied is not None,
         'assigned_status': assignment.status.name if assignment else None,
+        'application_status': application.status.name if application else None,
         **request_data  
     }
 
@@ -261,10 +264,17 @@ def accept_offer(course_id):
 
 @students_bp.route('/decline_offer/<int:course_id>', methods=['POST'])
 def decline_offer(course_id):
-    assignment = TAAssignment.query.filter_by(student_id=1, course_id=course_id).first()
+    student_id = 1  # TODO TEMPORARY
+
+    assignment = TAAssignment.query.filter_by(student_id=student_id, course_id=course_id).first()
+    application = TAApplication.query.filter_by(student_id=student_id, course_id=course_id).first()
+
     if assignment:
         assignment.status = 'Declined'
-        db.session.commit()
+    if application:
+        application.status = ApplicationStatus.Rejected
+
+    db.session.commit()
     return redirect(url_for('students.candidate_home'))
 
 @students_bp.route('/availability', methods=['GET', 'POST'])
