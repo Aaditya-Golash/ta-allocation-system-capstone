@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, send_from_directory, redirect, url_for, request
+from flask import Flask, jsonify, send_from_directory, redirect, url_for, request, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_security import SQLAlchemyUserDatastore, current_user
 import os
@@ -96,7 +96,10 @@ def create_app(test_config=None):
 
     db.init_app(app)
     register_blueprints(app)
-
+    @app.errorhandler(404)
+    def page_not_found(err):
+        # renders templates/error_pages/404.html
+        return render_template('error_pages/404.html'), 404
 
     # This decorator runs after every request. It is responsible for ensuring that pages that contain sensitive info, like
     # routes that require authentication and the login page, are not cached in the browser.
