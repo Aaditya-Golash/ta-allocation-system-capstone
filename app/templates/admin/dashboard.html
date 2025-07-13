@@ -52,15 +52,14 @@
     <form method="POST" action="{{ url_for('admin.term_dates') }}">
         <div class="year-row">
         <label for="year-picker">Year:</label>
-        <select id="year-picker" name="year" required>
-            <option value="2025">2025</option>
-            <option value="2026">2026</option>
-            <option value="2027">2027</option>
-            <option value="2028">2028</option>
-            <option value="2029">2029</option>
-            <option value="2030">2030</option>
-        </select>
-
+        <input
+            type="text"
+            id="year-input"
+            name="year"
+            placeholder="e.g. 2025/26"
+            pattern="^\d{4}/\d{2}$"
+            required
+        />
         <label for="session-picker">Session:</label>
         <select id="session-picker" name="session" required>
             <option value="Winter">Winter (W)</option>
@@ -141,6 +140,7 @@
 </div>
 <script>
     document.querySelector("form").addEventListener("submit", function(event) {
+        let error = "";
 
         function parseDateInput(value) {
             const [year, month, day] = value.split("-").map(Number);
@@ -151,10 +151,51 @@
         const termEnd = parseDateInput(document.querySelector("[name='term-end-date']").value);
         const appStart = parseDateInput(document.querySelector("[name='app-start-date']").value);
         const appEnd = parseDateInput(document.querySelector("[name='app-end-date']").value);
-        const selectedYear = parseInt(document.querySelector("[name='year']").value);
+        yearInput = document.querySelector("[name='year']");
+        const session = document.querySelector("#session-picker").value;
+        const term = document.querySelector("#term-picker").value;
+        const yearValue = yearInput.value;
+        const parts = yearValue.split('/');
+
+        if (parts.length !== 2) {
+            error += "Year format must be YYYY/YY, e.g. 2025/26.\n";
+        } else {
+            const leftYear = parseInt(parts[0], 10);
+            const rightYear = parts[1];
+
+            if (isNaN(leftYear)) {
+                error += "Invalid left part of year; must be a 4-digit number.\n";
+            } else {
+                let correctRightYear = (leftYear + 1) % 100;
+                correctRightYear = correctRightYear < 10 ? '0' + correctRightYear : correctRightYear.toString();
+
+                if (rightYear !== correctRightYear) {
+                    error += `Right side of year must be last two digits of (${leftYear} + 1), i.e. ${correctRightYear}.\n`;
+                }
+
+                // Determine selectedYear
+                var selectedYear;
+                if (session === "Winter" && term === "T1") {
+                    selectedYear = leftYear;
+                } else if (session === "Winter" && term === "T2") {
+                    selectedYear = leftYear + 1;
+                } else if (session === "Summer") {
+                    selectedYear = leftYear;
+                } else {
+                    error += "Invalid session or term selection.\n";
+                }
+            }
+        }
+
+        function stripTime(date) {
+            return (
+                date.getFullYear() + "-" +
+                ("0" + (date.getMonth() + 1)).slice(-2) + "-" +
+                ("0" + date.getDate()).slice(-2)
+            );
+        }
 
         // term end dates should be after term start dates
-        let error = "";
         if (stripTime(termStart) && stripTime(termEnd) && stripTime(termEnd) <= stripTime(termStart)) {
             error += "Academic term end date must be after start date.\n";
         }
@@ -180,13 +221,6 @@
             error += `Application years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
         }
         // application end dates should be before term start dates
-        function stripTime(date) {
-            return (
-                date.getFullYear() + "-" +
-                ("0" + (date.getMonth() + 1)).slice(-2) + "-" +
-                ("0" + date.getDate()).slice(-2)
-            );
-        }
         if (
             (stripTime(appEnd) >= stripTime(termStart))
         )  {

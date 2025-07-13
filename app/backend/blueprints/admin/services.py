@@ -15,12 +15,33 @@ from datetime import datetime
 
 def set_term_date(data):
 
-    check_term = db.session.query(Date).filter_by(
-        year=int(data.get("year")),
-        session=data.get("session"),
-        term=data.get("term")
-    ).first()
+    year = data.get("year")  # e.g. "2025/26"
+    session = data.get("session")
+    term = data.get("term")
 
+    # Parse the year string "2025/26"
+    parts = year.split('/')
+    left_year = int(parts[0])
+    right_year_full = left_year + 1
+
+    if session == "Winter" and term == "T1":
+        selected_year = left_year
+    elif session == "Winter" and term == "T2":
+        selected_year = right_year_full
+    elif session == "Summer":
+        selected_year = left_year
+    else:
+        raise ValueError("Invalid session or term selection.")
+
+    print("Selected Year:", selected_year)
+
+    term_name = f"{session} {term} {selected_year}"
+    
+    check_term = db.session.query(Date).filter_by(
+        year=selected_year,
+        session=session,
+        term=term
+    ).first()
     if check_term:
         try:
             check_term.academic_start = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
@@ -29,7 +50,7 @@ def set_term_date(data):
             check_term.application_end = datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None
             check_term.is_active = False
             db.session.commit()
-            return True, f"Term {data.get('term_name')} updated successfully!"
+            return True, f"Term {term_name} updated successfully!"
 
         except Exception as e:
             db.session.rollback()
@@ -37,8 +58,8 @@ def set_term_date(data):
     else:
         try:
             new_term = Date(
-                name=data.get("session") + " " + data.get("term") + " " + str(data.get("year")),
-                year=int(data.get("year")),
+                name=term_name,
+                year=selected_year,
                 session=data.get("session"),
                 term=data.get("term"),
                 academic_start=datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None,
@@ -49,7 +70,7 @@ def set_term_date(data):
             )
             db.session.add(new_term)
             db.session.commit()
-            return True, f"Term {data.get('term_name')} saved successfully!"
+            return True, f"Term {term_name} saved successfully!"
         except Exception as e:
             db.session.rollback()
             return False, str(e)
