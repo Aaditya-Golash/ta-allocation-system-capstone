@@ -63,11 +63,13 @@ def admin_user_accounts():
     name = request.args.get("query")
 
     users = get_users(role=role, name=name)
+    current_user_id = current_user.id if current_user.is_authenticated else None
 
     return render_template(
         'admin/user-accounts.html',
         current_year=datetime.now().year,
-        users=users
+        users=users,
+        current_user_id=current_user_id,
     )
 
 
