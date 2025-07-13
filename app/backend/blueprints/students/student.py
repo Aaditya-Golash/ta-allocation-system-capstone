@@ -68,7 +68,6 @@ def view_position(course_id):
     course = (
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
-        .filter(Course.id == course_id)
         .filter(Course.id == course_id, Course.is_active == True)
         .first()
     )
