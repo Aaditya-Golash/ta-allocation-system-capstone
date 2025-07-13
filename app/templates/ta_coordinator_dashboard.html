@@ -7,7 +7,7 @@
     <h1 class="page-title">Coordinator Dashboard</h1>
 
     <div class="table-container" style="max-height: 400px; overflow-y: auto;">
-        <h2>Requested TA's</h2>
+        <h2>Courses This Term</h2>
         <table class="data-table">
             <thead>
                 <tr>
@@ -83,11 +83,13 @@
                             <span class="status-badge active">Hired</span>
                         {% elif assignment.status.value == 'Declined' %}
                             <span class="status-badge declined">Declined</span>
+                        {% elif assignment.status.value == 'Pending' %}
+                            <span class="status-badge inactive">Pending</span>
                         {% else %}
-                            <span class="status-badge inactive">{{ assignment.status.value }}</span>
+                            <span class="status-badge unassigned">Unassigned</span>
                         {% endif %}
                     {% else %}
-                        <span class="status-badge active">{{ application.status.value }}</span>
+                        <span class="status-badge unassigned">Unassigned</span>
                     {% endif %}
                 </td>
 
