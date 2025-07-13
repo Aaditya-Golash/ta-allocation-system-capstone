@@ -141,20 +141,25 @@
 </div>
 <script>
     document.querySelector("form").addEventListener("submit", function(event) {
-        const termStart = new Date(document.querySelector("[name='term-start-date']").value);
-        const termEnd = new Date(document.querySelector("[name='term-end-date']").value);
-        const appStart = new Date(document.querySelector("[name='app-start-date']").value);
-        const appEnd = new Date(document.querySelector("[name='app-end-date']").value);
+
+        function parseDateInput(value) {
+            const [year, month, day] = value.split("-").map(Number);
+            return new Date(year, month - 1, day); // no time zone shift
+        }
+
+        const termStart = parseDateInput(document.querySelector("[name='term-start-date']").value);
+        const termEnd = parseDateInput(document.querySelector("[name='term-end-date']").value);
+        const appStart = parseDateInput(document.querySelector("[name='app-start-date']").value);
+        const appEnd = parseDateInput(document.querySelector("[name='app-end-date']").value);
         const selectedYear = parseInt(document.querySelector("[name='year']").value);
-        const selected_year = document.querySelector("[name='year']").value;
 
         // term end dates should be after term start dates
         let error = "";
-        if (termStart && termEnd && termEnd <= termStart) {
+        if (stripTime(termStart) && stripTime(termEnd) && stripTime(termEnd) <= stripTime(termStart)) {
             error += "Academic term end date must be after start date.\n";
         }
         // application end dates should be after application start dates
-        if (appStart && appEnd && appEnd <= appStart) {
+        if (stripTime(appStart) && stripTime(appEnd) && stripTime(appEnd) <= stripTime(appStart)) {
             error += "Application end date must be after start date.\n";
         }
         // term dates should be within the selected year
@@ -174,13 +179,16 @@
         ) {
             error += `Application years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
         }
-        
+        // application end dates should be before term start dates
         function stripTime(date) {
-            return (date.getFullYear() + "-" + ("0" + (date.getMonth() + 1)).slice(-2) + "-" + ("0" + (date.getDate()+1)).slice(-2));
+            return (
+                date.getFullYear() + "-" +
+                ("0" + (date.getMonth() + 1)).slice(-2) + "-" +
+                ("0" + date.getDate()).slice(-2)
+            );
         }
-        //
         if (
-            (appEnd >= termStart)
+            (stripTime(appEnd) >= stripTime(termStart))
         )  {
             error += `Application end dates must be before ${stripTime(termStart)}.\n`;
         }
