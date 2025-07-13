@@ -1,18 +1,28 @@
-from flask_security.forms import RegisterForm
-from wtforms import StringField, SelectField
+from flask_security.forms import RegisterFormV2
+from wtforms import StringField, SelectField, PasswordField
 from flask_wtf.file import FileField, FileAllowed
-from wtforms.validators import DataRequired, Length, Regexp
+from wtforms.validators import DataRequired, Length, Regexp, EqualTo
 from .validators.validators import FileSizeLimit
 
 # this form extends flask-security's built-in register form
-class ExtendedRegisterForm(RegisterForm):
+class ExtendedRegisterForm(RegisterFormV2):
     firstname = StringField('First Name', [DataRequired()])
     lastname = StringField('Last Name', [DataRequired()])
 
+    password = PasswordField('Password', [
+            DataRequired(message="You must create a password."),
+            Regexp(r'(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\W)',message="Password must contain at least one digit, one lowercase letter, one uppercase letter, and one special character.")
+        ])
+    
+    password_confirm = PasswordField('Confirm Password', [
+        DataRequired(message="You must confirm your password."),
+        EqualTo('password', message="Passwords must match")
+    ])
+
     student_number = StringField('Student Number', [ 
-    DataRequired(),
-    Length(min=8, max=8, message="Student number must be 8 digits."),
-    Regexp(r'^\d+$', message="Student number must contain only digits.")
+        DataRequired(),
+        Length(min=8, max=8, message="Student number must be exactly 8 digits."),
+        Regexp(r'^\d+$', message="Student number must contain only digits.")
     ])
 
     student_program = SelectField('Program', choices=[

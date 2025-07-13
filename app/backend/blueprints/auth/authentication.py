@@ -75,7 +75,7 @@ def post_login_router():
     if current_user.has_role('scheduler'):
         return redirect(url_for('ta_coordinator.dashboard'))
     if current_user.has_role('instructor'):
-        return redirect(url_for('instructors.index'))
+        return redirect(url_for('instructors.dashboard'))
     if current_user.has_role('student'):
         return redirect(url_for('students.student_dashboard'))
     return redirect('/')
