@@ -1,0 +1,47 @@
+import pytest
+from app.models import Course, TARequest, InstructorRequestResponse, User, UserRole
+import secrets
+
+def test_view_position_loads_request_details(client, db_session, sample_users):
+    from app.models import DayOfWeek
+
+    student = sample_users['student']
+    instructor = sample_users['instructor']
+
+    course = Course(course_code='COSC101', title='I like cats', instructor_id=instructor.id, section='001', is_active=True)
+    db_session.add(course)
+    db_session.commit()
+
+    ta_request = TARequest(course_id=course.id, instructor_id=instructor.id)
+    db_session.add(ta_request)
+    db_session.commit()
+
+    response_data = {
+        "num_tas": "2",
+        "min_grade": "B+",
+        "academic_level": "Year 3",
+        "has_tad_before": "Yes",
+        "preferred_students": "None",
+        "how_recent": "Within 1 year",
+        "min_rating": "4.0",
+        "must_have_taken": "Yes"
+    }
+
+    response_record = InstructorRequestResponse(
+        request_id=ta_request.id,
+        r_question_id=1,
+        r_responses_details=response_data
+    )
+    db_session.add(response_record)
+    db_session.commit()
+
+    client.post('/login', data={'email': student.email, 'password': 'dummyhash1'}, follow_redirects=True)
+
+    resp = client.get(f'/students/position/{course.id}')
+    assert resp.status_code == 200
+
+    assert b"B+" in resp.data
+    assert b"Year 3" in resp.data
+    assert b"Within 1 year" in resp.data
+    assert b"4.0" in resp.data
+    assert b"Yes" in resp.data
