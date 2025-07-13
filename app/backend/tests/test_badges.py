@@ -86,3 +86,21 @@ def test_pending_status(client, student, course, sample_users):
     app, assign = make_assignment(student, course, AssignmentStatus.Pending)
     response = client.get("/coordinator/")
     assert b"Pending" in response.data
+
+def test_unassigned_status(client, student, course, sample_users):
+    coordinator = sample_users["coordinator"]
+    client.post("/login", data={
+        "email": coordinator.email,
+        "password": "dummyhash3"
+    }, follow_redirects=True)
+
+    application = TAApplication(
+        student_id=student.id,
+        course_id=course.id,
+        status=ApplicationStatus.Pending
+    )
+    db.session.add(application)
+    db.session.commit()
+
+    response = client.get("/coordinator/")
+    assert b"Unassigned" in response.data
