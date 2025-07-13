@@ -66,3 +66,20 @@ def test_withdraw_application_removes_entry(client, db_session, sample_users):
     response = client.post(f"/students/withdraw/{app.id}", follow_redirects=True)
     assert response.status_code == 200
     assert not TAApplication.query.filter_by(id=app.id).first()
+
+
+def test_student_dashboard_lists_courses(client, db_session, sample_users):
+    from app.models import Course
+
+    instructor = sample_users['instructor']
+    course = Course(course_code="COSC200", title="Data Structures", instructor_id=instructor.id, section='001', is_active=True)
+    db_session.add(course)
+    db_session.commit()
+
+    student = sample_users['student']
+    client.post('/login', data={'email': student.email, 'password': 'dummyhash1'}, follow_redirects=True)
+
+    response = client.get("/students/dashboard")
+    assert response.status_code == 200
+    assert b"COSC200" in response.data
+    assert b"Data Structures" in response.data
