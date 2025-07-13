@@ -22,7 +22,7 @@
                 {% for app in applications %}
                 <tr>
                     <td>
-                        <a class="clickable-link" href="{{ url_for('students.view_position', course_id=app.id) }}">
+                        <a class="clickable-link" href="{{ url_for('students.view_position', course_id=app.course_id) }}">
                             {{ app.course_code }}: {{ app.title }}
                         </a>
                     </td>
@@ -69,9 +69,13 @@
                     <td>{{ task.lab_time }}</td>
                     <td>
                         {% if task.status == 'Pending' %}
-                            Offered
+                            <span class="status-badge inactive">Offered</span>
+                        {% elif task.status == 'Accepted' %}
+                            <span class="status-badge active">Accepted</span>
+                        {% elif task.status == 'Confirmed' %}
+                            <span class="status-badge active">Confirmed</span>
                         {% else %}
-                            {{ task.status }}
+                            <span class="status-badge">{{ task.status }}</span>
                         {% endif %}
                     </td>
                 </tr>
@@ -80,5 +84,36 @@
         </table>
     </div>
 
+    <div class="form-section">
+        <h2>Declined Positions</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Instructor</th>
+                    <th>Lab Section</th>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in declined %}
+                <tr>
+                    <td>
+                        <a class="clickable-link" href="{{ url_for('students.view_position', course_id=task.course_id) }}">
+                            {{ task.course_code }}: {{ task.title }}
+                        </a>
+                    </td>
+                    <td class=>{{ task.instructor }}</td>
+                    <td class=>{{ task.lab_section }}</td>
+                    <td class=>{{ task.lab_day }}</td>
+                    <td class=>{{ task.lab_time }}</td>
+                    <td class=><span class="status-badge declined">Declined</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}

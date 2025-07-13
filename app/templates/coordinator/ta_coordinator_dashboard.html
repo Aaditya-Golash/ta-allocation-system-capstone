@@ -99,17 +99,15 @@
   </div>
 
   {# — Summaries — #}
-  <div class="summary-row" style="display: flex; gap: 2rem; justify-content: center; margin-top: 1.5rem;">
+  <div style="display: flex; gap: 2rem; justify-content: center; margin-top: 1.5rem;">
     <div class="summary-box">
       <a href="{{ url_for('ta_coordinator.issue_board') }}">
-        <strong>Positions with no applications:</strong>
-        {{ no_applications_count }}
+        <strong>Positions with no applications:</strong> {{ no_applications_count }}
       </a>
     </div>
     <div class="summary-box">
       <a href="{{ url_for('ta_coordinator.issue_board') }}">
-        <strong>Declined Applications:</strong>
-        {{ declined_applications_count }}
+        <strong>Declined Applications:</strong> {{ declined_applications_count }}
       </a>
     </div>
   </div>
