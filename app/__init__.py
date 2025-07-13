@@ -104,7 +104,7 @@ def create_app(test_config=None):
             'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
             'instructor': ('instructors.dashboard',  'Instructor'),
             'student':    ('students.student_dashboard',    'Student'),
-            'admin':      ('admin.dashboard',       'Admin'),
+            'admin':      ('admin.admin_dashboard',       'Admin'),
         }
 
         for role, (endpoint, label) in role_map.items():
