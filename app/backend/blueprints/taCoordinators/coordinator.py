@@ -86,7 +86,8 @@ def dashboard():
         courses=courses,
         applications=applications,
         no_applications_count=no_applications_count,
-        declined_applications_count=declined_applications_count
+        declined_applications_count=declined_applications_count,
+        availability = availability
     )
 
 # View assignment details for a specific course, including instructor request and candidates
