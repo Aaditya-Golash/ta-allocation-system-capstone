@@ -623,6 +623,45 @@ PR review volume stayed consistent, and collaboration remained high. Clockify lo
 - Continue active PR reviews and teammate support  
 - Document edge cases and UI behavior for QA reference  
 
+# **Cycle 16: Tuesday (8/7) ~ Thursday (10/7)**
+
+### **Tuesday (8/7)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours   
+
+### **Wednesday (9/7)**  
+**Timesheet**  
+**Clockify Report:** 00:19:06 – Logged via Clockify  
+
+**Current Tasks**  
+- Added personal log for Cycle 15   
+
+### **Thursday (10/7)**  
+**Timesheet**  
+**Clockify Report:** 05:42:53 – Logged via Clockify  
+
+**Current Tasks**  
+- Watched walkthrough and tutorial videos for improving testing practices  
+- Added edge case testing for admin portal     
+
+<img width="812" height="434" alt="Screenshot 2025-07-11 at 22 53 03" src="https://github.com/user-attachments/assets/08790d9c-f32e-496d-8aa1-639790477c59" />
+
+
+## **Cycle 16 – Goal Review**
+
+### **Reflection**  
+This cycle focused on strengthening the app’s testing structure. A significant amount of time was dedicated to learning through walkthroughs and tutorial videos, which directly supported the addition of edge case tests for the admin portal. Adding the personal log ensured progress tracking remained consistent.
+
+### **Retrospective**  
+While Tuesday remained inactive, Wednesday and Thursday showed strong contributions, especially with over 5 hours of logged work focused on practical test implementation. Clockify logging improved compared to previous cycles, and the focus on edge case testing aligned well with QA and reliability goals.
+
+## **Next Cycle Goals (Cycle 17: Friday 11/7 ~ Monday 14/7)**  
+- Finalize and expand edge case test coverage across the admin and instructor portals  
+- Continue improving test reliability and coverage for critical user flows   
+- Review and approve teammate PRs promptly  
+- Maintain consistent and detailed time tracking via Clockify  
+
+  
 
 
 
