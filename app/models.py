@@ -125,6 +125,10 @@ class Course(db.Model):
     ta_applications = relationship("TAApplication", back_populates="course")
     ta_assignments = relationship("TAAssignment", back_populates="course")
     ta_reviews = relationship("TAReview", back_populates="course")
+    
+    term = db.Column(db.String(10), db.ForeignKey('terms.code'))
+    term_obj = db.relationship("Term", back_populates="courses")
+
 
 class CourseSchedule(db.Model):
     __tablename__ = "course_schedule"
@@ -337,4 +341,17 @@ class ExportLog(db.Model):
     generated_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
 
     generated_by_user = relationship("User", back_populates="export_logs")
+    
+class Term(db.Model):
+    __tablename__ = 'terms'
+
+    code = db.Column(db.String(10), primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    start_date = db.Column(db.Date, nullable=False)
+    end_date = db.Column(db.Date, nullable=False)
+    is_active = db.Column(db.Boolean, default=True)
+
+    # One-to-many relationship with Course
+    courses = db.relationship("Course", back_populates="term_obj")
+
 

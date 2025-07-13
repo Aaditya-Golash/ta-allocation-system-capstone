@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Coordinator Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+  <h1 class="page-title">Coordinator Dashboard</h1>
+
+  <!-- Requested TA Positions -->
+  <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+    <h2>Requested TAs</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Course</th><th>Section</th><th>Instructor</th>
+          <th>Discipline</th><th>Status</th>
+          <th>Assigned TAs</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for course, instructor, request, assigned_tas_count in courses %}
+        <tr>
+          <td>
+            <a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}"
+               class="clickable-link">
+              {{ course.title }}
+            </a>
+          </td>
+          <td>{{ course.section }}</td>
+          <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
+          <td>{{ course.category }}</td>
+          <td>{{ request.status.value if request else 'Not Requested' }}</td>
+          <td>{{ assigned_tas_count }}</td>
+          <td>
+            <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}"
+               class="btn-primary">
+              Assign TAs
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TA Applications -->
+  <div class="table-container">
+    <h2>TA Applications</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th><th>ID</th><th>Applied for</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for application, student, course in applications %}
+        <tr>
+          <td>
+            <a href="{{ url_for('ta_coordinator.view_application', application_id=application.id) }}"
+               class="clickable-link">
+              {{ student.firstname }} {{ student.lastname }}
+            </a>
+          </td>
+          <td>{{ student.student_number or 'None' }}</td>
+          <td>{{ course.course_code }}</td>
+          <td>{{ application.status.value }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summaries -->
+  <div style="display:flex; gap:2rem; justify-content:center;">
+    <div class="summary-box">
+      <a href="{{ url_for('ta_coordinator.issue_board') }}">
+        <strong>Positions with no applications:</strong> {{ no_applications_count }}
+      </a>
+    </div>
+    <div class="summary-box">
+      <a href="{{ url_for('ta_coordinator.issue_board') }}">
+        <strong>Declined Applications:</strong> {{ declined_applications_count }}
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
