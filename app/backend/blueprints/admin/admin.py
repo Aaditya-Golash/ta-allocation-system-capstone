@@ -104,10 +104,10 @@ def create_user():
     return render_template('admin/create_user.html', form=form)
 
 
-@admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
-def edit_user(user_id):
+@admin_bp.route('/user/<int:user_id>/<string:role>/edit', methods=['GET', 'POST'])
+def edit_user(user_id, role):
     user = User.query.get_or_404(user_id)
-    form = CreateUserForm(user_id=user.id, submit_label='Update User')
+    form = CreateUserForm(user_id=user.id, submit_label='Update User', role_name=role)
     
     if request.method == 'GET':
         form.firstname.data = user.firstname
@@ -130,7 +130,7 @@ def edit_user(user_id):
                 'firstname': form.firstname.data,
                 'lastname': form.lastname.data,
                 'email': form.email.data,
-                'role': form.role.data
+                'role': form.role.data,
             }
 
             if form.role.data == '1':

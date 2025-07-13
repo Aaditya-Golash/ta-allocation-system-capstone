@@ -250,7 +250,6 @@ def edit_user_profile(user_id, firstname, lastname, email, role, student_program
             user_to_edit.student_program = student_program
             user_to_edit.student_year = student_year
         else:
-            user_to_edit.student_number = None
             user_to_edit.student_program = None
             user_to_edit.student_year = None
         

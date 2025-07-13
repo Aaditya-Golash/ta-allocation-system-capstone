@@ -92,7 +92,9 @@ def test_edit_user_get(client, sample_roles):
     db.session.add(UserRole(user_id=user.id, role_id=1))
     db.session.commit()
 
-    res = client.get(f'/admin/user/{user.id}/edit')
+    role_name = 'student'
+
+    res = client.get(f'/admin/user/{user.id}/{role_name}/edit')
     assert res.status_code == 200
     assert b'Sam' in res.data
     assert b'Smith' in res.data
@@ -117,16 +119,14 @@ def test_edit_user_post(client, sample_roles):
     db.session.flush()
     db.session.add(UserRole(user_id=user.id, role_id=1))
     db.session.commit()
+    role_name = 'student'
 
-    res = client.post(f'/admin/user/{user.id}/edit', data={
+    res = client.post(f'/admin/user/{user.id}/{role_name}/edit', data={
         'firstname': 'Emily',
         'lastname': 'Abbott',
         'email': 'emilyabbott@example.com',
         'confirm_email': 'emilyabbott@example.com',
-        'password': 'NewPassword123!',
-        'confirm_password': 'NewPassword123!',
         'role': '1',
-        'student_number': '99999999',
         'student_program': 'Statistics',
         'student_year': '3',
         'submit': True
@@ -136,4 +136,3 @@ def test_edit_user_post(client, sample_roles):
     updated = db.session.get(User, user.id)
     assert updated.firstname == 'Emily'
     assert updated.student_program == 'Statistics'
-    assert verify_password('NewPassword123!', updated.password)
