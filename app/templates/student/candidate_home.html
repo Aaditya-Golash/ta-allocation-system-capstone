@@ -47,12 +47,12 @@
         <table class="data-table">
             <thead>
                 <tr>
-                    <th class="text-center">Course</th>
-                    <th class="text-center">Instructor</th>
-                    <th class="text-center">Lab Section</th>
-                    <th class="text-center">Day</th>
-                    <th class="text-center">Time</th>
-                    <th class="text-center">Status</th>
+                    <th>Course</th>
+                    <th>Instructor</th>
+                    <th>Lab Section</th>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Status</th>
                 </tr>
             </thead>
             <tbody>
@@ -63,11 +63,11 @@
                             {{ task.course_code }}: {{ task.title }}
                         </a>
                     </td>
-                    <td class="text-center">{{ task.instructor }}</td>
-                    <td class="text-center">{{ task.lab_section }}</td>
-                    <td class="text-center">{{ task.lab_day }}</td>
-                    <td class="text-center">{{ task.lab_time }}</td>
-                    <td class="text-center">
+                    <td>{{ task.instructor }}</td>
+                    <td>{{ task.lab_section }}</td>
+                    <td>{{ task.lab_day }}</td>
+                    <td>{{ task.lab_time }}</td>
+                    <td>
                         {% if task.status == 'Pending' %}
                             <span class="status-badge inactive">Offered</span>
                         {% elif task.status == 'Accepted' %}
@@ -105,11 +105,11 @@
                             {{ task.course_code }}: {{ task.title }}
                         </a>
                     </td>
-                    <td class="text-center">{{ task.instructor }}</td>
-                    <td class="text-center">{{ task.lab_section }}</td>
-                    <td class="text-center">{{ task.lab_day }}</td>
-                    <td class="text-center">{{ task.lab_time }}</td>
-                    <td class="text-center"><span class="status-badge declined">Declined</span></td>
+                    <td class=>{{ task.instructor }}</td>
+                    <td class=>{{ task.lab_section }}</td>
+                    <td class=>{{ task.lab_day }}</td>
+                    <td class=>{{ task.lab_time }}</td>
+                    <td class=><span class="status-badge declined">Declined</span></td>
                 </tr>
                 {% endfor %}
             </tbody>
