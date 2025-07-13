@@ -403,13 +403,15 @@ def remove_applications_info(application_id):
     application_to_remove = db.session.query(TAApplication).filter_by(id=application_id).first()
     student_id = application_to_remove.student_id if application_to_remove else None
     course_id = application_to_remove.course_id if application_to_remove else None
-    assignment_to_remove = db.session.query(TAAssignment).filter_by(student_id=student_id, course_id=course_id).first()
+    assignments_to_remove = db.session.query(TAAssignment).filter_by(student_id=student_id, course_id=course_id).all()
 
     if application_to_remove is None:
             abort(404)
     try:
         application_to_remove.is_active = False
-        assignment_to_remove.is_active = False if assignment_to_remove else None
+        for assignment_to_remove in assignments_to_remove:
+            if assignment_to_remove.is_active:
+                assignment_to_remove.is_active = False
         db.session.commit()
     except Exception as e:
         db.session.rollback()
