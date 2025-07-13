@@ -53,11 +53,7 @@ def manage_term():
     terms=get_dates()
     status = 'activated' if term.is_active else 'deactivated'    
     flash(f"Term: {term.name} {status} successfully.", "success")
-    return render_template(
-        'admin/dashboard.html',
-        current_year=datetime.now().year,
-        terms=terms
-    )
+    return redirect(url_for('admin.admin_dashboard'))
 
 # ==============Users==============
 
