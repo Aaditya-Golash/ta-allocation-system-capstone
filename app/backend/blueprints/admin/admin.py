@@ -118,7 +118,6 @@ def edit_user(user_id):
         form.role.data = str(user_role.role_id)
         role = Role.query.filter_by(id=user_role.role_id).first()
         if role.name == 'student':
-            form.student_number.data = user.student_number
             form.student_program.data = user.student_program
             form.student_year.data = str(user.student_year)
     else:
@@ -137,7 +136,6 @@ def edit_user(user_id):
 
             if form.role.data == '1':
                 kwargs.update({
-                    'student_number': form.student_number.data,
                     'student_program': form.student_program.data,
                     'student_year': form.student_year.data
                 })
@@ -149,7 +147,7 @@ def edit_user(user_id):
         except UserCreationError as e:
             flash(str(e), "danger")
     
-    return render_template('admin/edit_user.html', form=form, role=form.role.data)
+    return render_template('admin/edit_user.html', user=user, form=form, role=form.role.data)
 
 @admin_bp.route('/deactivate/<int:user_id>', methods=['POST'])
 def deactivate_user(user_id):

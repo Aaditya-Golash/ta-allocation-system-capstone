@@ -74,7 +74,11 @@
             <div class="grid">
                 <div>
                     <label>{{ form.student_number.label }}</label>
-                    {{ form.student_number(placeholder="Enter student number") }}
+                    {% if user.student_number %}
+                        <p class="form-text">{{ user.student_number }}</p>
+                    {% else %}
+                        <p class="form-text">N/A</p>
+                    {% endif %}
                     {% for error in form.student_number.errors %}
                         <p class="error">{{ error }}</p>
                     {% endfor %}
