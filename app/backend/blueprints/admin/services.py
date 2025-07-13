@@ -4,7 +4,7 @@ import secrets
 from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview, Date)
 from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
-from sqlalchemy import or_
+from sqlalchemy import or_, and_
 from datetime import datetime
 
 # service that returns a list of the users in the database.
@@ -114,14 +114,26 @@ def get_users(role=None, name=None):
             query = query.filter(Role.name == role)
 
         if name:
-            name_like = f"%{name}%"
-            query = query.filter(
-                or_(
-                    User.firstname.ilike(name_like),
-                    User.lastname.ilike(name_like),
-                    User.email.ilike(name_like)
+            name_parts = name.strip().split()
+
+            if len(name_parts) == 1:  # only one word
+                part_like = f"%{name_parts[0]}%"
+                query = query.filter(
+                    or_(
+                        User.firstname.ilike(part_like),
+                        User.lastname.ilike(part_like),
+                        User.email.ilike(part_like)
+                    )
                 )
-            )
+            elif len(name_parts) >= 2:  # two or more parts
+                first_like = f"%{name_parts[0]}%"
+                last_like = f"%{name_parts[1]}%"
+                query = query.filter(
+                    and_(
+                        User.firstname.ilike(first_like),  # first name match first part
+                        User.lastname.ilike(last_like)  # last name match second part
+                    )
+                )
 
         users_data = query.all()
 
