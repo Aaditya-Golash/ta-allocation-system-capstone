@@ -54,20 +54,6 @@
                     <p class="error">{{ error }}</p>
                 {% endfor %}
             </div>
-            <div>
-                <label>{{ form.password.label }}</label>
-                {{ form.password(placeholder="Create a strong password") }}
-                {% for error in form.password.errors %}
-                    <p class="error">{{ error }}</p>
-                {% endfor %}
-            </div>
-            <div>
-                <label>{{ form.confirm_password.label }}</label>
-                {{ form.confirm_password(placeholder="Confirm password") }}
-                {% for error in form.confirm_password.errors %}
-                    <p class="error">{{ error }}</p>
-                {% endfor %}
-            </div>
         </div>
 
         <div id="criteria-student" class="hidden">

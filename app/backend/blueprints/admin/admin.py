@@ -130,7 +130,6 @@ def edit_user(user_id):
                 'firstname': form.firstname.data,
                 'lastname': form.lastname.data,
                 'email': form.email.data,
-                'password': form.password.data,
                 'role': form.role.data
             }
 
