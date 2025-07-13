@@ -431,6 +431,47 @@ def activate_application(application_id):
 
     for assign in assignments:
         assign.is_active = True
+
+
+@ta_coordinators_bp.route('/request/course/<int:course_id>/deactivate', methods=['POST'])
+def deactivate_request(course_id):
+    course = Course.query.get_or_404(course_id)
+    ta_request = TARequest.query.filter_by(course_id=course_id).first()
+    applications = TAApplication.query.filter_by(course_id=course_id).all()
+    assignments = TAAssignment.query.filter_by(course_id=course_id).all()
+
+    course.is_active = False
+    if ta_request:
+        ta_request.is_active = False
+    for app in applications:
+        app.is_active = False
+    for assign in assignments:
+        assign.is_active = False
+
+    db.session.commit()
+    return redirect(flask_request.referrer or url_for('ta_coordinator.dashboard'))
+
+
+
+@ta_coordinators_bp.route('/request/course/<int:course_id>/activate', methods=['POST'])
+def activate_request(course_id):
+    course = Course.query.get_or_404(course_id)
+    ta_request = TARequest.query.filter_by(course_id=course_id).first()
+    applications = TAApplication.query.filter_by(course_id=course_id).all()
+    assignments = TAAssignment.query.filter_by(course_id=course_id).all()
+
+    course.is_active = True
+    if ta_request:
+        ta_request.is_active = True
+    for app in applications:
+        app.is_active = True
+    for assign in assignments:
+        assign.is_active = True
+
+    db.session.commit()
+    return redirect(flask_request.referrer or url_for('ta_coordinator.dashboard'))
+
+
 @ta_coordinators_bp.route('/manage-term', methods=['POST'])
 def manage_term():
     action     = request.form.get('action')
