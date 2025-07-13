@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField
 from wtforms.validators import DataRequired, Email, EqualTo, ValidationError, Length, Regexp
-from app.models import User
+from app.models import User, UserRole
 import re
 
 
@@ -19,7 +19,7 @@ class CreateUserForm(FlaskForm):
             ('2', 'Instructor'),
             ('3', 'TA Coordinator'),
         ],
-        validators=[]
+        validators=[DataRequired(message="Please select your role.")]
     )
         
     firstname = StringField('First Name', validators=[DataRequired()])
@@ -83,6 +83,11 @@ class CreateUserForm(FlaskForm):
         if not super().validate():
             return False
 
+        role_check = UserRole.query.filter_by(user_id = self.user_id, role_id=self.role.data).first()
+        if role_check is not None:
+            self.role.errors.append('User already has this role.')
+            return False
+        
         if self.role.data == '1':  # If Student
             # Validate student_number presence and pattern
             if not self.student_number.data:
