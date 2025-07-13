@@ -1,6 +1,6 @@
 import pytest
 from app.models import Course, TARequest, InstructorRequestResponse, User, UserRole
-import secrets
+from datetime import time
 
 def test_view_position_loads_request_details(client, db_session, sample_users):
     from app.models import DayOfWeek
@@ -45,3 +45,24 @@ def test_view_position_loads_request_details(client, db_session, sample_users):
     assert b"Within 1 year" in resp.data
     assert b"4.0" in resp.data
     assert b"Yes" in resp.data
+
+
+def test_withdraw_application_removes_entry(client, db_session, sample_users):
+    from app.models import TAApplication, Course
+
+    student = sample_users['student']
+    instructor = sample_users['instructor']
+
+    course = Course(course_code='COSC202', title='Systems', instructor_id=instructor.id, section='001', is_active=True)
+    db_session.add(course)
+    db_session.commit()
+
+    app = TAApplication(student_id=student.id, course_id=course.id, status='Pending')
+    db_session.add(app)
+    db_session.commit()
+
+    client.post('/login', data={'email': student.email, 'password': 'dummyhash1'}, follow_redirects=True)
+
+    response = client.post(f"/students/withdraw/{app.id}", follow_redirects=True)
+    assert response.status_code == 200
+    assert not TAApplication.query.filter_by(id=app.id).first()
