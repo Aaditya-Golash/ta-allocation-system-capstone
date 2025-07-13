@@ -27,13 +27,13 @@
             <p><strong>Year:</strong> {% if user.student_year %}{{ user.student_year }}{% else %}N/A{% endif %}</p>
             <p><strong>Role:</strong> {{ user.role }}</p>
             <p><strong>Account Created:</strong> {{ user.created_at }}</p>
-        </p>
+        
         </div>
 
-        <div class="profile-actions">
-            <a href="{{ url_for('admin.edit_user', user_id=user.id) }}" class="btn-primary">Edit Profile</a>
-        </div>
         
+    </div>
+    <div class="profile-actions">
+        <a href="{{ url_for('admin.edit_user', user_id=user.id, role=role_name) }}" class="btn-primary">Edit Profile</a>
     </div>
 </div>
 {% endblock %} 

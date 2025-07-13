@@ -873,6 +873,10 @@ button:hover {
     margin-top: 2rem;
 }
 
+.profile-actions .btn-primary{
+    margin-bottom: 1rem;
+}
+
 .review-form-container {
     max-width: 800px;
     margin: 2rem auto;

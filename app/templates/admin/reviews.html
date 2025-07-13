@@ -47,12 +47,12 @@
                                 </a>
                             </td>
                             <td>
-                                <a href="{{ url_for('admin.user_profile', user_id=review.student_id) }}">
+                                <a href="{{ url_for('admin.user_profile', user_id=review.student_id, role_param='student') }}">
                                     {{ review.student_name }}
                                 </a>
                             </td>
                             <td>
-                                <a href="{{ url_for('admin.user_profile', user_id=review.reviewer_id) }}">
+                                <a href="{{ url_for('admin.user_profile', user_id=review.reviewer_id, role_param='instructor') }}">
                                     {{ review.instructor_name }}
                             </a>
                             </td><td>

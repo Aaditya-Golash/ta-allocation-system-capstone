@@ -47,7 +47,7 @@
                                 </a>
                             </td>
                             <td>
-                                <a href="{{ url_for('admin.user_profile', user_id=assignment.student_id) }}">
+                                <a href="{{ url_for('admin.user_profile', user_id=assignment.student_id, role_param='student') }}">
                                     {{ assignment.student_name }}
                                 </a>
                             </td><td>
