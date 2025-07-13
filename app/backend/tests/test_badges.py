@@ -76,3 +76,13 @@ def test_declined_status(client, student, course, sample_users):
     app, assign = make_assignment(student, course, AssignmentStatus.Declined)
     response = client.get("/coordinator/")
     assert b"Declined" in response.data
+
+def test_pending_status(client, student, course, sample_users):
+    client.post("/login", data={
+        "email": sample_users["coordinator"].email,
+        "password": "dummyhash3"
+    }, follow_redirects=True)
+
+    app, assign = make_assignment(student, course, AssignmentStatus.Pending)
+    response = client.get("/coordinator/")
+    assert b"Pending" in response.data
