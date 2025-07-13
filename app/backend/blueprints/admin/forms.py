@@ -50,8 +50,8 @@ class CreateUserForm(FlaskForm):
         choices=[
             ('', 'Select your program'),
             ('Computer Science', 'Computer Science'),
-            ('Software Engineering', 'Software Engineering'),
-            ('Computer Engineering', 'Computer Engineering'),
+            ('Data Science', 'Data Science'),
+            ('Environmental Analytics', 'Environmental Analytics'),
             ('Mathematics', 'Mathematics'),
             ('Physics', 'Physics'),
             ('Statistics', 'Statistics'),
