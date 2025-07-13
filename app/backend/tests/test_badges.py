@@ -66,3 +66,13 @@ def test_hired_status(client, student, course, sample_users):
 
     response = client.get("/coordinator/")
     assert b"Hired" in response.data
+
+def test_declined_status(client, student, course, sample_users):
+    client.post("/login", data={
+        "email": sample_users["coordinator"].email,
+        "password": "dummyhash3"
+    }, follow_redirects=True)
+
+    app, assign = make_assignment(student, course, AssignmentStatus.Declined)
+    response = client.get("/coordinator/")
+    assert b"Declined" in response.data
