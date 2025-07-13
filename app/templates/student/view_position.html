@@ -27,7 +27,7 @@
                         <button type="submit" class="btn-primary">Decline Offer</button>
                     </form>
                 {% elif course.has_applied %}
-                    <form method="POST" action="{{ url_for('students.withdraw_application', application_id=course.id) }}">
+                    <form method="POST" action="{{ url_for('students.withdraw_application', application_id=course.id) }}" onsubmit="return confirm('Are you sure you want to withdraw this application?');">
                         <button type="submit" class="btn-primary">Withdraw Application</button>
                     </form>
                 {% else %}
