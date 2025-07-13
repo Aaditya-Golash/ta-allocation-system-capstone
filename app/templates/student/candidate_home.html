@@ -22,7 +22,7 @@
                 {% for app in applications %}
                 <tr>
                     <td>
-                        <a class="clickable-link" href="{{ url_for('students.view_position', course_id=app.id) }}">
+                        <a class="clickable-link" href="{{ url_for('students.view_position', course_id=app.course_id) }}">
                             {{ app.course_code }}: {{ app.title }}
                         </a>
                     </td>

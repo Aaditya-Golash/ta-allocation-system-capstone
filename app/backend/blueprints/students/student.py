@@ -158,6 +158,7 @@ def candidate_home():
     for app, course, instructor in pending_applications:
         application_data.append({
             'id': app.id,
+            'course_id': course.id,
             'course_code': course.course_code,
             'title': course.title,
             'instructor': f"{instructor.firstname} {instructor.lastname}",
