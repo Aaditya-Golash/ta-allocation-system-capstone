@@ -251,11 +251,6 @@ def seed():
                 status=ApplicationStatus.Hired
             ),
             TAApplication(
-                student_id=1,
-                course_id=3,
-                status=ApplicationStatus.Rejected
-            ),
-            TAApplication(
                 student_id=5,
                 course_id=3,
                 status=ApplicationStatus.Pending
