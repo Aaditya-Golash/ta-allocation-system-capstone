@@ -1,6 +1,48 @@
 # test_admin_views.py
 import pytest
 from unittest.mock import patch
+from app import create_app, db
+from datetime import datetime
+from app.models import User, Role, UserRole
+
+
+@pytest.fixture
+def app():
+    app = create_app({
+        "TESTING": True,
+        "WTF_CSRF_ENABLED": False,
+        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:"
+    })
+    with app.app_context():
+        db.create_all()
+        yield app
+        db.session.remove()
+        db.drop_all()
+
+
+@pytest.fixture
+def client(app):
+    with app.app_context():
+        return app.test_client()
+
+@pytest.fixture
+def test_user_with_roles(client):
+    user = User(email='testuser@example.com', firstname='Test', lastname='User', password_hash='hashed_password')
+    db.session.add(user)
+    db.session.flush()
+
+    role1 = Role(role_name='Admin')
+    role2 = Role(role_name='Instructor')
+    db.session.add_all([role1, role2])
+    db.session.flush()
+
+    user_role1 = UserRole(user_id=user.id, role_id=role1.id)
+    user_role2 = UserRole(user_id=user.id, role_id=role2.id)
+    db.session.add_all([user_role1, user_role2])
+
+    db.session.commit()
+    return user
+
 
 # ============ Dashboard ============
 def test_admin_dashboard(client):
@@ -80,6 +122,19 @@ def test_activate_user(mock_activate, client):
     mock_activate.return_value = []
     response = client.post('/admin/activate/1')
     assert response.status_code == 200
+
+
+def test_user_profile_view(client, test_user_with_roles):
+    user = test_user_with_roles
+    assert User.query.get(user.id) is not None
+    response = client.get(f'/admin/user-account/{user.id}')
+
+    assert response.status_code == 200
+    assert b'Test User' in response.data
+    assert b'Admin' in response.data
+    assert b'Instructor' in response.data
+    assert str(datetime.now().year).encode() in response.data
+
 
 # ============ Courses ============
 @patch('app.backend.blueprints.admin.services.get_courses')
@@ -207,6 +262,9 @@ def test_admin_reviews(mock_get_reviews, client):
         'id': 1,
         'student_name': 'Alice Smith',
         'instructor_name': 'Ramon Lawrence',
+        'student_id': 1,
+        'reviewer_id': 1,
+        'course_id': 1,
         'course_code': 'COSC101',
         'title': 'Intro to Programming',
         'is_active': 1

@@ -6,8 +6,9 @@ import re
 
 
 class CreateUserForm(FlaskForm):
-    def __init__(self, submit_label='Create User', *args, **kwargs):
+    def __init__(self, user_id=None, submit_label='Create User', *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.user_id = user_id
         self.submit.label.text = submit_label
 
     role = role = SelectField(
@@ -73,8 +74,9 @@ class CreateUserForm(FlaskForm):
     submit = SubmitField('Create User')
 
     def validate_email(self, email):
+        # when update with same email don't check this
         user = User.query.filter_by(email=email.data).first()
-        if user:
+        if user and user.id != self.user_id:
             raise ValidationError('That email is already in use. Please choose a different one.')
         
     def validate(self, extra_validators=None):

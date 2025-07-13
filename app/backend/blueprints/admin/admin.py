@@ -108,8 +108,8 @@ def create_user():
 
 @admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
 def edit_user(user_id):
-    form = CreateUserForm(submit_label='Update User')
     user = User.query.get_or_404(user_id)
+    form = CreateUserForm(user_id=user.id, submit_label='Update User')
     
     if request.method == 'GET':
         form.firstname.data = user.firstname
@@ -174,6 +174,19 @@ def activate_user(user_id):
         users=users
     )
 
+@admin_bp.route('/user-account/<int:user_id>')
+def user_profile(user_id):
+    user = User.query.get_or_404(user_id)
+    role_ids = UserRole.query.filter_by(user_id=user_id).all()
+    role = Role.query.filter(Role.id.in_([role.role_id for role in role_ids])).all()
+    role_names = [role.role_name for role in role]
+    user.role = ', '.join(role_names)
+    return render_template(
+        'profile.html',
+        current_year=datetime.now().year,
+        user=user
+    )
+
 
 
 
@@ -220,6 +233,7 @@ def remove_applications(app_id):
         current_year=datetime.now().year,
         applications=applications
     )
+
 
 # ==============Requests==============
 

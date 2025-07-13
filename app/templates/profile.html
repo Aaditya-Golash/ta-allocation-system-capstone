@@ -1,99 +1,39 @@
-{% extends "layout.html" %}
+{% extends "base.html" %}
+
+{% block title %}{{ user.firstname }} {{ user.lastname}} 's Profile{% endblock %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto mt-10 p-6 bg-white rounded-lg shadow">
-    <h2 class="text-2xl font-semibold mb-6">Settings</h2>
-
-    <div class="flex items-center gap-6 mb-6">
-        <img src="{{ url_for('static', filename='images/default-profile.png') }}"
-             alt="Profile Photo"
-             class="w-24 h-24 rounded-full border object-cover">
-
-        <div>
-            <p><strong>Name:</strong> {{ user.firstname + " " + user.lastname or 'N/A' }}</p>
-            <p><strong>Email:</strong> {{ user.email or 'N/A' }}</p>
-            <!-- Show role -->
-        </div>
+<div class="profile-container_admin">
+    <div class="profile-header">
+        <h1>{{ user.firstname }} {{ user.lastname }}'s Profile</h1>
     </div>
 
-    {% if editable %}
-    <form method="POST" enctype="multipart/form-data" class="space-y-6">
-
-        <div>
-            <label class="block text-sm font-medium mb-1">Change Profile Photo</label>
-            <input type="file" name="profile_photo" accept="image/*" class="text-sm">
-        </div>
-    {% endif %}
-
-    <!-- Condition for students -->
-    <div class="mb-6">
-            <p class="font-semibold">Notification Preferences:</p>
-            <label><input type="checkbox" {% if user.notify_ta_offer %}checked{% endif %}>
-                Email me when I've been offered a TA Position</label><br>
-            <label><input type="checkbox" {% if user.notify_proctor_assignment %}checked{% endif %}>
-                Email me when I've been assigned a proctor assignment</label>
-        </div>
-
-        {% if editable %}
-        <div class="flex gap-4">
-            <div>
-                <label class="block text-sm">Upload Resume</label>
-                <input type="file" name="resume" class="text-xs">
+    <div class="profile-card">
+        <div class="profile-main">
+            <div class="profile-image">
+                {# Placeholder for profile image #}
+                <img src="https://via.placeholder.com/150" alt="Profile Picture">
             </div>
-            <div>
-                <label class="block text-sm">Upload Schedule</label>
-                <input type="file" name="schedule" class="text-xs">
+            <div class="profile-info">
+                <p><strong>Name:</strong> {{ user.firstname }} {{ user.lastname }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
             </div>
         </div>
-        {% endif %}
-    <!-- Condition for instructor -->
-        <div class="mb-6">
-            <p class="font-semibold">Notification Preferences:</p>
-            <label><input type="checkbox" {% if user.notify_approved %}checked{% endif %}>
-                Email me when my TA request is approved</label><br>
-            <label><input type="checkbox" {% if user.notify_assigned %}checked{% endif %}>
-                Email me when TAs are assigned to my course</label>
+
+        <div class="student-details">
+            <h2>User Details</h2>
+            <p><strong>Student Number:</strong> {% if user.student_number %}{{ user.student_number }}{% else %}N/A{% endif %}</p>
+            <p><strong>Program:</strong> {% if user.student_program %}{{ user.student_program }}{% else %}N/A{% endif %}</p>
+            <p><strong>Year:</strong> {% if user.student_year %}{{ user.student_year }}{% else %}N/A{% endif %}</p>
+            <p><strong>Role:</strong> {{ user.role }}</p>
+            <p><strong>Account Created:</strong> {{ user.created_at }}</p>
+        </p>
         </div>
 
-        <div class="mb-6">
-            <p class="font-semibold">Set default TA requirements for new requests:</p>
-            <label><input type="checkbox" name="require_grade_avg"> Minimum Grade Average:
-                <input type="text" name="grade_avg" class="border px-1 py-0.5 text-sm w-24 ml-2" placeholder="e.g. 75">
-            </label><br>
-            <label><input type="checkbox" name="require_course_grade"> Course Grade Minimum:
-                <input type="text" name="course_grade_min" class="border px-1 py-0.5 text-sm w-24 ml-2" placeholder="e.g. B+">
-            </label><br>
-            <label><input type="checkbox" name="require_experience"> Require Prior TA Experience</label>
+        <div class="profile-actions">
+            <a href="{{ url_for('admin.edit_user', user_id=user.id) }}" class="btn-primary">Edit Profile</a>
         </div>
-
-
-    {% if editable %}
-        <div>
-            <label class="block font-medium text-sm mb-1">Reset Password</label>
-            <input type="password" name="password" placeholder="Password" class="form-input"><br>
-            <input type="password" name="confirm_password" placeholder="Confirm Password" class="form-input">
-            <p class="text-xs text-gray-500 mt-1">
-                ✖ At least 8 characters &nbsp; ✖ One uppercase letter &nbsp; ✖ One lowercase letter &nbsp;
-                ✖ One number &nbsp; ✖ One special character (@$!%*?&^#_~)
-            </p>
-        </div>
-
-        <div>
-            <label class="block font-medium text-sm mb-1">Change Email</label>
-            <input type="email" name="new_email" placeholder="New Email" class="form-input"><br>
-            <input type="email" name="confirm_email" placeholder="Confirm Email" class="form-input">
-        </div>
-
-        <div>
-            <button type="submit" class="btn-primary">Update Settings</button>
-        </div>
-    </form>
-    {% else %}
-        <!-- Condition for Admin and Scheduler -->
-            <a href="{{ url_for('admin.edit_user', user_id=user.id) }}" class="btn-primary mt-4 inline-block">Edit Profile</a>
-        <!-- if current_user.id == user.id  -->
-            <!-- !!!LINK!!!" class="btn-primary mt-4 inline-block">Edit Your Profile</a> -->
-        <!-- endif -->
-    {% endif %}
+        
+    </div>
 </div>
-{% endblock %}
+{% endblock %} 

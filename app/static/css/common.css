@@ -789,6 +789,14 @@ button:hover {
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
+.profile-container_admin{
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
 
 .profile-header h1 {
     font-size: 1.8rem;
@@ -828,6 +836,9 @@ button:hover {
 .ta-rating,
 .ta-comments {
     margin-bottom: 1.5rem;
+}
+.student-details p{
+    margin-top: 1rem;
 }
 
 .student-details h2,

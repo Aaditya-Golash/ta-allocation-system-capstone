@@ -41,7 +41,20 @@
                 {% for app in active_applications %}
                     {% if app.is_active %}
                         <tr>
-                            <td>{{ app.id }}</td><td>{{ app.student_name }}</td><td>{{ app.course_code }} : {{ app.title }}</td>
+                            <td>
+                                <a href="{{ url_for('ta_coordinator.view_application', application_id=app.id) }}">
+                                {{ app.id }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('admin.user_profile', user_id=app.student_id) }}">
+                                    {{ app.student_name }}
+                                </a>
+                            </td><td>
+                                <a href="{{ url_for('ta_coordinator.request_details', course_id=app.course_id) }}">
+                                {{ app.course_code }} : {{ app.title }}
+                                </a>
+                            </td>
                                 <td>
                                     <button>Edit</button>
                                     <form method="POST" action="{{ url_for('admin.remove_applications', app_id=app.id) }}" style="display:inline;">
