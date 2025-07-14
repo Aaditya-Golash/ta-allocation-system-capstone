@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}403 – Forbidden{% endblock %}
+
+{% block content %}
+<style>
+  .error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+    gap: 1rem;
+  }
+  .error-container h1 {
+    font-size: 2.5rem;
+    margin: 0;
+  }
+  .error-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+</style>
+
+<div class="error-container">
+  <h1>403 – Forbidden</h1>
+  <p>Sorry, you don’t have permission to view this page.</p>
+  <div class="error-actions">
+    <!-- browser “back” -->
+    <button onclick="history.back()" class="blue-btn">
+      ← Go Back
+    </button>
+
+    {# if anonymous, role_name == 'Login', so link to login #}
+    {% if role_name == 'Login' %}
+      <a href="{{ back_url }}" class="blue-btn">
+        Return to Login
+      </a>
+    {% else %}
+      <a href="{{ back_url }}" class="blue-btn">
+        Return to {{ role_name }} Dashboard
+      </a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
