@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, abort, session
+from flask import Blueprint, render_template, request, redirect, url_for, abort, session, flash
 from flask_security import auth_required, current_user
 from app.extensions import db
 from app.models import (
@@ -191,7 +191,7 @@ def instructor_requests(course_id):
         .filter(TARequest.id == None)  # No TARequest linked to course
         .all()
     )
-
+    flash(f"Request for Course '{course_code} {course_title}' submitted successfully!", "success")
     return render_template(
         'instructor/instructor_requests.html',
         course_id=course_id,

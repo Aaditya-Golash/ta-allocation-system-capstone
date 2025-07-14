@@ -4,8 +4,19 @@
 
   {% block content %}
   <div class="dashboard-container">
-    <h1 class="page-title">Instructor Dashboard</h1>
-
+    <div class="header-row">
+      <h1 class="page-title">Instructor Dashboard</h1>
+      <!-- Display Flashed Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+              {% for category, message in messages %}
+                  <div class="flash-message flash-{{ category }}">
+                      {{ message }}
+                  </div>
+              {% endfor %}
+          {% endif %}
+      {% endwith %}
+    </div>
     <!-- TA Request Status Table -->
     <div class="course-container no-scroll">
       <h2>My Courses - TA Request Status</h2>
@@ -69,7 +80,7 @@
           {% if courses %}
             {% for item in courses %}
               <tr>
-                <td class="text-center"><strong>{{ item.course.course_code }}</strong></td>
+                <td class="text-center"><strong>{{ item.course.course_code }} - {{ item.course.title }}</strong></td>
                 <td class="text-center">
                   {% if item.assigned_students %}
                     {% for student in item.assigned_students %}

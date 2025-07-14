@@ -1821,3 +1821,10 @@ textarea {
     border: 1px dashed #ccc;
     border-radius: 0.5rem;
 }
+
+.header-row {
+  display: flex;
+  align-items: center;       /* vertically center items */
+  gap: 1rem;                 /* space between title and messages */
+  flex-wrap: wrap;           /* wrap if needed on small screens */
+}
