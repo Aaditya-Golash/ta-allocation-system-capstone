@@ -147,11 +147,6 @@ def seed():
                 course_id=2,
                 status=TARequestStatus.Pending
             ),
-            TARequest(
-                instructor_id=6,
-                course_id=2,
-                status=TARequestStatus.Pending
-            )
         ]
         db.session.add_all(ta_requests)
         db.session.commit()

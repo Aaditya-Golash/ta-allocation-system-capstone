@@ -32,7 +32,6 @@ def instructor_dashboard():
         # Determine request status
         all_requests = TARequest.query.filter_by(
             course_id=course.id,
-            instructor_id=instructor_id
         ).all()
         if not all_requests:
             status = "Not Requested"
@@ -52,7 +51,7 @@ def instructor_dashboard():
         latest_req = (
             TARequest
             .query
-            .filter_by(course_id=course.id, instructor_id=instructor_id)
+            .filter_by(course_id=course.id)
             .order_by(TARequest.id.desc())
             .first()
         )
