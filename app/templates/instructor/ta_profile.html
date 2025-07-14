@@ -36,11 +36,12 @@
             <div class="comments-box">
                 <p>{{ ta.comments }}</p>
             </div>
+                <br>
+            <div>
+                <a href="{{ url_for('instructors.ta_reviews', ta_id=ta.id) }}" class="btn btn-primary">Leave a Review</a>
+            </div>
         </div>
 
-        <div class="profile-actions">
-            <a href="{{ url_for('instructors.ta_reviews', ta_id=ta.id) }}" class="btn btn-primary">Leave a Review</a>
-        </div>
     </div>
 </div>
 {% endblock %} 

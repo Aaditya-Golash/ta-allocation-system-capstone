@@ -25,9 +25,11 @@
             {% for item in courses %}
             <tr>
               <td>
-                <strong>{{ item.course.course_code }}</strong><br>
-                {{ item.course.title }}<br>
-                {{ item.course.term }} {{ item.course.section }}
+                <a href="{{ url_for('ta_coordinator.request_details', course_id=item.course.id) }}">
+                  <strong>{{ item.course.course_code }}</strong><br>
+                  {{ item.course.title }}<br>
+                  {{ item.course.term }} {{ item.course.section }}
+                </a>
               </td>
               <td class="text-center">{{ item.lab_count }}</td>
               {# <td class="text-center">{{ item.assigned_count }}/{{ item.lab_count }}</td> #}
@@ -71,7 +73,7 @@
                 <td class="text-center">
                   {% if item.assigned_students %}
                     {% for student in item.assigned_students %}
-                      <a href="" class="clickable-link">{{ student.firstname }} {{ student.lastname }}</a>{% if not loop.last %}, {% endif %}
+                      <a href="{{ url_for('instructors.ta_profile', ta_id=student.id)}}" class="clickable-link">{{ student.firstname }} {{ student.lastname }}</a>{% if not loop.last %}, {% endif %}
                     {% endfor %}
                   {% else %}
                     No TAs assigned
