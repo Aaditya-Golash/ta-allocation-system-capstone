@@ -1,104 +1,63 @@
-
-# Cycle 16
-  ## Tuesday (8/7)
+# Cycle 17
+  ## Friday (11/7)
 
   ### Timesheet
-  ![alt text](image-39.png)
+  ![alt text](image-43.png)
+
   ### Current Tasks (Provide sufficient detail)
-    * #1: PRs on [299](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/299), [300](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/300), [291](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/291)
-    * #2: Identifying bugs
+    * #1: Populating Project Board
+    * #2: Team Logs
+    * #3: Team meeting and Scott meeting
+    * #4: PRs [310](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/310), [303](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/303)
+    * #5: Bug Fixing for student portal
+  ---
+
+  ## Saturday (12/7)
+
+  ### Timesheet
+  ![alt text](image-44.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Bug Fixing for student portal
+    * #2: PRs [422](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/422), [311](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/311), [421](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/421), [424](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/424), [425](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/425)
+  ---
+
+  ## Sunday (13/7)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PRs [424](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/424), [428](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/428) 
+    * #2: Personal Logs
     
   ---
-  ## Wednesday (9/7)
 
-  ### Timesheet
-  ![alt text](image-40.png)
-  ### Current Tasks (Provide sufficient detail)
-    Not Applicable
-  ---
+  ## Monday (14/7)
 
-  ## Thursday (10/7)
-  ![alt text](image-42.png)
   ### Timesheet
 
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: PRs on [306](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/306), [305](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/305)
-    * #2: Team Logs
-    * #3: Personal Logs
-    * #4: Identifying bugs
-    * #5: Peer review
-    * #6: Started on bug fixing
-
-  ---
-
-    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
-
-  Reflection
-  This cycle was slower than anticipated. While a few PRs were completed and bug identification began, overall progress was limited. I managed to contribute through several PRs, log updates, and initial bug fixes, but the team's overall momentum wasn't where it needed to be.
-
-  Retrospective
-  We need to be more accountable to the timelines we set and communicate more proactively. Our process is solid in structure but isn’t being executed with the consistency required.
-  
-  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * Get through the list of bugs identified and get the site prepared for testing on Tuesday
-
-
-# Cycle 15
-  ## Friday (04/07)
-
-  ### Timesheet
-  ![alt text](image-35.png)
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Meeting with team 
-    * #2: Activate coordinator portal
-  ---
-
-  ## Saturday (05/07)
-
-  ### Timesheet
-  ![alt text](image-36.png)
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Not Applicable
-  ---
-
-  ## Sunday (06/07)
-  
-  ### Timesheet
-  ![alt text](image-37.png)
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: PRs on [286](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/286), [276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276), [285](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/285)
-    * #2: Adjusting my own PR for requested changes
-    * #3: My own logs
-  ---
-
-  ## Monday (07/07)
-
-  ### Timesheet
-  ![alt text](image-38.png)
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: PR for [280](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/280)
-    * #2: Team meeting with Sam
+    * #1: 
+    * #2: 
   ---
 
   ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
   
-  We unfrotunately did not get much done as we encountered issues getting MVP together, I think we managed to get much done for the MVP deadline and just need a lot of correction moving forward.
 
   Retrospective
-  The process is going a bit rough but we are working hard on making sure we fix issues before moving forward from now on which will hopefully help us be more efficient moving forward.
+
 
 
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * Fix issues with the frontend of the site
-    * Develop more testing
-    * Get ready to start development again
+    * 
+    * 
+    * 
+
+
 
 
 # Cycle 2 and 3
@@ -710,6 +669,107 @@
   
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
     * Continue pushing towards a clean useable MVP
+
+# Cycle 15
+  ## Friday (04/07)
+
+  ### Timesheet
+  ![alt text](image-35.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Meeting with team 
+    * #2: Activate coordinator portal
+  ---
+
+  ## Saturday (05/07)
+
+  ### Timesheet
+  ![alt text](image-36.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Not Applicable
+  ---
+
+  ## Sunday (06/07)
+  
+  ### Timesheet
+  ![alt text](image-37.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PRs on [286](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/286), [276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276), [285](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/285)
+    * #2: Adjusting my own PR for requested changes
+    * #3: My own logs
+  ---
+
+  ## Monday (07/07)
+
+  ### Timesheet
+  ![alt text](image-38.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PR for [280](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/280)
+    * #2: Team meeting with Sam
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  
+  We unfrotunately did not get much done as we encountered issues getting MVP together, I think we managed to get much done for the MVP deadline and just need a lot of correction moving forward.
+
+  Retrospective
+  The process is going a bit rough but we are working hard on making sure we fix issues before moving forward from now on which will hopefully help us be more efficient moving forward.
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Fix issues with the frontend of the site
+    * Develop more testing
+    * Get ready to start development again
+
+
+# Cycle 16
+  ## Tuesday (8/7)
+
+  ### Timesheet
+  ![alt text](image-39.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PRs on [299](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/299), [300](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/300), [291](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/291)
+    * #2: Identifying bugs
+    
+  ---
+  ## Wednesday (9/7)
+
+  ### Timesheet
+  ![alt text](image-40.png)
+  ### Current Tasks (Provide sufficient detail)
+    Not Applicable
+  ---
+
+  ## Thursday (10/7)
+  ![alt text](image-42.png)
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PRs on [306](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/306), [305](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/305)
+    * #2: Team Logs
+    * #3: Personal Logs
+    * #4: Identifying bugs
+    * #5: Peer review
+    * #6: Started on bug fixing
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This cycle was slower than anticipated. While a few PRs were completed and bug identification began, overall progress was limited. I managed to contribute through several PRs, log updates, and initial bug fixes, but the team's overall momentum wasn't where it needed to be.
+
+  Retrospective
+  We need to be more accountable to the timelines we set and communicate more proactively. Our process is solid in structure but isn’t being executed with the consistency required.
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Get through the list of bugs identified and get the site prepared for testing on Tuesday
 
 ___________________________________________________________________________________________________
 
