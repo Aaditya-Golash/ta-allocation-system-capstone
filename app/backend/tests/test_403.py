@@ -25,10 +25,10 @@ def login(client):
         # coordinator: cannot access student → back to Coordinator Dashboard
         ("bbb@gmail.com", "dummyhash3", "/students/dashboard","Coordinator","ta_coordinator.dashboard"),
         # admin: cannot access instructor → back to Admin Dashboard
-        ("ccc@gmail.com", "dummyhash4", "/instructors/",      "Admin",       "admin.dashboard"),
+        ("ccc@gmail.com", "dummyhash4", "/instructors/",      "Admin",       "admin.admin_dashboard"),
     ]
 )
-def test_role_based_403(client, db_session, app, login,
+def test_role_based_403(client, db_session, app, login, sample_users,
                         email, password, forbidden_url, role, endpoint):
     # 1) log in
     resp = login(email, password)
