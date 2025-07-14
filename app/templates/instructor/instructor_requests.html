@@ -43,6 +43,18 @@
                value="{{ existing.min_gpa or '' }}" />
       </div>
 
+       <div class="form-grid" style="margin-bottom: 1.5rem; align-items: center;">
+        <div class="checkbox-group">
+          <input type="checkbox"
+                name="hasTAdBefore"
+                id="hasTAdBefore"
+                {% if existing.has_tad_before %}checked{% endif %} />
+          <label for="hasTAdBefore" class="checkbox-label">
+            Student must have TA'd before
+          </label>
+        </div>
+      </div>
+
       <div class="form-group">
         <label class="form-label">Minimum Grade in Course</label>
         <select name="minGrade" class="form-select" required>
@@ -83,27 +95,6 @@
           </option>
           {% endfor %}
         </select>
-      </div>
-    </div>
-
-    <div class="form-grid" style="margin-bottom: 1.5rem; align-items: center;">
-      <div class="checkbox-group">
-        <input type="checkbox"
-               name="mustHaveTaken"
-               id="mustHaveTaken"
-               {% if existing.must_have_taken %}checked{% endif %} />
-        <label for="mustHaveTaken" class="checkbox-label">
-          Must have taken the course before
-        </label>
-      </div>
-      <div class="checkbox-group">
-        <input type="checkbox"
-               name="hasTAdBefore"
-               id="hasTAdBefore"
-               {% if existing.has_tad_before %}checked{% endif %} />
-        <label for="hasTAdBefore" class="checkbox-label">
-          Student must have TA'd before
-        </label>
       </div>
     </div>
 

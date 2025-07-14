@@ -122,7 +122,6 @@ def instructor_requests(course_id):
             "min_grade": min_grade,
             "how_recent": how_recent,
             "academic_level": academic_level,
-            "must_have_taken": must_have_taken,
             "has_tad_before": has_tad_before,
             "min_rating": min_rating,
             "preferred_roles": roles
