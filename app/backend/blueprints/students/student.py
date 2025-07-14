@@ -24,6 +24,7 @@ def student_dashboard():
     courses = (
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
+        .join(TARequest, Course.id == TARequest.course_id)
         .filter(Course.is_active == True)
         .all()
     )
@@ -44,7 +45,7 @@ def student_dashboard():
 def apply_to_course(course_id):
 
     # THIS IS TEMPORARY AND NEEDS RBA
-    student_id = 1  # TODO TEMPORARY
+    student_id = current_user.id
     
     course = Course.query.get_or_404(course_id)
     if not course.is_active:
