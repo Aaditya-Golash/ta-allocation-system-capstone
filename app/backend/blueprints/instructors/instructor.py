@@ -156,6 +156,8 @@ def instructor_requests(course_id):
             db.session.add(new_resp)
 
         db.session.commit()
+        course = Course.query.get(course_id)
+        flash(f"Request for Course '{course.course_code} {course.title}' submitted successfully!", "success")
         return redirect(url_for('instructors.dashboard'))
 
     # GET: prefill form if existing
@@ -191,7 +193,7 @@ def instructor_requests(course_id):
         .filter(TARequest.id == None)  # No TARequest linked to course
         .all()
     )
-    flash(f"Request for Course '{course_code} {course_title}' submitted successfully!", "success")
+
     return render_template(
         'instructor/instructor_requests.html',
         course_id=course_id,

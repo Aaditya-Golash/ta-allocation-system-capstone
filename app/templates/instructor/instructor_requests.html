@@ -128,10 +128,13 @@
                    name="roles"
                    id="role_{{ role }}"
                    value="{{ role }}"
-                   {% if role in roles %}checked{% endif %} />
+                   {% if role in roles %}checked{% endif %}/>
             <label for="role_{{ role }}" class="checkbox-label">{{ role }}</label>
           </div>
           {% endfor %}
+          <div id="role-error" class="error-message">
+            You should select at least one role.
+          </div>
         </div>
       </div>
     </div>
@@ -153,11 +156,14 @@ function validateForm(evt) {
 
   // 2) Ensure at least one preferred-role checkbox is checked
   const checkboxes = Array.from(document.querySelectorAll('input[name="roles"]'));
+  const errorDiv = document.getElementById('role-error');
   if (!checkboxes.some(cb => cb.checked)) {
-    checkboxes[0].setCustomValidity('Please select at least one preferred role.');
-    checkboxes[0].reportValidity();
-    checkboxes[0].setCustomValidity('');
+    evt.preventDefault();
+    errorDiv.classList.add('show');  // Show error message
+    checkboxes[0].focus();
     return false;
+  } else {
+    errorDiv.classList.remove('show');
   }
 
   const courseSelect = document.querySelector('select[name="selected_course_id"]');

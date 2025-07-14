@@ -1263,7 +1263,7 @@ textarea {
   display: block;
   width: 100%;
   padding: 0.75rem 1.5rem;
-  background-color: #0055a5;
+  background-color: #002145;
   color: white;
   border: none;
   border-radius: 4px;
@@ -1822,9 +1822,25 @@ textarea {
     border-radius: 0.5rem;
 }
 
+#error-message, #role-error {
+  display: none;
+  color: red;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+}
+
 .header-row {
   display: flex;
   align-items: center;       /* vertically center items */
   gap: 1rem;                 /* space between title and messages */
   flex-wrap: wrap;           /* wrap if needed on small screens */
+}
+
+#role-error{
+    display: flex;
+    visibility: hidden;
+}
+
+#error.show, #role-error.show {
+  visibility: visible;
 }
