@@ -148,8 +148,28 @@ def seed():
                 status=TARequestStatus.Pending
             ),
             TARequest(
+                instructor_id=2,
+                course_id=8,
+                status=TARequestStatus.Pending
+            ),
+            TARequest(
+                instructor_id=2,
+                course_id=9,
+                status=TARequestStatus.Pending
+            ),
+            TARequest(
                 instructor_id=6,
-                course_id=2,
+                course_id=6,
+                status=TARequestStatus.Pending
+            ),
+            TARequest(
+                instructor_id=6,
+                course_id=7,
+                status=TARequestStatus.Pending
+            ),
+            TARequest(
+                instructor_id=6,
+                course_id=10,
                 status=TARequestStatus.Pending
             )
         ]
@@ -217,9 +237,86 @@ def seed():
                     "min_rating": "3.5",
                     "preferred_roles": ["Lab Support"]
                 }
+            ),
+            InstructorRequestResponse(
+                request_id=3,
+                r_question_id=sample_question.id,
+                r_responses_details={
+                    "num_tas": "18",
+                    "min_gpa": "3.0",
+                    "min_grade": "B+",
+                    "how_recent": "Within 3 year",
+                    "academic_level": "Year 2",
+                    "must_have_taken": False,
+                    "has_tad_before": True,
+                    "min_rating": "3.5",
+                    "preferred_roles": ["Lab Support"]
+                }
+            ),
+            InstructorRequestResponse(
+                request_id=4,
+                r_question_id=sample_question.id,
+                r_responses_details={
+                    "num_tas": "3",
+                    "min_gpa": "3.0",
+                    "min_grade": "B+",
+                    "how_recent": "Within 1 year",
+                    "academic_level": "Year 4",
+                    "must_have_taken": False,
+                    "has_tad_before": True,
+                    "min_rating": "3.5",
+                    "preferred_roles": ["Lab Support"]
+                }
+            ),
+            InstructorRequestResponse(
+                request_id=5,
+                r_question_id=sample_question.id,
+                r_responses_details={
+                    "num_tas": "2",
+                    "min_gpa": "3.2",
+                    "min_grade": "B-",
+                    "how_recent": "Within 2 years",
+                    "academic_level": "Year 4",
+                    "must_have_taken": True,
+                    "has_tad_before": False,
+                    "min_rating": "4.0",
+                    "preferred_roles": ["Grading", "Office Hours"],
+                    "preferred_students": "Student One" 
+                }
+            ),
+            InstructorRequestResponse(
+                request_id=6,
+                r_question_id=sample_question.id,
+                r_responses_details={
+                    "num_tas": "2",
+                    "min_gpa": "3.2",
+                    "min_grade": "A+",
+                    "how_recent": "Within 2 years",
+                    "academic_level": "Year 3",
+                    "must_have_taken": True,
+                    "has_tad_before": False,
+                    "min_rating": "3.0",
+                    "preferred_roles": ["Grading", "Office Hours"],
+                    "preferred_students": "Student One" 
+                }
+            ),
+            InstructorRequestResponse(
+                request_id=7,
+                r_question_id=sample_question.id,
+                r_responses_details={
+                    "num_tas": "2",
+                    "min_gpa": "3.5",
+                    "min_grade": "A+",
+                    "how_recent": "Within 2 years",
+                    "academic_level": "Year 4",
+                    "must_have_taken": True,
+                    "has_tad_before": False,
+                    "min_rating": "3.0",
+                    "preferred_roles": ["Grading", "Office Hours"],
+                    "preferred_students": "Student Two" 
+                }
             )
         ]
-
         db.session.add_all(instructor_responses)
         db.session.commit()
 
@@ -402,9 +499,6 @@ def seed():
         ]
         db.session.add_all(dates)
         db.session.commit()
-
-    
-
 
         print("Seeding completed successfully.")
     except Exception as e:
