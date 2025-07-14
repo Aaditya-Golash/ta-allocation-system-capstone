@@ -35,7 +35,7 @@ def create_app(test_config=None):
     )
 
     
-
+    
     @app.route('/static/css/<path:filename>')
     def css_static(filename):
         return send_from_directory(css_path, filename)
@@ -96,10 +96,38 @@ def create_app(test_config=None):
 
     db.init_app(app)
     register_blueprints(app)
+
     @app.errorhandler(404)
     def page_not_found(err):
         # renders templates/error_pages/404.html
         return render_template('error_pages/404.html'), 404
+
+    @app.errorhandler(403)
+    def forbidden(error):
+        from flask_security import current_user
+        role_map = {
+            'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
+            'instructor': ('instructors.dashboard',  'Instructor'),
+            'student':    ('students.student_dashboard',    'Student'),
+            'admin':      ('admin.admin_dashboard',       'Admin'),
+        }
+
+        for role, (endpoint, label) in role_map.items():
+            if current_user.is_authenticated and current_user.has_role(role):
+                return render_template(
+                    'error_pages/403.html',
+                    back_url  = url_for(endpoint),
+                    role_name = label
+                ), 403
+
+        # anonymous (or unrecognised) users go to login
+        return render_template(
+            'error_pages/403.html',
+            back_url  = url_for('security.login'),
+            role_name = 'Login'
+        ), 403
+
+
 
     # This decorator runs after every request. It is responsible for ensuring that pages that contain sensitive info, like
     # routes that require authentication and the login page, are not cached in the browser.

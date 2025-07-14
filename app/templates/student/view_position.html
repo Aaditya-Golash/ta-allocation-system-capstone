@@ -8,7 +8,6 @@
 
     <div class="form-section">
         <p><strong>Instructor:</strong> {{ course.instructor }}</p>
-        <p><strong>Description:</strong> {{ course.description }}</p>
         <p><strong>Number of TAs Requested:</strong> {{ course.num_requested_tas }}</p>
         <p><strong>Minimum GPA:</strong> {{ course.minimum_grade }}</p>
         <p><strong>Prior Course Required:</strong> {{ course.prior_course_taken }}</p>
@@ -28,7 +27,7 @@
                         <button type="submit" class="btn-primary">Decline Offer</button>
                     </form>
                 {% elif course.has_applied %}
-                    <form method="POST" action="{{ url_for('students.withdraw_application', application_id=course.id) }}">
+                    <form method="POST" action="{{ url_for('students.withdraw_application', application_id=course.id) }}" onsubmit="return confirm('Are you sure you want to withdraw this application?');">
                         <button type="submit" class="btn-primary">Withdraw Application</button>
                     </form>
                 {% else %}
