@@ -1809,3 +1809,15 @@ textarea {
     border: 1px solid transparent;
     border-radius: 0.375rem;
 }
+
+.no-data-message{
+    text-align: center;
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #f9fafb;
+    color: #555;
+    font-size: 1rem;
+    font-style: italic;
+    border: 1px dashed #ccc;
+    border-radius: 0.5rem;
+}

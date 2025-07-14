@@ -21,30 +21,35 @@
           </tr>
         </thead>
         <tbody>
-          {% for item in courses %}
-          <tr>
-            <td>
-              <strong>{{ item.course.course_code }}</strong><br>
-              {{ item.course.title }}<br>
-              {{ item.course.term }} {{ item.course.section }}
-            </td>
-            <td class="text-center">{{ item.lab_count }}</td>
-            {# <td class="text-center">{{ item.assigned_count }}/{{ item.lab_count }}</td> #}
-            <td class="text-center">{{ item.assigned_count }}/{{ item.requested_count }}</td>
-            <td class="text-center">{{ item.request_status }}</td>
-            <td class="text-center">
-              {% if item.request_status == "Not Requested" %}
-                <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id, course_code=item.course.course_code, course_title=item.course.title) }}" class="btn-course-card-like">Request TAs</a>
+          {% if courses %}
+            {% for item in courses %}
+            <tr>
+              <td>
+                <strong>{{ item.course.course_code }}</strong><br>
+                {{ item.course.title }}<br>
+                {{ item.course.term }} {{ item.course.section }}
+              </td>
+              <td class="text-center">{{ item.lab_count }}</td>
+              {# <td class="text-center">{{ item.assigned_count }}/{{ item.lab_count }}</td> #}
+              <td class="text-center">{{ item.assigned_count }}/{{ item.requested_count }}</td>
+              <td class="text-center">{{ item.request_status }}</td>
+              <td class="text-center">
+                {% if item.request_status == "Not Requested" %}
+                  <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id, course_code=item.course.course_code, course_title=item.course.title) }}" class="btn-course-card-like">Request TAs</a>
 
-              {% else %}
-                <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id, course_code=item.course.course_code, course_title=item.course.title) }}" class="btn-course-card-like">Update Request</a>
+                {% else %}
+                  <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id, course_code=item.course.course_code, course_title=item.course.title) }}" class="btn-course-card-like">Update Request</a>
 
-              {% endif %}
-            </td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+            {% endif %}
+          </tbody>
+        </table>
+      {% if not courses %}
+      <p class="no-data-message" style="text-align: center;">No courses found.</p>
+      {% endif %}
     </div>
 
     <!-- Assigned Teaching Assistants Table -->
@@ -59,22 +64,27 @@
           </tr>
         </thead>
         <tbody>
-          {% for item in courses %}
-          <tr>
-            <td class="text-center"><strong>{{ item.course.course_code }}</strong></td>
-            <td class="text-center">
-              {% if item.assigned_students %}
-                {% for student in item.assigned_students %}
-                  <a href="" class="clickable-link">{{ student.firstname }} {{ student.lastname }}</a>{% if not loop.last %}, {% endif %}
-                {% endfor %}
-              {% else %}
-                No TAs assigned
-              {% endif %}
-            </td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+          {% if courses %}
+            {% for item in courses %}
+              <tr>
+                <td class="text-center"><strong>{{ item.course.course_code }}</strong></td>
+                <td class="text-center">
+                  {% if item.assigned_students %}
+                    {% for student in item.assigned_students %}
+                      <a href="" class="clickable-link">{{ student.firstname }} {{ student.lastname }}</a>{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                  {% else %}
+                    No TAs assigned
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+            {% endif %}
+          </tbody>
+        </table>
+      {% if not courses %}
+      <p class="no-data-message" style="text-align: center;">No TA assigned.</p>
+      {% endif %}
     </div>
   </div>
   {% endblock %}
