@@ -73,7 +73,12 @@ def test_student_dashboard_lists_courses(client, db_session, sample_users):
 
     instructor = sample_users['instructor']
     course = Course(course_code="COSC200", title="Data Structures", instructor_id=instructor.id, section='001', is_active=True)
-    db_session.add(course)
+    course_2 = Course(course_code="COSC499", title="Capstone", instructor_id=instructor.id, section='001', is_active=True)
+    db_session.add_all([course, course_2])
+    db_session.flush()
+
+    request = TARequest(instructor_id=instructor.id, course_id=course.id)
+    db_session.add(request)
     db_session.commit()
 
     student = sample_users['student']
@@ -83,3 +88,8 @@ def test_student_dashboard_lists_courses(client, db_session, sample_users):
     assert response.status_code == 200
     assert b"COSC200" in response.data
     assert b"Data Structures" in response.data
+    assert b"COSC499" not in response.data
+    assert b"Capstone" not in response.data
+
+
+
