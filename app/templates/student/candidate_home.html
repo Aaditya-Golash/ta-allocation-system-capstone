@@ -31,9 +31,9 @@
                     <td>{{ app.date }}</td>
                     <td>
                         {% if app.status == 'Pending' %}
-                        <form method="POST" action="{{ url_for('students.withdraw_application', application_id=app.id) }}">
-                            <button type="submit" class="btn-primary">Withdraw</button>
-                        </form>
+                            <form method="POST" action="{{ url_for('students.withdraw_application', application_id=app.id) }}" onsubmit="return confirm('Are you sure you want to withdraw this application?');">
+                                <button type="submit" class="btn-primary">Withdraw</button>
+                            </form>
                         {% endif %}
                     </td>
                 </tr>

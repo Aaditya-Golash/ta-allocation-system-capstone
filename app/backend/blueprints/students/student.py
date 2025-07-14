@@ -81,29 +81,20 @@ def view_position(course_id):
     request_data = {}
 
     if request_record:
-        responses = (
-            db.session.query(InstructorRequestResponse, InstructorRequestQuestion)
-            .join(InstructorRequestQuestion, InstructorRequestResponse.r_question_id == InstructorRequestQuestion.id)
-            .filter(InstructorRequestResponse.request_id == request_record.id)
-            .all()
-        )
+        response_record = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
 
-        question_map = {
-            "Number of Teaching Assistant Requested": "num_requested_tas",
-            "Minimum Grade Point Average": "minimum_grade",
-            "Required Academic Level": "academic_level",
-            "Is previous TA Experience Preferred?": "ta_experience_preferred",
-            "Specific students you would like to request:": "preferred_students",
-            "How recently should the TA have taken this course?": "course_taken_within",
-            "Minimum TA Rating": "minimum_ta_rating",
-            "Does the student need to have taken the course before": "prior_course_taken"
-        }
-
-        for response, question in responses:
-            answer = response.r_responses_details.get("answer", "")
-            mapped_key = question_map.get(question.question_text)
-            if mapped_key:
-                request_data[mapped_key] = answer
+        if response_record:
+            details = response_record.r_responses_details or {}
+            request_data = {
+                "num_requested_tas": details.get("num_tas"),
+                "minimum_grade": details.get("min_grade"),
+                "academic_level": details.get("academic_level"),
+                "ta_experience_preferred": details.get("has_tad_before"),
+                "preferred_students": details.get("preferred_students"),
+                "course_taken_within": details.get("how_recent"),
+                "minimum_ta_rating": details.get("min_rating"),
+                "prior_course_taken": details.get("must_have_taken"),
+            }
 
     has_applied = (
         TAApplication.query
