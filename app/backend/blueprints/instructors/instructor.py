@@ -21,7 +21,7 @@ def before_instructors_request():
 @instructors_bp.route('/', endpoint='dashboard')
 def instructor_dashboard():
     instructor_id = current_user.id
-    courses = Course.query.filter_by(instructor_id=instructor_id).all()
+    courses = Course.query.filter_by(instructor_id=instructor_id, is_active=True).all()
 
     course_info = []
     for course in courses:
