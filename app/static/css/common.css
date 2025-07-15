@@ -1673,3 +1673,37 @@ textarea {
     cursor: move;
     font-weight: 500;
 }
+
+.availability.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 1rem;
+}
+
+.availability-scroll {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.availability-grid {
+    display: grid;
+    grid-template-columns: 60px repeat(5, 1fr);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.availability-grid div {
+    padding: 6px;
+}
+
+.availability-grid input[type="checkbox"] {
+    transform: scale(0.9);
+}
+
+.button-center {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}

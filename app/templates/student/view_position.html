@@ -8,7 +8,6 @@
 
     <div class="form-section">
         <p><strong>Instructor:</strong> {{ course.instructor }}</p>
-        <p><strong>Description:</strong> {{ course.description }}</p>
         <p><strong>Number of TAs Requested:</strong> {{ course.num_requested_tas }}</p>
         <p><strong>Minimum GPA:</strong> {{ course.minimum_grade }}</p>
         <p><strong>Prior Course Required:</strong> {{ course.prior_course_taken }}</p>
@@ -18,37 +17,25 @@
         <p><strong>Minimum TA Rating:</strong> {{ course.minimum_ta_rating }}</p>
         <p><strong>Preferred Students:</strong> {{ course.preferred_students }}</p>
 
-        <div class="button-group" style="justify-content: center;">
-            {% if course.assigned_status == 'Pending' %}
-                <form method="POST" action="{{ url_for('students.accept_offer', course_id=course.id) }}">
-                    <button type="submit" class="btn-primary">Accept Offer</button>
-                </form>
-                <form method="POST" action="{{ url_for('students.decline_offer', course_id=course.id) }}">
-                    <button type="submit" class="btn-primary">Decline Offer</button>
-                </form>
-
-            {% elif course.assigned_status == 'Accepted' %}
-                <span>You have accepted this position.</span>
-
-            {% elif course.assigned_status == 'Confirmed' %}
-                <span>You have accepted this position.</span>
-
-            {% elif course.assigned_status == 'Declined' %}
-                <span>You declined this position.</span>
-
-            {% elif course.has_applied and not course.assigned_status %}
-                <form method="POST" action="{{ url_for('students.withdraw_application', application_id=course.id) }}">
-                    <button type="submit" class="btn-primary">Withdraw Application</button>
-                </form>
-
-            {% elif course.application_status == 'Rejected' %}
-                <span>You declined this position.</span>
-
-            {% else %}
-                <form method="POST" action="{{ url_for('students.apply_to_course', course_id=course.id) }}">
-                    <button type="submit" class="btn-primary">Apply to this Position</button>
-                </form>
-            {% endif %}
+        <div class="button-group">
+            <div class="button-group">
+                {% if course.assigned_status == 'Pending' %}
+                    <form method="POST" action="{{ url_for('students.accept_offer', course_id=course.id) }}">
+                        <button type="submit" class="btn-primary">Accept Offer</button>
+                    </form>
+                    <form method="POST" action="{{ url_for('students.decline_offer', course_id=course.id) }}">
+                        <button type="submit" class="btn-primary">Decline Offer</button>
+                    </form>
+                {% elif course.has_applied %}
+                    <form method="POST" action="{{ url_for('students.withdraw_application', application_id=course.id) }}" onsubmit="return confirm('Are you sure you want to withdraw this application?');">
+                        <button type="submit" class="btn-primary">Withdraw Application</button>
+                    </form>
+                {% else %}
+                    <form method="POST" action="{{ url_for('students.apply_to_course', course_id=course.id) }}">
+                        <button type="submit" class="btn-primary">Apply to this Position</button>
+                    </form>
+                {% endif %}
+            </div>
         </div>
     </div>
 </div>
