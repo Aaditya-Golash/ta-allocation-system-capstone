@@ -1003,6 +1003,6 @@ Unfortunately, we were lacking on testing and a few PRs had issues given new rou
 
 * Ensure tests pass and CI remains green with latest environment changes
 
-* Work on revised route protection strategy using the new auth method
+* Work on assigned tasks and test cases
 
 * Continue contributing to team documentation and dev process cleanup 
