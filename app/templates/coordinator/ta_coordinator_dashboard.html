@@ -81,7 +81,7 @@
         </tr>
       </thead>
       <tbody>
-        {% for application, student, course in applications %}
+        {% for application, student, course, assignment in applications %}
           <tr>
             <td>
               <a href="{{ url_for('ta_coordinator.view_application', application_id=application.id) }}"
