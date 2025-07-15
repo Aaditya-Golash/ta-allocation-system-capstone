@@ -130,7 +130,7 @@ def view_position(course_id):
 
 @students_bp.route('/home')
 def candidate_home():
-    student_id = 1  ## TODO TEMPORARY
+    student_id = current_user.id
     AssignmentAlias = aliased(TAAssignment)
 
     pending_applications = (
