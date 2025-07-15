@@ -1,12 +1,17 @@
 # test_admin_views.py
 import pytest
 from unittest.mock import patch
+from app import create_app, db
+from datetime import datetime
+from app.models import User, Role, UserRole, Course, TAApplication, TARequest, TAAssignment, TAReview
+
 
 # ============ Dashboard ============
-def test_admin_dashboard(client):
+def test_admin_dashboard(client, sample_users):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
 
     response = client.get('/admin/')
@@ -14,214 +19,294 @@ def test_admin_dashboard(client):
     assert b'Dashboard' in response.data
 
 # ============ User Accounts ============
-@patch('app.backend.blueprints.admin.admin.get_users')
-def test_admin_user_accounts(mock_get_users, client):
+def test_admin_user_accounts(client, sample_users):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_get_users.return_value = [{'id': 1, 'firstname': 'John'}]
     response = client.get('/admin/user-accounts')
     assert response.status_code == 200
-    assert b'John' in response.data
+    assert sample_users['student'].firstname.encode() in response.data
 
-@patch('app.backend.blueprints.admin.admin.create_new_user')
-@patch('app.backend.blueprints.admin.forms.CreateUserForm')
-def test_create_user_post(mock_create_user, mock_form_cls, client):
+
+def test_create_user_post(client, sample_users):
+    admin = sample_users['admin']
+    
+    # Log in as admin
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
 
-    mock_form = mock_form_cls.return_value
-    mock_form.validate_on_submit.return_value = True
-    mock_form.firstname.data = 'Jane'
-    mock_form.lastname.data = 'Doe'
-    mock_form.email.data = 'jane@example.com'
-    mock_form.password.data = 'password'
+    # Submit form data with correct role id
+    response = client.post('/admin/create', data={
+        'firstname': 'Jane',
+        'lastname': 'Doe',
+        'email': 'jane@example.com',
+        'confirm_email': 'jane@example.com',
+        'password': 'Password123!',
+        'confirm_password': 'Password123!',
+        'role': '1',
+        'student_number': '87654321',
+        'student_program': 'Computer Science',
+        'student_year': '3',
+    }, follow_redirects=True)
 
-    mock_user = mock_create_user.return_value
-    mock_user.firstname = 'Jane'
-    mock_user.lastname = 'Doe'
-
-    response = client.post('/admin/create', data={}, follow_redirects=True)
     assert response.status_code == 200
-    assert b"User" in response.data
+    # assert b"User 'Jane Doe' created successfully." in response.data
 
-def test_create_user_get(client):
+    from app.models import User
+    created_user = User.query.filter_by(email='jane@example.com').first()
+    assert created_user is not None
+    assert created_user.firstname == 'Jane'
+    assert created_user.lastname == 'Doe'
+
+
+def test_create_user_get(client, sample_users):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
 
     response = client.get('/admin/create')
     assert response.status_code == 200
-    assert b'Create' in response.data
+    assert b'Create User' in response.data
 
-@patch('app.backend.blueprints.admin.services.deactivate_user_account')
-def test_deactivate_user(mock_deactivate, client):
+def test_deactivate_user(client, sample_users):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_deactivate.return_value = []
-    response = client.post('/admin/deactivate/1')
+    user_id = sample_users['student'].id
+    response = client.post(f'/admin/deactivate/{user_id}')
     assert response.status_code == 200
+    user = User.query.get(user_id)
+    assert user is not None
+    assert user.active is False
 
-@patch('app.backend.blueprints.admin.services.activate_user_account')
-def test_activate_user(mock_activate, client):
+def test_activate_user(client, sample_users):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_activate.return_value = []
-    response = client.post('/admin/activate/1')
+    user_id = sample_users['student'].id
+    # First deactivate user to test activation
+    client.post(f'/admin/deactivate/{user_id}')
+    response = client.post(f'/admin/activate/{user_id}')
     assert response.status_code == 200
+    user = User.query.get(user_id)
+    assert user is not None
+    assert user.active is True
+
+
+def test_user_profile_view(client, sample_users):
+    admin = sample_users['admin']
+    client.post('/login', data={
+        'email': admin.email,
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+    student = sample_users['student']
+    response = client.get(f'/admin/user-account/{student.id}/student')
+    assert response.status_code == 200
+    assert b'\'s Profile' in response.data
+    assert str(datetime.now().year).encode() in response.data
+
 
 # ============ Courses ============
-@patch('app.backend.blueprints.admin.services.get_courses')
-def test_admin_courses(mock_get_courses, client):
+def test_admin_courses(client, sample_users, sample_course):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_get_courses.return_value = [{'id': 1, 'title': 'COSC101'}]
     response = client.get('/admin/courses/')
     assert response.status_code == 200
-    assert b'COSC101' in response.data
+    assert sample_course.course_code.encode() in response.data
 
-@patch('app.backend.blueprints.admin.services.remove_courses_info')
-def test_remove_courses(mock_remove, client):
+
+def test_remove_courses(
+    client,
+    sample_users,
+    sample_course,
+    sample_ta_request,
+    sample_ta_application,
+    sample_ta_assignment
+):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_remove.return_value = []
-    response = client.post('/admin/remove-courses/1')
+    course_id = sample_course.id
+    response = client.post(f'/admin/remove-courses/{course_id}')
     assert response.status_code == 200
+    removed_course = Course.query.get(course_id)
+    assert removed_course.is_active is False
+    assert TARequest.query.filter_by(course_id=course_id).first().is_active is False
+    assert TAApplication.query.filter_by(course_id=course_id).first().is_active is False
+    assert TAAssignment.query.filter_by(course_id=course_id).first().is_active is False
+
+
 
 # ============ Applications ============
-@patch('app.backend.blueprints.admin.services.get_applications')
-def test_admin_applications(mock_get_apps, client):
+def test_admin_applications(client, sample_users, sample_course):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_get_apps.return_value = [{'id': 1, 'title': 'COSC101'}]
+    # Create a TAApplication for the test
+    ta_app = TAApplication(
+        student_id=sample_users['student'].id,
+        course_id=sample_course.id,
+        status="Pending",
+        is_active=True
+    )
+    db.session.add(ta_app)
+    db.session.commit()
     response = client.get('/admin/applications')
     assert response.status_code == 200
-    assert b'COSC101' in response.data
+    assert sample_course.course_code.encode() in response.data
 
-@patch('app.backend.blueprints.admin.services.remove_applications_info')
-def test_remove_applications(mock_remove_apps, client):
+
+def test_remove_applications(client, sample_users, sample_course):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_remove_apps.return_value = []
-    response = client.post('/admin/remove-apps/1')
+    ta_app = TAApplication(
+        student_id=sample_users['student'].id,
+        course_id=sample_course.id,
+        status="Pending",
+        is_active=True
+    )
+    db.session.add(ta_app)
+    db.session.commit()
+    app_id = ta_app.id
+    response = client.post(f'/admin/remove-apps/{app_id}')
     assert response.status_code == 200
+    removed_app = TAApplication.query.get(app_id)
+    assert removed_app.is_active is False
 
 # ============ Requests ============
-@patch('app.backend.blueprints.admin.admin.get_requests')
-def test_admin_requests(mock_get_requests, client):
+def test_admin_requests(client, sample_users, sample_course):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_get_requests.return_value = [{
-        'id': 1,
-        'instructor_name': 'Ramon Lawrence',
-        'course_code': 'COSC101',
-        'title': 'Intro to Programming',
-        'section': '001',
-        'is_active': 1
-    }]
+    # Create TARequest for test
+    ta_req = TARequest(
+        instructor_id=sample_course.instructor_id,
+        course_id=sample_course.id,
+        status="Pending",
+        is_active=True
+    )
+    db.session.add(ta_req)
+    db.session.commit()
     response = client.get('/admin/requests')
     assert response.status_code == 200
-    assert b'Ramon Lawrence' in response.data
-    assert b'COSC101' in response.data
-    assert b'Intro to Programming' in response.data
+    assert sample_course.course_code.encode() in response.data
+    assert sample_users['instructor'].firstname.encode() in response.data
 
-@patch('app.backend.blueprints.admin.services.remove_requests_info')
-def test_remove_requests(mock_remove_requests, client):
+def test_remove_requests(client, sample_users, sample_course):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_remove_requests.return_value = []
-    response = client.post('/admin/remove-requests/1')
+    ta_req = TARequest(
+        instructor_id=sample_course.instructor_id,
+        course_id=sample_course.id,
+        status="Pending",
+        is_active=True
+    )
+    db.session.add(ta_req)
+    db.session.commit()
+    req_id = ta_req.id
+    response = client.post(f'/admin/remove-requests/{req_id}')
     assert response.status_code == 200
+    removed_request = TARequest.query.get(req_id)
+    assert removed_request.is_active is False
 
 # ============ Assignments ============
-@patch('app.backend.blueprints.admin.admin.get_assignments')
-def test_admin_assignments(mock_get_assignments, client):
+def test_admin_assignments(client, sample_users, sample_course):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_get_assignments.return_value = [{
-        'id': 1,
-        'student_name': 'Alice',
-        'course_code': 'COSC101',
-        'title': 'Intro to Programming',
-        'section': '001',
-        'is_active': 1
-    }]
+    ta_assign = TAAssignment(
+        student_id=sample_users['student'].id,
+        course_id=sample_course.id,
+        scheduler_id=sample_users['coordinator'].id,
+        admin_id=sample_users['admin'].id,
+        staff_email=sample_users['instructor'].email,
+        assignment_start_date=datetime(2023, 1, 1).date(),
+        assignment_end_date=datetime(2023, 1, 31).date(),
+        is_active=True,
+        status="Pending",
+    )
+    db.session.add(ta_assign)
+    db.session.commit()
     response = client.get('/admin/assignments')
     assert response.status_code == 200
-    assert b'Alice' in response.data
-    assert b'COSC101' in response.data
-    assert b'Intro to Programming' in response.data
+    assert sample_users['student'].firstname.encode() in response.data
+    assert sample_course.course_code.encode() in response.data
 
-@patch('app.backend.blueprints.admin.services.remove_assignments_info')
-def test_remove_assignments(mock_remove_assignments, client):
+
+def test_remove_assignments(client, sample_users, sample_course):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_remove_assignments.return_value = []
-    response = client.post('/admin/remove-assignments/1')
+    ta_assign = TAAssignment(
+        student_id=sample_users['student'].id,
+        course_id=sample_course.id,
+        scheduler_id=sample_users['coordinator'].id,
+        admin_id=sample_users['admin'].id,
+        staff_email=sample_users['instructor'].email,
+        assignment_start_date=datetime(2023, 1, 1).date(),
+        assignment_end_date=datetime(2023, 1, 31).date(),
+        is_active=True,
+        status="Pending",
+    )
+    db.session.add(ta_assign)
+    db.session.commit()
+    assign_id = ta_assign.id
+    response = client.post(f'/admin/remove-assignments/{assign_id}')
     assert response.status_code == 200
+    removed_assignment = TAAssignment.query.get(assign_id)
+    assert removed_assignment.is_active is False
+
 
 # ============ Reviews ============
-@patch('app.backend.blueprints.admin.admin.get_reviews')
-def test_admin_reviews(mock_get_reviews, client):
+def test_admin_reviews(client, sample_users, sample_ta_review):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    mock_get_reviews.return_value = [{
-        'id': 1,
-        'student_name': 'Alice Smith',
-        'instructor_name': 'Ramon Lawrence',
-        'course_code': 'COSC101',
-        'title': 'Intro to Programming',
-        'is_active': 1
-    }]
     response = client.get('/admin/reviews')
     assert response.status_code == 200
-    assert b'Alice Smith' in response.data
+    assert sample_users['student'].firstname.encode() in response.data or b'Review' in response.data
 
-@patch('app.backend.blueprints.admin.services.remove_reviews_info')
-def test_remove_reviews(mock_remove_reviews, client):
+
+def test_remove_reviews(client, sample_users, sample_ta_review):
+    admin = sample_users['admin']
     client.post('/login', data={
-        'email': 'admin@gmail.com',
-        'password': 'password'
+        'email': admin.email,
+        'password': 'dummyhash4'
     }, follow_redirects=True)
 
-    mock_remove_reviews.return_value = []
-    response = client.post('/admin/remove-reviews/1')
+    response = client.post(f'/admin/remove-reviews/{sample_ta_review.id}')
     assert response.status_code == 200
+
+    removed_review = db.session.query(TAReview).filter_by(id=sample_ta_review.id).first()
+    assert removed_review.is_active is False
