@@ -983,15 +983,21 @@ Unfortunately, we were lacking on testing and a few PRs had issues given new rou
 ## Monday(07/07)
 
 ### Timesheet  
-![clockify](image-33.png)
+![clockify](image-40.png)
 
 ### Current Tasks (Provide sufficient detail)  
-* #1: Dev + debugging
-* #2: TA meeting + debugging and issue/fixing
+* #1: Developing 404
+* #2: personal logs
+* #3: team logs
+* #4: [Reviewed PR #441](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/441)
+* #5: [Reviewed PR #428](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/428)
+* #6: [Reviewed PR #440](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/440)
+
 ---
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
 
-- This week we were racing to finish feature tests and untangle a few accidental PR merges. We hit a few bumps merging teammates’ branches, but we’re getting back on schedule and are steadily clearing conflicts and cleaning up the CI pipeline as we head deeper into this sprint.
+- This week, we were doing bug fixes, implementing features, and more testing. I had to travel, which made my work times more inconsistent and I couldn't be online with the team as much.
+
 ---
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)   
