@@ -10,7 +10,9 @@
 <body>
 <div class="app-container">
 
+      {% if current_user.is_authenticated %}
     {% include 'sidebar.html' %}
+  {% endif %}
 
     <div class="main-area">
 

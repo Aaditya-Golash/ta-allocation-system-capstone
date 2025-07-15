@@ -53,9 +53,8 @@
     </button>
 
     <!-- Return to dashboard -->
-    <a href="{{ url_for('auth.post_login_router') }}" class="blue-btn">
-      Return to Dashboard
-    </a>
+    <a href="{{ back_url }}" class="blue-btn">
+    ← Return to {{ role_label }}  </a>
   </div>
 </div>
 {% endblock %}

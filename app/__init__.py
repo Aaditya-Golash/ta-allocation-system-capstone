@@ -97,34 +97,70 @@ def create_app(test_config=None):
     db.init_app(app)
     register_blueprints(app)
 
+        # ─── 404 ERROR HANDLER ────────────────────────────────────────────────────────
+    # Renders a custom “Page Not Found” template, with a back‐link
+    # that returns the user to the dashboard for whichever role
+    # they’re currently using (falls back to login if none).
     @app.errorhandler(404)
     def page_not_found(err):
-        # renders templates/error_pages/404.html
-        return render_template('error_pages/404.html'), 404
+        from flask import session
 
+        # Map each role key → (endpoint, label text)
+        role_map = {
+            'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
+            'instructor': ('instructors.dashboard',     'Instructor'),
+            'student':    ('students.student_dashboard','Student'),
+            'admin':      ('admin.admin_dashboard',     'Admin'),
+        }
+
+        # Determine the user’s “current_role” from the session
+        role = session.get('current_role')
+        if role in role_map:
+            endpoint, label = role_map[role]
+            back_url   = url_for(endpoint)
+            role_label = label
+        else:
+            # Not logged in / no role set → send to login
+            back_url   = url_for('security.login')
+            role_label = 'Login'
+
+        # Render the 404 page, passing back_url & role_label into the template
+        return render_template(
+            'error_pages/404.html',
+            back_url   = back_url,
+            role_label = role_label
+        ), 404
+
+
+    # ─── 403 FORBIDDEN HANDLER ────────────────────────────────────────────────────
+    # Renders a “Forbidden” template with a back‐link that returns
+    # the user to the dashboard of the role they’re actively using.
     @app.errorhandler(403)
     def forbidden(error):
         from flask_security import current_user
+
+        # Same role→(endpoint, label) map as above
         role_map = {
             'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
-            'instructor': ('instructors.dashboard',  'Instructor'),
-            'student':    ('students.student_dashboard',    'Student'),
-            'admin':      ('admin.admin_dashboard',       'Admin'),
+            'instructor': ('instructors.dashboard',     'Instructor'),
+            'student':    ('students.student_dashboard','Student'),
+            'admin':      ('admin.admin_dashboard',     'Admin'),
         }
 
+        # Loop through roles; render the first one the user actually has
         for role, (endpoint, label) in role_map.items():
             if current_user.is_authenticated and current_user.has_role(role):
                 return render_template(
                     'error_pages/403.html',
-                    back_url  = url_for(endpoint),
-                    role_name = label
+                    back_url   = url_for(endpoint),
+                    role_label = label
                 ), 403
 
-        # anonymous (or unrecognised) users go to login
+        # Fallback: anonymous users go back to login
         return render_template(
             'error_pages/403.html',
-            back_url  = url_for('security.login'),
-            role_name = 'Login'
+            back_url   = url_for('security.login'),
+            role_label = 'Login'
         ), 403
 
 
