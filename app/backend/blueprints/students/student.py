@@ -24,7 +24,8 @@ def student_dashboard():
     courses = (
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
-        .filter(Course.is_active == True)
+        .join(TARequest, Course.id == TARequest.course_id)
+        .filter(Course.is_active == True, TARequest.is_active == True, TARequest.status != 'Filled')
         .all()
     )
 
@@ -43,8 +44,7 @@ def student_dashboard():
 @students_bp.route('/apply/<int:course_id>', methods=['POST'])
 def apply_to_course(course_id):
 
-    # THIS IS TEMPORARY AND NEEDS RBA
-    student_id = 1  # TODO TEMPORARY
+    student_id = current_user.id
     
     course = Course.query.get_or_404(course_id)
     if not course.is_active:
@@ -64,7 +64,7 @@ def apply_to_course(course_id):
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
-    student_id = 1  # TODO TEMPORARY
+    student_id = current_user.id
     course = (
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
@@ -129,7 +129,7 @@ def view_position(course_id):
 
 @students_bp.route('/home')
 def candidate_home():
-    student_id = 1  ## TODO TEMPORARY
+    student_id = current_user.id
     AssignmentAlias = aliased(TAAssignment)
 
     pending_applications = (
@@ -237,7 +237,7 @@ def withdraw_application(application_id):
 
 @students_bp.route('/withdraw_offer/<int:course_id>', methods=['POST'])
 def withdraw_offer(course_id):
-    assignment = TAAssignment.query.filter_by(student_id=1, course_id=course_id).first()
+    assignment = TAAssignment.query.filter_by(student_id=current_user.id, course_id=course_id).first()
     if assignment:
         assignment.status = 'Withdrawn'
         assignment.is_active = False
@@ -246,7 +246,7 @@ def withdraw_offer(course_id):
 
 @students_bp.route('/accept_offer/<int:course_id>', methods=['POST'])
 def accept_offer(course_id):
-    assignment = TAAssignment.query.filter_by(student_id=1, course_id=course_id).first()
+    assignment = TAAssignment.query.filter_by(student_id=current_user.id, course_id=course_id).first()
     if assignment:
         assignment.status = 'Accepted'
         db.session.commit()
@@ -255,7 +255,7 @@ def accept_offer(course_id):
 
 @students_bp.route('/decline_offer/<int:course_id>', methods=['POST'])
 def decline_offer(course_id):
-    student_id = 1  # TODO TEMPORARY
+    student_id = current_user.id
 
     assignment = TAAssignment.query.filter_by(student_id=student_id, course_id=course_id).first()
     application = TAApplication.query.filter_by(student_id=student_id, course_id=course_id).first()
@@ -270,7 +270,7 @@ def decline_offer(course_id):
 
 @students_bp.route('/availability', methods=['GET', 'POST'])
 def availability():
-    user_id = 1  # TODO TEMPORARY 
+    user_id = current_user.id
 
     if request.method == 'POST':
         selected = request.form.getlist('availability')
