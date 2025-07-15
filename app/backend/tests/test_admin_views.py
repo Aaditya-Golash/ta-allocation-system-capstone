@@ -1,9 +1,7 @@
 # test_admin_views.py
 import pytest
 from unittest.mock import patch
-from app import create_app, db
-from datetime import datetime
-from app.models import User, Role, UserRole, Course, TAApplication, TARequest, TAAssignment, TAReview
+from app import db
 
 
 # ============ Dashboard ============
@@ -329,8 +327,8 @@ def test_remove_reviews(client, sample_users, sample_ta_review):
 def test_admin_user_accounts_with_filters(mock_get_users, client):
     """Test user accounts page with various filter parameters"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_users.return_value = [{'id': 1, 'firstname': 'John', 'role': 'student'}]
@@ -352,8 +350,8 @@ def test_admin_user_accounts_with_filters(mock_get_users, client):
 def test_admin_user_accounts_empty_results(mock_get_users, client):
     """Test user accounts page with no users found"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_users.return_value = []
@@ -366,8 +364,8 @@ def test_admin_user_accounts_empty_results(mock_get_users, client):
 def test_admin_user_accounts_service_error(mock_get_users, client):
     """Test user accounts page when service throws error"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_users.side_effect = Exception("Database error")
@@ -380,8 +378,8 @@ def test_admin_user_accounts_service_error(mock_get_users, client):
 def test_deactivate_nonexistent_user(mock_deactivate, client):
     """Test deactivating a user that doesn't exist"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_deactivate.side_effect = Exception("User not found")
@@ -394,8 +392,8 @@ def test_deactivate_nonexistent_user(mock_deactivate, client):
 def test_activate_nonexistent_user(mock_activate, client):
     """Test activating a user that doesn't exist"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_activate.side_effect = Exception("User not found")
@@ -408,8 +406,8 @@ def test_activate_nonexistent_user(mock_activate, client):
 def test_admin_courses_with_search(mock_get_courses, client):
     """Test courses page with search functionality"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_courses.return_value = [{'id': 1, 'course_code': 'COSC101', 'title': 'Programming'}]
@@ -424,8 +422,8 @@ def test_admin_courses_with_search(mock_get_courses, client):
 def test_admin_courses_empty_search(mock_get_courses, client):
     """Test courses page with empty search results"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_courses.return_value = []
@@ -438,8 +436,8 @@ def test_admin_courses_empty_search(mock_get_courses, client):
 def test_remove_nonexistent_course(mock_remove, client):
     """Test removing a course that doesn't exist"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_remove.side_effect = Exception("Course not found")
@@ -452,8 +450,8 @@ def test_remove_nonexistent_course(mock_remove, client):
 def test_admin_applications_large_dataset(mock_get_apps, client):
     """Test applications page with large dataset"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     # Mock large dataset
@@ -469,8 +467,8 @@ def test_admin_applications_large_dataset(mock_get_apps, client):
 def test_remove_applications_bulk_operation(mock_remove_apps, client):
     """Test removing multiple applications"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_remove_apps.return_value = []
@@ -485,8 +483,8 @@ def test_remove_applications_bulk_operation(mock_remove_apps, client):
 def test_admin_requests_with_special_characters(mock_get_requests, client):
     """Test requests page with special characters in data"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_requests.return_value = [{
@@ -507,8 +505,8 @@ def test_admin_requests_with_special_characters(mock_get_requests, client):
 def test_admin_requests_malformed_data(mock_get_requests, client):
     """Test requests page with malformed data"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_requests.return_value = [{
@@ -529,8 +527,8 @@ def test_admin_requests_malformed_data(mock_get_requests, client):
 def test_remove_requests_with_invalid_id(mock_remove_requests, client):
     """Test removing request with invalid ID"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_remove_requests.side_effect = Exception("Invalid request ID")
@@ -547,8 +545,8 @@ def test_remove_requests_with_invalid_id(mock_remove_requests, client):
 def test_admin_assignments_concurrent_access(mock_get_assignments, client):
     """Test assignments page under concurrent access"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_assignments.return_value = [{
@@ -574,8 +572,8 @@ def test_admin_assignments_concurrent_access(mock_get_assignments, client):
 def test_remove_assignments_race_condition(mock_remove_assignments, client):
     """Test removing assignments with potential race conditions"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_remove_assignments.return_value = []
@@ -591,8 +589,8 @@ def test_remove_assignments_race_condition(mock_remove_assignments, client):
 def test_admin_reviews_with_unicode_content(mock_get_reviews, client):
     """Test reviews page with unicode content"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_reviews.return_value = [{
@@ -613,8 +611,8 @@ def test_admin_reviews_with_unicode_content(mock_get_reviews, client):
 def test_remove_reviews_with_dependencies(mock_remove_reviews, client):
     """Test removing reviews that have dependencies"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_remove_reviews.side_effect = Exception("Cannot remove review with dependencies")
@@ -634,8 +632,8 @@ def test_admin_dashboard_without_login(client):
 def test_admin_routes_with_invalid_methods(client):
     """Test admin routes with invalid HTTP methods"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
 
@@ -649,8 +647,8 @@ def test_admin_routes_with_invalid_methods(client):
 def test_admin_routes_with_malformed_urls(client):
     """Test admin routes with malformed URLs"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
 
@@ -665,8 +663,8 @@ def test_admin_routes_with_malformed_urls(client):
 def test_admin_user_accounts_with_sql_injection_params(mock_get_users, client):
     """Test user accounts page with SQL injection attempts in parameters"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_users.return_value = []
@@ -684,8 +682,8 @@ def test_admin_user_accounts_with_sql_injection_params(mock_get_users, client):
 def test_admin_courses_with_xss_attempts(mock_get_courses, client):
     """Test courses page with XSS attempts"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_courses.return_value = [{
@@ -703,8 +701,8 @@ def test_admin_courses_with_xss_attempts(mock_get_courses, client):
 def test_admin_create_user_csrf_protection(client):
     """Test CSRF protection on create user form"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
 
@@ -723,8 +721,8 @@ def test_admin_create_user_csrf_protection(client):
 def test_admin_pagination_edge_cases(client):
     """Test pagination edge cases in admin views"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     response = client.get('/admin/user-accounts?page=-1')

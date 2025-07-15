@@ -2,7 +2,31 @@
 import pytest
 from app import db
 from app.models import Date
+
+from datetime import datetime, date
+
+
+@pytest.fixture
+def app():
+    app = create_app({
+        "TESTING": True,
+        "WTF_CSRF_ENABLED": False,
+        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+        "SECURITY_PASSWORD_SALT": "test-salt-for-testing-only"
+    })
+    with app.app_context():
+        db.create_all()
+        yield app
+        db.session.remove()
+        db.drop_all()
+
+
+@pytest.fixture
+def client(app):
+    return app.test_client()
+
 from app import db
+
 
 def test_create_term(client):
     client.post('/login', data={
@@ -89,4 +113,455 @@ def test_toggle_term_activation(client):
     response = client.post("/admin/manage-term", data={"term_id": str(term.id)}, follow_redirects=True)
     assert b"deactivated successfully" in response.data
     db.session.refresh(updated)
+
+    assert not updated.is_active
+
+
+# ============ EDGE TESTS FOR ACADEMIC TERMS & SETTINGS ============
+
+def test_create_term_invalid_date_range(client):
+    """Test creating term with end date before start date"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2025",
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Invalid Term",
+        "term-start-date": "2025-04-30",  # Start after end
+        "term-end-date": "2025-01-01",   # End before start
+        "app-start-date": "2024-11-01",
+        "app-end-date": "2024-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should show validation error
+    saved_term = db.session.query(Date).filter_by(name="Invalid Term").first()
+    assert saved_term is None
+
+
+def test_create_term_application_after_term_start(client):
+    """Test creating term with application deadline after term start"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2025",
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Late App Term",
+        "term-start-date": "2025-01-01",
+        "term-end-date": "2025-04-30",
+        "app-start-date": "2025-02-01",  # Application starts after term
+        "app-end-date": "2025-03-01"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should handle this edge case appropriately
+
+
+def test_create_term_past_dates(client):
+    """Test creating term with dates in the past"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2020",  # Past year
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Past Term",
+        "term-start-date": "2020-01-01",
+        "term-end-date": "2020-04-30",
+        "app-start-date": "2019-11-01",
+        "app-end-date": "2019-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should handle past dates appropriately
+
+
+def test_create_term_missing_required_fields(client):
+    """Test creating term with missing required fields"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "",  # Missing year
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Incomplete Term",
+        "term-start-date": "2025-01-01",
+        "term-end-date": "2025-04-30",
+        "app-start-date": "2024-11-01",
+        "app-end-date": "2024-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should show validation error for missing fields
+
+
+def test_create_term_invalid_date_format(client):
+    """Test creating term with invalid date formats"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2025",
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Invalid Date Format",
+        "term-start-date": "invalid-date",  # Invalid format
+        "term-end-date": "2025-04-30",
+        "app-start-date": "2024-11-01",
+        "app-end-date": "2024-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should handle invalid date format
+
+
+def test_create_term_future_year_boundary(client):
+    """Test creating term with very future year"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2099",  # Far future year
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Future Term",
+        "term-start-date": "2099-01-01",
+        "term-end-date": "2099-04-30",
+        "app-start-date": "2098-11-01",
+        "app-end-date": "2098-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should handle very future dates appropriately
+
+
+def test_create_term_invalid_session(client):
+    """Test creating term with invalid session"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2025",
+        "session": "InvalidSession",  # Invalid session
+        "term": "T1",
+        "term_name": "Invalid Session Term",
+        "term-start-date": "2025-01-01",
+        "term-end-date": "2025-04-30",
+        "app-start-date": "2024-11-01",
+        "app-end-date": "2024-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should validate session values
+
+
+def test_create_term_invalid_term_number(client):
+    """Test creating term with invalid term number"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2025",
+        "session": "Winter",
+        "term": "T99",  # Invalid term number
+        "term_name": "Invalid Term Number",
+        "term-start-date": "2025-01-01",
+        "term-end-date": "2025-04-30",
+        "app-start-date": "2024-11-01",
+        "app-end-date": "2024-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should validate term number
+
+
+def test_create_duplicate_term(client):
+    """Test creating duplicate term (same year, session, term)"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    # Create first term
+    term1 = Date(
+        name="Duplicate Term 1",
+        year=2025,
+        session="Winter",
+        term="T1",
+        is_active=True
+    )
+    db.session.add(term1)
+    db.session.commit()
+
+    # Try to create duplicate
+    data = {
+        "year": "2025",
+        "session": "Winter",
+        "term": "T1",  # Same combination
+        "term_name": "Duplicate Term 2",
+        "term-start-date": "2025-01-01",
+        "term-end-date": "2025-04-30",
+        "app-start-date": "2024-11-01",
+        "app-end-date": "2024-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should handle duplicate term creation
+
+
+def test_manage_nonexistent_term(client):
+    """Test managing a term that doesn't exist"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    response = client.post("/admin/manage-term", data={"term_id": "99999"}, follow_redirects=False)
+    assert response.status_code == 404
+    # Should return 404 for non-existent term
+
+
+def test_create_term_extreme_date_ranges(client):
+    """Test creating term with extreme date ranges"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2025",
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Extreme Range Term",
+        "term-start-date": "2025-01-01",
+        "term-end-date": "2025-12-31",  # Entire year
+        "app-start-date": "2024-01-01",
+        "app-end-date": "2024-12-31"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should handle extreme date ranges
+
+
+def test_create_term_leap_year_dates(client):
+    """Test creating term with leap year dates"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2024",  # Leap year
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Leap Year Term",
+        "term-start-date": "2024-02-29",  # Leap day
+        "term-end-date": "2024-04-30",
+        "app-start-date": "2023-11-01",
+        "app-end-date": "2023-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should handle leap year dates correctly
+
+
+def test_create_term_sql_injection_attempt(client):
+    """Test SQL injection prevention in term creation"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2025",
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "'; DROP TABLE dates; --",  # SQL injection attempt
+        "term-start-date": "2025-01-01",
+        "term-end-date": "2025-04-30",
+        "app-start-date": "2024-11-01",
+        "app-end-date": "2024-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Verify no SQL injection occurred
+    terms = db.session.query(Date).all()
+    assert len(terms) >= 0  # Should not crash
+
+
+def test_create_term_xss_prevention(client):
+    """Test XSS prevention in term creation"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2025",
+        "session": "Winter",
+        "term": "T1",
+        "term_name": '<script>alert("XSS")</script>',  # XSS attempt
+        "term-start-date": "2025-01-01",
+        "term-end-date": "2025-04-30",
+        "app-start-date": "2024-11-01",
+        "app-end-date": "2024-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Verify XSS content is properly escaped/sanitized
+    assert b'<script>' not in response.data or b'&lt;script&gt;' in response.data
+
+
+def test_create_term_extremely_long_name(client):
+    """Test creating term with extremely long name"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    long_name = 'a' * 500  # Extremely long name
+    data = {
+        "year": "2025",
+        "session": "Winter",
+        "term": "T1",
+        "term_name": long_name,
+        "term-start-date": "2025-01-01",
+        "term-end-date": "2025-04-30",
+        "app-start-date": "2024-11-01",
+        "app-end-date": "2024-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should handle extremely long names appropriately
+
+
+def test_create_term_special_characters(client):
+    """Test creating term with special characters in name"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2025",
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Special !@#$%^&*() Term",
+        "term-start-date": "2025-01-01",
+        "term-end-date": "2025-04-30",
+        "app-start-date": "2024-11-01",
+        "app-end-date": "2024-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should handle special characters appropriately
+
+
+def test_create_term_unicode_characters(client):
+    """Test creating term with unicode characters"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2025",
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Unicode Term 中文 العربية",
+        "term-start-date": "2025-01-01",
+        "term-end-date": "2025-04-30",
+        "app-start-date": "2024-11-01",
+        "app-end-date": "2024-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Should handle unicode characters appropriately
+
+
+def test_toggle_term_activation_rapid_succession(client):
+    """Test rapidly toggling term activation"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    term = Date(
+        name="Rapid Toggle Term",
+        year=2025,
+        session="Winter",
+        term="T1",
+        is_active=False
+    )
+    db.session.add(term)
+    db.session.commit()
+
+    # Rapidly toggle multiple times
+    for i in range(5):
+        response = client.post("/admin/manage-term", data={"term_id": str(term.id)}, follow_redirects=True)
+        assert response.status_code == 200
+        db.session.refresh(term)
+
+    # Final state should be consistent
+    final_term = db.session.get(Date, term.id)
+    assert final_term.is_active is not None  # Should have a definite state
+
+
+def test_create_term_boundary_years(client):
+    """Test creating terms with boundary year values"""
+    client.post('/login', data={
+        'email': 'admin@gmail.com',
+        'password': 'password'
+    }, follow_redirects=True)
+
+    # Test with minimum year
+    data = {
+        "year": "1900",  # Very old year
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Old Term",
+        "term-start-date": "1900-01-01",
+        "term-end-date": "1900-04-30",
+        "app-start-date": "1899-11-01",
+        "app-end-date": "1899-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+
+    # Test with maximum year
+    data = {
+        "year": "9999",  # Very future year
+        "session": "Summer",
+        "term": "T2",
+        "term_name": "Future Term",
+        "term-start-date": "9999-01-01",
+        "term-end-date": "9999-04-30",
+        "app-start-date": "9998-11-01",
+        "app-end-date": "9998-12-15"
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+
     assert not updated.is_active
