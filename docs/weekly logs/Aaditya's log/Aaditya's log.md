@@ -941,3 +941,68 @@ Unfortunately, we were lacking on testing and a few PRs had issues given new rou
 
 * Continue contributing to team documentation and dev process cleanup
 
+---
+
+# Cycle 17 Friday(11/7) ~ Monday(14/07)
+
+## Friday(11/7)
+
+### Timesheet  
+![Clockify](image-37.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: Scott meeting
+* #2: Debugging
+* #3: Did Peer Review
+* #4: [Reviewed PR #310](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/310)
+* #5: [Reviewed PR #313](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/313)
+* #6: [Reviewed PR #312](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/312)
+
+---
+
+## Saturday(05/7)
+
+### Timesheet  
+![clockify](image-38.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: dev (404 & 403 error pages)
+* #2: [Reviewed PR #311](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/311)
+* #3: [Reviewed PR #422](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/422)
+* #4: [Reviewed PR #423](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/423)
+
+
+## Sunday(06/07)
+
+### Timesheet  
+![clockify](image-39.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Issue 410 feature dev
+
+
+## Monday(07/07)
+
+### Timesheet  
+![clockify](image-33.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Dev + debugging
+* #2: TA meeting + debugging and issue/fixing
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- This week we were racing to finish feature tests and untangle a few accidental PR merges. We hit a few bumps merging teammates’ branches, but we’re getting back on schedule and are steadily clearing conflicts and cleaning up the CI pipeline as we head deeper into this sprint.
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Plan next goals
+
+* Finish reintegration and cleanup and testing for current PRs
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Work on revised route protection strategy using the new auth method
+
+* Continue contributing to team documentation and dev process cleanup 
