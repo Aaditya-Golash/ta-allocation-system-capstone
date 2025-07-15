@@ -1,7 +1,11 @@
 # conftest.py
 import pytest
+import io
+from flask import url_for
 from app import create_app, db
-from app.models import Role
+from app.models import User, Role, UserRole
+import secrets
+from flask_security import hash_password
 
 @pytest.fixture
 def app():
@@ -25,15 +29,73 @@ def client(app):
 
 @pytest.fixture
 def sample_roles(app):
-    """Ensure the two basic roles exist."""
-    if not Role.query.filter_by(name="student").first():
-        db.session.add(Role(name="student"))
-    if not Role.query.filter_by(name="instructor").first():
-        db.session.add(Role(name="instructor"))
+    """Ensure roles exist and return them as a dict keyed by name."""
+    roles = {}
+    for role_name in ["student", "instructor", "scheduler", "admin"]:
+        role = Role.query.filter_by(name=role_name).first()
+        if not role:
+            role = Role(name=role_name)
+            db.session.add(role)
+        roles[role_name] = role
     db.session.commit()
-    return Role.query.filter(Role.name.in_(["student", "instructor"])).all()
+    return roles 
+
 
 @pytest.fixture
 def db_session(app):
     """Shortcut to the DB session."""
     yield db.session
+
+
+@pytest.fixture
+def sample_users(app, sample_roles):
+    """Create and return sample users with roles."""
+    student = User(firstname="Jane", lastname="Doe", email="aaa@gmail.com", password=hash_password("dummyhash1"), fs_uniquifier=secrets.token_hex(16))
+    instructor = User(firstname="Alex", lastname="Smith", email="zzz@gmail.com", password=hash_password("dummyhash2"), fs_uniquifier=secrets.token_hex(16))
+    coordinator = User(firstname="Sam", lastname="Brown", email="bbb@gmail.com", password=hash_password("dummyhash3"), fs_uniquifier=secrets.token_hex(16))
+    admin = User(firstname="Admin", lastname="User", email="ccc@gmail.com", password=hash_password("dummyhash4"), fs_uniquifier=secrets.token_hex(16))
+    
+    db.session.add_all([student, instructor, coordinator, admin])
+    db.session.flush()
+
+    db.session.add_all([
+        UserRole(user_id=student.id, role_id=sample_roles["student"].id),
+        UserRole(user_id=instructor.id, role_id=sample_roles["instructor"].id),
+        UserRole(user_id=coordinator.id, role_id=sample_roles["scheduler"].id),
+        UserRole(user_id=admin.id, role_id=sample_roles["admin"].id),
+    ])
+    db.session.commit()
+
+    return {
+        "student": student,
+        "instructor": instructor,
+        "coordinator": coordinator,
+        "admin": admin,
+    }
+
+
+@pytest.fixture
+def new_user(app, client):
+    data = {
+        'firstname': 'John',
+        'lastname': 'Doe',
+        'email': 'john.doe@gmail.com',
+        'password': 'Password123!',
+        'password_confirm': 'Password123!',
+        'student_number': '12345678',
+        'student_program': 'Computer Science',
+        'student_year': '4',
+    }
+    files = {
+        'student_profile_picture': (io.BytesIO(b"image content"), 'pic.jpg')
+    }
+
+    with app.app_context():
+        with app.test_request_context():
+            client.post(
+                url_for('auth.user_register'),
+                data={**data, **files},
+                content_type='multipart/form-data',
+                follow_redirects=False
+            )
+    return User.query.filter_by(email=data['email']).first()
