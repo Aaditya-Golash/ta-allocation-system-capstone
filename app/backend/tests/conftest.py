@@ -15,6 +15,7 @@ def app():
         "TESTING": True,
         "WTF_CSRF_ENABLED": False,
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+        "SECURITY_PASSWORD_SALT": "test-salt-for-testing-only"
     }
     app = create_app(config)
     with app.app_context():

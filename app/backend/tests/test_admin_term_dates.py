@@ -1,5 +1,6 @@
 # test_admin_term_dates.py
 import pytest
+from app import db
 from app.models import Date
 from app import db
 

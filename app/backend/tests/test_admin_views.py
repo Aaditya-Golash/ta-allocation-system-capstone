@@ -132,8 +132,8 @@ def test_admin_courses(client, sample_users, sample_course):
 def test_admin_courses_empty_search(mock_get_courses, client):
     """Test courses page with empty search results"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     mock_get_courses.return_value = []

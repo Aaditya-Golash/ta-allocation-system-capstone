@@ -1,7 +1,7 @@
 import pytest
 import secrets
 from unittest.mock import patch, MagicMock
-from app import create_app, db
+from app import db
 from app.models import User, UserRole, Role, Date
 from app.backend.blueprints.admin.services import (
     create_new_user, UserCreationError, edit_user_profile,
@@ -12,37 +12,8 @@ from flask_security.utils import hash_password
 from datetime import datetime, date
 
 
-@pytest.fixture
-def app():
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-        "SECURITY_PASSWORD_SALT": "test-salt-for-testing-only"
-    })
-    with app.app_context():
-        db.create_all()
-        yield app
-        db.session.remove()
-        db.drop_all()
 
 
-@pytest.fixture
-def sample_roles(app):
-    # Check if roles already exist, if not create them
-    role_names = ['student', 'instructor', 'coordinator', 'admin']
-    roles = []
-    
-    for role_name in role_names:
-        role = Role.query.filter_by(name=role_name).first()
-        if not role:
-            role = Role(name=role_name)
-            db.session.add(role)
-            db.session.flush()  
-        roles.append(role)
-    
-    db.session.commit()
-    return roles
 
 
 # ============ EDGE TESTS FOR USER CREATION SERVICE ============
