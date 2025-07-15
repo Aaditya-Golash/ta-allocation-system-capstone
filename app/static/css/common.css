@@ -255,17 +255,6 @@ textarea {
     font-weight: 500;   /* Medium weight */
     margin-bottom: 1rem; /* Spacing below */
 }
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 2px solid #002145;
-  padding-bottom: 0.5rem;
-  margin-bottom: 1.5rem;
-  font-size: 1rem;
-  font-weight: 450;
-  color: #002145;
-}
 
 #date-title{
     margin-bottom: 0;
@@ -1279,15 +1268,6 @@ textarea {
   background-color: #003e80;
 }
 
-.section-title {
-    color: #002145;
-    margin-bottom: 1.5rem;
-    font-size: 1.5rem;
-    font-weight: 500;
-    border-bottom: 2px solid #002145;
-    padding-bottom: 0.5rem;
-}
-
 /* Flash message styles */
 .flash-message {
     padding: 1rem;
@@ -1363,14 +1343,6 @@ textarea {
 
 .management-section + .management-section {
     margin-top: 0;
-}
-
-.section-title {
-    text-align: center;
-    color: #002145;
-    margin-bottom: 1rem;
-    margin-top: 0.5rem;
-    font-size: 1.5rem;
 }
 
 /* Form container styling to match course offerings */
