@@ -108,6 +108,7 @@ def create_user():
 def edit_user(user_id, role):
     user = User.query.get_or_404(user_id)
     form = CreateUserForm(user_id=user.id, submit_label='Update User', role_name=role)
+    role_name = role
     
     if request.method == 'GET':
         form.firstname.data = user.firstname
@@ -146,7 +147,7 @@ def edit_user(user_id, role):
         except UserCreationError as e:
             flash(str(e), "danger")
     
-    return render_template('admin/edit_user.html', user=user, form=form, role=form.role.data)
+    return render_template('admin/edit_user.html', user=user, form=form, role=role_name)
 
 @admin_bp.route('/deactivate/<int:user_id>', methods=['POST'])
 def deactivate_user(user_id):
