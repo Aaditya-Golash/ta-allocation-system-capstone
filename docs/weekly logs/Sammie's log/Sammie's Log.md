@@ -1,52 +1,105 @@
-# Cycle 6
-  ## Tuesday (03/6)
+
+# Cycle 16
+  ## Tuesday (8/7)
 
   ### Timesheet
-  ![alt text](image-10.png)
-  
+  ![alt text](image-39.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: Meetings both with Scott, Gaith, and the group 
-    * #2: PR's for our System Design document final submission
-    * #3: Personal Logs
-    * #4: Reviewed Jessica's UI Design document
-    * #5: PR's for groups logs
-    * #6: Implemented the requested redesign of Register and Coordinator wireframes on Jessica's behalf
-    * #7: Wrote up the description for Jessica's wireframes in the System design document
+    * #1: PRs on [299](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/299), [300](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/300), [291](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/291)
+    * #2: Identifying bugs
     
   ---
-  ## Wednesday (04/6)
+  ## Wednesday (9/7)
 
   ### Timesheet
-![alt text](image-11.png)
+  ![alt text](image-40.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: Reccorded my portion for the video submission
+    Not Applicable
   ---
 
-  ## Thursday (05/6)
-
+  ## Thursday (10/7)
+  ![alt text](image-42.png)
   ### Timesheet
-![alt text](image-12.png)
+
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: I worked on a peer performance review, focusing not just on this week’s cycle, but on identifying patterns in your teammate’s behavior over time. The task took longer than expected because I took the time to review the project as a whole to better understand how their actions this week reflect ongoing trends rather than isolated issues. This included looking at participation, communication, and consistency across multiple cycles to give a more fair, informed, and constructive review.
-    * #2: I also spent splicing together the video for review during Friday's meeting
+    * #1: PRs on [306](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/306), [305](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/305)
+    * #2: Team Logs
+    * #3: Personal Logs
+    * #4: Identifying bugs
+    * #5: Peer review
+    * #6: Started on bug fixing
 
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This cycle was slower than anticipated. While a few PRs were completed and bug identification began, overall progress was limited. I managed to contribute through several PRs, log updates, and initial bug fixes, but the team's overall momentum wasn't where it needed to be.
+
+  Retrospective
+  We need to be more accountable to the timelines we set and communicate more proactively. Our process is solid in structure but isn’t being executed with the consistency required.
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Get through the list of bugs identified and get the site prepared for testing on Tuesday
+
+
+# Cycle 15
+  ## Friday (04/07)
+
+  ### Timesheet
+  ![alt text](image-35.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Meeting with team 
+    * #2: Activate coordinator portal
+  ---
+
+  ## Saturday (05/07)
+
+  ### Timesheet
+  ![alt text](image-36.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Not Applicable
+  ---
+
+  ## Sunday (06/07)
+  
+  ### Timesheet
+  ![alt text](image-37.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PRs on [286](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/286), [276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276), [285](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/285)
+    * #2: Adjusting my own PR for requested changes
+    * #3: My own logs
+  ---
+
+  ## Monday (07/07)
+
+  ### Timesheet
+  ![alt text](image-38.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PR for [280](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/280)
+    * #2: Team meeting with Sam
   ---
 
   ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-  For the most part the team is working more in unison. I'm finding this significantly less stressful as all but 1 team members seems fully engaged. Communication is getting better and therefore work is being submitted more smoothly. We had all of the submitted videos posted to the group in the agreed upon time and of appropriate quality. 
   
-  Retrospective
-  I think the progress is going well. I think the team is eager to start coding. We are realizing that having the work submitted by the day before submission is going to be important since its important to be ready to start on the next cycles work.
+  We unfrotunately did not get much done as we encountered issues getting MVP together, I think we managed to get much done for the MVP deadline and just need a lot of correction moving forward.
 
+  Retrospective
+  The process is going a bit rough but we are working hard on making sure we fix issues before moving forward from now on which will hopefully help us be more efficient moving forward.
 
 
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * Keeping communication moving clearly
-    * Get a jump start on the coding of the system
-    * Try and get our submissions done the day before our group meetings
+    * Fix issues with the frontend of the site
+    * Develop more testing
+    * Get ready to start development again
+
 
 # Cycle 2 and 3
   ## Sunday (18/5)
@@ -258,13 +311,411 @@
     * Working on the video submission
     * Hopefully starting on the intial coding
     * GitHub redesign/management
-
-
-
-
-
 # Cycle 6
   ## Tuesday (03/6)
+
+  ### Timesheet
+  ![alt text](image-10.png)
+  
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Meetings both with Scott, Gaith, and the group 
+    * #2: PR's for our System Design document final submission
+    * #3: Personal Logs
+    * #4: Reviewed Jessica's UI Design document
+    * #5: PR's for groups logs
+    * #6: Implemented the requested redesign of Register and Coordinator wireframes on Jessica's behalf
+    * #7: Wrote up the description for Jessica's wireframes in the System design document
+    
+  ---
+  ## Wednesday (04/6)
+
+  ### Timesheet
+![alt text](image-11.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Reccorded my portion for the video submission
+  ---
+
+  ## Thursday (05/6)
+
+  ### Timesheet
+![alt text](image-12.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I worked on a peer performance review, focusing not just on this week’s cycle, but on identifying patterns in your teammate’s behavior over time. The task took longer than expected because I took the time to review the project as a whole to better understand how their actions this week reflect ongoing trends rather than isolated issues. This included looking at participation, communication, and consistency across multiple cycles to give a more fair, informed, and constructive review.
+    * #2: I also spent splicing together the video for review during Friday's meeting
+
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  For the most part the team is working more in unison. I'm finding this significantly less stressful as all but 1 team members seems fully engaged. Communication is getting better and therefore work is being submitted more smoothly. We had all of the submitted videos posted to the group in the agreed upon time and of appropriate quality. 
+  
+  Retrospective
+  I think the progress is going well. I think the team is eager to start coding. We are realizing that having the work submitted by the day before submission is going to be important since its important to be ready to start on the next cycles work.
+
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Keeping communication moving clearly
+    * Get a jump start on the coding of the system
+    * Try and get our submissions done the day before our group meetings
+
+# Cycle 7
+  ## Friday (06/06)
+
+  ### Timesheet
+![alt text](image-13.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Video Work with team
+    * #2: General Team meeting
+    * #3: Personal Logs and docker setup
+    * #4: Meeting with Scott and team
+  ---
+
+  ## Saturday (07/06)
+  
+  ### Timesheet
+  ![alt text](image-14.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Working on a planning document that Joshua hated >:(
+    * #2: Call with Joshua and Aaditya to calrify work for this and upcoming cycle
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  We didn't have a clear outline of what we were meant to be doing this cycle and that slowed our momentum, we did some planning and started slowly implementing our code
+  
+
+  Retrospective
+  Slightly slowed progress but now with clear direction and planning we know where were going
+
+  # Cycle 8
+  ## Tuesday (10/06)
+
+  ### Timesheet
+  ![alt text](image-15.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Team meeting
+    * #2: 3 cycle planning 
+    * #3: PR's
+    
+  ---
+  ## Wednesday (11/06)
+
+  ### Timesheet
+  ![alt text](image-16.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Worked on understanding ORM/Flask/SQLAlchemy
+    * #2: Left PR for Jessica's work
+    * #3: We had some broken work hit our development branch so I spent time trying to understand what was going on and helped figure out how it made it to develop branch and approved PR for reverting it
+  ---
+
+  ## Thursday (12/06)
+
+  ### Timesheet
+  ![alt text](image-17.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PR work
+    * #2: More work on understanding ORM/Flask/SQLAlchemy
+    * #3: Worked on implementing ORM/Flask/SQLAlchemy to touch base with Scott, Joy and rest of team tomorrow
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  I feel like the team is struggling a bit to follow the plan we've set and we seem to be lacking some technical confidence/abilities. But its a good learning oppourtunity
+
+  Retrospective
+  The process is getting smoother but we are still encountering issues from not working cohesivley as a team
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Get the DB up and running
+    * Add in the ORM
+
+
+
+# Cycle 9
+  ## Friday (13/06)
+
+  ### Timesheet
+  ![alt text](image-18.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: We had our standard team meeting as well as an extra 1 hour meeting with Scott to discuss the issues the team has been facing
+    * #2: I started integrating the new stack, this took significant amount of time but I think I set up a fairly clean system overall
+  ---
+
+  ## Saturday (14/06)
+
+  ### Timesheet
+  ![alt text](image-19.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I set up the database connection so that when someone signed up the info is actually saved to the db
+    * #2: I set up a basic admin html page so it can be easily adjusted with the css and for the logic portion of the admin page
+  ---
+
+  ## Sunday (15/06)
+
+  ### Timesheet
+
+  ![alt text](image-20.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I joined for a team meeting to discuss progress and help team understand changes to our system
+    * #2: I then spent time getting the admin pages going
+  ---
+
+  ## Monday (16/06)
+
+  ### Timesheet
+  ![alt text](image-21.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: More work on admin pages before handing them off to rest of the team
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+    What went well: we had something to present and it even looks semi-resonable. We got a lot of work done in a small amount of time. 
+
+  Retrospective
+    I'm very happy with the progress we've made in such a short amount of time. I'm looking forward to continued work and feel very positive about the project as a whole whereas I think previously everyone seemed kind of lost or just not sure what was going on.
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Work work work! We gotta get this site up and going 
+    * 
+    * 
+
+# Cycle 10
+  ## Tuesday (17/06)
+
+  ### Timesheet
+  ![alt text](image-22.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Presentation
+    * #2: Test
+    * #3: Team meeting and kanban board adjustments
+    * #4: PR [#171](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/171), [#174](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/174#pullrequestreview-2937604809), [#177](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/177#pullrequestreview-2937605929), 
+    
+  ---
+
+  ## Thursday (19/06)
+
+  ### Timesheet
+  ![alt text](image-23.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Kanban board organization for MVP
+    * #2: PRs for [#181](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/181)
+    * #3: Front end work
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This week I focused on preparing for our presentation and test, refining our Kanban board, and reviewing some PRs. The PR process went smoothly, and the Kanban adjustments helped clarify our upcoming tasks. Coordination could have been faster earlier in the week had we not had to pivot so suddenly but hey eggs is eggs.
+
+  Retrospective
+  The process is starting to shift into full development mode. Our Friday planning session will help break down the remaining work into actionable steps. Communication and task breakdown will be key as we move into the larger build phase.
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Break down our tasks and responsabilities
+    * Lots and lots of front end work
+    * 
+
+
+# Cycle 11 Logs
+  ## Friday (20/06)
+
+  ### Timesheet
+  ![alt text](image-24.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Group meeting to break up tasks
+    * #2: Starting front end work on the coordinator pages
+  ---
+
+  ## Saturday (21/06)
+
+  ### Timesheet
+  ![alt text](image-26.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Frontend work on the coordinator portal
+    * #2: Personal logs
+    * #3: Discussed PR with Joy as she was having some issues getting auto testing up and I encountered issues trying to review it
+  ---
+
+  ## Sunday (22/06)
+
+  ### Timesheet
+  ![alt text](image-27.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I worked on appliaction details for coordinator portal
+  ---
+
+  ## Monday (23/06)
+
+  ### Timesheet
+
+  ![alt text](image-28.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: I worked on coordinator portal getting the last of the pages up
+    * #2: I started work on student portal
+    * #3: Reviewed PR [#231](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/231#pullrequestreview-2951514923)
+    * #4: I rebased my brnaches and prs off the new develop branch and corrected routing issues 
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This cycle I made significant progress on both the Coordinator and Student pages. The pages are not yet fully complete, but the core functionality is backend-integrated, the UI is functional and follows the mockups, and there’s limited added CSS applied. The database integration is operating well, fully ORM-based, and we’re nearing full Docker integration.
+
+  I faced delays due to PR review bottlenecks, which is starting to cause cascading issues as branches fall behind. Additionally, communication within the team has been inconsistent — many team members complete work at the last minute, often late Monday night despite our cycle being 4 days long. This last-minute work pattern makes collaboration and review difficult and risks blocking overall progress.
+  
+
+  Retrospective
+  The process is generally moving forward but is increasingly being impacted by uneven workload distribution and adherence to the agreed review timelines. The lack of timely feedback is causing friction in branching and integration, especially as features are increasingly interdependent. More consistent communication and accountability would help the process run more smoothly and reduce these downstream blockers.
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Finish off my portals
+    * Get testing started 
+
+# Cycle 12
+  ## Tuesday (24/06)
+
+  ### Timesheet
+  ![alt text](image-29.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Reviewed PR [235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235#issuecomment-3003422289), [245](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/245#pullrequestreview-2956060395)
+    * #2: Adjusted my pull requests after merging Joshua's work in
+    
+  ---
+  ## Wednesday (25/06)
+  ![alt text](image-30.png)
+  ### Timesheet
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Still working on getting my branches fixed after the merge from yesterday
+  ---
+
+  ## Thursday (26/06)
+  ![alt text](image-31.png)
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Continued front end development
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+    This cycle I made progress on several pieces of functionality, but experienced delays due to my PRs not being reviewed in a timely manner. This created significant merge conflicts that took extra time to resolve. We also had to briefly pause development to set up Docker, but that is now operational. The system is about halfway functional, with frontend work actively progressing.
+
+
+  Retrospective
+  Reviews need to happen faster so we can avoid costly merge conflicts. The pause to set up Docker was worth it. Overall, progress is steady, but we need more responsiveness from the group moving forward.
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * I will be away for the next cycle
+
+
+# Cycle 13
+  ## Friday (27/06)
+
+  ### Timesheet
+  ![alt text](image-32.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Working on coordinator and student portals
+  ---
+
+  ## Saturday (28/06)
+
+  ### Timesheet
+  N/A - Away
+  ---
+
+  ## Sunday (29/06)
+
+  ### Timesheet
+  N/A - Away
+  ---
+
+  ## Monday (30/06)
+
+  ### Timesheet
+  N/A - Away
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This was a very quite cycle on my part as I went away through most of it
+
+  Retrospective
+  The process is still slower than we need it to be to fully meet deadlines
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Finalize small details before MVP
+
+
+
+# Cycle 14
+  ## Tuesday (01/07)
+
+  ### Timesheet
+  N/A - Away
+  ---
+  ## Wednesday (02/07)
+
+  ### Timesheet
+  ![alt text](image-33.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Reviewed PR's [266](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/266), [267](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/273). [270](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/270#pullrequestreview-2981781194), [273](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/273#pullrequestreview-2981788339) and filled out evaluation
+    * #2: Took care of a css error on our develop branch
+    * #3: Continued work on student and coordiantor portals
+  ---
+
+  ## Thursday (03/07)
+
+  ### Timesheet
+  ![alt text](image-34.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Reviewed PR's: [270](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/270#pullrequestreview-2981781194), [274](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/274#pullrequestreview-2984266510)
+    * #2: Discussed my own PR with Joy: [277](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/277)
+    * #3: Put up 2 PR's to correct some bugs found on coordinator portal
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  Relatively slow cycle still, we weren't able to accomplish as much as we needed to for the MVP deadline. We faced issues with RBAC, settings page and security
+
+  Retrospective
+  I think I'm learning lots about project and how much planning goes into it and why its necessary. I finally understand why my partner whos a software dev seems to have more meetings than he has development hours lol
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Continue pushing towards a clean useable MVP
+
+___________________________________________________________________________________________________
+
+
+# Cycle 
+  ## Tuesday (/)
 
   ### Timesheet
   
@@ -273,7 +724,7 @@
     * #2: 
     
   ---
-  ## Wednesday (04/6)
+  ## Wednesday (/)
 
   ### Timesheet
 
@@ -282,16 +733,32 @@
     * #2: 
   ---
 
-  ## Sunday (05/6)
+  ## Thursday (/)
 
   ### Timesheet
 
 
   ### Current Tasks (Provide sufficient detail)
     * #1: 
+    * #2:
 
   ---
-  ## Monday (06/6)
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  
+
+  Retrospective
+
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * 
+    * 
+    * 
+
+# Cycle
+  ## Friday (/)
 
   ### Timesheet
 
@@ -301,6 +768,35 @@
     * #2: 
   ---
 
+  ## Saturday (/)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+  ## Sunday (/)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
+
+  ## Monday (/)
+
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: 
+    * #2: 
+  ---
 
   ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 

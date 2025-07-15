@@ -262,7 +262,7 @@ Maintaining the log in real time helps ensure clarity on what’s going well, wh
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
   * Continue working on the Use Case Model and start planning for the development phase.
 
-  
+
 --- 
 
 # Cycle 5 Fri(5/30) ~ Mon(6/2)
@@ -306,7 +306,7 @@ Maintaining the log in real time helps ensure clarity on what’s going well, wh
 ### Current Tasks (Provide sufficient detail)
 * #1: Wrote down the introduction of System Design Document and explanations for use cases (on my doc).
 * #2: Did a PR review for Gabriel's log and DFD.
---- 
+
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 This cycle, I completed the Use Case Model as planned, which helped clarify the system’s functional scope and user interactions. That part of the goal went well and provided a solid foundation for future development discussions.
@@ -320,6 +320,8 @@ However, I wasn't able to start planning for the development phase as initially 
 - Set up a preliminary development timeline and task breakdown, depending on design readiness.
 
 --- 
+
+# Cycle 6 Tue(6/3) ~ Thu(6/6)
 
 ## Tuesday (6/3)
 
@@ -361,4 +363,582 @@ This cycle, some aspects of the project progressed well, several components were
 - Start discussing and making issues for development.
 - Begin basic development.
 
+--- 
 
+# Cycle 7 Fri(6/6) ~ Mon(6/9)
+
+## Friday (6/6)
+
+### Timesheet
+<img width="1336" alt="Image" src="https://github.com/user-attachments/assets/d63aeda7-6d67-4420-a267-e1c6ec424584" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Had a Team Meeting with Scott.
+* #3: Made a personal Log.
+* #4: Did a peer review.
+
+--- 
+
+## Saturday (6/7)
+
+### Timesheet
+N/A
+
+### Current Tasks (Provide sufficient detail)
+* Took off from work (Sat and Sun)
+
+--- 
+
+## Sunday (6/8)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/df11681a-2771-418f-94a3-f3175b14055b" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Reviewed the list of common items my teammates compiled during the meeting (which I did not attend) and added my ideas.
+
+--- 
+
+## Monday (6/9)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/b1de6864-1f2e-43b4-9294-c3fb19b57abc" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Research and Made Blueprints for all user groups. Awaiting PR review, as actual routing work will begin after Jessica's frontend PR is merged.
+* #2: Research how RBAC works and how to implement it.
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Last cycle, we were unsure how to proceed with the development phase, so we spent time proposing ideas to each other. It was a good opportunity to think about common components in our project. However, since we didn’t have a solid plan for dividing the work, progress was limited in that area.
+
+The process helped surface valuable ideas, but it also showed that we need more structured discussion around task breakdown and planning. I hope we can collaborate more closely this cycle to clarify responsibilities and move forward with a more defined approach.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Finalize the list of core components and their responsibilities.
+- Assign implementation tasks based on each team member’s strengths and availability.
+- Begin actual development work on key shared components.
+- Improve coordination and communication to avoid confusion or overlap.
+
+
+# Cycle 8 Tue(6/10) ~ Thu(6/13)
+
+## Tuesday(6/10)
+
+### Timesheet
+<img width="1336" alt="Image" src="https://github.com/user-attachments/assets/484b99f3-292f-42b0-8d52-0d5b7ddd958a" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Had a Team Meeting with TA.
+
+--- 
+
+## Wednesday (6/11)
+
+### Timesheet
+<img width="1332" alt="Image" src="https://github.com/user-attachments/assets/b653a516-4395-4e56-b901-88d765ab0f58" />
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: Research and Made a DDL for the database.
+* #2: Did a PR review for Jessica's frontent (currently closed without merged).
+
+--- 
+
+## Thursday (6/12)
+
+### Timesheet
+<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/be740947-4290-4e65-8067-67b233c41905" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Continued making a DDL for the database after discussing a few things with team on discord.
+* #2: Modified the DDL after receiving reviews from my teammates.
+* #3: Wrote down my personal log.
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+During this cycle, the team continued to struggle with clarity on how to proceed with the project. While some progress was made, it became evident that we were not yet fully aligned in our understanding of the direction or next steps. As a result, we needed more focused discussion to get on the same page and allow everyone to share their perspectives.
+
+What was done:
+- Partial progress was made on some development and planning tasks.
+
+What didn’t go well:
+- Lack of clear direction caused delays and uncertainty in task execution.
+- Communication gaps led to misalignment and inefficiencies.
+
+The team process is still evolving. We’ve identified the need for more structured communication to maintain alignment and move forward effectively. I hope tomorrow’s meeting will help us reset as a team, clarify expectations, and bring everyone onto the same page for the next cycle.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Break down the work into phases with clear timelines and ownership.
+- Define roles and assign responsibilities for each major task.
+- Complete database schema finalization and implementation.
+- Improve coordination and communication to avoid confusion or overlap.
+
+
+# Cycle 9 Fri(6/13) ~ Mon(6/16)
+
+## Friday (6/13)
+
+### Timesheet
+<img width="1336" alt="Image" src="https://github.com/user-attachments/assets/7e28c32d-f69c-4ab3-b729-866ee43bd439" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Had a meeting with Scott.
+* #3: Did a PR Review for [#153](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/153), [#154](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/154) and [#156](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/156)
+* #4: Did a Peer Evaluation.
+
+--- 
+
+## Saturday (6/14)
+
+### Timesheet
+<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/5703979b-9c5a-4e30-a7d2-4fdc73587373" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented Sign Up backend logic.
+* #2: Prepared some slides for Mini-presentation.
+* #3: Did a PR review for [#157](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/157).
+
+--- 
+
+## Sunday (6/15)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/d3417d75-e915-46d4-89bb-c6ae34664a10" />
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented Sign Up backend logic and tested it with database.
+* #2: Did a PR review for [#157](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/157) and [#159](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/159).
+* #3: Had a meeting with the team while working on Integration for Sign Up Page. Everyone else was working on their tasks.
+
+--- 
+## Monday (6/16)
+
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/86808f76-9d46-4f29-8867-63b373ee429c" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Did a PR review for [#163](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/163), [#164](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/164), [#166](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/166) and [#168](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/168)
+* #2: Wrote down personal logs for this cycle.
+* #3: Implemented the automated testing(haven't made a PR yet).
+* #4: Implemented Admin's edit logic for admin users.
+
+--- 
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+This past cycle was quite busy as the team focused on developing two key features in preparation for our mini-presentation. Despite the tight schedule, the team made significant progress on both tasks.
+
+**What went well:**
+- Prioritized development tasks effectively to meet the demo deadline.
+- Collaborated with team members to ensure integration of the features.
+
+**What didn’t go as planned:**
+- Limited time for testing and polish due to the workload.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Complete the implementation of automated testing.
+- Break down MVP tasks into clear, actionable items and begin working through them systematically.
+- Finalize and polish the features developed in the last cycle.
+- Address any feedback or issues raised during the mini-presentation.
+
+# Cycle 10 Tue(6/17) ~ Thu(6/19)
+
+## Tuesday(6/17)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/cbf5fa0b-2c57-45e7-bc27-c09ac765517c" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team on discord.
+* #2: Did a bug fix for testing ([#181](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/181)).
+* #3: Did a PR review for [#173](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/173), [#174](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/174), [#175](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/175), [#176](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/176), [#178](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/178) and [#179](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/179)
+* #4: Took a quiz and participated Mini-presentation.
+
+--- 
+
+## Wednesday (6/18)
+
+### Timesheet
+<img width="1337" alt="Image" src="https://github.com/user-attachments/assets/9a250f70-f757-4bd4-833a-6a567447a7af" />
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: Research on automated testing and implemented it ([#200](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/200)).
+
+--- 
+
+## Thursday (6/19)
+
+### Timesheet
+<img width="1333" alt="Image" src="https://github.com/user-attachments/assets/00a5525e-d4f0-4602-b551-f784de30746e" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Refactored database model for MVP(In Progress)
+
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+The Mini-presentation went well and provided a good opportunity to share progress with the team. My main focus during this cycle was on reviewing pull requests, particularly those related to Personal Logs. I researched automated testing tools, learned a lot throughout the process, and implemented an initial version, which is currently under review. I also began refactoring the database model for the MVP, although this work is still in progress. Task breakdown and planning are ongoing.
+
+Retrospective:
+Task delegation and role clarity are still being refined within the team. While we are making progress, improving how we scope and divide larger tasks could help streamline the process and improve overall efficiency.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Complete automated testing implementation
+- Database remodelling
+- Complete Edit function refactoring for Admin (if there is time)
+
+# Cycle 11 Fri(6/20) ~ Mon(6/23)
+
+## Friday (6/20)
+
+### Timesheet
+<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/fa69639a-481e-4eba-a2f4-dc51a3de3844" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Did a PR Review for [#221](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/221), [#222](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/222), [#223](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/223), [#224](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/224), [#225](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/225), [#225](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/225) and [#227](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/227) during the meeting.
+* #3: Did a Peer Evaluation.
+* #4: Continued setting up automated testing.
+
+--- 
+
+## Saturday (6/21)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/8f7cede1-2038-43e4-b86e-62ca607084b2" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Completed setting up automated testing.
+
+--- 
+
+## Sunday (6/22)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/3ce8ca38-9141-48d5-a3a6-dfe0a9c30680" />
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: Worked on refactoring and remodelling for database.
+* #2: Did a PR Review for [#218](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/218), [#226](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/226), [#228](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/228), [#230](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/230), [#232](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/232)
+
+--- 
+## Monday (6/23)
+
+
+### Timesheet
+<img width="1336" alt="Image" src="https://github.com/user-attachments/assets/02aa2b46-2066-4af8-832a-9780fbbee638" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Did a PR review for [#233](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/233), [#234](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/234)
+* #2: Putting back the files that were removed due to the merge of Remodelling PR and fixed whole issues/errors.
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+This cycle was so hectic. A major portion of my time was spent debugging all the errors that arose after setting up the GitHub Action tests. It was a painful but important step that exposed hidden issues in our codebase. On top of that, I invested significant time in remodeling the database. While it was time-consuming, I believe we now have a solid structure with enough tables and relationships to support future development more smoothly.
+
+Retrospective:
+In hindsight, we probably should have set up automated testing earlier in the project. Doing it mid-development caused a lot of disruption and delayed progress. That said, the process is improving — we’re slowly moving toward a more robust and test-driven workflow. It’s been a tough but necessary learning curve.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Organize routing based on Joshua’s merge(Docker integration and file structure organization).
+- Develop the backend for the admin pages.
+
+# Cycle 12 Tue(6/24) ~ Thu(6/26)
+
+## Tuesday(6/24)
+
+### Timesheet
+<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/395a1d4b-b1a9-4bff-91a4-75fca2c8c5c8" />
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Did a fixing to pass automated testing on GitHub ([#235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235)).
+* #3: Did a PR review for [#228](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/228), [#230](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/230), [#233](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/233), [#234](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/234), [#239](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/239), [#246](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/246) and [#249](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/249)
+
+--- 
+
+## Wednesday (6/25)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/5b144e18-7c5b-482b-a53e-415d70591dfd" />
+
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented Admin listing logic.
+* #2: Resolved linting errors to pass CI ([#235](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/235)).
+* #3: Helping Jessica with error solving
+* #4: Did a PR review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240), [#248](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/248)
+
+--- 
+
+## Thursday (6/26)
+
+### Timesheet
+<img width="1335" alt="Image" src="https://github.com/user-attachments/assets/12273cd3-c800-4a16-980f-ca642917e371" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented Admin search and date setting logic.
+
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+This cycle was relatively slow. Since the frontend work for the admin portal hasn’t been fully reviewed and merged yet, I wasn’t able to proceed with full integration. However, I did what I could within the current constraints.
+
+I also encountered an issue with CI integration hitting a usage limit, which blocked some of the testing. I’ve reached out to Scott, and he mentioned that the issue should be resolved by July 1st, which is great!
+
+Retrospective:
+The overall development pace of the app feels slow, especially considering the time left before the team deadline. I was a bit concerned about a potential last-minute scramble to finalize things. However, after our Friday meeting, I feel more optimistic as we were able to list the remaining tasks and can now plan ahead for the next cycle. I’m hopeful that everything will come together smoothly.
+
+Additionally, I think PRs should be reviewed more actively to avoid merge conflicts and reduce delays. Keeping the review process more responsive would really help improve our overall development flow.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Review Jessica's PR for Instructor Portal.
+- Continue working on Admin backend logic (removing data).
+- Implement "Admin Create/Edit User Profile" after Jessica is done with those UI.
+- Testing for functions.
+
+# Cycle 13 Fri(6/27) ~ Mon(6/30)
+
+## Friday (6/27)
+
+### Timesheet
+<img width="1332" alt="Image" src="https://github.com/user-attachments/assets/cb007501-45e1-485c-ac71-25cf4cdcec98" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Took over frontend work for Admin Portal and complete it (On PR).
+* #3: Did a PR Review for [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#252](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/252).
+
+--- 
+
+## Saturday (6/28)
+
+### Timesheet
+<img width="1334" alt="Image" src="https://github.com/user-attachments/assets/b0b15465-0210-4453-9097-1541aab23656" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Worked on backend of Admin Portal deleting functionality.
+* #2: Did a PR Review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240).
+
+--- 
+
+## Sunday (6/29)
+
+### Timesheet
+<img width="1337" alt="Image" src="https://github.com/user-attachments/assets/c827e34a-5bf6-44a0-9650-a3b2447be469" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Worked on backend of Admin Portal deleting functionality.
+* #2: Tested backend of Admin Portal.
+* #3: Started implementing Create User Page for Admin Portal.
+* #2: Did a PR Review for [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#252](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/252).
+
+--- 
+
+## Monday (6/30)
+
+### Timesheet
+<img width="1337" alt="Image" src="https://github.com/user-attachments/assets/0cda458c-a9a3-49e5-9786-15bb0a04095a" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Improved Admin Portal frontend based on feedback from Joshua.
+* #2: Completed Create/Edit User Profile Page frontend for Admin Portal.
+* #3: Did a PR Review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240), [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#262](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/262).
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection: Took over and completed the Admin Portal frontend work, including the Create/Edit User pages, and addressed feedback effectively. Also implemented and tested the Admin Portal delete functionality. However, integration was delayed due to a long turnaround on the frontend PR review, which blocked further progress as the integration depended on it being merged. Additionally, some PRs required multiple rounds of review, indicating rework or clarifications during the process.
+
+Retrospective:
+The development process is progressing, but there are noticeable communication gaps affecting efficiency. PRs are often left unreviewed for extended periods, which blocks dependent work like integration, as seen with the Admin Portal frontend. When team members are unavailable to review, there’s little follow-up or delegation, which slows progress. Additionally, the daily-check-in channel on Discord is underutilized, leading to missed opportunities for syncing up. Improving responsiveness and encouraging more active communication, especially around PRs and task status, would help the team move more smoothly and avoid unnecessary delays.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Finishing up implementing all functionality for Admin Portal.
+- Support development of the Student and TA Coordinator portals as needed.
+- Complete automated testing.
+- Prepare for the upcoming presentation.
+
+# Cycle 14 Tue(7/1) ~ Thu(7/3)
+
+## Tuesday(7/1)
+
+### Timesheet
+<img width="1333" height="185" alt="Image" src="https://github.com/user-attachments/assets/3698f78c-d798-471f-8bb3-46673cc04659" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Implement back logic for Create/Edit users logic.
+
+--- 
+
+## Wednesday (7/2)
+
+### Timesheet
+<img width="1333" height="307" alt="Image" src="https://github.com/user-attachments/assets/9d7b3cbe-54a3-495a-94dd-d48236b2b333" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Prepared slide deck for MVP Presentation.
+* #2: Restarted implementing automated testing.
+* #3: Fixed errors on multiple files based on the automated testing.
+* #4: Implemented backend of setting dates logic for admin page.
+* #5: Did a PR review for [#268](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/268).
+
+--- 
+
+## Thursday (7/3)
+
+### Timesheet
+<img width="1335" height="184" alt="Image" src="https://github.com/user-attachments/assets/0f271187-6c0e-412d-a3e9-3e323882eb47" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Prepared slide deck and reports for MVP Presentation.
+* #2: Did a PR review for [#274](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/274), [#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275), [#276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276), [#277](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/277).
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+This cycle, I prepared the slide deck and reports for the MVP presentation. I also restarted implementing automated testing and fixed several errors across the codebase as a result. I completed the all backend logic for admin pages and contributed by reviewing multiple PRs.
+
+Retrospective:
+Overall, progress has been steady, and tasks were completed on time. However, PR reviews are still moving a bit slowly, which sometimes causes delays in integration. We should consider tightening our review turnaround to keep momentum going. With the implementation of Role-Based Access Control (RBAC) by Josha, I hope that further implementation will be easier and more streamlined moving forward.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Review PRs and help them merge to develop branch.
+- Refactor Admin feature.
+  - viewing profile in Admin
+  - open application on Application Page
+  - email issue on Edit User Page
+  - css issue on User Edit Page (box doesn't fill screen width)
+- Devide work among the team.
+
+# Cycle 15 Fri(7/4) ~ Mon(7/7)
+
+## Friday (7/4)
+
+### Timesheet
+<img width="1334" height="246" alt="Image" src="https://github.com/user-attachments/assets/187d424d-7bea-4c3e-91c9-deb5333c4da3" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended MVP Presentation.
+* #2: Creates team log and Dashboard.
+* #3: Did a PR Review for [#278](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/278) and [#252](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/252).
+* #4: Did a peer evaluation.
+
+--- 
+
+## Saturday (7/5)
+
+### Timesheet
+<img width="1334" height="61" alt="Image" src="https://github.com/user-attachments/assets/07e5ea98-1d8f-4f8e-afb2-e314b9c899ad" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Did a PR Review for [#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275), [#280](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/280), [#281](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/281), [#286](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/286).
+* #2: Found the root cause of the error and shared that with Joshua [#276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276).
+
+--- 
+
+## Sunday (7/6)
+
+### Timesheet
+<img width="1334" height="185" alt="Image" src="https://github.com/user-attachments/assets/db63b589-0ae2-4926-817e-fbdb962ca83d" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Refactored Admin Portal based on tge Sammie's feedback (not on PR yet).
+* #2: Merging a branch to test branch for demo.
+* #3: Did a PR Review for [#276](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/276).
+
+--- 
+
+## Monday (7/7)
+
+### Timesheet
+<img width="1336" height="185" alt="Image" src="https://github.com/user-attachments/assets/439e4590-387c-41b4-a3de-9a03133d6c05" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended a meeting with team.
+* #2: Attended a meeting with Sam(TA) to show MVP features.
+* #3: Refactoring Instructor backend (based on Aaditya's PR: [#275](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/275)).
+* #4: Did a PR Review for [#240](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/240), [#250](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/250) and [#262](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/262).
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+This cycle focused heavily on backend refinement and cross-team support. I contributed to the Instructor backend by refactoring based on Aaditya’s earlier PR and helped move integration efforts forward. I also investigated and identified the root cause of a key issue in PR #276, supporting another teammate’s debugging process. Additionally, I conducted extensive PR reviews across multiple components (Instructor, TA Coordinator), helping ensure consistent quality and unblock others. While I made progress on testing preparation, some functionality refactoring is still ongoing. My work was also impacted by delayed PR merges, which blocked integration and testing timelines.
+
+Retrospective:
+The process is improving in terms of collaboration, but challenges remain. A large portion of time was spent reviewing PRs—many of which had multiple iterations—suggesting that code clarity or requirements alignment could be improved early in the dev cycle. Meetings were productive (e.g. MVP presentation and Sam’s walkthrough), but we really need testing for all features. Dependencies between branches continue to slow down momentum when merges are delayed. We need better coordination around critical paths and reviews to keep velocity steady.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+Since this week is the clean-up week for our team, I will mainly
+- Review PRs currently open.
+- Expand automated test coverage across user roles and workflows.
+- Also, support feature development and debugging for the app.
+
+
+# Cycle 16 Tue(7/8) ~ Thu(7/10)
+
+## Tuesday(7/1)
+
+### Timesheet
+<img width="1334" height="187" alt="Image" src="https://github.com/user-attachments/assets/b7e433eb-0e97-464e-b2dd-9800035666ab" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Had a meeting with the team.
+* #2: Attended a meeting with TA.
+* #3: Completed backend work with testing for Instructor Portal.
+* #4: Wrote down my personal log
+
+--- 
+
+## Wednesday (7/2)
+
+### Timesheet
+<img width="1333" height="124" alt="Image" src="https://github.com/user-attachments/assets/d7d97a77-6dc4-4a62-b52c-288fb4b84514" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented testing for Role-Based-Access-Control
+* #2: Did a PR review for [#301](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/301), [#302](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/302) and [#303](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/303).
+
+--- 
+
+## Thursday (7/3)
+
+### Timesheet
+<img width="1334" height="247" alt="Image" src="https://github.com/user-attachments/assets/70291dd4-878c-41b5-950e-9073f76ac78e" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented testing for Authentication.
+* #2: Implemented testing for Database models.
+* #3: Researched isolated databases for testing and attempted to implement one, but it didn't work.
+* #4: Did a PR review for [#303](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/303).
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+Reflection:
+This week served as a clean-up phase for our team, allowing us to consolidate progress made so far and address technical debt. I successfully contributed by implementing tests for authentication, role-based access control, and database models. I also attempted to implement an isolated test database setup, but it didn’t work as expected.This highlighted some underlying challenges with our current test configuration.
+
+Retrospective:
+Overall, the development process is progressing steadily. Taking time this cycle to expand automated test coverage and refine existing functionality has positioned us well for the upcoming development phases. Moving forward, I plan to focus on reviewing the remaining open PRs and strengthening our testing infrastructure across various user roles and workflows. This should help ensure smoother, more confident iterations in future sprints.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Review PRs and help them merge to develop branch.
+- Devide work among the team.
+- Keep in mind to do testing for all features.
+- Refactor Admin Portal.
