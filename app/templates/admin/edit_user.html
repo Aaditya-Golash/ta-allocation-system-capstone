@@ -17,10 +17,7 @@
     <form method="POST" action="" id="form-wrapper">
         <div>
             <label>{{ form.role.label }}</label>
-            {{ form.role(id="user-type") }}
-            {% for error in form.role.errors %}
-                <p class="error">{{ error }}</p>
-            {% endfor %}
+            <p class="form-text" id="user-type">{{ role }}</p>
         </div>
 
         {{ form.hidden_tag() }}
@@ -98,8 +95,8 @@
   const userTypeSelect = document.getElementById('user-type');
 
   function toggleSections() {
-    const selectedValue = userTypeSelect.value;
-    const isStudent = selectedValue === '1';
+    const selectedValue = userTypeSelect.textContent.trim().toLowerCase();
+    const isStudent = selectedValue === 'student';
 
     studentSection.classList.toggle('hidden', !isStudent);
     formWrapper.classList.toggle('max-h-80', isStudent);
