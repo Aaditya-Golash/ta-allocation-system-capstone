@@ -128,8 +128,25 @@
                 hour:       cell.dataset.hour
             });
         });
-        console.log('Assignments to save:', assignments);
-        alert('See console for assignments.');
+
+        fetch('{{ url_for("ta_coordinator.save_schedule", course_id=course.id) }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(assignments)
+        })
+            .then(res => {
+                if (res.ok) {
+                    alert('Schedule saved successfully.');
+                } else {
+                    alert('Error saving schedule.');
+                }
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                alert('Error saving schedule.');
+            });
     }
 </script>
 {% endblock %}

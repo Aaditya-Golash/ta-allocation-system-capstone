@@ -755,3 +755,34 @@ def manage_course():
 
     db.session.commit()
     return redirect(url_for('ta_coordinator.terms_courses'))
+
+@ta_coordinators_bp.route('/schedule/<int:course_id>/save', methods=['POST'])
+def save_schedule(course_id):
+    if not current_user.has_role('scheduler'):
+        abort(403)
+
+    assignments = request.get_json() or []
+
+    for item in assignments:
+        student_id = int(item.get('student_id'))
+        day        = int(item.get('day'))
+        hour       = int(item.get('hour'))
+        lab_section = f"{day}_{hour}"
+
+        assignment = TAAssignment(
+            course_id             = course_id,
+            lab_section           = lab_section,
+            student_id            = student_id,
+            scheduler_id          = current_user.id,
+            staff_email           = current_user.email,
+            assignment_start_date = date.today(),
+            assignment_end_date   = date.today(),
+            is_active             = True,
+            auto_expire           = False,
+            expired_by_admin      = False,
+            status                = 'Pending'
+        )
+        db.session.add(assignment)
+
+    db.session.commit()
+    return jsonify(success=True)
