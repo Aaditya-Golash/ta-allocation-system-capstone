@@ -1,3 +1,4 @@
+import base64
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
 from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role
@@ -786,3 +787,20 @@ def save_schedule(course_id):
 
     db.session.commit()
     return jsonify(success=True)
+
+@ta_coordinators_bp.route('/applicant/details/<int:user_id>')
+def applicant_info_details(user_id):
+    user = User.query.get_or_404(user_id)
+    pic_data = user.profile_picture_data or b''
+    return jsonify({
+        "id": user.id,
+        "firstname": user.firstname,
+        "lastname": user.lastname,
+        "email": user.email,
+        "student_number": user.student_number,
+        "student_program": user.student_program,
+        "student_year": user.student_year,
+        "profile_picture": base64.b64encode(pic_data).decode('ascii'),
+        "created_at": user.created_at.isoformat(),
+        "active": user.active
+    })
