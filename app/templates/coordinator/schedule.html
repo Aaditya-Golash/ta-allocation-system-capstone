@@ -63,7 +63,6 @@
     });
 
     function showApplicantInfo(data) {
-        // Choose picture: data or fallback
         const imgSrc = data.profile_picture
             ? `data:image/png;base64,${data.profile_picture}`
             : '/static/images/default-profile.png';
@@ -88,8 +87,9 @@
         const closeBtn = document.createElement('button');
         closeBtn.textContent = '✕';
         Object.assign(closeBtn.style, {
-            position: 'absolute', top: '0.5rem', right: '0.5rem',
-            background: 'transparent', border: 'none', fontSize: '1.25rem', cursor: 'pointer'
+            position: 'absolute', top: '0.25rem', right: '0.25rem',
+            background: 'transparent', border: 'none', fontSize: '1.25rem',
+            color: '#000', cursor: 'pointer'
         });
         closeBtn.addEventListener('click', () => document.body.removeChild(overlay));
 
