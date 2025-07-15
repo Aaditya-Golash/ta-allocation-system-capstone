@@ -25,7 +25,7 @@ def student_dashboard():
         db.session.query(Course, User)
         .join(User, Course.instructor_id == User.id)
         .join(TARequest, Course.id == TARequest.course_id)
-        .filter(Course.is_active == True)
+        .filter(Course.is_active == True, TARequest.is_active == True, TARequest.status != 'Filled')
         .all()
     )
 

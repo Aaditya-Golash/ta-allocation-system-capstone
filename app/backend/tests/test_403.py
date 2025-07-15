@@ -2,7 +2,7 @@ import pytest
 from flask import url_for
 
 @pytest.fixture
-def login(client):
+def login_helper(client):
     """
     Helper to log in a user via the Flask-Security /login endpoint.
     Returns the response object.
@@ -28,10 +28,10 @@ def login(client):
         ("ccc@gmail.com", "dummyhash4", "/instructors/",      "Admin",       "admin.admin_dashboard"),
     ]
 )
-def test_role_based_403(client, db_session, app, login, sample_users,
+def test_role_based_403(client, db_session, app, login_helper, sample_users,
                         email, password, forbidden_url, role, endpoint):
     # 1) log in
-    resp = login(email, password)
+    resp = login_helper(email, password)
     assert resp.status_code in (200, 302)
 
     # 2) hit forbidden URL
