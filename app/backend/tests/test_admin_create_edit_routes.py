@@ -4,40 +4,6 @@ import secrets
 from app.models import User, UserRole, Role
 from flask_security import verify_password
 
-from app import create_app, db
-
-
-@pytest.fixture
-def app():
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-        "SECURITY_PASSWORD_SALT": "test-salt-for-testing-only"
-    })
-    with app.app_context():
-        db.create_all()
-        yield app
-        db.session.remove()
-        db.drop_all()
-
-
-@pytest.fixture
-def client(app):
-    return app.test_client()
-
-
-@pytest.fixture
-def sample_roles(app):
-    # Insert roles only if they do not exist already
-    if not Role.query.filter_by(name='student').first():
-        db.session.add(Role(name='student'))
-    if not Role.query.filter_by(name='instructor').first():
-        db.session.add(Role(name='instructor'))
-    db.session.commit()
-    return Role.query.filter(Role.name.in_(['student', 'instructor'])).all()
-
-=======
 from app import db
 
 
@@ -182,8 +148,8 @@ def test_edit_user_post(client, sample_roles):
 def test_create_user_invalid_email_format(client, sample_roles):
     """Test creating user with invalid email format"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -206,8 +172,8 @@ def test_create_user_invalid_email_format(client, sample_roles):
 def test_create_user_weak_password(client, sample_roles):
     """Test creating user with weak password"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -229,8 +195,8 @@ def test_create_user_weak_password(client, sample_roles):
 def test_create_user_password_mismatch(client, sample_roles):
     """Test creating user with mismatched passwords"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -252,8 +218,8 @@ def test_create_user_password_mismatch(client, sample_roles):
 def test_create_user_email_mismatch(client, sample_roles):
     """Test creating user with mismatched email confirmation"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -275,8 +241,8 @@ def test_create_user_email_mismatch(client, sample_roles):
 def test_create_user_empty_required_fields(client, sample_roles):
     """Test creating user with empty required fields"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -298,8 +264,8 @@ def test_create_user_empty_required_fields(client, sample_roles):
 def test_create_user_extremely_long_names(client, sample_roles):
     """Test creating user with extremely long names"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     long_name = 'a' * 150  # Exceeds typical varchar limits
@@ -322,8 +288,8 @@ def test_create_user_extremely_long_names(client, sample_roles):
 def test_create_user_invalid_student_number(client, sample_roles):
     """Test creating student with invalid student number format"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -348,8 +314,8 @@ def test_create_user_invalid_student_number(client, sample_roles):
 def test_create_user_invalid_role(client, sample_roles):
     """Test creating user with invalid role"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -371,8 +337,8 @@ def test_create_user_invalid_role(client, sample_roles):
 def test_edit_nonexistent_user(client, sample_roles):
     """Test editing a user that doesn't exist"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.get('/admin/user/99999/edit')
@@ -382,8 +348,8 @@ def test_edit_nonexistent_user(client, sample_roles):
 def test_edit_user_to_duplicate_email(client, sample_roles):
     """Test editing user to have duplicate email"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     # Create first user
@@ -418,8 +384,8 @@ def test_edit_user_to_duplicate_email(client, sample_roles):
 def test_create_user_sql_injection_attempt(client, sample_roles):
     """Test SQL injection prevention in user creation"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -442,8 +408,8 @@ def test_create_user_sql_injection_attempt(client, sample_roles):
 def test_create_user_xss_prevention(client, sample_roles):
     """Test XSS prevention in user creation"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -465,8 +431,8 @@ def test_create_user_xss_prevention(client, sample_roles):
 def test_create_user_invalid_student_year(client, sample_roles):
     """Test creating student with invalid year"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     res = client.post('/admin/create', data={
@@ -491,8 +457,8 @@ def test_create_user_invalid_student_year(client, sample_roles):
 def test_create_user_boundary_student_year(client, sample_roles):
     """Test creating student with boundary year values"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     # Test with year 0

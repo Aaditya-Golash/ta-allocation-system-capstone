@@ -1,30 +1,8 @@
 # test_admin_term_dates.py
 import pytest
-from app.models import Date
-
-from datetime import datetime, date
-
-
-@pytest.fixture
-def app():
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-        "SECURITY_PASSWORD_SALT": "test-salt-for-testing-only"
-    })
-    with app.app_context():
-        db.create_all()
-        yield app
-        db.session.remove()
-        db.drop_all()
-
-
-@pytest.fixture
-def client(app):
-    return app.test_client()
-
 from app import db
+from app.models import Date
+from datetime import datetime, date
 
 
 def test_create_term(client):
@@ -120,8 +98,8 @@ def test_toggle_term_activation(client):
 def test_create_term_invalid_date_range(client):
     """Test creating term with end date before start date"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -144,8 +122,8 @@ def test_create_term_invalid_date_range(client):
 def test_create_term_application_after_term_start(client):
     """Test creating term with application deadline after term start"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -166,8 +144,8 @@ def test_create_term_application_after_term_start(client):
 def test_create_term_past_dates(client):
     """Test creating term with dates in the past"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -188,8 +166,8 @@ def test_create_term_past_dates(client):
 def test_create_term_missing_required_fields(client):
     """Test creating term with missing required fields"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -210,8 +188,8 @@ def test_create_term_missing_required_fields(client):
 def test_create_term_invalid_date_format(client):
     """Test creating term with invalid date formats"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -232,8 +210,8 @@ def test_create_term_invalid_date_format(client):
 def test_create_term_future_year_boundary(client):
     """Test creating term with very future year"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -254,8 +232,8 @@ def test_create_term_future_year_boundary(client):
 def test_create_term_invalid_session(client):
     """Test creating term with invalid session"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -276,8 +254,8 @@ def test_create_term_invalid_session(client):
 def test_create_term_invalid_term_number(client):
     """Test creating term with invalid term number"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -298,8 +276,8 @@ def test_create_term_invalid_term_number(client):
 def test_create_duplicate_term(client):
     """Test creating duplicate term (same year, session, term)"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     # Create first term
@@ -332,8 +310,8 @@ def test_create_duplicate_term(client):
 def test_manage_nonexistent_term(client):
     """Test managing a term that doesn't exist"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     response = client.post("/admin/manage-term", data={"term_id": "99999"}, follow_redirects=False)
@@ -344,8 +322,8 @@ def test_manage_nonexistent_term(client):
 def test_create_term_extreme_date_ranges(client):
     """Test creating term with extreme date ranges"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -366,8 +344,8 @@ def test_create_term_extreme_date_ranges(client):
 def test_create_term_leap_year_dates(client):
     """Test creating term with leap year dates"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -388,8 +366,8 @@ def test_create_term_leap_year_dates(client):
 def test_create_term_sql_injection_attempt(client):
     """Test SQL injection prevention in term creation"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -412,8 +390,8 @@ def test_create_term_sql_injection_attempt(client):
 def test_create_term_xss_prevention(client):
     """Test XSS prevention in term creation"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -435,8 +413,8 @@ def test_create_term_xss_prevention(client):
 def test_create_term_extremely_long_name(client):
     """Test creating term with extremely long name"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     long_name = 'a' * 500  # Extremely long name
@@ -458,8 +436,8 @@ def test_create_term_extremely_long_name(client):
 def test_create_term_special_characters(client):
     """Test creating term with special characters in name"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -480,8 +458,8 @@ def test_create_term_special_characters(client):
 def test_create_term_unicode_characters(client):
     """Test creating term with unicode characters"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     data = {
@@ -502,8 +480,8 @@ def test_create_term_unicode_characters(client):
 def test_toggle_term_activation_rapid_succession(client):
     """Test rapidly toggling term activation"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     term = Date(
@@ -530,8 +508,8 @@ def test_toggle_term_activation_rapid_succession(client):
 def test_create_term_boundary_years(client):
     """Test creating terms with boundary year values"""
     client.post('/login', data={
-        'email': 'jkl@gmail.com',
-        'password': 'dummyhash4'
+        'email': 'admin@gmail.com',
+        'password': 'password'
     }, follow_redirects=True)
 
     # Test with minimum year
