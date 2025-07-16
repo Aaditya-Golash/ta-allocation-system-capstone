@@ -50,7 +50,8 @@ class ExportType(enum.Enum):
 class ActionType(enum.Enum):
     SIGNUP = "Account Created"
     LOGIN = "Logged In"
-    DELETE = "Account Deleted"
+    ACTIVATE = "Account Activated"
+    DEACTIVATE = "Account Deactivated"
     UPDATE = "Account Updated"
     APPLICATION = "TA Application Submitted"
     REQUEST = "TA Request Created"

@@ -80,6 +80,12 @@ def user_register():
 @auth_bp.route('/post-login-router')
 @login_required
 def post_login_router():
+    log_action(
+        current_user.id,
+        datetime.now(),
+        ActionType.LOGIN,
+        f"User {current_user.firstname} {current_user.lastname} logged in."
+    )
     if current_user.has_role('admin'):
         return redirect(url_for('admin.admin_dashboard'))
     if current_user.has_role('scheduler'):
