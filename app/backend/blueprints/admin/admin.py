@@ -37,7 +37,7 @@ def admin_dashboard():
 
 # ==============Audit Log==============
 
-def log_action(timestamp=None, user_id=None, action_type=None, description=None):
+def log_action(user_id=None, timestamp=None,  action_type=None, description=None):
     audit = AuditLog(
         user_id=user_id,
         timestamp=timestamp,
