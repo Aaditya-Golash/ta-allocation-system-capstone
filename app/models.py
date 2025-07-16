@@ -52,7 +52,7 @@ class ActionType(enum.Enum):
     LOGIN = "Logged In"
     ACTIVATE = "Account Activated"
     DEACTIVATE = "Account Deactivated"
-    UPDATE = "Account Updated"
+    UPDATE = "Account Updated"  # TODO: both admin and user  
     APPLICATION = "TA Application Submitted"
     REQUEST = "TA Request Created"
     ASSIGNMENT = "TA Allocated"

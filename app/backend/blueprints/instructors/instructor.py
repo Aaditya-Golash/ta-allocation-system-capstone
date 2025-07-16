@@ -3,8 +3,11 @@ from flask_security import auth_required, current_user
 from app.extensions import db
 from app.models import (
     User, Course, TARequest, LabSchedule, TAAssignment,
-    TARequestStatus, InstructorRequestResponse
+    TARequestStatus, InstructorRequestResponse, ActionType
 )
+from app.backend.blueprints.admin.admin import log_action
+from datetime import datetime
+
 
 instructors_bp = Blueprint('instructors', __name__, url_prefix='/instructors')
 
@@ -154,8 +157,14 @@ def instructor_requests(course_id):
                 r_responses_details=response_data
             )
             db.session.add(new_resp)
-
         db.session.commit()
+        course = Course.query.get(course_id)
+        log_action(
+            current_user.id,
+            datetime.now().strftime('%Y-%m-%d %H:%M'),
+            ActionType.REQUEST,
+            f"Instructor {current_user.firstname} {current_user.lastname} requested TA for course {course.course_code} - {course.title}."
+        )
         return redirect(url_for('instructors.dashboard'))
 
     # GET: prefill form if existing

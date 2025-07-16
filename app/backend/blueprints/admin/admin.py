@@ -111,7 +111,7 @@ def create_user():
 
             flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")
             log_action(
-                new_user.id,
+                current_user.id,
                 datetime.now(),
                 ActionType.NEW_USER,
                 f"Admin created user {new_user.firstname} {new_user.lastname} with user type: {role}."
@@ -172,6 +172,12 @@ def edit_user(user_id, role):
 def deactivate_user(user_id):
     users, firstname, lastname = deactivate_user_account(user_id)
     flash(f"User '{firstname} {lastname}' deactivated successfully.", "success")
+    log_action(
+        current_user.id,
+        datetime.now(),
+        ActionType.NEW_USER,
+        f"Admin deactivated user {firstname} {lastname}."
+    )
     return render_template(
         'admin/user-accounts.html',
         current_year=datetime.now().year,
@@ -183,6 +189,12 @@ def deactivate_user(user_id):
 def activate_user(user_id):
     users, firstname, lastname = activate_user_account(user_id)
     flash(f"User '{firstname} {lastname}' activated successfully.", "success")
+    log_action(
+        current_user.id,
+        datetime.now(),
+        ActionType.NEW_USER,
+        f"Admin activated user {firstname} {lastname}."
+    )
     return render_template(
         'admin/user-accounts.html',
         current_year=datetime.now().year,
