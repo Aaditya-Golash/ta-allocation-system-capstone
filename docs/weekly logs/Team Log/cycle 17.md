@@ -60,9 +60,7 @@ We had a team meeting on July 11 and we also watched the MVP presentations. We h
 
 ## Completed Tasks:
 
-| Task ID | Description        | Completed By |
-| ------- | ------------------ | ------------ |
-# Pull Request Overview
+### Pull Request Overview
 
 | Task ID | Description                                                         | Feature                                               | Assigned To | Status          |
 |---------|---------------------------------------------------------------------|-------------------------------------------------------|-------------|-----------------|
@@ -84,7 +82,8 @@ We had a team meeting on July 11 and we also watched the MVP presentations. We h
 ## Test Report / Testing Status:
 
 - Test report:
+![alt text](image-8.png)
 
 ## Overview:
 
-This cycle focused on identifing issues and trying to wrap up for usability testing. Some members were away.
+This cycle focused on identifing issues and trying to wrap up for usability testing. Some members were away. Other focuses included bugfixing and features implmentation
