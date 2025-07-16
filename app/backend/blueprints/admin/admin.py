@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, flash, url_for, session, abort
-from app.models import User, UserRole, Role, AuditLog
+from app.models import User, UserRole, Role, AuditLog, ActionType
 from app.backend.blueprints.admin.services import ( set_term_date, get_dates, manage_term_dates,
                                                    get_users, deactivate_user_account, activate_user_account, edit_user_profile, 
                                                    get_courses, remove_courses_info,get_applications,
@@ -106,9 +106,16 @@ def create_user():
                     'student_year': form.student_year.data
                 })
 
-            new_user = create_new_user(**kwargs)
+            new_user, role = create_new_user(**kwargs)
+            
 
             flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")
+            log_action(
+                new_user.id,
+                datetime.now(),
+                ActionType.NEW_USER,
+                f"Admin created user {new_user.firstname} {new_user.lastname} with user type: {role}."
+            )
             return redirect(url_for('admin.admin_user_accounts'))
         except UserCreationError as e:
             flash(str(e), "danger")

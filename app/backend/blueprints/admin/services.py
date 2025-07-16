@@ -221,7 +221,7 @@ def create_new_user(firstname, lastname, email, password, role, student_number=N
         db.session.add(new_user_role)
         db.session.commit()
 
-        return new_user
+        return new_user, role.name
     
     except Exception as e:
          db.session.rollback()

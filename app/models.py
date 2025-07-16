@@ -48,7 +48,7 @@ class ExportType(enum.Enum):
     PDF = "PDF"
 
 class ActionType(enum.Enum):
-    SIGNUP = "Account Created"
+    NEW_USER = "Account Created"
     LOGIN = "Logged In"
     ACTIVATE = "Account Activated"
     DEACTIVATE = "Account Deactivated"

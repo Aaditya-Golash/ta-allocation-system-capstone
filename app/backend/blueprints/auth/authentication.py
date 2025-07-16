@@ -49,7 +49,7 @@ def user_register():
             log_action(
                 user_id,
                 datetime.now(),
-                ActionType.SIGNUP,
+                ActionType.NEW_USER,
                 f"User {user.firstname} {user.lastname} was registered."
             )
             return redirect(url_for('security.login'))
