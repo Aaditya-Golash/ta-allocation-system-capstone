@@ -2,33 +2,33 @@
 ---
 ## Burn-up Chart (Velocity)
 ### July 11 - July 14
-![alt text](image-19.png)
+![alt text](image-37.png)
 
 ## Tasks
-![alt text](image-20.png)
+![alt text](image-38.png)
 
 ## Clockify Summary
 ### Team Summary
-![alt text](image-21.png)
+![alt text](image-39.png)
 
 ### Individual Summary: 
 
 ### Aaditya:
-![alt text](image-22.png)
+![alt text](image-40.png)
 
 ### Gabriel:
-![alt text](image-23.png)
+![alt text](image-41.png)
 
 ### Jessica:
-![alt text](image-24.png)
+![alt text](image-42.png)
 
 ### Joshua:
-![alt text](image-25.png)
+![alt text](image-43.png)
 
 ### Joy:
-![alt text](image-26.png)
+![alt text](image-44.png)
 
 ### Sammie:
-![alt text](image-27.png)
+![alt text](image-45.png)
 
 
