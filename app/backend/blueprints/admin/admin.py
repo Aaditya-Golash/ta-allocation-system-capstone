@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, flash, url_for, session, abort
-from app.models import User, UserRole, Role, Date
+from app.models import User, UserRole, Role, AuditLog
 from app.backend.blueprints.admin.services import ( set_term_date, get_dates, manage_term_dates,
                                                    get_users, deactivate_user_account, activate_user_account, edit_user_profile, 
                                                    get_courses, remove_courses_info,get_applications,
@@ -34,6 +34,18 @@ def admin_dashboard():
         current_year=datetime.now().year,
         terms=terms
     )
+
+# ==============Audit Log==============
+
+def log_action(timestamp=None, user_id=None, action_type=None, description=None):
+    audit = AuditLog(
+        user_id=user_id,
+        timestamp=timestamp,
+        action_type=action_type,
+        description=description,
+    )
+    db.session.add(audit)
+    db.session.commit()
 
 # ==============Dates==============
 

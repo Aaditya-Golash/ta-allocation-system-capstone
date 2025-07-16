@@ -47,6 +47,14 @@ class ExportType(enum.Enum):
     CSV = "CSV"
     PDF = "PDF"
 
+class ActionType(enum.Enum):
+    SIGNUP = "Account Created"
+    LOGIN = "Logged In"
+    DELETE = "Account Deleted"
+    UPDATE = "Account Updated"
+    APPLICATION = "TA Application Submitted"
+    REQUEST = "TA Request Created"
+    ASSIGNMENT = "TA Allocated"
 
 class User(db.Model, UserMixin):
     __tablename__ = "users"
@@ -84,6 +92,7 @@ class User(db.Model, UserMixin):
     student_availability = relationship("StudentAvailability", back_populates="user")
 
     export_logs = relationship("ExportLog", back_populates="generated_by_user")
+    audit_logs = relationship("AuditLog", back_populates="generated_by_user")
 
 class Role(db.Model, RoleMixin):
     __tablename__ = "roles"
@@ -341,6 +350,17 @@ class ExportLog(db.Model):
     generated_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
 
     generated_by_user = relationship("User", back_populates="export_logs")
+
+class AuditLog(db.Model):
+    __tablename__ = "audit_logs"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    timestamp = Column(TIMESTAMP, server_default=func.now())
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
+    action_type = Column(Enum(ActionType), nullable=False)
+    description = Column(String(255))
+
+    generated_by_user = relationship("User", back_populates="audit_logs")
     
 class Term(db.Model):
     __tablename__ = 'terms'
