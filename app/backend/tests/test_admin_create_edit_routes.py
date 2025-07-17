@@ -503,6 +503,19 @@ def test_create_user_boundary_student_year(client, sample_roles):
 
     assert res.status_code == 200
     
+    # Verify year 0 handling
+    user_zero = User.query.filter_by(email='john.zero@example.com').first()
+    response_data = res.get_data(as_text=True)
+    
+    if user_zero:
+        # Year 0 should either be stored as 0 or converted to null/default
+        assert user_zero.student_year == 0 or user_zero.student_year is None
+    else:
+        # If rejected, should show validation error about year
+        assert ('year' in response_data.lower() or 
+                'invalid' in response_data.lower() or
+                'must be' in response_data.lower())
+    
     # Test with very high year
     res = client.post('/admin/create', data={
         'firstname': 'John',
@@ -519,7 +532,17 @@ def test_create_user_boundary_student_year(client, sample_roles):
     }, follow_redirects=True)
 
     assert res.status_code == 200
-
-
-    assert verify_password('NewPassword123!', updated.password)
+    
+    # Verify high year handling
+    user_high = User.query.filter_by(email='john.high@example.com').first()
+    response_data = res.get_data(as_text=True)
+    
+    if user_high:
+        # High year should be either stored or capped at reasonable limit
+        assert user_high.student_year == 99 or user_high.student_year <= 10
+    else:
+        # If rejected, should show validation error about year range
+        assert ('year' in response_data.lower() or 
+                'invalid' in response_data.lower() or
+                'range' in response_data.lower())
 

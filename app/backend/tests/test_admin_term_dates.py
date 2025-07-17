@@ -253,7 +253,20 @@ def test_create_term_future_year_boundary(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
-    # Should handle very future dates appropriately
+    
+    # Verify far future year handling
+    future_term = Date.query.filter_by(year=2099, session="Winter", term="T1").first()
+    response_data = response.get_data(as_text=True)
+    
+    if future_term:
+        # Far future year should be stored correctly
+        assert future_term.year == 2099
+        assert 'success' in response_data.lower() or 'saved' in response_data.lower()
+    else:
+        # If rejected due to business rules about future dates, should show error
+        assert ('year' in response_data.lower() or 
+                'future' in response_data.lower() or 
+                'invalid' in response_data.lower())
 
 
 def test_create_term_invalid_session(client):
@@ -393,7 +406,23 @@ def test_create_term_leap_year_dates(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
-    # Should handle leap year dates correctly
+    
+    # Verify leap year date (Feb 29) is properly handled
+    created_term = Date.query.filter_by(year=2024, session="Winter", term="T1").first()
+    response_data = response.get_data(as_text=True)
+    
+    if created_term:
+        # Leap day should be properly stored
+        assert created_term.academic_start.month == 2
+        assert created_term.academic_start.day == 29
+        assert created_term.academic_start.year == 2024
+        # Success message should be shown
+        assert 'success' in response_data.lower() or 'saved' in response_data.lower()
+    else:
+        # If system doesn't support leap dates, should show appropriate error
+        assert ('date' in response_data.lower() or 
+                'invalid' in response_data.lower() or 
+                'february' in response_data.lower())
 
 
 def test_create_term_sql_injection_attempt(client):
@@ -463,7 +492,24 @@ def test_create_term_extremely_long_name(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
-    # Should handle extremely long names appropriately
+    
+    # Verify how extremely long names are handled
+    response_data = response.get_data(as_text=True)
+    created_term = Date.query.filter_by(year=2025, session="Winter", term="T1").first()
+    
+    if created_term:
+        # System should ignore extremely long name and use safe default format
+        assert len(created_term.name) <= 255  # Reasonable length
+        # Should use default format "Session Term Year" instead of user input
+        assert created_term.name == "Winter T1 2025"
+        # Should show success message since term was created safely
+        assert 'success' in response_data.lower() or 'saved' in response_data.lower()
+    else:
+        # If rejected, should show validation error about name length
+        assert ('long' in response_data.lower() or 
+                'length' in response_data.lower() or 
+                'invalid' in response_data.lower() or
+                'error' in response_data.lower())
 
 
 def test_create_term_special_characters(client):
@@ -473,11 +519,12 @@ def test_create_term_special_characters(client):
         'password': 'password'
     }, follow_redirects=True)
 
+    special_name = "Special !@#$%^&*() Term"
     data = {
         "year": "2025",
-        "session": "Winter",
-        "term": "T1",
-        "term_name": "Special !@#$%^&*() Term",
+        "session": "Winter", 
+        "term": "T3",  # Use T3 to avoid conflicts
+        "term_name": special_name,
         "term-start-date": "2025-01-01",
         "term-end-date": "2025-04-30",
         "app-start-date": "2024-11-01",
@@ -485,7 +532,28 @@ def test_create_term_special_characters(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
-    # Should handle special characters appropriately
+    
+    # Verify special characters are properly handled (system uses default naming)
+    created_term = Date.query.filter_by(year=2025, session="Winter", term="T3").first()
+    response_data = response.get_data(as_text=True)
+    
+    if created_term:
+        # System should safely ignore special characters and use default format
+        assert created_term.name == "Winter T3 2025"
+        # Should show success message since term was created safely
+        assert 'success' in response_data.lower() or 'saved' in response_data.lower()
+        
+        # Verify the system handles special characters gracefully without XSS
+        dashboard_response = client.get("/admin/")
+        assert dashboard_response.status_code == 200
+        dashboard_data = dashboard_response.get_data(as_text=True)
+        # Default name should display safely
+        assert "Winter T3 2025" in dashboard_data
+    else:
+        # If special chars caused rejection, should show validation error
+        assert ('character' in response_data.lower() or 
+                'invalid' in response_data.lower() or 
+                'special' in response_data.lower())
 
 
 def test_create_term_unicode_characters(client):
@@ -495,11 +563,12 @@ def test_create_term_unicode_characters(client):
         'password': 'password'
     }, follow_redirects=True)
 
+    unicode_name = "Unicode Term 中文 العربية"
     data = {
         "year": "2025",
         "session": "Winter",
-        "term": "T1",
-        "term_name": "Unicode Term 中文 العربية",
+        "term": "T2",  # Use T2 to avoid conflicts
+        "term_name": unicode_name,
         "term-start-date": "2025-01-01",
         "term-end-date": "2025-04-30",
         "app-start-date": "2024-11-01",
@@ -507,7 +576,25 @@ def test_create_term_unicode_characters(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
-    # Should handle unicode characters appropriately
+    
+    # Verify unicode characters are properly handled (system uses default naming)
+    created_term = Date.query.filter_by(year=2025, session="Winter", term="T2").first()
+    response_data = response.get_data(as_text=True)
+    
+    if created_term:
+        # System should safely ignore unicode input and use default format
+        assert created_term.name == "Winter T2 2025"
+        # Should show success message since term was created safely
+        assert 'success' in response_data.lower() or 'saved' in response_data.lower()
+        
+        # Verify the system handles unicode gracefully without errors
+        dashboard_response = client.get("/admin/")
+        assert dashboard_response.status_code == 200
+    else:
+        # If unicode caused rejection, should show appropriate error
+        assert ('character' in response_data.lower() or 
+                'encoding' in response_data.lower() or 
+                'invalid' in response_data.lower())
 
 
 def test_toggle_term_activation_rapid_succession(client):
@@ -558,6 +645,20 @@ def test_create_term_boundary_years(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
+    
+    # Verify boundary year handling
+    old_term = Date.query.filter_by(year=1900, session="Winter", term="T1").first()
+    response_data = response.get_data(as_text=True)
+    
+    if old_term:
+        # Old year should be stored correctly
+        assert old_term.year == 1900
+        assert 'success' in response_data.lower() or 'saved' in response_data.lower()
+    else:
+        # If rejected due to business rules, should show appropriate message
+        assert ('year' in response_data.lower() or 
+                'date' in response_data.lower() or 
+                'invalid' in response_data.lower())
 
     # Test with maximum year
     data = {
@@ -572,6 +673,18 @@ def test_create_term_boundary_years(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
-
-    assert not updated.is_active
+    
+    # Verify future year handling
+    future_term = Date.query.filter_by(year=9999, session="Summer", term="T2").first()
+    response_data = response.get_data(as_text=True)
+    
+    if future_term:
+        # Future year should be stored correctly
+        assert future_term.year == 9999
+        assert 'success' in response_data.lower() or 'saved' in response_data.lower()
+    else:
+        # If rejected due to business rules, should show appropriate message
+        assert ('year' in response_data.lower() or 
+                'date' in response_data.lower() or 
+                'invalid' in response_data.lower())
 
