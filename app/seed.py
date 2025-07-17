@@ -145,7 +145,7 @@ def seed():
             TARequest(
                 instructor_id=1,
                 course_id=2,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Filled
             ),
             TARequest(
                 instructor_id=2,

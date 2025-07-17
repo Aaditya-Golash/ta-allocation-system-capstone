@@ -185,11 +185,9 @@ def instructor_requests(course_id):
             .all()
         )
 
-    courses_without_requests = (
+    courses = (
         Course.query
         .filter_by(instructor_id=instructor_id)
-        .outerjoin(TARequest, TARequest.course_id == Course.id)
-        .filter(TARequest.id == None)  # No TARequest linked to course
         .all()
     )
 
@@ -198,7 +196,7 @@ def instructor_requests(course_id):
         course_id=course_id,
         course_code=course_code,
         course_title=course_title,
-        courses=courses_without_requests,
+        courses=courses,
         existing=existing_response_data,
         requests=all_reqs
     )
