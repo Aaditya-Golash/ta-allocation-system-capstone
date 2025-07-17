@@ -88,6 +88,7 @@ def admin_user_accounts():
 @admin_bp.route('/create', methods=['GET', 'POST'])
 def create_user():
     form = CreateUserForm(submit_label='Create User')
+    selected_roles = [subform.role.data for subform in form.roles]
 
     if form.validate_on_submit():
         try:
@@ -96,10 +97,10 @@ def create_user():
                 'lastname': form.lastname.data,
                 'email': form.email.data,
                 'password': form.password.data,
-                'role': form.role.data
+                'selected_roles': selected_roles
             }
 
-            if form.role.data == '1':
+            if '1' in selected_roles:
                 kwargs.update({
                     'student_number': form.student_number.data,
                     'student_program': form.student_program.data,
