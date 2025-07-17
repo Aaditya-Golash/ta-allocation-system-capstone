@@ -143,7 +143,7 @@ def seed():
                 status=TARequestStatus.Pending
             ),
             TARequest(
-                instructor_id=2,
+                instructor_id=1,
                 course_id=2,
                 status=TARequestStatus.Pending
             ),
@@ -153,12 +153,12 @@ def seed():
                 status=TARequestStatus.Pending
             ),
             TARequest(
-                instructor_id=2,
+                instructor_id=1,
                 course_id=9,
                 status=TARequestStatus.Pending
             ),
             TARequest(
-                instructor_id=6,
+                instructor_id=1,
                 course_id=6,
                 status=TARequestStatus.Pending
             ),
