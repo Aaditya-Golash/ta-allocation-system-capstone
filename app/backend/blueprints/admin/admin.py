@@ -124,7 +124,7 @@ def create_user():
             flash(str(e), "danger")
             return redirect(url_for('admin.admin_user_accounts'))
 
-    return render_template('admin/create_user.html', form=form)
+    return render_template('admin/create_user.html', form=form, selected_roles=selected_roles)
 
 
 @admin_bp.route('/user/<int:user_id>/<string:role>/edit', methods=['GET', 'POST'])

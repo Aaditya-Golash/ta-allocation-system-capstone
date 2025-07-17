@@ -18,21 +18,36 @@
 
   <form method="POST" action="">
     <div>
-      <label>User Type</label>
-      <div id="role-list">
-          {% for subform in form.roles%}
-          <div class="role-box">
-            <select name="roles-0-role" class="role-select">
-              <option value="1">Student</option>
-              <option value="2">Instructor</option>
-              <option value="3">TA Coordinator</option>
-              <option value="4">Admin</option>
-            </select>
-            <button type="button" class="remove-role red-btn small">Remove</button>
-          </div>
-          {% endfor %}
-      </div>
-      <button type="button" id="add-role" class="blue-btn small">+ Add Role</button>
+    <label>User Type</label>
+    <div id="role-list">
+      {% if selected_roles %}
+        {% for role_id in selected_roles %}
+        <div class="role-box">
+          <select name="roles-{{ loop.index0 }}-role" class="role-select">
+            <option value="">Select a role</option>
+            <option value="1" {% if role_id == 1 %}selected{% endif %}>Student</option>
+            <option value="2" {% if role_id == 2 %}selected{% endif %}>Instructor</option>
+            <option value="3" {% if role_id == 3 %}selected{% endif %}>TA Coordinator</option>
+            <option value="4" {% if role_id == 4 %}selected{% endif %}>Admin</option>
+          </select>
+          <button type="button" class="remove-role red-btn small">Remove</button>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="role-box">
+          <select name="roles-0-role" class="role-select">
+            <option value="">Select a role</option>
+            <option value="1">Student</option>
+            <option value="2">Instructor</option>
+            <option value="3">TA Coordinator</option>
+            <option value="4">Admin</option>
+          </select>
+          <button type="button" class="remove-role red-btn small">Remove</button>
+        </div>
+      {% endif %}
+    </div>
+
+    <button type="button" id="add-role" class="blue-btn small">+ Add Role</button>
     </div>
 
     {{ form.hidden_tag() }}
