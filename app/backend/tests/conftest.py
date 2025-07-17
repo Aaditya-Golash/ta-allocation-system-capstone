@@ -4,7 +4,7 @@ from datetime import time, date, datetime, timezone
 import io
 from flask import url_for
 from app import create_app, db
-from app.models import Course, TAApplication, TARequest, TAAssignment, TAReview, User, Role, UserRole, Date
+from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse
 import secrets
 from flask_security import hash_password
 
@@ -114,27 +114,57 @@ def sample_course(app, sample_users):
         coordinator_id=sample_users['coordinator'].id,
         is_active=True
     )
-    db.session.add(course)
+    course_2 = Course(
+        course_code="COSC328",
+        title="Computer Network",
+        section="001",
+        term='2025W2',
+        instructor_id=instructor.id,
+        coordinator_id=sample_users['coordinator'].id,
+        is_active=True
+    )
+    db.session.add_all([course, course_2])
     db.session.commit()
-    return course
+    return {
+        "course": course,
+        "course_2": course_2,
+    }
 
 @pytest.fixture
 def sample_ta_request(app, sample_course, sample_users):
+    course = sample_course['course']
     ta_request = TARequest(
-        instructor_id=sample_course.instructor_id,
-        course_id=sample_course.id,
+        instructor_id=course.instructor_id,
+        course_id=course.id,
         status="Pending",
         is_active=True
     )
     db.session.add(ta_request)
+    db.session.flush()
+    ta_request_response = InstructorRequestResponse(
+        request_id=ta_request.id,
+        r_question_id=1,
+        r_responses_details={
+            "num_tas": "5",
+            "min_gpa": "3.2",
+            "min_grade": "A-",
+            "how_recent": "Within 1 year",
+            "academic_level": "Year 4",
+            "has_tad_before": "on",
+            "min_rating": "4.2",
+            "preferred_roles": ["Grading", "Office Hours"]
+        }
+    )
+    db.session.add_all([ta_request, ta_request_response])
     db.session.commit()
     return ta_request
 
 @pytest.fixture
 def sample_ta_application(app, sample_course, sample_users):
+    course = sample_course['course']
     application = TAApplication(
         student_id=sample_users['student'].id,
-        course_id=sample_course.id,
+        course_id=course.id,
         status="Pending",
         is_active=True
     )
@@ -144,9 +174,10 @@ def sample_ta_application(app, sample_course, sample_users):
 
 @pytest.fixture
 def sample_ta_assignment(app, sample_course, sample_users):
+    course = sample_course['course']
     assignment = TAAssignment(
         student_id=sample_users['student'].id,
-        course_id=sample_course.id,
+        course_id=course.id,
         scheduler_id=sample_users['coordinator'].id,
         admin_id=sample_users['admin'].id,
         staff_email=sample_users['instructor'].email,
@@ -161,9 +192,10 @@ def sample_ta_assignment(app, sample_course, sample_users):
 
 @pytest.fixture
 def sample_ta_review(app, sample_ta_assignment, sample_users, sample_course):
+    course = sample_course['course']
     review = TAReview(
         student_id=sample_users['student'].id,
-        course_id=sample_course.id,
+        course_id=course.id,
         ta_assignment_id=sample_ta_assignment.id,
         reviewer_id=sample_users['instructor'].id,
         action="Reviewed",
