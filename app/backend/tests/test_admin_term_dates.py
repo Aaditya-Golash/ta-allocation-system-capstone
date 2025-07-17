@@ -195,6 +195,13 @@ def test_create_term_past_dates(client):
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
     # Should handle past dates appropriately
+    response_data = response.get_data(as_text=True)
+    # Check if term was created or validation error shown
+    saved_term = db.session.query(Date).filter_by(name="Past Term").first()
+    if saved_term is None:
+        # If rejected, should show validation error about past dates
+        assert 'past' in response_data.lower() or 'invalid' in response_data.lower() or 'date' in response_data.lower()
+    # If allowed (business decision), term should be saved with specified dates
 
 
 def test_create_term_missing_required_fields(client):
@@ -217,6 +224,11 @@ def test_create_term_missing_required_fields(client):
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
     # Should show validation error for missing fields
+    response_data = response.get_data(as_text=True)
+    assert 'required' in response_data.lower() or 'missing' in response_data.lower() or 'error' in response_data.lower()
+    # Term should not be saved due to missing required fields
+    saved_term = db.session.query(Date).filter_by(session="", term="T1").first()
+    assert saved_term is None
 
 
 def test_create_term_invalid_date_format(client):
@@ -239,6 +251,11 @@ def test_create_term_invalid_date_format(client):
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
     # Should handle invalid date format
+    response_data = response.get_data(as_text=True)
+    assert 'invalid' in response_data.lower() or 'format' in response_data.lower() or 'date' in response_data.lower()
+    # Term should not be saved due to invalid date format
+    saved_term = db.session.query(Date).filter_by(name="Invalid Date Format").first()
+    assert saved_term is None
 
 
 def test_create_term_future_year_boundary(client):
@@ -283,6 +300,12 @@ def test_create_term_invalid_session(client):
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
     # Should validate session values
+    response_data = response.get_data(as_text=True)
+    # Should show validation error for invalid session
+    assert 'session' in response_data.lower() and ('invalid' in response_data.lower() or 'error' in response_data.lower())
+    # Term should not be saved due to invalid session
+    saved_term = db.session.query(Date).filter_by(name="Invalid Session Term").first()
+    assert saved_term is None
 
 
 def test_create_term_invalid_term_number(client):

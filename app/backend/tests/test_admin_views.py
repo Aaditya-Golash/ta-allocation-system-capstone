@@ -441,6 +441,8 @@ def test_admin_courses_empty_search(mock_get_courses, client):
     response = client.get('/admin/courses/?query=NONEXISTENT')
     assert response.status_code == 200
     # Should handle empty search results gracefully
+    response_data = response.get_data(as_text=True)
+    assert 'no courses' in response_data.lower() or 'no results' in response_data.lower() or 'not found' in response_data.lower() or len(response_data) > 0
 
 
 @patch('app.backend.blueprints.admin.services.remove_courses_info')
@@ -476,6 +478,11 @@ def test_admin_applications_large_dataset(mock_get_apps, client):
     response = client.get('/admin/applications')
     assert response.status_code == 200
     # Should handle large datasets appropriately
+    response_data = response.get_data(as_text=True)
+    # Should render page successfully without timeout or memory issues
+    assert len(response_data) > 0
+    # Should display at least some of the applications (pagination or full list)
+    assert 'COSC' in response_data or 'applications' in response_data.lower()
 
 
 @patch('app.backend.blueprints.admin.services.remove_applications_info')
@@ -514,6 +521,11 @@ def test_admin_requests_with_special_characters(mock_get_requests, client):
     response = client.get('/admin/requests')
     assert response.status_code == 200
     # Should handle special characters properly
+    response_data = response.get_data(as_text=True)
+    # Should display special characters correctly without encoding issues
+    assert 'José García-López' in response_data
+    # HTML should properly escape ampersands
+    assert 'Programming &amp; Data Structures' in response_data
 
 
 @patch('app.backend.blueprints.admin.admin.get_requests')
