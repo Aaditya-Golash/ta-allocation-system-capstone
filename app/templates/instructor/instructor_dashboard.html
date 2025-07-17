@@ -80,7 +80,11 @@
           {% if courses %}
             {% for item in courses %}
               <tr>
-                <td class="text-center"><strong>{{ item.course.course_code }} - {{ item.course.title }}</strong></td>
+                <td class="text-center">
+                  <a href="{{ url_for('ta_coordinator.request_details', course_id=item.course.id) }}">
+                    <strong>{{ item.course.course_code }} - {{ item.course.title }}</strong>
+                  </a>
+                </td>
                 <td class="text-center">
                   {% if item.assigned_students %}
                     {% for student in item.assigned_students %}
