@@ -1,10 +1,11 @@
-from flask import Blueprint, render_template, request, redirect, url_for, abort, session
+from flask import Blueprint, render_template, request, redirect, url_for, abort, session, flash
 from flask_security import auth_required, current_user
 from app.extensions import db
 from app.models import (
-    User, Course, TARequest, LabSchedule, TAAssignment,
+    User, Course, TARequest, TAReview, LabSchedule, TAAssignment,
     TARequestStatus, InstructorRequestResponse, ActionType
 )
+from sqlalchemy import func
 from app.backend.blueprints.admin.admin import log_action
 from datetime import datetime
 
@@ -24,7 +25,7 @@ def before_instructors_request():
 @instructors_bp.route('/', endpoint='dashboard')
 def instructor_dashboard():
     instructor_id = current_user.id
-    courses = Course.query.filter_by(instructor_id=instructor_id).all()
+    courses = Course.query.filter_by(instructor_id=instructor_id, is_active=True).all()
 
     course_info = []
     for course in courses:
@@ -35,7 +36,6 @@ def instructor_dashboard():
         # Determine request status
         all_requests = TARequest.query.filter_by(
             course_id=course.id,
-            instructor_id=instructor_id
         ).all()
         if not all_requests:
             status = "Not Requested"
@@ -55,7 +55,7 @@ def instructor_dashboard():
         latest_req = (
             TARequest
             .query
-            .filter_by(course_id=course.id, instructor_id=instructor_id)
+            .filter_by(course_id=course.id)
             .order_by(TARequest.id.desc())
             .first()
         )
@@ -125,7 +125,6 @@ def instructor_requests(course_id):
             "min_grade": min_grade,
             "how_recent": how_recent,
             "academic_level": academic_level,
-            "must_have_taken": must_have_taken,
             "has_tad_before": has_tad_before,
             "min_rating": min_rating,
             "preferred_roles": roles
@@ -158,6 +157,8 @@ def instructor_requests(course_id):
             )
             db.session.add(new_resp)
         db.session.commit()
+        course = Course.query.get(course_id)
+        flash(f"Request for Course '{course.course_code} {course.title}' submitted successfully!", "success")
         course = Course.query.get(course_id)
         log_action(
             current_user.id,
@@ -193,11 +194,9 @@ def instructor_requests(course_id):
             .all()
         )
 
-    courses_without_requests = (
+    courses = (
         Course.query
         .filter_by(instructor_id=instructor_id)
-        .outerjoin(TARequest, TARequest.course_id == Course.id)
-        .filter(TARequest.id == None)  # No TARequest linked to course
         .all()
     )
 
@@ -206,36 +205,52 @@ def instructor_requests(course_id):
         course_id=course_id,
         course_code=course_code,
         course_title=course_title,
-        courses=courses_without_requests,
+        courses=courses,
         existing=existing_response_data,
         requests=all_reqs
     )
 
 
-@instructors_bp.route('/reviews/<int:ta_id>', methods=['GET', 'POST'])
-def ta_reviews(ta_id):
-    tas = {
-        1: {"name": "Alice Smith"},
-        2: {"name": "Bob Lee"},
-        3: {"name": "Charlie Brown"},
-    }
-    ta = tas.get(ta_id)
-
+@instructors_bp.route('/reviews/<int:ta_id>/<int:course_id>', methods=['GET', 'POST'])
+def ta_reviews(ta_id, course_id):
+    ta = User.query.get(ta_id)
     if not ta:
         return "TA not found", 404
-
     if request.method == 'POST':
-        print(f"Review for {ta['name']}:")
-        print(f"Overall Rating: {request.form.get('overall_rating')}")
-        print(f"Q1: {request.form.get('q1')}")
-        print(f"Q2: {request.form.get('q2')}")
-        print(f"Q3: {request.form.get('q3')}")
-        print(f"Q4: {request.form.get('q4')}")
-        print(f"Q5: {request.form.get('q5')}")
-        print(f"Comments: {request.form.get('comments')}")
-        return redirect(url_for('instructors.index'))
+        overall = request.form.get('overall_rating')
+        q_1 = request.form.get('q1')
+        q_2 = request.form.get('q2')
+        q_3 = request.form.get('q3')
+        q_4 = request.form.get('q4')
+        q_5 = request.form.get('q5')
+        comment = request.form.get('comments')
 
-    return render_template('instructor/ta_reviews.html', ta_id=ta_id, ta_name=ta['name']) 
+        review_details = {
+            "timeliness": q_1,
+            "understanding": q_2,
+            "communication": q_3,
+            "recommendation": q_4,
+            "interaction": q_5,
+            "comments": comment
+        }
+        assignment = TAAssignment.query.filter_by(student_id=ta_id, course_id=course_id, is_active=True).first()
+        review = TAReview(
+            student_id=ta.id,
+            course_id=course_id,
+            ta_assignment_id=assignment.id,
+            reviewer_id=current_user.id,
+            action="Review Submitted",
+            content=comment,
+            rating=int(overall) if overall else None,
+            review_details=review_details,
+            is_active=True
+        )
+        db.session.add(review)
+        db.session.commit()
+        flash("Review submitted successfully!", "success")
+        return redirect(url_for('instructors.ta_profile', ta_id=ta_id, course_id=course_id))
+
+    return render_template('instructor/ta_reviews.html', ta=ta, course_id=course_id) 
 
 
 @instructors_bp.route('/student/<string:name>')
@@ -250,15 +265,16 @@ def get_course_by_name(course_name):
 def get_student_by_name_and_id(name, id):
     return render_template('instructor/instructor_dashboard.html', name=name, id=id)
 
-@instructors_bp.route('/profile/<int:ta_id>')
-def ta_profile(ta_id):
-    # Placeholder for fetching TA data
-    tas = {
-        1: {"id": 1, "name": "Alice Smith", "email": "alice.smith@example.com", "program": "Computer Science", "year": "4th", "rating": 4.5, "comments": "Alice is a great TA."},
-        2: {"id": 2, "name": "Bob Lee", "email": "bob.lee@example.com", "program": "Data Science", "year": "3rd", "rating": 4.2, "comments": "Bob is very helpful."},
-        3: {"id": 3, "name": "Charlie Brown", "email": "charlie.brown@example.com", "program": "Computer Science", "year": "2nd", "rating": 4.8, "comments": "Excellent TA."},
-    }
-    ta = tas.get(ta_id)
+@instructors_bp.route('/profile/<int:ta_id>/<int:course_id>')
+def ta_profile(ta_id, course_id):
+    ta = User.query.get(ta_id)
+    average_rating = db.session.query(func.avg(TAReview.rating)).filter(TAReview.student_id == ta_id).scalar()
+    if average_rating is not None:
+        average_rating = round(average_rating, 1)
+    else:
+        average_rating = "-"
+    comments = db.session.query(TAReview.content).filter(TAReview.student_id == ta_id).all()
+    comments = [c[0] for c in comments]
     if not ta:
         return "TA not found", 404
-    return render_template('instructor/ta_profile.html', ta=ta)
+    return render_template('instructor/ta_profile.html', ta=ta, course_id=course_id, rating=average_rating, comments=comments)
