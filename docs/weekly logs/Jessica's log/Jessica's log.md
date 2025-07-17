@@ -661,7 +661,55 @@ While Tuesday remained inactive, Wednesday and Thursday showed strong contributi
 - Review and approve teammate PRs promptly  
 - Maintain consistent and detailed time tracking via Clockify  
 
-  
+# **Cycle 17: Friday (11/7) ~ Monday (14/7)**
+
+### **Friday (11/7)**  
+**Timesheet**  
+**Clockify Report:** 03:24:31 – Logged via Clockify  
+
+**Current Tasks**  
+- Attended a meeting with the professor, where we reported our progress from Cycle 16 and discussed testing priorities.
+- Participated in a team meeting to plan the remaining tasks needed for upcoming peer testing on Tuesday.
+- Added and updated personal log for Cycle 16.
+
+### **Saturday (12/7)**  
+**Timesheet**  
+**Clockify Report:** 04:55:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Worked on fixing errors in my edge case testing PR for the admin portal.
+
+### **Sunday (13/7)**  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+
+### **Monday (14/7)**  
+**Timesheet**  
+**Clockify Report:** 01:35:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Continued working on and refining the edge case testing PR to resolve persisting issues.
+
+<img width="896" height="442" alt="Screenshot 2025-07-15 at 21 41 14" src="https://github.com/user-attachments/assets/fb8b2d7e-2eab-4eb9-983a-40578b829691" />
+
+
+## **Cycle 17 – Goal Review**
+
+### **Reflection**  
+This cycle was dedicated to strengthening test reliability in preparation for **peer testing**. Although progress on the edge case tests was slower than expected, it was critical to take the time to ensure everything was running smoothly and passing consistently. The team meetings helped align efforts before the testing phase.
+
+### **Retrospective**  
+Time tracking via Clockify was consistent except for Sunday. Meetings were productive, and testing efforts advanced the app's stability. Future cycles should maintain steady momentum and incorporate frequent code verification to avoid last-minute fixes.
+
+
+## **Next Cycle Goals (Cycle 18: Tuesday 15/7 ~ Thursday 17/7)**  
+- Participate in peer testing session on Tuesday and gather feedback.  
+- Address any issues or bugs identified during peer testing.  
+- Finalize and merge edge case testing PR after complete verification.  
+- Assist teammates with their testing and debugging.  
+- Maintain consistent daily time tracking via Clockify.  
+- Begin documenting testing guidelines and findings for the final submission.
+
 
 
 
