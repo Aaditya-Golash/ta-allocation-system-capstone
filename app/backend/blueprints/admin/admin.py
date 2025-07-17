@@ -166,7 +166,7 @@ def edit_user(user_id, role):
                     'selected_roles': selected_roles
                 }
 
-                if role == '1':
+                if 1 in selected_roles:
                     kwargs.update({
                         'student_program': form.student_program.data,
                         'student_year': form.student_year.data

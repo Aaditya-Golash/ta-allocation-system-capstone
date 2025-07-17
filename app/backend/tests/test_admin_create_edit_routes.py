@@ -28,7 +28,7 @@ def test_create_user_success(client):
         'confirm_email': 'john@example.com',
         'password': 'Password123!',
         'confirm_password': 'Password123!',
-        'role': '1',
+        'roles-0-role': '1',
         'student_number': '12345678',
         'student_program': 'Computer Science',
         'student_year': '2',
@@ -126,7 +126,7 @@ def test_edit_user_post(client):
         'lastname': 'Abbott',
         'email': 'emilyabbott@example.com',
         'confirm_email': 'emilyabbott@example.com',
-        'role': '1',
+        'roles-0-role': '1',
         'student_program': 'Statistics',
         'student_year': '3',
         'submit': True
