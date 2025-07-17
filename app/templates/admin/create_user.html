@@ -27,7 +27,7 @@
             <option value="">Select a role</option>
             <option value="1" {% if role_id == 1 %}selected{% endif %}>Student</option>
             <option value="2" {% if role_id == 2 %}selected{% endif %}>Instructor</option>
-            <option value="3" {% if role_id == 3 %}selected{% endif %}>TA Coordinator</option>
+            <option value="3" {% if role_id == 3 %}selected{% endif %}>Scheduler</option>
             <option value="4" {% if role_id == 4 %}selected{% endif %}>Admin</option>
           </select>
           <button type="button" class="remove-role red-btn small">Remove</button>
@@ -39,7 +39,7 @@
             <option value="">Select a role</option>
             <option value="1">Student</option>
             <option value="2">Instructor</option>
-            <option value="3">TA Coordinator</option>
+            <option value="3">Scheduler</option>
             <option value="4">Admin</option>
           </select>
           <button type="button" class="remove-role red-btn small">Remove</button>
@@ -147,7 +147,7 @@
   const roleOptions = [
     { value: "1", label: "Student" },
     { value: "2", label: "Instructor" },
-    { value: "3", label: "TA Coordinator" },
+    { value: "3", label: "Scheduler" },
     { value: "4", label: "Admin" },
   ];
 

@@ -234,7 +234,7 @@ def create_new_user(firstname, lastname, email, password, selected_roles, studen
         raise UserCreationError(f"Could not create user due to error: {e}")
 
 
-def edit_user_profile(user_id, firstname, lastname, email, role, student_program=None, student_year=None):
+def edit_user_profile(user_id, firstname, lastname, email, selected_roles, student_program=None, student_year=None):
     print("Entered edit_user_profile")
 
     user_to_edit = db.session.get(User, user_id)
@@ -246,20 +246,19 @@ def edit_user_profile(user_id, firstname, lastname, email, role, student_program
         user_to_edit.lastname = lastname
         user_to_edit.email = email
 
-        user_role = UserRole.query.filter_by(user_id=user_id).first()
+        UserRole.query.filter_by(user_id=user_id).delete()
 
-        if user_role.role_id != int(role):
-            user_role.role_id = int(role)
-            print("Role updated.")
+        for role_id in selected_roles:
+            new_user_role = UserRole(user_id=user_id, role_id=role_id)
+            db.session.add(new_user_role)
 
-        if role == '1':
+        if 1 in selected_roles:
             user_to_edit.student_program = student_program
             user_to_edit.student_year = student_year
         else:
             user_to_edit.student_program = None
             user_to_edit.student_year = None
         
-        db.session.add(user_role)
         db.session.add(user_to_edit)
         db.session.commit()
     

@@ -132,45 +132,54 @@ def edit_user(user_id, role):
     user = User.query.get_or_404(user_id)
     form = CreateUserForm(user_id=user.id, submit_label='Update User', role_name=role)
     role_name = role
+    selected_roles = [
+        int(value) for key, value in request.form.items()
+        if key.startswith("roles-") and key.endswith("-role") and value.isdigit()
+    ]
     
     if request.method == 'GET':
         form.firstname.data = user.firstname
         form.lastname.data = user.lastname
         form.email.data = user.email
-        
-        user_role = UserRole.query.filter_by(user_id=user_id).first()
-        # form.role.data = str(user_role.role_id)
-        role = Role.query.filter_by(id=user_role.role_id).first()
-        if role.name == 'student':
+
+        # user's current roles as list of role ids
+        user_roles = UserRole.query.filter_by(user_id=user_id).all()
+        selected_roles = [ur.role_id for ur in user_roles]
+
+        if 1 in selected_roles:
             form.student_program.data = user.student_program
             form.student_year.data = str(user.student_year)
+
+
     else:
-        role_id = UserRole.query.filter_by(user_id=user_id).first()
-        role = Role.query.filter_by(id=role_id.role_id).first()
+        selected_roles = [
+            int(value) for key, value in request.form.items()
+            if key.startswith("roles-") and key.endswith("-role") and value.isdigit()
+        ]
 
-    if form.validate_on_submit():
-        try:
-            kwargs = {
-                'firstname': form.firstname.data,
-                'lastname': form.lastname.data,
-                'email': form.email.data,
-                # 'role': form.role.data,
-            }
+        if form.validate_on_submit():
+            try:
+                kwargs = {
+                    'firstname': form.firstname.data,
+                    'lastname': form.lastname.data,
+                    'email': form.email.data,
+                    'selected_roles': selected_roles
+                }
 
-            if role == '1':
-                kwargs.update({
-                    'student_program': form.student_program.data,
-                    'student_year': form.student_year.data
-                })
+                if role == '1':
+                    kwargs.update({
+                        'student_program': form.student_program.data,
+                        'student_year': form.student_year.data
+                    })
 
-            updated_user = edit_user_profile(user.id, **kwargs)
+                updated_user = edit_user_profile(user.id, **kwargs)
 
-            flash(f"User {updated_user.firstname} {updated_user.lastname}'s profile updated successfully.", "success")
-            return redirect(url_for('admin.admin_user_accounts'))
-        except UserCreationError as e:
-            flash(str(e), "danger")
+                flash(f"User {updated_user.firstname} {updated_user.lastname}'s profile updated successfully.", "success")
+                return redirect(url_for('admin.admin_user_accounts'))
+            except UserCreationError as e:
+                flash(str(e), "danger")
     
-    return render_template('admin/edit_user.html', user=user, form=form, role=role_name)
+    return render_template('admin/edit_user.html', user=user, form=form, role=role_name, selected_roles=selected_roles)
 
 @admin_bp.route('/deactivate/<int:user_id>', methods=['POST'])
 def deactivate_user(user_id):
