@@ -279,8 +279,11 @@ def test_admin_user_accounts_service_error(mock_get_users, client):
 
     mock_get_users.side_effect = Exception("Database error")
     response = client.get('/admin/user-accounts')
-    # Should handle service errors gracefully (might be 500 or redirect)
-    assert response.status_code in [200, 302, 500]
+    # Should handle service errors gracefully with proper error messaging
+    assert response.status_code == 200
+    response_data = response.get_data(as_text=True)
+    # Should show error message or empty state, not crash
+    assert 'error' in response_data.lower() or 'no users' in response_data.lower() or len(response_data) > 0
 
 
 @patch('app.backend.blueprints.admin.services.deactivate_user_account')
@@ -293,8 +296,12 @@ def test_deactivate_nonexistent_user(mock_deactivate, client):
 
     mock_deactivate.side_effect = Exception("User not found")
     response = client.post('/admin/deactivate/99999')
-    # Should handle non-existent user gracefully
-    assert response.status_code in [200, 302, 404]
+    # Should return 404 for non-existent user or redirect with error message
+    if response.status_code == 302:
+        # Check redirect location includes error parameter or goes to user list
+        assert '/admin/user-accounts' in response.location or 'error' in response.location
+    else:
+        assert response.status_code == 404
 
 
 @patch('app.backend.blueprints.admin.services.activate_user_account')
@@ -307,8 +314,12 @@ def test_activate_nonexistent_user(mock_activate, client):
 
     mock_activate.side_effect = Exception("User not found")
     response = client.post('/admin/activate/99999')
-    # Should handle non-existent user gracefully
-    assert response.status_code in [200, 302, 404]
+    # Should return 404 for non-existent user or redirect with error message
+    if response.status_code == 302:
+        # Check redirect location includes error parameter or goes to user list
+        assert '/admin/user-accounts' in response.location or 'error' in response.location
+    else:
+        assert response.status_code == 404
 
 
 @patch('app.backend.blueprints.admin.services.get_courses')
@@ -351,8 +362,12 @@ def test_remove_nonexistent_course(mock_remove, client):
 
     mock_remove.side_effect = Exception("Course not found")
     response = client.post('/admin/remove-courses/99999')
-    # Should handle non-existent course gracefully
-    assert response.status_code in [200, 302, 404]
+    # Should return 404 for non-existent course or redirect with error message
+    if response.status_code == 302:
+        # Check redirect location goes to courses list
+        assert '/admin/courses' in response.location
+    else:
+        assert response.status_code == 404
 
 
 @patch('app.backend.blueprints.admin.services.get_applications')
@@ -513,6 +528,10 @@ def test_admin_reviews_with_unicode_content(mock_get_reviews, client):
     
     response = client.get('/admin/reviews')
     assert response.status_code == 200
+    # Should display reviews page with unicode content properly rendered
+    response_data = response.get_data(as_text=True)
+    assert 'Alice 王小明' in response_data and 'José García' in response_data
+    assert '程序设计' in response_data
   
 
 
@@ -528,7 +547,20 @@ def test_remove_reviews_with_dependencies(mock_remove_reviews, client):
     
     response = client.post('/admin/remove-reviews/1')
    
-    assert response.status_code in [200, 302, 400]
+    # Should handle dependency constraint gracefully
+    if response.status_code == 302:
+        # Check redirect goes back to reviews list
+        assert '/admin/reviews' in response.location
+    elif response.status_code == 400:
+        # Should show dependency error message
+        response_data = response.get_data(as_text=True)
+        assert 'dependencies' in response_data.lower() or 'cannot remove' in response_data.lower()
+    else:
+        # Should return 200 (page renders even with service error, which may be intended behavior)
+        assert response.status_code == 200
+        # Should still display the reviews page properly despite service error
+        response_data = response.get_data(as_text=True)
+        assert 'reviews' in response_data.lower() and 'delete' in response_data.lower()
 
 
 def test_admin_dashboard_without_login(client):

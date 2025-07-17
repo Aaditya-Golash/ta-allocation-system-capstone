@@ -379,6 +379,8 @@ def test_edit_user_to_duplicate_email(client, sample_roles):
 
     assert res.status_code == 200
     # Should show error message about duplicate email
+    response_data = res.get_data(as_text=True)
+    assert 'email' in response_data.lower() and ('duplicate' in response_data.lower() or 'already' in response_data.lower() or 'exists' in response_data.lower())
 
 
 def test_create_user_sql_injection_attempt(client, sample_roles):
