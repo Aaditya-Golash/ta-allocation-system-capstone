@@ -162,7 +162,7 @@ def instructor_requests(course_id):
         course = Course.query.get(course_id)
         log_action(
             current_user.id,
-            datetime.now().strftime('%Y-%m-%d %H:%M'),
+            datetime.now(),
             ActionType.REQUEST,
             f"Instructor {current_user.firstname} {current_user.lastname} requested TA for course {course.course_code} - {course.title}."
         )

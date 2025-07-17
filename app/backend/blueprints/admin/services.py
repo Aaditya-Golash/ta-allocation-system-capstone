@@ -135,6 +135,8 @@ def get_users(role=None, name=None):
                     )
                 )
 
+        query = query.group_by(User.id, User.firstname, User.lastname, User.email, User.active)
+
         users_data = query.all()
 
         user_list = [

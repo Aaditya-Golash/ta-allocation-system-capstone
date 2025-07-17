@@ -215,7 +215,7 @@ def activate_user(user_id):
     )
 
 @admin_bp.route('/user-account/<int:user_id>', methods=['GET'])
-def user_profile(user_id, role_param):
+def user_profile(user_id):
     user = User.query.get_or_404(user_id)
     role_ids = UserRole.query.filter_by(user_id=user_id).all()
     role = Role.query.filter(Role.id.in_([role.role_id for role in role_ids])).all()
@@ -225,7 +225,6 @@ def user_profile(user_id, role_param):
         'profile.html',
         current_year=datetime.now().year,
         user=user,
-        role_name = role_param
     )
 
 
