@@ -283,6 +283,13 @@ def test_create_user_extremely_long_names(client, sample_roles):
     assert res.status_code == 200
     user = User.query.filter_by(email='long.name@example.com').first()
     # Should either be truncated or rejected depending on validation
+    response_data = res.get_data(as_text=True)
+    if user is None:
+        # If rejected, should show validation error about length
+        assert 'long' in response_data.lower() or 'length' in response_data.lower() or 'invalid' in response_data.lower()
+    else:
+        # If created, names should be truncated to reasonable length
+        assert len(user.firstname) <= 100 and len(user.lastname) <= 100
 
 
 def test_create_user_invalid_student_number(client, sample_roles):
@@ -309,6 +316,13 @@ def test_create_user_invalid_student_number(client, sample_roles):
     assert res.status_code == 200
     user = User.query.filter_by(email='john.invalid@example.com').first()
     # Should handle invalid student number gracefully
+    response_data = res.get_data(as_text=True)
+    if user is None:
+        # If rejected, should show validation error about student number format
+        assert 'student number' in response_data.lower() or 'invalid' in response_data.lower() or 'format' in response_data.lower()
+    else:
+        # If accepted, student number should be stored as provided (business decision)
+        assert user.student_number == 'INVALID123'
 
 
 def test_create_user_invalid_role(client, sample_roles):
@@ -454,6 +468,15 @@ def test_create_user_invalid_student_year(client, sample_roles):
     assert res.status_code == 200
     user = User.query.filter_by(email='john.year@example.com').first()
     # Should handle invalid year gracefully
+    if user is None:
+        # If rejected, should show validation error about invalid year
+        response_data = res.get_data(as_text=True)
+        assert 'year' in response_data.lower() and ('invalid' in response_data.lower() or 'error' in response_data.lower())
+    else:
+        # If accepted, user was created successfully (business allows invalid years)
+        assert user.email == 'john.year@example.com'
+        # Year may be stored as -1 or converted to None, depending on business logic
+        assert user.student_year == -1 or user.student_year is None
 
 
 def test_create_user_boundary_student_year(client, sample_roles):
