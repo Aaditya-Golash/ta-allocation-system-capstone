@@ -84,7 +84,7 @@
                 <td class="text-center">
                   {% if item.assigned_students %}
                     {% for student in item.assigned_students %}
-                      <a href="{{ url_for('instructors.ta_profile', ta_id=student.id)}}" class="clickable-link">{{ student.firstname }} {{ student.lastname }}</a>{% if not loop.last %}, {% endif %}
+                      <a href="{{ url_for('instructors.ta_profile', ta_id=student.id, course_id=item.course.id)}}" class="clickable-link">{{ student.firstname }} {{ student.lastname }}</a>{% if not loop.last %}, {% endif %}
                     {% endfor %}
                   {% else %}
                     No TAs assigned
