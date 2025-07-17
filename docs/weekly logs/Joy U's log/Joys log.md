@@ -942,3 +942,74 @@ Overall, the development process is progressing steadily. Taking time this cycle
 - Devide work among the team.
 - Keep in mind to do testing for all features.
 - Refactor Admin Portal.
+
+
+# Cycle 17 Fri(7/11) ~ Mon(7/14)
+
+## Friday (7/11)
+
+### Timesheet
+<img width="1336" height="412" alt="Image" src="https://github.com/user-attachments/assets/a137b967-d028-4fbe-a2ec-e1f206aa3ebe" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended meetings with team and with Scott.
+* #2: Added testing for Authentication [#311](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/311).
+* #3: Added testing for Database models [#312](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/312).
+* #3: Fixed bugs for coordinator backend testing [#422](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/422).
+* #4: Did a PR Review for [#421](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/421).
+* #5: Did a peer evaluation.
+
+--- 
+
+## Saturday (7/12)
+
+### Timesheet
+<img width="1334" height="165" alt="Image" src="https://github.com/user-attachments/assets/bd6b732c-cc95-4cb8-9601-73748b365101" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Fixed bugs for Admin Portal [#428](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/428).
+* #2: Merge develop branch to [#272](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/272) and fixed files.
+* #2: Did a PR Review for [#423](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/423).
+
+--- 
+
+## Sunday (7/13)
+
+### Timesheet
+<img width="1336" height="293" alt="Image" src="https://github.com/user-attachments/assets/dc65d84c-45f5-4dea-ae65-6cfc4b2d83ca" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Fixed bugs for Admin Portal [#428](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/428).
+* #2: Found and fixed bugs for Instructor Portal [#440](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/440).
+* #3: Did a PR Review for [#426](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/426) and [#427](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/427).
+
+--- 
+
+## Monday (7/14)
+
+### Timesheet
+<img width="1336" height="355" alt="Image" src="https://github.com/user-attachments/assets/18b60330-2d97-4303-a68f-52587236017b" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Prepared list of actions and questions for Testing Event.
+* #2: Improved Student Portal with small fix [#441](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/441).
+* #3: Fixed failing tests for 403 error[#441](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/441).
+* #4: Based on feedback, fixed bugs for Admin Portal [#428](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/428)
+* #5: Did a PR Review for [#424](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/424) and [#425](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/425).
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+Reflection:
+I contributed significantly to bug fixing across key portals, particularly the Admin and Instructor portals to be addressed before the testing event, which hopefully helped ensure a more stable experience for testers. I also added comprehensive unit tests for authentication and database models, improving overall code reliability. In addition, I actively participated in reviewing and enhancing others' work through detailed PR reviews. However, I did forget to run the tests and merge into the develop branch at one point, which led to an additional fix being required.
+
+Also, communication over teams was somewhat limited during certain periods of the cycle, which made coordination slightly more difficult at times. Improving real-time or proactive communication could help streamline collaboration even further in future cycles.
+
+Retrospective:
+This cycle was highly productive, with a major focus on stability and polish. With the testing event feedback now in hand, I hope that all remaining bugs and edge cases will be fixed in time for the next testing event.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Review PRs currently open.
+- List and fix bugs specified in the feedback from testers.
+- Possibly work on new features on Admin portal.
