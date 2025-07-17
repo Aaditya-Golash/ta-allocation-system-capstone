@@ -214,7 +214,7 @@ def activate_user(user_id):
         users=users
     )
 
-@admin_bp.route('/user-account/<int:user_id>/<string:role_param>', methods=['GET'])
+@admin_bp.route('/user-account/<int:user_id>', methods=['GET'])
 def user_profile(user_id, role_param):
     user = User.query.get_or_404(user_id)
     role_ids = UserRole.query.filter_by(user_id=user_id).all()

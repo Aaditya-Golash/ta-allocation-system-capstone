@@ -4,7 +4,7 @@ import secrets
 from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview, Date)
 from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
-from sqlalchemy import or_, and_
+from sqlalchemy import or_, and_, func
 from datetime import datetime
 
 # service that returns a list of the users in the database.
@@ -104,7 +104,7 @@ def get_users(role=None, name=None):
                 User.lastname,
                 User.email,
                 User.active,
-                Role.name
+                func.group_concat(Role.name, ', ').label('roles')
             )
             .outerjoin(UserRole, User.id == UserRole.user_id)
             .outerjoin(Role, UserRole.role_id == Role.id)
@@ -143,7 +143,7 @@ def get_users(role=None, name=None):
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
-                'role': user.name,
+                'role': user.roles,
                 'active': 1 if user.active else 0
             }
             for user in users_data
