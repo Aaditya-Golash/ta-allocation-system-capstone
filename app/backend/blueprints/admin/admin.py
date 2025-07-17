@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, flash, url_for, session, abort
+from flask import Blueprint, render_template, request, redirect, flash, url_for, session, abort, request
 from app.models import User, UserRole, Role, AuditLog, ActionType
 from app.backend.blueprints.admin.services import ( set_term_date, get_dates, manage_term_dates,
                                                    get_users, deactivate_user_account, activate_user_account, edit_user_profile, 
@@ -88,7 +88,10 @@ def admin_user_accounts():
 @admin_bp.route('/create', methods=['GET', 'POST'])
 def create_user():
     form = CreateUserForm(submit_label='Create User')
-    selected_roles = [subform.role.data for subform in form.roles]
+    selected_roles = [
+        int(value) for key, value in request.form.items()
+        if key.startswith("roles-") and key.endswith("-role") and value.isdigit()
+    ]
 
     if form.validate_on_submit():
         try:
@@ -100,7 +103,7 @@ def create_user():
                 'selected_roles': selected_roles
             }
 
-            if '1' in selected_roles:
+            if 1 in selected_roles:
                 kwargs.update({
                     'student_number': form.student_number.data,
                     'student_program': form.student_program.data,
@@ -109,7 +112,6 @@ def create_user():
 
             new_user, role = create_new_user(**kwargs)
             
-
             flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")
             log_action(
                 current_user.id,
@@ -120,6 +122,7 @@ def create_user():
             return redirect(url_for('admin.admin_user_accounts'))
         except UserCreationError as e:
             flash(str(e), "danger")
+            return redirect(url_for('admin.admin_user_accounts'))
 
     return render_template('admin/create_user.html', form=form)
 
@@ -151,10 +154,10 @@ def edit_user(user_id, role):
                 'firstname': form.firstname.data,
                 'lastname': form.lastname.data,
                 'email': form.email.data,
-                'role': form.role.data,
+                # 'role': form.role.data,
             }
 
-            if form.role.data == '1':
+            if role == '1':
                 kwargs.update({
                     'student_program': form.student_program.data,
                     'student_year': form.student_year.data

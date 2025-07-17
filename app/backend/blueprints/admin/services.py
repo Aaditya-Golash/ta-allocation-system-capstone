@@ -206,25 +206,32 @@ def create_new_user(firstname, lastname, email, password, selected_roles, studen
             fs_uniquifier = secrets.token_hex(32)
         )
 
-        if '1' in selected_roles:
+        if 1 in selected_roles:
             new_user.student_number = student_number
             new_user.student_program = student_program
             new_user.student_year = student_year
 
         db.session.add(new_user)
         db.session.flush()
+        roles = []
 
-        for role in selected_roles:
-            new_user_role = UserRole(user_id=new_user.id, role_id=role.id)
+        for role_id in selected_roles:
+            new_user_role = UserRole(user_id=new_user.id, role_id=role_id)
             db.session.add(new_user_role)
+            role = Role.query.filter_by(id=role_id).first()
+            if role:
+                roles.append(role.name)
+
+        roles_str = ", ".join(roles)
 
         db.session.commit()
 
-        return new_user, role.name
+        return new_user, roles_str
     
     except Exception as e:
-         db.session.rollback()
-         raise UserCreationError(f"Could not create user due to error: {e}")
+        db.session.rollback()
+        flash(f"Error creating user: {e}", "error")
+        raise UserCreationError(f"Could not create user due to error: {e}")
 
 
 def edit_user_profile(user_id, firstname, lastname, email, role, student_program=None, student_year=None):

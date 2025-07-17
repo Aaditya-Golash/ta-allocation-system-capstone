@@ -4,18 +4,9 @@ from flask_wtf.file import FileField, FileRequired, FileAllowed
 from wtforms.validators import DataRequired, Email, EqualTo, ValidationError, Length, Regexp
 from app.models import User, UserRole, Role
 import re
+from flask import request
 
-class RoleFieldForm(FlaskForm):
-    role = SelectField(
-        choices=[
-            ('1', 'Student'),
-            ('2', 'Instructor'),
-            ('3', 'TA Coordinator'),
-            ('4', 'Admin'),
-        ],
-        validators=[DataRequired()],
-        label=''
-    )
+
 
 class CreateUserForm(FlaskForm):
     def __init__(self, user_id=None, submit_label='Create User', role_name=None, *args, **kwargs):
@@ -26,8 +17,6 @@ class CreateUserForm(FlaskForm):
         if self.user_id is not None:
             self.password.validators = []
             self.confirm_password.validators = []
-
-    roles = FieldList(FormField(RoleFieldForm), min_entries=1, label='User Roles')
         
     firstname = StringField('First Name', validators=[DataRequired()])
     lastname = StringField('Last Name', validators=[DataRequired()])
@@ -90,16 +79,12 @@ class CreateUserForm(FlaskForm):
         if not super().validate():
             return False
 
-        role_check = UserRole.query.filter_by(user_id = self.user_id, role_id=self.role.data).first()
-        role_object = Role.query.filter_by(name=self.original_role).first()
+        selected_roles = [
+            int(value) for key, value in request.form.items()
+            if key.startswith("roles-") and key.endswith("-role") and value.isdigit()
+        ]
 
-        if role_check is not None:
-            if int(self.role.data) != role_object.id:
-                self.role.errors.append('User already has this role.')
-                return False
-        
-        if self.role.data == '1':  # If Student
-            # Validate student_number presence and pattern
+        if 1 in selected_roles:  # Student role selected
             if self.user_id is None:
                 if not self.student_number.data:
                     self.student_number.errors.append('Student number is required for students.')

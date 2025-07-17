@@ -18,19 +18,21 @@
 
   <form method="POST" action="">
     <div>
-      <label>{{ form.roles.label }}</label>
+      <label>User Type</label>
       <div id="role-list">
           {% for subform in form.roles%}
           <div class="role-box">
-              {{ subform.role(class="role-select") }}
-              <button type="button" class="remove-role red-btn small">Remove</button>
+            <select name="roles-0-role" class="role-select">
+              <option value="1">Student</option>
+              <option value="2">Instructor</option>
+              <option value="3">TA Coordinator</option>
+              <option value="4">Admin</option>
+            </select>
+            <button type="button" class="remove-role red-btn small">Remove</button>
           </div>
           {% endfor %}
       </div>
       <button type="button" id="add-role" class="blue-btn small">+ Add Role</button>
-      {% for error in form.roles.errors %}
-          <p class="error">{{ error }}</p>
-      {% endfor %}
     </div>
 
     {{ form.hidden_tag() }}
