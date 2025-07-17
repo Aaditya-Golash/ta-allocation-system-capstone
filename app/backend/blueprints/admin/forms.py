@@ -1,9 +1,21 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField
+from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, FieldList, FormField
+from flask_wtf.file import FileField, FileRequired, FileAllowed
 from wtforms.validators import DataRequired, Email, EqualTo, ValidationError, Length, Regexp
 from app.models import User, UserRole, Role
 import re
 
+class RoleFieldForm(FlaskForm):
+    role = SelectField(
+        choices=[
+            ('1', 'Student'),
+            ('2', 'Instructor'),
+            ('3', 'TA Coordinator'),
+            ('4', 'Admin'),
+        ],
+        validators=[DataRequired()],
+        label=''
+    )
 
 class CreateUserForm(FlaskForm):
     def __init__(self, user_id=None, submit_label='Create User', role_name=None, *args, **kwargs):
@@ -15,16 +27,7 @@ class CreateUserForm(FlaskForm):
             self.password.validators = []
             self.confirm_password.validators = []
 
-    role = role = SelectField(
-        'User Type',
-        choices=[
-            ('', 'Select your role'),
-            ('1', 'Student'),
-            ('2', 'Instructor'),
-            ('3', 'TA Coordinator'),
-        ],
-        validators=[DataRequired(message="Please select your role.")]
-    )
+    roles = FieldList(FormField(RoleFieldForm), min_entries=1, label='User Roles')
         
     firstname = StringField('First Name', validators=[DataRequired()])
     lastname = StringField('Last Name', validators=[DataRequired()])
