@@ -81,7 +81,9 @@ def instructor_dashboard():
             "request_status": status,
             "assigned_students": assigned_students,
             "requested_count": requested_count,
-            "request_data": response_data
+            "request_data": response_data,
+            # Pass the actual TARequest ID for deactivation
+            "request_id": latest_req.id if latest_req else None
         })
 
     return render_template('instructor/instructor_dashboard.html', courses=course_info)

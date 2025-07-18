@@ -1694,3 +1694,15 @@ textarea {
     justify-content: center;
     margin-top: 1rem;
 }
+/* Flex‐layout for action buttons */
+.data-table td .actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;     /* spacing between buttons */
+  flex-wrap: wrap; /* wrap to new line if needed */
+}
+/* Optional: give the Actions column a bit more room */
+.data-table th:nth-child(5),
+.data-table td:nth-child(5) {
+  min-width: 180px;
+}
