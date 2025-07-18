@@ -104,7 +104,7 @@ def get_users(role=None, name=None):
                 User.lastname,
                 User.email,
                 User.active,
-                func.group_concat(Role.name, ', ').label('roles')
+                Role.name
             )
             .outerjoin(UserRole, User.id == UserRole.user_id)
             .outerjoin(Role, UserRole.role_id == Role.id)
@@ -135,7 +135,7 @@ def get_users(role=None, name=None):
                     )
                 )
 
-        query = query.group_by(User.id, User.firstname, User.lastname, User.email, User.active)
+        # query = query.group_by(User.id, User.firstname, User.lastname, User.email, User.active)
 
         users_data = query.all()
 
@@ -145,7 +145,7 @@ def get_users(role=None, name=None):
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
-                'role': user.roles,
+                'role': user.name,
                 'active': 1 if user.active else 0
             }
             for user in users_data

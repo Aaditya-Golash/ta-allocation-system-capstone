@@ -81,11 +81,10 @@
         <div id="criteria-student" class="hidden">
             <div class="grid">
                 <div>
-                    <label>{{ form.student_number.label }}</label>
-                    {{ form.student_number(placeholder="Enter student number") }}
-                    {% for error in form.student_number.errors %}
-                        <p class="error">{{ error }}</p>
-                    {% endfor %}
+                    <div>
+                        <label>Student Number</label>
+                        <input type="text" value="{{ user.student_number }}" readonly class="readonly-field">
+                    </div>
                 </div>
                 <div>
                     <label>{{ form.student_program.label }}</label>

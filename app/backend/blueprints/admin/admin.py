@@ -127,11 +127,10 @@ def create_user():
     return render_template('admin/create_user.html', form=form, selected_roles=selected_roles)
 
 
-@admin_bp.route('/user/<int:user_id>/<string:role>/edit', methods=['GET', 'POST'])
-def edit_user(user_id, role):
+@admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
+def edit_user(user_id):
     user = User.query.get_or_404(user_id)
-    form = CreateUserForm(user_id=user.id, submit_label='Update User', role_name=role)
-    role_name = role
+    form = CreateUserForm(user_id=user.id, submit_label='Update User')
     selected_roles = [
         int(value) for key, value in request.form.items()
         if key.startswith("roles-") and key.endswith("-role") and value.isdigit()
@@ -147,10 +146,9 @@ def edit_user(user_id, role):
         selected_roles = [ur.role_id for ur in user_roles]
 
         if 1 in selected_roles:
+            form.student_number.data = user.student_number
             form.student_program.data = user.student_program
             form.student_year.data = str(user.student_year)
-
-
     else:
         selected_roles = [
             int(value) for key, value in request.form.items()
@@ -179,7 +177,7 @@ def edit_user(user_id, role):
             except UserCreationError as e:
                 flash(str(e), "danger")
     
-    return render_template('admin/edit_user.html', user=user, form=form, role=role_name, selected_roles=selected_roles)
+    return render_template('admin/edit_user.html', user=user, form=form, selected_roles=selected_roles)
 
 @admin_bp.route('/deactivate/<int:user_id>', methods=['POST'])
 def deactivate_user(user_id):

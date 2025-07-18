@@ -57,7 +57,7 @@
           {% if info.role != 'admin' and info.id != current_user_id%}
               {% if info.active %}
                 <td>
-                  <form method="GET" action="{{ url_for('admin.edit_user', user_id=info.id, role=info.role) }}" style="display:inline;">
+                  <form method="GET" action="{{ url_for('admin.edit_user', user_id=info.id)}}" style="display:inline;">
                     <button type="submit">Edit</button>
                   </form>
                   <form method="POST" action="{{ url_for('admin.deactivate_user', user_id=info.id) }}" style="display:inline;">
