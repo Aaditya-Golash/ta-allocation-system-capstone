@@ -59,6 +59,7 @@ This cycle we worked on implementing feedback from the testing/usability event. 
 
 
 ## Test Report / Testing Status:
+![alt text](image-8.png)
 
 - 
 
