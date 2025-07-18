@@ -69,7 +69,7 @@ def admin_user_accounts():
         'admin/user-accounts.html',
         current_year=datetime.now().year,
         users=users,
-        current_user_id=current_user_id,
+        current_user_id=current_user.id,
     )
 
 

@@ -2,6 +2,9 @@
 import pytest
 from unittest.mock import patch
 from app import db
+from app.models import User, Course, TAApplication, TARequest, TAAssignment, TAReview
+from app.backend.blueprints.admin.services import DictAsAttr
+from datetime import datetime
 
 
 # ============ Dashboard ============
@@ -137,7 +140,13 @@ def test_admin_courses_empty_search(mock_get_courses, client):
     mock_get_courses.return_value = []
     response = client.get('/admin/courses/?query=NONEXISTENT')
     assert response.status_code == 200
-    # Should handle empty search results gracefully
+    
+    # Validate empty search results are handled gracefully
+    response_data = response.get_data(as_text=True)
+    assert ('No courses found' in response_data or 'no courses' in response_data.lower())
+    
+    # Should still show the page structure and search functionality
+    assert 'Courses' in response_data
 
 
 def test_remove_courses(
@@ -310,7 +319,8 @@ def test_admin_reviews(client, sample_users, sample_ta_review):
     assert sample_users['student'].firstname.encode() in response.data or b'Review' in response.data
 
 
-def test_remove_reviews(client, sample_users, sample_ta_review):
+@patch('app.backend.blueprints.admin.admin.remove_reviews_info')
+def test_remove_reviews(mock_remove_reviews, client, sample_users, sample_ta_review):
     admin = sample_users['admin']
     client.post('/login', data={
         'email': admin.email,
@@ -331,7 +341,7 @@ def test_admin_user_accounts_with_filters(mock_get_users, client):
         'password': 'password'
     }, follow_redirects=True)
 
-    mock_get_users.return_value = [{'id': 1, 'firstname': 'John', 'role': 'student'}]
+    mock_get_users.return_value = [DictAsAttr({'id': 1, 'firstname': 'John', 'lastname': 'Doe', 'email': 'john@example.com', 'role': 'student', 'active': 1})]
     
     # Test with role filter
     response = client.get('/admin/user-accounts?role=student')
@@ -370,11 +380,17 @@ def test_admin_user_accounts_service_error(mock_get_users, client):
 
     mock_get_users.side_effect = Exception("Database error")
     response = client.get('/admin/user-accounts')
-    # Should handle service errors gracefully with proper error messaging
+    
+    # Validate graceful error handling - page should load without crashing
     assert response.status_code == 200
     response_data = response.get_data(as_text=True)
-    # Should show error message or empty state, not crash
-    assert 'error' in response_data.lower() or 'no users' in response_data.lower() or len(response_data) > 0
+    
+    # Should show appropriate error message or empty state, not crash
+    assert ('error' in response_data.lower() or 'no users' in response_data.lower() or 
+            'No user accounts found' in response_data or len(response_data) > 1000)  # Page renders properly
+            
+    # Should still show the page structure (title, navigation)
+    assert 'User Accounts' in response_data
 
 
 @patch('app.backend.blueprints.admin.services.deactivate_user_account')
@@ -421,7 +437,7 @@ def test_admin_courses_with_search(mock_get_courses, client):
         'password': 'password'
     }, follow_redirects=True)
 
-    mock_get_courses.return_value = [{'id': 1, 'course_code': 'COSC101', 'title': 'Programming'}]
+    mock_get_courses.return_value = [DictAsAttr({'id': 1, 'course_code': 'COSC101', 'title': 'Programming', 'section': '001', 'instructor_id': 1, 'instructor_name': 'John Doe', 'is_active': 1})]
     
     # Test with search query
     response = client.get('/admin/courses/?query=COSC')
@@ -509,14 +525,16 @@ def test_admin_requests_with_special_characters(mock_get_requests, client):
         'password': 'password'
     }, follow_redirects=True)
 
-    mock_get_requests.return_value = [{
+    mock_get_requests.return_value = [DictAsAttr({
         'id': 1,
         'instructor_name': 'José García-López',
         'course_code': 'COSC101',
         'title': 'Intro to Programming & Data Structures',
         'section': '001',
+        'course_id': 1,
+        'instructor_id': 1,
         'is_active': 1
-    }]
+    })]
     
     response = client.get('/admin/requests')
     assert response.status_code == 200
@@ -536,14 +554,16 @@ def test_admin_requests_malformed_data(mock_get_requests, client):
         'password': 'password'
     }, follow_redirects=True)
 
-    mock_get_requests.return_value = [{
+    mock_get_requests.return_value = [DictAsAttr({
         'id': 1,  # Valid ID to avoid template error
         'instructor_name': '',  # Empty name
         'course_code': None,  # Missing course code
         'title': 'A' * 1000,  # Very long title
         'section': '001',
+        'course_id': 1,
+        'instructor_id': 1,
         'is_active': 1
-    }]
+    })]
     
     response = client.get('/admin/requests')
     assert response.status_code == 200
@@ -576,14 +596,16 @@ def test_admin_assignments_concurrent_access(mock_get_assignments, client):
         'password': 'password'
     }, follow_redirects=True)
 
-    mock_get_assignments.return_value = [{
+    mock_get_assignments.return_value = [DictAsAttr({
         'id': 1, 
         'student_name': 'Alice',
         'course_code': 'COSC101',
         'title': 'Intro to Programming',
         'section': '001',
+        'course_id': 1,
+        'student_id': 1,
         'is_active': 1
-    }]
+    })]
     
 
     responses = []
@@ -620,14 +642,17 @@ def test_admin_reviews_with_unicode_content(mock_get_reviews, client):
         'password': 'password'
     }, follow_redirects=True)
 
-    mock_get_reviews.return_value = [{
+    mock_get_reviews.return_value = [DictAsAttr({
         'id': 1, 
         'student_name': 'Alice 王小明',
         'instructor_name': 'José García',
         'course_code': 'COSC101',
         'title': 'Intro to Programming 程序设计',
+        'student_id': 1,
+        'reviewer_id': 1,
+        'course_id': 1,
         'is_active': 1
-    }]
+    })]
     
     response = client.get('/admin/reviews')
     assert response.status_code == 200
@@ -730,11 +755,15 @@ def test_admin_courses_with_xss_attempts(mock_get_courses, client):
         'password': 'password'
     }, follow_redirects=True)
 
-    mock_get_courses.return_value = [{
+    mock_get_courses.return_value = [DictAsAttr({
         'id': 1,
         'course_code': '<script>alert("XSS")</script>',
-        'title': 'Safe Title'
-    }]
+        'title': 'Safe Title',
+        'section': '001',
+        'instructor_id': 1,
+        'instructor_name': 'John Doe',
+        'is_active': 1
+    })]
     
     response = client.get('/admin/courses/')
     assert response.status_code == 200
