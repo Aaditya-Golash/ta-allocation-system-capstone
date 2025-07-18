@@ -1034,7 +1034,7 @@ This cycle was highly productive, with a major focus on stability and polish. Wi
 <img width="1335" height="170" alt="Image" src="https://github.com/user-attachments/assets/a105c91d-07af-4fca-b489-a05e0eedafde" />
 
 ### Current Tasks (Provide sufficient detail)
-* #1: Implemented role management in Create/Edit user logic frontend.
+* #1: Implemented role management in Create/Edit user logic frontend [#452](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/452).
 * #2: Did a PR review for [#448](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/448).
 
 --- 
@@ -1045,8 +1045,8 @@ This cycle was highly productive, with a major focus on stability and polish. Wi
 <img width="1337" height="167" alt="Image" src="https://github.com/user-attachments/assets/b1ceeaa6-1285-41da-96e9-b49f59e87bdf" />
 
 ### Current Tasks (Provide sufficient detail)
-* #1: Continued implementing role management in Create/Edit user logic frontend/backend.
-* #2: Fix bugs for Instructor Portal based on feedback from Sammie.
+* #1: Continued implementing role management in Create/Edit user logic frontend/backend [#452](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/452).
+* #2: Fix bugs for Instructor Portal based on feedback from Sammie [#440](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/440).
 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
