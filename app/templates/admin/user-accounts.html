@@ -53,7 +53,11 @@
           <tr>
             <td><a href="{{ url_for('admin.user_profile', user_id=info.id) }}">{{ info.firstname }} {{ info.lastname }}</a></td>
             <td>{{ info.email }}</td>
-            <td>{{ info.role }}</td>
+            {% if info.role == None %}
+              <td>N/A</td>
+            {% else %}
+              <td>{{ info.role }}</td>
+            {% endif %}
           {% if info.role != 'admin' and info.id != current_user_id%}
               {% if info.active %}
                 <td>
