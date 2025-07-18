@@ -34,7 +34,7 @@ This cycle we worked on implementing feedback from the testing/usability event. 
 
 ## Burn-up Chart (Velocity):
 ### July 15 - July 17
-![alt text](image-11.png)
+![alt text](image-12.png)
 
 
 ## Times for Team/Individual:
