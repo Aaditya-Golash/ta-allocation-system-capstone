@@ -91,7 +91,16 @@
             </td>
             <td>{{ student.student_number or 'None' }}</td>
             <td>{{ course.course_code }}</td>
-            <td>{{ application.status.value }}</td>
+            <td>
+              {% if assignment and assignment.status == 'Accepted' %}
+                <span class="badge badge-success">Hired</span>
+              {% elif assignment and assignment.status == 'Pending' %}
+                <span class="badge badge-warning">Pending</span>
+              {% else %}
+                <span class="badge badge-secondary">Unassigned</span>
+              {% endif %}
+            </td>
+
           </tr>
         {% endfor %}
       </tbody>
