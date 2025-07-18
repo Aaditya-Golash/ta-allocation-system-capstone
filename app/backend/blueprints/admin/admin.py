@@ -53,11 +53,7 @@ def manage_term():
     terms=get_dates()
     status = 'activated' if term.is_active else 'deactivated'    
     flash(f"Term: {term.name} {status} successfully.", "success")
-    return render_template(
-        'admin/dashboard.html',
-        current_year=datetime.now().year,
-        terms=terms
-    )
+    return redirect(url_for('admin.admin_dashboard'))
 
 # ==============Users==============
 
@@ -67,11 +63,13 @@ def admin_user_accounts():
     name = request.args.get("query")
 
     users = get_users(role=role, name=name)
+    current_user_id = current_user.id if current_user.is_authenticated else None
 
     return render_template(
         'admin/user-accounts.html',
         current_year=datetime.now().year,
-        users=users
+        users=users,
+        current_user_id=current_user_id,
     )
 
 
@@ -106,10 +104,11 @@ def create_user():
     return render_template('admin/create_user.html', form=form)
 
 
-@admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
-def edit_user(user_id):
-    form = CreateUserForm(submit_label='Update User')
+@admin_bp.route('/user/<int:user_id>/<string:role>/edit', methods=['GET', 'POST'])
+def edit_user(user_id, role):
     user = User.query.get_or_404(user_id)
+    form = CreateUserForm(user_id=user.id, submit_label='Update User', role_name=role)
+    role_name = role
     
     if request.method == 'GET':
         form.firstname.data = user.firstname
@@ -120,7 +119,6 @@ def edit_user(user_id):
         form.role.data = str(user_role.role_id)
         role = Role.query.filter_by(id=user_role.role_id).first()
         if role.name == 'student':
-            form.student_number.data = user.student_number
             form.student_program.data = user.student_program
             form.student_year.data = str(user.student_year)
     else:
@@ -133,13 +131,11 @@ def edit_user(user_id):
                 'firstname': form.firstname.data,
                 'lastname': form.lastname.data,
                 'email': form.email.data,
-                'password': form.password.data,
-                'role': form.role.data
+                'role': form.role.data,
             }
 
             if form.role.data == '1':
                 kwargs.update({
-                    'student_number': form.student_number.data,
                     'student_program': form.student_program.data,
                     'student_year': form.student_year.data
                 })
@@ -151,7 +147,7 @@ def edit_user(user_id):
         except UserCreationError as e:
             flash(str(e), "danger")
     
-    return render_template('admin/edit_user.html', form=form, role=form.role.data)
+    return render_template('admin/edit_user.html', user=user, form=form, role=role_name)
 
 @admin_bp.route('/deactivate/<int:user_id>', methods=['POST'])
 def deactivate_user(user_id):
@@ -174,7 +170,19 @@ def activate_user(user_id):
         users=users
     )
 
-
+@admin_bp.route('/user-account/<int:user_id>/<string:role_param>', methods=['GET'])
+def user_profile(user_id, role_param):
+    user = User.query.get_or_404(user_id)
+    role_ids = UserRole.query.filter_by(user_id=user_id).all()
+    role = Role.query.filter(Role.id.in_([role.role_id for role in role_ids])).all()
+    role_names = [role.name for role in role]
+    user.role = ', '.join(role_names)
+    return render_template(
+        'profile.html',
+        current_year=datetime.now().year,
+        user=user,
+        role_name = role_param
+    )
 
 
 # ==========Courses==========
@@ -220,6 +228,7 @@ def remove_applications(app_id):
         current_year=datetime.now().year,
         applications=applications
     )
+
 
 # ==============Requests==============
 

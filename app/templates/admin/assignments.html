@@ -41,7 +41,20 @@
                 {% for assignment in active_assignments %}
                     {% if assignment.is_active %}
                         <tr>
-                            <td>{{ assignment.id }}</td><td>{{ assignment.student_name }}</td><td>{{ assignment.course_code }}: {{ assignment.title }}</td>
+                            <td>
+                                <a href="{{ url_for('ta_coordinator.view_assignment', course_id=assignment.course_id) }}">
+                                {{ assignment.id }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('admin.user_profile', user_id=assignment.student_id, role_param='student') }}">
+                                    {{ assignment.student_name }}
+                                </a>
+                            </td><td>
+                                <a href="{{ url_for('ta_coordinator.request_details', course_id=assignment.course_id) }}">
+                                {{ assignment.course_code }}: {{ assignment.title }}
+                                </a>
+                            </td>
                                 <td>
                                     <button>Edit</button>
                                     <form method="POST" action="{{ url_for('admin.remove_assignments', assignment_id=assignment.id) }}" style="display:inline;">

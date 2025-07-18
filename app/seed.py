@@ -385,6 +385,20 @@ def seed():
                 expired_by_admin=False,
                 status=AssignmentStatus.Accepted
             ),
+            TAAssignment(
+                student_id=1,
+                course_id=1,
+                scheduler_id=3,
+                admin_id=4,
+                staff_email="student102@example.com",
+                assignment_start_date=date(2025, 9, 1),
+                assignment_end_date=date(2025, 12, 15),
+                lab_section="Lab2",
+                is_active=True,
+                auto_expire=False,
+                expired_by_admin=False,
+                status=AssignmentStatus.Accepted
+            ),
         ]
         db.session.add_all(ta_assignments)
         db.session.commit()
@@ -482,6 +496,9 @@ def seed():
         dates = [
             Date(
                 name="Winter T1 2025",
+                session="Winter",
+                term="T1",
+                year=2025,
                 academic_start=date(2025, 9, 1),
                 academic_end=date(2025, 12, 15),
                 application_start=date(2025, 7, 1),
@@ -490,6 +507,9 @@ def seed():
             ),
             Date(
                 name="Winter T2 2026",
+                session="Winter",
+                term="T2",
+                year=2026,
                 academic_start=date(2026, 1, 5),
                 academic_end=date(2026, 4, 20),
                 application_start=date(2025, 11, 1),

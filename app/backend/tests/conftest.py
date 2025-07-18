@@ -1,9 +1,10 @@
 # conftest.py
 import pytest
+from datetime import time, date, datetime, timezone
 import io
 from flask import url_for
 from app import create_app, db
-from app.models import User, Role, UserRole
+from app.models import Course, TAApplication, TARequest, TAAssignment, TAReview, User, Role, UserRole, Date
 import secrets
 from flask_security import hash_password
 
@@ -99,3 +100,77 @@ def new_user(app, client):
                 follow_redirects=False
             )
     return User.query.filter_by(email=data['email']).first()
+
+
+@pytest.fixture
+def sample_course(app, sample_users):
+    instructor = sample_users['instructor']
+    course = Course(
+        course_code="COSC499",
+        title="Capstone Project",
+        section="001",
+        term='2025W2',
+        instructor_id=instructor.id,
+        coordinator_id=sample_users['coordinator'].id,
+        is_active=True
+    )
+    db.session.add(course)
+    db.session.commit()
+    return course
+
+@pytest.fixture
+def sample_ta_request(app, sample_course, sample_users):
+    ta_request = TARequest(
+        instructor_id=sample_course.instructor_id,
+        course_id=sample_course.id,
+        status="Pending",
+        is_active=True
+    )
+    db.session.add(ta_request)
+    db.session.commit()
+    return ta_request
+
+@pytest.fixture
+def sample_ta_application(app, sample_course, sample_users):
+    application = TAApplication(
+        student_id=sample_users['student'].id,
+        course_id=sample_course.id,
+        status="Pending",
+        is_active=True
+    )
+    db.session.add(application)
+    db.session.commit()
+    return application
+
+@pytest.fixture
+def sample_ta_assignment(app, sample_course, sample_users):
+    assignment = TAAssignment(
+        student_id=sample_users['student'].id,
+        course_id=sample_course.id,
+        scheduler_id=sample_users['coordinator'].id,
+        admin_id=sample_users['admin'].id,
+        staff_email=sample_users['instructor'].email,
+        assignment_start_date=date(2023, 1, 1),
+        assignment_end_date=date(2023, 1, 31),
+        is_active=True,
+        status="Pending",
+    )
+    db.session.add(assignment)
+    db.session.commit()
+    return assignment
+
+@pytest.fixture
+def sample_ta_review(app, sample_ta_assignment, sample_users, sample_course):
+    review = TAReview(
+        student_id=sample_users['student'].id,
+        course_id=sample_course.id,
+        ta_assignment_id=sample_ta_assignment.id,
+        reviewer_id=sample_users['instructor'].id,
+        action="Reviewed",
+        content="Good performance",
+        rating=5,
+        is_active=True
+    )
+    db.session.add(review)
+    db.session.commit()
+    return review
