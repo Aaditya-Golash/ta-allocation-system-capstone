@@ -10,7 +10,7 @@
 ## Clockify Summary
 ### Team Summary
 ![alt text](image-48.png)
-
+[Clockify_Time_Report_Summary_07_15_2025-07_17_2025.pdf](docs/weekly logs/Dashboard/Clockify_Time_Report_Summary_07_15_2025-07_17_2025.pdf)
 
 ### Individual Summary: 
 
