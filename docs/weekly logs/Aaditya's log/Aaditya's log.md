@@ -1021,49 +1021,44 @@ Unfortunately, we were lacking on testing and a few PRs had issues given new rou
 ## Tuesday (15/07)
 
 ### Timesheet  
-![Clockify](image-34.png)
+![Clockify](image-41.png)
 ### Current Tasks (Provide sufficient detail)  
-* #1: Team meeting: Weekly sync on priorities and blockers
+* #1: Team logs: Weekly sync on priorities and blockers ; Updated and reviewed daily time-tracking entries
 * #2: Personal logs: Updated and reviewed daily time-tracking entries
-* #3: [Reviewed PR #294](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/294)
-* #4: [Reviewed PR #292](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/292)
-* #5: [Reviewed PR #296](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/296)
-* #6: [Reviewed PR #295](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/295)
-* #7: [Reviewed PR #301](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/301)
-* #8: dev refactor create/edit course offerings
-* #9: meeting with TA
+* #3: Work on PR Feedback ; debugging
+* #4: Class
 
 ---
 
 ## Wednesday (16/07)
 
 ### Timesheet  
-Untracked on clockify (about 30 mins)
+Untracked on clockify (about 45 mins)
 
 ### Current Tasks (Provide sufficient detail)  
 * #1: Personal logs + team logs
+* #2: [Reviewed PR #444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444)
 
 
 ## Thursday (17/07)
 
 ### Timesheet  
-![clockify]
+![alt text](image-42.png)
 
 ### Current Tasks (Provide sufficient detail)  
 * #1:  debugging
 * #2: personal logs
 * #3: team logs
-* #3: [Reviewed PR #305](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/305)
 
 ---
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
 
 - **What Was Done**  
-Debugging, testing and clearing previous PRs which gave us a backlog. We cleared most of them and have gotten our brnaches working again and a lot of testing has now been covered
+Debugging, testing and clearing previous PRs which gave us a backlog. We cleared most of them and have gotten our brnaches working again and a lot of testing has now been covered. Additional meetings to resolve feedback from tuesday as well as more development.
 
 - **What Didn’t Go As Planned**  
-Unfortunately, we were lacking on testing and a few PRs had issues given new route protection etc. so we had to work on cleanup testing ad debugging this week which meant we couldn't focus on new features. 
+Unfortunately, we were lacking on reveiwing PRs and getting everyone to join meeting (including myself). We also are lacking on development
 ---
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)   
