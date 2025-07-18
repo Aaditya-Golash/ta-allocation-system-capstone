@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, abort, session
+from flask import Blueprint, render_template, request, redirect, url_for, abort, session, flash
 from flask_security import auth_required, current_user
 from app.extensions import db
 from app.models import (
@@ -32,7 +32,8 @@ def instructor_dashboard():
         # Determine request status
         all_requests = TARequest.query.filter_by(
             course_id=course.id,
-            instructor_id=instructor_id
+            instructor_id=instructor_id,
+            is_active=True
         ).all()
         if not all_requests:
             status = "Not Requested"
@@ -156,6 +157,7 @@ def instructor_requests(course_id):
             db.session.add(new_resp)
 
         db.session.commit()
+        flash('TA request submitted/updated.', 'success')
         return redirect(url_for('instructors.dashboard'))
 
     # GET: prefill form if existing
@@ -253,3 +255,14 @@ def ta_profile(ta_id):
     if not ta:
         return "TA not found", 404
     return render_template('instructor/ta_profile.html', ta=ta)
+
+@instructors_bp.route('/requests/<int:req_id>/deactivate', methods=['POST'])
+def deactivate_request(req_id):
+    """Soft-delete a TARequest so it no longer shows up."""
+    req = TARequest.query.get_or_404(req_id)
+    if req.instructor_id != current_user.id:
+        abort(403)
+    req.is_active = False
+    db.session.commit()
+    flash('Request deactivated.', 'info')
+    return redirect(url_for('instructors.dashboard'))

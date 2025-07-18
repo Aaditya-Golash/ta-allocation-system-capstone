@@ -57,9 +57,9 @@
         </select>
       </div>
 
-      <div class="form-group">
+      <div id="recently-taken-group" class="form-group" style="display:none;">
         <label class="form-label">How Recently Taken</label>
-        <select name="howRecent" class="form-select" required>
+        <select name="howRecent" id="howRecent" class="form-select" disabled required>
           <option value="" disabled {% if not existing.how_recent %}selected{% endif %}>
             Select recency
           </option>
@@ -145,13 +145,14 @@
 <hr style="margin: 2rem 0;">
 
 <script>
+// 1) Validation function
 function validateForm(evt) {
-  // 1) Native HTML5 validation for required fields
+  // Native HTML5 checks
   if (!evt.target.checkValidity()) {
-    return false;  // browser will show its own messages
+    return false;
   }
 
-  // 2) Ensure at least one preferred-role checkbox is checked
+  // Ensure at least one preferred-role checkbox is checked
   const checkboxes = Array.from(document.querySelectorAll('input[name="roles"]'));
   if (!checkboxes.some(cb => cb.checked)) {
     checkboxes[0].setCustomValidity('Please select at least one preferred role.');
@@ -160,17 +161,13 @@ function validateForm(evt) {
     return false;
   }
 
+  // Determine course name for confirmation
   const courseSelect = document.querySelector('select[name="selected_course_id"]');
+  const request_course_name = courseSelect
+    ? courseSelect.options[courseSelect.selectedIndex].text
+    : "{{ course_code }} - {{ course_title }}";
 
-  if (courseSelect) {
-    // course from dropdown
-    request_course_name = courseSelect ? courseSelect.options[courseSelect.selectedIndex].text : '';
-  } else {
-    // course is passed in
-    request_course_name = "{{ course_code }} - {{ course_title }}";
-  }
-
-  // Confirmation
+  // Confirmation prompt
   const confirmMsg = "Are you sure you want to submit/update TA request for " + request_course_name + "?";
   if (!confirm(confirmMsg)) {
     evt.preventDefault();
@@ -179,5 +176,29 @@ function validateForm(evt) {
 
   return true;
 }
+
+// 2) Toggle “How Recently Taken” visibility & requirement
+document.addEventListener('DOMContentLoaded', () => {
+  const mustHave = document.getElementById('mustHaveTaken');
+  const group    = document.getElementById('recently-taken-group');
+  const input    = document.getElementById('howRecent');
+
+  function toggleRecency() {
+    if (mustHave.checked) {
+      group.style.display = 'block';
+      input.disabled      = false;
+      input.required      = true;
+    } else {
+      group.style.display = 'none';
+      input.disabled      = true;
+      input.required      = false;
+      input.selectedIndex = 0;  // clear any old selection
+    }
+  }
+
+  mustHave.addEventListener('change', toggleRecency);
+  toggleRecency();  // initialize on page load
+});
 </script>
+
 {% endblock %}
