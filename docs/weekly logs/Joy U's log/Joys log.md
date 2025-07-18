@@ -1035,7 +1035,8 @@ This cycle was highly productive, with a major focus on stability and polish. Wi
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Implemented role management in Create/Edit user logic frontend [#452](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/452).
-* #2: Did a PR review for [#448](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/448).
+* #2: Stated working on implementing Audit log (not pushed yet).
+* #3: Did a PR review for [#448](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/448).
 
 --- 
 
