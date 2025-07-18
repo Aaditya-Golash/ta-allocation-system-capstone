@@ -173,6 +173,12 @@ def edit_user(user_id):
                 updated_user = edit_user_profile(user.id, **kwargs)
 
                 flash(f"User {updated_user.firstname} {updated_user.lastname}'s profile updated successfully.", "success")
+                log_action(
+                    current_user.id,
+                    datetime.now(),
+                    ActionType.UPDATE,
+                    f"Admin updated user {updated_user.firstname} {updated_user.lastname}'s account information."
+                )
                 return redirect(url_for('admin.admin_user_accounts'))
             except UserCreationError as e:
                 flash(str(e), "danger")
