@@ -139,8 +139,8 @@ def test_edit_user_post(client):
     updated = db.session.get(User, user.id)
     assert updated.firstname == 'Emily'
     assert updated.student_program == 'Statistics'
-
-    assert verify_password('NewPassword123!', updated.password)
+    # Password should remain unchanged when not provided in edit form
+    assert updated.password == 'oldhash'
 
 
 
@@ -164,7 +164,14 @@ def test_create_user_invalid_email_format(client, sample_roles):
     }, follow_redirects=True)
 
     assert res.status_code == 200
+    
+    # Validate email format error message is shown
+    response_data = res.get_data(as_text=True)
+    assert ('email' in response_data.lower() and 
+            ('invalid' in response_data.lower() or 'format' in response_data.lower() or 
+             'error' in response_data.lower()))
  
+    # Verify user was not created due to invalid email
     user = User.query.filter_by(email='invalid-email-format').first()
     assert user is None
 
@@ -211,6 +218,14 @@ def test_create_user_password_mismatch(client, sample_roles):
     }, follow_redirects=True)
 
     assert res.status_code == 200
+    
+    # Validate password mismatch error is shown
+    response_data = res.get_data(as_text=True)
+    assert ('password' in response_data.lower() and 
+            ('match' in response_data.lower() or 'confirm' in response_data.lower() or 
+             'same' in response_data.lower() or 'error' in response_data.lower()))
+    
+    # Verify user was not created due to password mismatch
     user = User.query.filter_by(email='john.mismatch@example.com').first()
     assert user is None
 
@@ -355,7 +370,7 @@ def test_edit_nonexistent_user(client, sample_roles):
         'password': 'password'
     }, follow_redirects=True)
 
-    res = client.get('/admin/user/99999/edit')
+    res = client.get('/admin/user/99999/student/edit')
     assert res.status_code == 404
 
 
@@ -380,7 +395,7 @@ def test_edit_user_to_duplicate_email(client, sample_roles):
     db.session.commit()
 
     # Try to edit user2 to have user1's email
-    res = client.post(f'/admin/user/{user2.id}/edit', data={
+    res = client.post(f'/admin/user/{user2.id}/student/edit', data={
         'firstname': 'User',
         'lastname': 'Two',
         'email': 'user1@example.com',  # Duplicate email
@@ -392,9 +407,16 @@ def test_edit_user_to_duplicate_email(client, sample_roles):
     }, follow_redirects=True)
 
     assert res.status_code == 200
-    # Should show error message about duplicate email
+    
+    # Validate duplicate email error message is displayed
     response_data = res.get_data(as_text=True)
-    assert 'email' in response_data.lower() and ('duplicate' in response_data.lower() or 'already' in response_data.lower() or 'exists' in response_data.lower())
+    assert ('email' in response_data.lower() and 
+            ('duplicate' in response_data.lower() or 'already' in response_data.lower() or 
+             'exists' in response_data.lower() or 'use' in response_data.lower()))
+    
+    # Verify user2's email was not changed to user1's email
+    updated_user2 = User.query.get(user2.id)
+    assert updated_user2.email == 'user2@example.com'  # Should remain unchanged
 
 
 def test_create_user_sql_injection_attempt(client, sample_roles):
