@@ -1013,3 +1013,53 @@ This cycle was highly productive, with a major focus on stability and polish. Wi
 - Review PRs currently open.
 - List and fix bugs specified in the feedback from testers.
 - Possibly work on new features on Admin portal.
+
+
+# Cycle 18 Tue(7/15) ~ Thu(7/17)
+
+## Tuesday(7/15)
+
+### Timesheet
+<img width="1337" height="171" alt="Image" src="https://github.com/user-attachments/assets/4fce5e44-beb4-4154-b67e-66013ec4ad85" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Joined a Testing Event.
+* #2: Did a PR review for [#425](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/425).
+
+--- 
+
+## Wednesday (7/16)
+
+### Timesheet
+<img width="1335" height="170" alt="Image" src="https://github.com/user-attachments/assets/a105c91d-07af-4fca-b489-a05e0eedafde" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented role management in Create/Edit user logic frontend.
+* #2: Did a PR review for [#448](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/448).
+
+--- 
+
+## Thursday (7/17)
+
+### Timesheet
+<img width="1337" height="167" alt="Image" src="https://github.com/user-attachments/assets/b1ceeaa6-1285-41da-96e9-b49f59e87bdf" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Continued implementing role management in Create/Edit user logic frontend/backend.
+* #2: Fix bugs for Instructor Portal based on feedback from Sammie.
+
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+Role management implementation progressed steadily.I delivered the bulk of role management logic; improved Instructor Portal usability; reviewed other teammates' contributions. Some edge cases in role removal logic (e.g., removing all roles) raised design questions that may need further team discussion.
+
+Retrospective:
+Due to schedule conflicts, we were unable to have a team sync-up this cycle, which affected our ability to align on key priorities such as the Coordinator Portal and the strategy presentation planned for tomorrow. With only three weeks remaining until the final deadline, this is understandably a concern. While individual progress has been steady, strong cross-functional collaboration will be essential moving forward. Hopefully, we can regroup soon, clarify shared priorities, and maintain proactive communication to ensure the project stays on track.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Review PRs and help them merge to develop branch.
+- Share the feedback from Testing Event.
+- Devide work among the team.
+- Keep in mind to do testing for all features.
+- Refactor Admin Portal.
