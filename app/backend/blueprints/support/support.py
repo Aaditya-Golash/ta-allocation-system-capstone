@@ -10,3 +10,8 @@ def contact():
 @support_bp.route('/faq')
 def faq():
     return render_template('pages/faq.html')
+
+
+@support_bp.route('/about')
+def about():
+    return render_template('pages/about.html')
