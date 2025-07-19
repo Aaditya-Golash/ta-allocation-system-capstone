@@ -14,7 +14,12 @@ def contact():
             'system': 'admin@gmail.com',
             'course': 'scheduler@gmail.com'
         }
-        
+
+        recipient = recipient_map.get(reason)
+        if not recipient:
+            flash("Please select a valid reason.", "error")
+            return redirect(url_for('support.contact'))
+
     return render_template('support/contact_us.html')
 
 
