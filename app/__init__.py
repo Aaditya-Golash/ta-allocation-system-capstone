@@ -11,7 +11,7 @@ flask.json.JSONEncoder = _json.JSONEncoder
 
 from dotenv import load_dotenv
 from app.backend.blueprints.routes import register_blueprints
-from app.extensions import db, security
+from app.extensions import db, security, mail
 from app.seed import seed
 from app.models import User, Role
 from app.backend.forms.signup_form import ExtendedRegisterForm
@@ -84,6 +84,14 @@ def create_app(test_config=None):
     app.config['SECURITY_REGISTER_FORM'] = ExtendedRegisterForm
     app.config['SECURITY_POST_REGISTER_HANDLER'] = 'app.backend.blueprints.auth.services.post_register_handler'
 
+
+    # ─── MAIL CONFIG ───────────────────────────────────────────────────────
+    app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+    app.config['MAIL_PORT'] = 587
+    app.config['MAIL_USE_TLS'] = True
+    app.config['MAIL_USERNAME'] = os.getenv('MAIL_USERNAME')
+    app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')
+    app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_DEFAULT_SENDER')
 
     # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)
