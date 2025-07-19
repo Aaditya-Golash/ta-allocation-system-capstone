@@ -103,6 +103,7 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
     db.init_app(app)
+    mail.init_app(app)
     register_blueprints(app)
 
         # ─── 404 ERROR HANDLER ────────────────────────────────────────────────────────
