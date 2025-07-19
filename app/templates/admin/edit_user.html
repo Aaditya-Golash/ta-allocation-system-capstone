@@ -83,12 +83,15 @@
             <div class="grid">
                 <div>
                     <div>
-                        <label>Student Number</label>
-                        {% if 1 not in selected_roles %}
-                        {{ form.student_number(placeholder="Enter student number") }}
-                        {% else %}
-                        <input type="text" value="{{ user.student_number }}" readonly class="readonly-field">
-                        {% endif %}
+                        <label>{{ form.student_number.label }}</label>
+                          {% if original_role != 1 %}
+                              {{ form.student_number(placeholder="Enter student number") }}
+                          {% else %}
+                              {{ form.student_number(readonly=True, class_='readonly-field') }}
+                          {% endif %}
+                          {% for error in form.student_number.errors %}
+                              <p class="error">{{ error }}</p>
+                          {% endfor %}
                     </div>
                 </div>
                 <div>
@@ -108,7 +111,7 @@
             </div>
         </div>
 
-        <div id="submit-btn">
+        <div id="submit-btn" onclick="return confirm('Are you sure you want to update this user?')">
             {{ form.submit(class="blue-btn") }}
         </div>
     </form>

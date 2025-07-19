@@ -85,13 +85,13 @@ class CreateUserForm(FlaskForm):
         ]
 
         if 1 in selected_roles:  # Student role selected
-            if self.user_id is None:
-                if not self.student_number.data:
-                    self.student_number.errors.append('Student number is required for students.')
-                    return False
-                if not re.fullmatch(r'\d{8}', self.student_number.data):
-                    self.student_number.errors.append('Student number must be exactly 8 digits.')
-                    return False
+            # if self.user_id is None:
+            if not self.student_number.data:
+                self.student_number.errors.append('Student number is required for students.')
+                return False
+            if not re.fullmatch(r'\d{8}', self.student_number.data):
+                self.student_number.errors.append('Student number must be exactly 8 digits.')
+                return False
             
             # Validate student_program presence
             if not self.student_program.data or self.student_program.data == '':
