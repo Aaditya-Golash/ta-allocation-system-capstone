@@ -1,4 +1,6 @@
 from flask import Blueprint, render_template, request, flash, redirect, url_for
+from flask_mail import Message
+from app.extensions import mail  # make sure this import works with your project
 
 support_bp = Blueprint('support', __name__, url_prefix='/support')
 
@@ -11,8 +13,8 @@ def contact():
         message = request.form.get('message')
 
         recipient_map = {
-            'system': 'admin@gmail.com',
-            'course': 'scheduler@gmail.com'
+            'system': 'adm.tas31@gmail.com',
+            'course': 'coordinatortas@gmail.com'
         }
 
         recipient = recipient_map.get(reason)
