@@ -338,9 +338,12 @@ def remove_courses_info(course_id):
             abort(404)
     try:
         course_to_remove.is_active = False
-        request_to_deactivate.is_active = False
-        application_to_deactivate.is_active = False 
-        assignment_to_deactivate.is_active = False
+        if request_to_deactivate is not None:
+            request_to_deactivate.is_active = False
+        if application_to_deactivate is not None:
+            application_to_deactivate.is_active = False 
+        if assignment_to_deactivate is not None:
+            assignment_to_deactivate.is_active = False
         db.session.commit()
     except Exception as e:
         db.session.rollback()

@@ -152,6 +152,7 @@ def test_user_profile_view(client, sample_users):
 
 # ============ Courses ============
 def test_admin_courses(client, sample_users, sample_course):
+    course = sample_course['course']
     admin = sample_users['admin']
     client.post('/login', data={
         'email': admin.email,
@@ -159,7 +160,7 @@ def test_admin_courses(client, sample_users, sample_course):
     }, follow_redirects=True)
     response = client.get('/admin/courses/')
     assert response.status_code == 200
-    assert sample_course.course_code.encode() in response.data
+    assert course.course_code.encode() in response.data
 
 
 @patch('app.backend.blueprints.admin.services.get_courses')
@@ -190,12 +191,13 @@ def test_remove_courses(
     sample_ta_application,
     sample_ta_assignment
 ):
+    course = sample_course['course']
     admin = sample_users['admin']
     client.post('/login', data={
         'email': admin.email,
         'password': 'dummyhash4'
     }, follow_redirects=True)
-    course_id = sample_course.id
+    course_id = course.id
     response = client.post(f'/admin/remove-courses/{course_id}')
     assert response.status_code == 200
     removed_course = Course.query.get(course_id)
@@ -208,6 +210,7 @@ def test_remove_courses(
 
 # ============ Applications ============
 def test_admin_applications(client, sample_users, sample_course):
+    course = sample_course['course']
     admin = sample_users['admin']
     client.post('/login', data={
         'email': admin.email,
@@ -216,7 +219,7 @@ def test_admin_applications(client, sample_users, sample_course):
     # Create a TAApplication for the test
     ta_app = TAApplication(
         student_id=sample_users['student'].id,
-        course_id=sample_course.id,
+        course_id=course.id,
         status="Pending",
         is_active=True
     )
@@ -224,10 +227,11 @@ def test_admin_applications(client, sample_users, sample_course):
     db.session.commit()
     response = client.get('/admin/applications')
     assert response.status_code == 200
-    assert sample_course.course_code.encode() in response.data
+    assert course.course_code.encode() in response.data
 
 
 def test_remove_applications(client, sample_users, sample_course):
+    course = sample_course['course']
     admin = sample_users['admin']
     client.post('/login', data={
         'email': admin.email,
@@ -235,7 +239,7 @@ def test_remove_applications(client, sample_users, sample_course):
     }, follow_redirects=True)
     ta_app = TAApplication(
         student_id=sample_users['student'].id,
-        course_id=sample_course.id,
+        course_id=course.id,
         status="Pending",
         is_active=True
     )
@@ -249,6 +253,7 @@ def test_remove_applications(client, sample_users, sample_course):
 
 # ============ Requests ============
 def test_admin_requests(client, sample_users, sample_course):
+    course = sample_course['course']
     admin = sample_users['admin']
     client.post('/login', data={
         'email': admin.email,
@@ -256,8 +261,8 @@ def test_admin_requests(client, sample_users, sample_course):
     }, follow_redirects=True)
     # Create TARequest for test
     ta_req = TARequest(
-        instructor_id=sample_course.instructor_id,
-        course_id=sample_course.id,
+        instructor_id=course.instructor_id,
+        course_id=course.id,
         status="Pending",
         is_active=True
     )
@@ -265,18 +270,19 @@ def test_admin_requests(client, sample_users, sample_course):
     db.session.commit()
     response = client.get('/admin/requests')
     assert response.status_code == 200
-    assert sample_course.course_code.encode() in response.data
+    assert course.course_code.encode() in response.data
     assert sample_users['instructor'].firstname.encode() in response.data
 
 def test_remove_requests(client, sample_users, sample_course):
+    course = sample_course['course']
     admin = sample_users['admin']
     client.post('/login', data={
         'email': admin.email,
         'password': 'dummyhash4'
     }, follow_redirects=True)
     ta_req = TARequest(
-        instructor_id=sample_course.instructor_id,
-        course_id=sample_course.id,
+        instructor_id=course.instructor_id,
+        course_id=course.id,
         status="Pending",
         is_active=True
     )
@@ -290,6 +296,7 @@ def test_remove_requests(client, sample_users, sample_course):
 
 # ============ Assignments ============
 def test_admin_assignments(client, sample_users, sample_course):
+    course = sample_course['course']
     admin = sample_users['admin']
     client.post('/login', data={
         'email': admin.email,
@@ -297,7 +304,7 @@ def test_admin_assignments(client, sample_users, sample_course):
     }, follow_redirects=True)
     ta_assign = TAAssignment(
         student_id=sample_users['student'].id,
-        course_id=sample_course.id,
+        course_id=course.id,
         scheduler_id=sample_users['coordinator'].id,
         admin_id=sample_users['admin'].id,
         staff_email=sample_users['instructor'].email,
@@ -311,10 +318,11 @@ def test_admin_assignments(client, sample_users, sample_course):
     response = client.get('/admin/assignments')
     assert response.status_code == 200
     assert sample_users['student'].firstname.encode() in response.data
-    assert sample_course.course_code.encode() in response.data
+    assert course.course_code.encode() in response.data
 
 
 def test_remove_assignments(client, sample_users, sample_course):
+    course = sample_course['course']
     admin = sample_users['admin']
     client.post('/login', data={
         'email': admin.email,
@@ -322,7 +330,7 @@ def test_remove_assignments(client, sample_users, sample_course):
     }, follow_redirects=True)
     ta_assign = TAAssignment(
         student_id=sample_users['student'].id,
-        course_id=sample_course.id,
+        course_id=course.id,
         scheduler_id=sample_users['coordinator'].id,
         admin_id=sample_users['admin'].id,
         staff_email=sample_users['instructor'].email,
