@@ -20,6 +20,9 @@ def contact():
             flash("Please select a valid reason.", "error")
             return redirect(url_for('support.contact'))
 
+        flash("Your message has been sent successfully!", "success")
+        return redirect(url_for('support.contact'))
+
     return render_template('support/contact_us.html')
 
 
