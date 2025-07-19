@@ -2,33 +2,11 @@
 import pytest
 from app import db
 from app.models import Date
-
 from datetime import datetime, date
 
 
-@pytest.fixture
-def app():
-    app = create_app({
-        "TESTING": True,
-        "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
-        "SECURITY_PASSWORD_SALT": "test-salt-for-testing-only"
-    })
-    with app.app_context():
-        db.create_all()
-        yield app
-        db.session.remove()
-        db.drop_all()
-
-
-@pytest.fixture
-def client(app):
-    return app.test_client()
-
-from app import db
-
-
 def test_create_term(client):
+    """Test successful creation of a valid term"""
     client.post('/login', data={
         'email': 'admin@gmail.com',
         'password': 'password'
@@ -46,11 +24,20 @@ def test_create_term(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
+    
+    # Verify success message is displayed
     assert b"Term Winter T1 2029 saved successfully!" in response.data
-
-    saved_term = db.session.query(Date).first()
-    assert saved_term is not None
-    assert saved_term.name == "Winter T1 2025"
+    
+    # Verify term was actually saved in database
+    saved_term = db.session.query(Date).filter_by(name="Winter T1 2029").first()
+    assert saved_term is not None, "Term should be saved in database"
+    assert saved_term.year == 2029
+    assert saved_term.session == "Winter"
+    assert saved_term.term == "T1"
+    assert saved_term.academic_start == date(2029, 1, 1)
+    assert saved_term.academic_end == date(2029, 4, 30)
+    assert saved_term.application_start == date(2028, 11, 1)
+    assert saved_term.application_end == date(2028, 12, 15)
 
 def test_update_term(client):
     client.post('/login', data={
@@ -173,14 +160,23 @@ def test_create_term_application_after_term_start(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
-    # Should show validation warning or error for application period after term start
+    
     response_data = response.get_data(as_text=True)
-    # Check if term was saved (business logic may allow this) or if validation error shown
     saved_term = db.session.query(Date).filter_by(name="Late App Term").first()
+    
+    # The system should handle this logically - either reject invalid dates or save with warning
     if saved_term is None:
-        # If not saved, should show validation error
-        assert 'error' in response_data.lower() or 'invalid' in response_data.lower()
-    # If saved, application dates should be as specified (business decision)
+        # If not saved, must show validation error about application timing
+        assert any(word in response_data.lower() for word in [
+            'error', 'invalid', 'application', 'before', 'start'
+        ]), "Should show validation error for application period after term start"
+    else:
+        # If saved, verify dates are stored correctly and success message shown
+        assert saved_term.academic_start == datetime.strptime("2025-01-01", "%Y-%m-%d").date()
+        assert saved_term.application_start == datetime.strptime("2025-02-01", "%Y-%m-%d").date()
+        assert any(phrase in response_data for phrase in [
+            "saved successfully", "created successfully", "Term Late App Term"
+        ]), "Should show success message when term is saved"
 
 
 def test_create_term_past_dates(client):
@@ -202,14 +198,25 @@ def test_create_term_past_dates(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
-    # Should handle past dates appropriately
+    
     response_data = response.get_data(as_text=True)
-    # Check if term was created or validation error shown
     saved_term = db.session.query(Date).filter_by(name="Past Term").first()
+    
+    # System should handle past dates appropriately
     if saved_term is None:
-        # If rejected, should show validation error about past dates
-        assert 'past' in response_data.lower() or 'invalid' in response_data.lower() or 'date' in response_data.lower()
-    # If allowed (business decision), term should be saved with specified dates
+        # If rejected, must show validation error about past dates
+        assert any(word in response_data.lower() for word in [
+            'past', 'invalid', 'date', 'error', 'cannot', 'historic'
+        ]), "Should show validation error for past dates"
+    else:
+        # If allowed (for historical records), verify dates are stored correctly
+        assert saved_term.academic_start == date(2020, 1, 1)
+        assert saved_term.academic_end == date(2020, 4, 30)
+        assert saved_term.application_start == date(2019, 11, 1)
+        assert saved_term.application_end == date(2019, 12, 15)
+        assert any(phrase in response_data for phrase in [
+            "saved successfully", "created successfully", "Past Term"
+        ]), "Should show success message for valid past term creation"
 
 
 def test_create_term_missing_required_fields(client):
@@ -232,18 +239,21 @@ def test_create_term_missing_required_fields(client):
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
     
-    # Test validates system handles missing required fields appropriately
     response_data = response.get_data(as_text=True)
+    saved_term = db.session.query(Date).filter_by(name="Incomplete Term").first()
     
-    # Should either show error message or handle gracefully
-    if 'required' in response_data.lower() or 'error' in response_data.lower():
-        # Error message shown - good validation
-        assert ('required' in response_data.lower() or 'missing' in response_data.lower() or 
-                'error' in response_data.lower() or 'field' in response_data.lower())
-    else:
-        # No error shown - check if term creation was attempted
-        # Backend validation catches this and returns error message
-        assert 'Year field is required' in response_data or 'Invalid year format' in response_data
+    # System must handle missing required fields appropriately
+    assert saved_term is None, "Term should not be saved with missing required year field"
+    
+    # Must show validation error for missing required field
+    assert any(word in response_data.lower() for word in [
+        'required', 'missing', 'error', 'year', 'field', 'invalid'
+    ]), "Should show validation error for missing required year field"
+    
+    # Should not show success message
+    assert not any(phrase in response_data for phrase in [
+        "saved successfully", "created successfully"
+    ]), "Should not show success message for invalid data"
 
 
 def test_create_term_invalid_date_format(client):
@@ -265,12 +275,22 @@ def test_create_term_invalid_date_format(client):
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
-    # Should handle invalid date format
+    
     response_data = response.get_data(as_text=True)
-    assert 'invalid' in response_data.lower() or 'format' in response_data.lower() or 'date' in response_data.lower()
-    # Term should not be saved due to invalid date format
     saved_term = db.session.query(Date).filter_by(name="Invalid Date Format").first()
-    assert saved_term is None
+    
+    # Term should not be saved due to invalid date format
+    assert saved_term is None, "Term should not be saved with invalid date format"
+    
+    # Must show validation error for invalid date format
+    assert any(word in response_data.lower() for word in [
+        'invalid', 'format', 'date', 'error', 'incorrect', 'valid'
+    ]), "Should show validation error for invalid date format"
+    
+    # Should not show success message
+    assert not any(phrase in response_data for phrase in [
+        "saved successfully", "created successfully"
+    ]), "Should not show success message for invalid date format"
 
 
 def test_create_term_future_year_boundary(client):

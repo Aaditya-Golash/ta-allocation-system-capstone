@@ -9,6 +9,7 @@ from datetime import datetime
 
 # ============ Dashboard ============
 def test_admin_dashboard(client, sample_users):
+    """Test that admin dashboard loads with proper navigation and content"""
     admin = sample_users['admin']
     client.post('/login', data={
         'email': admin.email,
@@ -17,18 +18,50 @@ def test_admin_dashboard(client, sample_users):
 
     response = client.get('/admin/')
     assert response.status_code == 200
-    assert b'Dashboard' in response.data
+    
+    response_data = response.get_data(as_text=True)
+    
+    # Verify dashboard contains expected elements
+    assert 'Dashboard' in response_data
+    
+    # Check for admin navigation links
+    admin_links = ['user-accounts', 'courses', 'applications', 'assignments', 'reviews', 'term-dates']
+    present_links = sum(1 for link in admin_links if link in response_data.lower())
+    assert present_links >= 3, f"Dashboard should contain at least 3 admin navigation links, found {present_links}"
+    
+    # Verify no error messages are displayed in main content
+    assert not any(error in response_data.lower() for error in ['404 not found', '500 server error', 'access denied', 'unauthorized'])
+    
+    # Verify proper page structure
+    assert 'html' in response_data.lower() or 'body' in response_data.lower()
 
 # ============ User Accounts ============
 def test_admin_user_accounts(client, sample_users):
+    """Test that admin user accounts page displays user information correctly"""
     admin = sample_users['admin']
     client.post('/login', data={
         'email': admin.email,
         'password': 'dummyhash4'
     }, follow_redirects=True)
+    
     response = client.get('/admin/user-accounts')
     assert response.status_code == 200
-    assert sample_users['student'].firstname.encode() in response.data
+    
+    response_data = response.get_data(as_text=True)
+    
+    # Verify student information is displayed
+    assert sample_users['student'].firstname in response_data
+    assert sample_users['student'].email in response_data
+    
+    # Verify page contains user management elements
+    assert any(element in response_data.lower() for element in [
+        'users', 'accounts', 'email', 'name', 'role'
+    ]), "Page should contain user management elements"
+    
+    # Verify action buttons/links are present
+    assert any(action in response_data.lower() for action in [
+        'edit', 'view', 'delete', 'create', 'manage'
+    ]), "Page should contain user management actions"
 
 
 def test_create_user_post(client, sample_users):
@@ -495,12 +528,28 @@ def test_admin_applications_large_dataset(mock_get_apps, client):
     
     response = client.get('/admin/applications')
     assert response.status_code == 200
-    # Should handle large datasets appropriately
+    
     response_data = response.get_data(as_text=True)
-    # Should render page successfully without timeout or memory issues
-    assert len(response_data) > 0
-    # Should display at least some of the applications (pagination or full list)
-    assert 'COSC' in response_data or 'applications' in response_data.lower()
+    
+    # System must handle large datasets appropriately
+    assert len(response_data) > 1000, "Response should contain substantial content for large dataset"
+    
+    # Should display applications data (either paginated or full list)
+    application_count = response_data.count('COSC')
+    assert application_count >= 10, f"Should display at least 10 applications, found {application_count}"
+    
+    # Should include proper page structure for large datasets
+    assert any(element in response_data.lower() for element in [
+        'applications', 'pagination', 'page', 'next', 'previous', 'showing'
+    ]), "Should include pagination or dataset management elements"
+    
+    # Should not show error messages for large dataset
+    assert not any(error in response_data.lower() for error in [
+        'timeout', 'memory', 'error loading', 'too many'
+    ]), "Should handle large dataset without errors"
+    
+    # Verify mock was called with large dataset
+    mock_get_apps.assert_called_once()
 
 
 @patch('app.backend.blueprints.admin.services.remove_applications_info')
@@ -676,21 +725,35 @@ def test_remove_reviews_with_dependencies(mock_remove_reviews, client):
     mock_remove_reviews.side_effect = Exception("Cannot remove review with dependencies")
     
     response = client.post('/admin/remove-reviews/1')
-   
-    # Should handle dependency constraint gracefully
+    response_data = response.get_data(as_text=True)
+    
+    # System must handle dependency constraint gracefully
+    assert response.status_code in [200, 302, 400], f"Unexpected status code: {response.status_code}"
+    
     if response.status_code == 302:
-        # Check redirect goes back to reviews list
+        # Should redirect back to reviews list with error message
         assert '/admin/reviews' in response.location
+        # Follow redirect to check for error message
+        redirect_response = client.get(response.location)
+        redirect_data = redirect_response.get_data(as_text=True)
+        assert any(error in redirect_data.lower() for error in [
+            'error', 'cannot remove', 'dependencies', 'failed'
+        ]), "Should show error message after redirect"
+        
     elif response.status_code == 400:
-        # Should show dependency error message
-        response_data = response.get_data(as_text=True)
-        assert 'dependencies' in response_data.lower() or 'cannot remove' in response_data.lower()
-    else:
-        # Should return 200 (page renders even with service error, which may be intended behavior)
-        assert response.status_code == 200
-        # Should still display the reviews page properly despite service error
-        response_data = response.get_data(as_text=True)
-        assert 'reviews' in response_data.lower() and 'delete' in response_data.lower()
+        # Should show specific dependency error message
+        assert any(error in response_data.lower() for error in [
+            'dependencies', 'cannot remove', 'constraint', 'referenced'
+        ]), "Should show specific dependency error message"
+        
+    else:  # status_code == 200
+        # If returning 200, should still show error message on same page
+        assert any(error in response_data.lower() for error in [
+            'error', 'cannot remove', 'dependencies', 'failed'
+        ]), "Should show error message when removal fails"
+        
+    # Verify mock was called
+    mock_remove_reviews.assert_called_once_with(1)
 
 
 def test_admin_dashboard_without_login(client):
@@ -1238,14 +1301,18 @@ def test_admin_pagination_edge_cases(client):
         'password': 'password'
     }, follow_redirects=True)
 
+    # Test negative page number
     response = client.get('/admin/user-accounts?page=-1')
-    assert response.status_code in [200, 400]
+    assert response.status_code in [200, 400], "Should handle negative page numbers gracefully"
     
+    # Test very large page number
     response = client.get('/admin/user-accounts?page=999999')
-    assert response.status_code in [200, 404]
+    assert response.status_code in [200, 404], "Should handle very large page numbers gracefully"
     
+    # Test invalid page parameter
     response = client.get('/admin/user-accounts?page=abc')
-    assert response.status_code in [200, 400]
-
-    removed_review = db.session.query(TAReview).filter_by(id=sample_ta_review.id).first()
-    assert removed_review.is_active is False
+    assert response.status_code in [200, 400], "Should handle invalid page parameters gracefully"
+    
+    # Test page zero
+    response = client.get('/admin/user-accounts?page=0')
+    assert response.status_code in [200, 400], "Should handle page zero gracefully"

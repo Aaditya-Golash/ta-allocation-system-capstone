@@ -8,6 +8,7 @@ from app import db
 
 
 def test_create_user_page_get(client):
+    """Test that the create user page loads with proper form elements"""
     client.post('/login', data={
         'email': 'admin@gmail.com',
         'password': 'password'
@@ -15,7 +16,17 @@ def test_create_user_page_get(client):
 
     res = client.get('/admin/create')
     assert res.status_code == 200
+    
+    # Verify page contains expected elements
     assert b'Create User' in res.data
+    assert b'firstname' in res.data or b'First Name' in res.data
+    assert b'lastname' in res.data or b'Last Name' in res.data
+    assert b'email' in res.data or b'Email' in res.data
+    assert b'password' in res.data or b'Password' in res.data
+    assert b'role' in res.data or b'Role' in res.data
+    
+    # Verify form submission button exists
+    assert b'submit' in res.data or b'Submit' in res.data or b'Create' in res.data
 
 def test_create_user_success(client):
     client.post('/login', data={
@@ -296,15 +307,28 @@ def test_create_user_extremely_long_names(client, sample_roles):
     }, follow_redirects=True)
 
     assert res.status_code == 200
-    user = User.query.filter_by(email='long.name@example.com').first()
-    # Should either be truncated or rejected depending on validation
+    
     response_data = res.get_data(as_text=True)
+    user = User.query.filter_by(email='long.name@example.com').first()
+    
+    # System should handle extremely long names appropriately
     if user is None:
-        # If rejected, should show validation error about length
-        assert 'long' in response_data.lower() or 'length' in response_data.lower() or 'invalid' in response_data.lower()
+        # If rejected, must show validation error about length
+        assert any(word in response_data.lower() for word in [
+            'long', 'length', 'invalid', 'limit', 'character', 'maximum'
+        ]), "Should show validation error for excessively long names"
+        assert not any(phrase in response_data for phrase in [
+            "created successfully", "saved successfully"
+        ]), "Should not show success message for invalid data"
     else:
         # If created, names should be truncated to reasonable length
-        assert len(user.firstname) <= 100 and len(user.lastname) <= 100
+        assert len(user.firstname) <= 100, f"First name too long: {len(user.firstname)} characters"
+        assert len(user.lastname) <= 100, f"Last name too long: {len(user.lastname)} characters"
+        assert user.firstname == long_name[:100] or len(user.firstname) < len(long_name)
+        assert user.lastname == long_name[:100] or len(user.lastname) < len(long_name)
+        assert any(phrase in response_data for phrase in [
+            "created successfully", "saved successfully", "User created"
+        ]), "Should show success message for valid user creation"
 
 
 def test_create_user_invalid_student_number(client, sample_roles):
@@ -329,15 +353,28 @@ def test_create_user_invalid_student_number(client, sample_roles):
     }, follow_redirects=True)
 
     assert res.status_code == 200
-    user = User.query.filter_by(email='john.invalid@example.com').first()
-    # Should handle invalid student number gracefully
+    
     response_data = res.get_data(as_text=True)
+    user = User.query.filter_by(email='john.invalid@example.com').first()
+    
+    # System should handle invalid student number appropriately
     if user is None:
-        # If rejected, should show validation error about student number format
-        assert 'student number' in response_data.lower() or 'invalid' in response_data.lower() or 'format' in response_data.lower()
+        # If rejected, must show validation error about student number format
+        assert any(word in response_data.lower() for word in [
+            'student number', 'invalid', 'format', 'digit', 'numeric'
+        ]), "Should show validation error for invalid student number format"
+        assert not any(phrase in response_data for phrase in [
+            "created successfully", "saved successfully"
+        ]), "Should not show success message for invalid student number"
     else:
-        # If accepted, student number should be stored as provided (business decision)
+        # If accepted (lenient validation), verify user data is stored correctly
         assert user.student_number == 'INVALID123'
+        assert user.firstname == 'John'
+        assert user.lastname == 'Doe'
+        assert user.student_program == 'Computer Science'
+        assert any(phrase in response_data for phrase in [
+            "created successfully", "saved successfully", "User created"
+        ]), "Should show success message when user is created"
 
 
 def test_create_user_invalid_role(client, sample_roles):
