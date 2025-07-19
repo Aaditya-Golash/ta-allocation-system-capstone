@@ -5,7 +5,7 @@
 {% block content %}
 <div class="form-container">
   <h2 class="form-title">Contact Us</h2>
-  <form method="POST" action="{{ url_for('contact.submit') }}">
+  <form method="POST" action="{{ url_for('support.contact') }}">
     <div class="form-grid">
       <div class="form-group">
         <label class="form-label" for="name">Your Name</label>
@@ -32,7 +32,7 @@
     </div>
 
     <button class="submit-button" type="submit">Send Message</button>
-    
+
   </form>
 </div>
 {% endblock %}
