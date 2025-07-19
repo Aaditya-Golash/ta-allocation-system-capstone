@@ -62,8 +62,11 @@ def admin_user_accounts():
     role = request.args.get("role")
     name = request.args.get("query")
 
-    users = get_users(role=role, name=name)
-    current_user_id = current_user.id if current_user.is_authenticated else None
+    try:
+        users = get_users(role=role, name=name)
+    except Exception as e:
+        flash(f"Error retrieving users: {str(e)}", "error")
+        users = []  # Return empty list as fallback
 
     return render_template(
         'admin/user-accounts.html',

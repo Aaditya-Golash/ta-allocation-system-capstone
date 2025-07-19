@@ -21,36 +21,30 @@ class DictAsAttr:
 # ==========Dates==========
 
 def set_term_date(data):
-
-    year = data.get("year")  # e.g. "2025/26"
-    session = data.get("session")
-    term = data.get("term")
-
-    # Parse the year string "2025/26"
-    parts = year.split('/')
-    left_year = int(parts[0])
-    right_year_full = left_year + 1
-
-    if session == "Winter" and term == "T1":
-        selected_year = left_year
-    elif session == "Winter" and term == "T2":
-        selected_year = right_year_full
-    elif session == "Summer":
-        selected_year = left_year
-    else:
-        raise ValueError("Invalid session or term selection.")
-
-    print("Selected Year:", selected_year)
-
-    term_name = f"{session} {term} {selected_year}"
+    # Input validation
+    year_str = data.get("year", "").strip()
+    if not year_str:
+        return False, "Year field is required"
     
-    check_term = db.session.query(Date).filter_by(
-        year=selected_year,
-        session=session,
-        term=term
-    ).first()
-    if check_term:
-        try:
+    try:
+        year = int(year_str)
+    except ValueError:
+        return False, "Invalid year format"
+    
+    session = data.get("session", "").strip()
+    term = data.get("term", "").strip()
+    
+    if not session or not term:
+        return False, "Session and term fields are required"
+
+    # Check again with a fresh query to handle race conditions
+    try:
+        check_term = db.session.query(Date).filter_by(
+            year=year,
+            session=session,
+            term=term
+        ).first()
+        if check_term:
             check_term.academic_start = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
             check_term.academic_end = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
             check_term.application_start = datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None
@@ -59,10 +53,10 @@ def set_term_date(data):
             return True, f"Term {escape(session)} {escape(term)} {year} updated successfully!"
         else:
             new_term = Date(
-                name=term_name,
-                year=selected_year,
-                session=data.get("session"),
-                term=data.get("term"),
+                name=session + " " + term + " " + str(year),
+                year=year,
+                session=session,
+                term=term,
                 academic_start=datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None,
                 academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
                 application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
