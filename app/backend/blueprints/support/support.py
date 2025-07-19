@@ -10,6 +10,11 @@ def contact():
         reason = request.form.get('reason')
         message = request.form.get('message')
 
+        recipient_map = {
+            'system': 'admin@gmail.com',
+            'course': 'scheduler@gmail.com'
+        }
+        
     return render_template('support/contact_us.html')
 
 
