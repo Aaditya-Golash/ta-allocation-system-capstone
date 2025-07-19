@@ -142,6 +142,12 @@ def instructor_requests(course_id):
                     r_responses_details=response_data
                 )
                 db.session.add(new_resp)
+            log_action(
+                current_user.id,
+                datetime.now(),
+                ActionType.UPDATE_REQUEST,
+                f"Instructor {current_user.firstname} {current_user.lastname} updated TA request for course {course.course_code} - {course.title}."
+            )
         else:
             ta_request = TARequest(
                 course_id=course_id,
@@ -156,16 +162,16 @@ def instructor_requests(course_id):
                 r_responses_details=response_data
             )
             db.session.add(new_resp)
+            log_action(
+                current_user.id,
+                datetime.now(),
+                ActionType.REQUEST,
+                f"Instructor {current_user.firstname} {current_user.lastname} updated TA request for course {course.course_code} - {course.title}."
+            )
         db.session.commit()
         course = Course.query.get(course_id)
         flash(f"Request for Course '{course.course_code} {course.title}' submitted successfully!", "success")
         course = Course.query.get(course_id)
-        log_action(
-            current_user.id,
-            datetime.now(),
-            ActionType.REQUEST,
-            f"Instructor {current_user.firstname} {current_user.lastname} requested TA for course {course.course_code} - {course.title}."
-        )
         return redirect(url_for('instructors.dashboard'))
 
     # GET: prefill form if existing
