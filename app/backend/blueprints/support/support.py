@@ -5,3 +5,8 @@ support_bp = Blueprint('support', __name__, template_folder='../templates')
 @support_bp.route('/contact', methods=['GET', 'POST'])
 def contact():
     return render_template('pages/contact_us.html')
+
+
+@support_bp.route('/faq')
+def faq():
+    return render_template('pages/faq.html')
