@@ -4,6 +4,12 @@ support_bp = Blueprint('support', __name__, url_prefix='/support')
 
 @support_bp.route('/contact', methods=['GET', 'POST'])
 def contact():
+    if request.method == 'POST':
+        name = request.form.get('name')
+        email = request.form.get('email')
+        reason = request.form.get('reason')
+        message = request.form.get('message')
+
     return render_template('support/contact_us.html')
 
 
