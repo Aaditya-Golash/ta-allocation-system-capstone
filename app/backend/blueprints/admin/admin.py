@@ -139,6 +139,12 @@ def edit_user(user_id):
         int(value) for key, value in request.form.items()
         if key.startswith("roles-") and key.endswith("-role") and value.isdigit()
     ]
+    role_names = {
+        1: "Student",
+        2: "Instructor",
+        3: "Scheduler",
+        4: "Admin"
+    }
     
     if request.method == 'GET':
         form.firstname.data = user.firstname
@@ -187,7 +193,7 @@ def edit_user(user_id):
             except UserCreationError as e:
                 flash(str(e), "danger")
     
-    return render_template('admin/edit_user.html', user=user, form=form, selected_roles=selected_roles)
+    return render_template('admin/edit_user.html', user=user, form=form, selected_roles=selected_roles, role_names=role_names)
 
 @admin_bp.route('/deactivate/<int:user_id>', methods=['POST'])
 def deactivate_user(user_id):

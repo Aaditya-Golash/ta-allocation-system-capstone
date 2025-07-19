@@ -18,6 +18,7 @@
     <div id="role-list">
       {% if selected_roles %}
         {% for role_id in selected_roles %}
+        <span class="role-label">{{ role_names[role_id] }}</span>
           <div class="role-box">
             <select name="roles-{{ loop.index0 }}-role" class="role-select">
               <option value="">Select a role</option>
@@ -113,7 +114,6 @@
   const addBtn = document.getElementById('add-role');
   const roleList = document.getElementById('role-list');
   const studentSection = document.getElementById('criteria-student');
-  let roleCount = document.querySelectorAll('.role-select').length;
 
   const roleOptions = [
     { value: "1", label: "Student" },
@@ -122,6 +122,19 @@
     { value: "4", label: "Admin" },
   ];
 
+  // Return array of selected role values from all selects
+  function getSelectedRoles() {
+    return Array.from(document.querySelectorAll('.role-select'))
+      .map(select => select.value)
+      .filter(val => val !== '');
+  }
+
+  // Return how many roles currently exist (for name indexing)
+  function getRoleCount() {
+    return document.querySelectorAll('.role-select').length;
+  }
+
+  // Show/hide the Student Criteria section
   function updateStudentVisibility() {
     const roleSelects = document.querySelectorAll('.role-select');
     let hasStudent = false;
@@ -133,14 +146,8 @@
     studentSection.classList.toggle('hidden', !hasStudent);
   }
 
-  function getSelectedRoles() {
-    return Array.from(document.querySelectorAll('.role-select'))
-      .map(select => select.value)
-      .filter(val => val !== '');
-  }
-
+  // Rebuild options inside a single select based on selected values
   function rebuildOptions(select, selectedValues, currentValue) {
-    // Clear existing options
     select.innerHTML = '<option value="">Select a role</option>';
     roleOptions.forEach(opt => {
       if (!selectedValues.includes(opt.value) || opt.value === currentValue) {
@@ -153,61 +160,86 @@
     });
   }
 
+  // Refresh all select options on page
   function refreshAllRoleOptions() {
     const selectedValues = getSelectedRoles();
     document.querySelectorAll('.role-select').forEach(select => {
       const currentValue = select.value;
       rebuildOptions(select, selectedValues, currentValue);
     });
+    updateStudentVisibility();
   }
 
+  // Add new role select box + remove button
   function addRoleField() {
-    if (roleCount >= 4) return;
+    const selected = getSelectedRoles();
+    if (selected.length >= 4) return; // max 4 roles
 
     const newDiv = document.createElement('div');
     newDiv.classList.add('role-box');
 
-    const selectHTML = document.createElement('select');
-    selectHTML.name = `roles-${roleCount}-role`;
-    selectHTML.classList.add('role-select');
+    const select = document.createElement('select');
+    select.name = `roles-${getRoleCount()}-role`;
+    select.classList.add('role-select');
 
-    const buttonHTML = document.createElement('button');
-    buttonHTML.type = 'button';
-    buttonHTML.className = 'remove-role red-btn small';
-    buttonHTML.textContent = 'Remove';
+    // add default option
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = 'Select a role';
+    select.appendChild(defaultOption);
 
-    newDiv.appendChild(selectHTML);
-    newDiv.appendChild(buttonHTML);
+    // add only roles not selected yet
+    roleOptions.forEach(opt => {
+      if (!selected.includes(opt.value)) {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent = opt.label;
+        select.appendChild(option);
+      }
+    });
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'remove-role red-btn small';
+    removeBtn.textContent = 'Remove';
+
+    newDiv.appendChild(select);
+    newDiv.appendChild(removeBtn);
     roleList.appendChild(newDiv);
 
-    roleCount++;
-    refreshAllRoleOptions();
-    selectHTML.addEventListener('change', () => {
-      updateStudentVisibility();
+    select.addEventListener('change', () => {
       refreshAllRoleOptions();
     });
+
+    updateStudentVisibility();
   }
 
   addBtn.addEventListener('click', addRoleField);
 
-  roleList.addEventListener('click', (e) => {
-    if (e.target && e.target.classList.contains('remove-role')) {
+  // Delegate remove button click to remove the role box
+  roleList.addEventListener('click', e => {
+    if (e.target.classList.contains('remove-role')) {
       e.target.parentElement.remove();
-      roleCount--;
-      updateStudentVisibility();
       refreshAllRoleOptions();
     }
   });
 
+  // Refresh options on existing selects change
   document.querySelectorAll('.role-select').forEach(select => {
     select.addEventListener('change', () => {
-      updateStudentVisibility();
       refreshAllRoleOptions();
     });
   });
 
-  // Initial setup
+  // Initial refresh to disable already selected options
   refreshAllRoleOptions();
-  updateStudentVisibility();
+
+  // Hide the first role box on page load
+  const firstRoleBox = roleList.querySelector('.role-box');
+  if (firstRoleBox) {
+    firstRoleBox.style.display = 'none';
+  }
 </script>
+
+
 {% endblock %}
