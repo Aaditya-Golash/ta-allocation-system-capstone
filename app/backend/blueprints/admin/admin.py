@@ -145,6 +145,12 @@ def edit_user(user_id):
         3: "Scheduler",
         4: "Admin"
     }
+    oldest_user_role = (
+        UserRole.query
+        .filter_by(user_id=user_id)
+        .order_by(UserRole.created_at.asc())
+        .first()
+    )
     
     if request.method == 'GET':
         form.firstname.data = user.firstname
@@ -176,6 +182,7 @@ def edit_user(user_id):
 
                 if 1 in selected_roles:
                     kwargs.update({
+                        'student_number': user.student_number if user.student_number else form.student_number.data,
                         'student_program': form.student_program.data,
                         'student_year': form.student_year.data
                     })
@@ -193,7 +200,7 @@ def edit_user(user_id):
             except UserCreationError as e:
                 flash(str(e), "danger")
     
-    return render_template('admin/edit_user.html', user=user, form=form, selected_roles=selected_roles, role_names=role_names)
+    return render_template('admin/edit_user.html', user=user, form=form, selected_roles=selected_roles, original_role=oldest_user_role.role_id, role_names=role_names)
 
 @admin_bp.route('/deactivate/<int:user_id>', methods=['POST'])
 def deactivate_user(user_id):

@@ -113,12 +113,23 @@
   width: 300px;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 0.5rem;
+  margin-top: 1rem;
   margin-bottom: 0.5rem;
   padding: 0.75rem;
   border: 1px solid #ccc;
   border-radius: 8px;
   background-color: #f9f9f9;
+}
+
+#role-list{
+  margin: 1rem;
+}
+
+.role-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  margin-left: 1rem;
 }
 
 .grid-role{

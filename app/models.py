@@ -107,6 +107,7 @@ class UserRole(db.Model):
     __tablename__ = "user_roles"
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     role_id = Column(Integer, ForeignKey("roles.id", ondelete="CASCADE"), primary_key=True)
+    created_at = Column(TIMESTAMP, server_default=func.now())
 
     Index('ix_user_roles_user_id', 'user_id')
     Index('ix_user_roles_role_id', 'role_id')

@@ -17,8 +17,8 @@
     <label>User Type</label>
     <div id="role-list">
       {% if selected_roles %}
+      <span class="role-label">{{ role_names[original_role] }}</span>
         {% for role_id in selected_roles %}
-        <span class="role-label">{{ role_names[role_id] }}</span>
           <div class="role-box">
             <select name="roles-{{ loop.index0 }}-role" class="role-select">
               <option value="">Select a role</option>
@@ -84,7 +84,11 @@
                 <div>
                     <div>
                         <label>Student Number</label>
+                        {% if 1 not in selected_roles %}
+                        {{ form.student_number(placeholder="Enter student number") }}
+                        {% else %}
                         <input type="text" value="{{ user.student_number }}" readonly class="readonly-field">
+                        {% endif %}
                     </div>
                 </div>
                 <div>
