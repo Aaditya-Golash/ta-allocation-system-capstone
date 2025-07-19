@@ -124,6 +124,7 @@ def test_edit_user_post(client):
         'email': 'emilyabbott@example.com',
         'confirm_email': 'emilyabbott@example.com',
         'roles-0-role': '1',
+        'student_number': '00000000',
         'student_program': 'Statistics',
         'student_year': '3',
         'submit': True
@@ -151,6 +152,7 @@ def test_edit_user_role_change(client, sample_users):
         'roles-0-role': '1',
         'roles-1-role': '2',
         'roles-2-role': '3',
+        'student_number': '00000000',
         'student_program': 'Statistics',
         'student_year': '3',
         'submit': True
@@ -175,6 +177,7 @@ def test_edit_user_student_role_with_data(client, sample_users):
         'email': 'studentdata@example.com',
         'confirm_email': 'studentdata@example.com',
         'roles-0-role': '1',
+        'student_number': '12345678',
         'student_program': 'Mathematics',
         'student_year': '2',
         'submit': True

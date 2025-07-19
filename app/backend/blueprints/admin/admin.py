@@ -10,6 +10,7 @@ from .services import create_new_user, UserCreationError
 from app.extensions import db
 from datetime import datetime, timezone
 from flask_security import auth_required, current_user
+from sqlalchemy.orm import joinedload
 
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
@@ -29,10 +30,12 @@ def before_admin_request():
 @admin_bp.route('/', methods=["GET", "POST"])
 def admin_dashboard():
     terms = get_dates()
+    audit_logs = AuditLog.query.all()
     return render_template(
         'admin/dashboard.html',
         current_year=datetime.now().year,
-        terms=terms
+        terms=terms,
+        audit_logs=audit_logs
     )
 
 # ==============Audit Log==============
@@ -46,6 +49,7 @@ def log_action(user_id=None, timestamp=None,  action_type=None, description=None
     )
     db.session.add(audit)
     db.session.commit()
+
 
 # ==============Dates==============
 
@@ -193,7 +197,7 @@ def edit_user(user_id):
                 log_action(
                     current_user.id,
                     datetime.now(),
-                    ActionType.UPDATE,
+                    ActionType.UPDATE_ACCOUNT,
                     f"Admin updated user {updated_user.firstname} {updated_user.lastname}'s account information."
                 )
                 return redirect(url_for('admin.admin_user_accounts'))
@@ -209,7 +213,7 @@ def deactivate_user(user_id):
     log_action(
         current_user.id,
         datetime.now(),
-        ActionType.NEW_USER,
+        ActionType.DEACTIVATE,
         f"Admin deactivated user {firstname} {lastname}."
     )
     return render_template(
@@ -226,7 +230,7 @@ def activate_user(user_id):
     log_action(
         current_user.id,
         datetime.now(),
-        ActionType.NEW_USER,
+        ActionType.ACTIVATE,
         f"Admin activated user {firstname} {lastname}."
     )
     return render_template(

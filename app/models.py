@@ -363,7 +363,7 @@ class AuditLog(db.Model):
     action_type = Column(Enum(ActionType), nullable=False)
     description = Column(String(255))
 
-    generated_by_user = relationship("User", back_populates="audit_logs")
+    generated_by_user = relationship("User", back_populates="audit_logs", foreign_keys=[user_id])
     
 class Term(db.Model):
     __tablename__ = 'terms'
