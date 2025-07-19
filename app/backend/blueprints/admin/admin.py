@@ -94,6 +94,10 @@ def create_user():
     ]
 
     if form.validate_on_submit():
+        if not selected_roles:
+            flash("Please assign at least one role to the user.", "error")
+            return render_template("admin/create_user.html", form=form, selected_roles=[])
+
         try:
             kwargs = {
                 'firstname': form.firstname.data,
