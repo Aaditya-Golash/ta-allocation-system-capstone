@@ -4,7 +4,7 @@ import secrets
 from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview, Date)
 from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
-from sqlalchemy import or_
+from sqlalchemy import or_, and_
 from datetime import datetime
 
 # service that returns a list of the users in the database.
@@ -15,21 +15,41 @@ from datetime import datetime
 
 def set_term_date(data):
 
-    check_term = db.session.query(Date).filter_by(
-        year=int(data.get("year")),
-        session=data.get("session"),
-        term=data.get("term")
-    ).first()
+    year = data.get("year")  # e.g. "2025/26"
+    session = data.get("session")
+    term = data.get("term")
 
+    # Parse the year string "2025/26"
+    parts = year.split('/')
+    left_year = int(parts[0])
+    right_year_full = left_year + 1
+
+    if session == "Winter" and term == "T1":
+        selected_year = left_year
+    elif session == "Winter" and term == "T2":
+        selected_year = right_year_full
+    elif session == "Summer":
+        selected_year = left_year
+    else:
+        raise ValueError("Invalid session or term selection.")
+
+    print("Selected Year:", selected_year)
+
+    term_name = f"{session} {term} {selected_year}"
+    
+    check_term = db.session.query(Date).filter_by(
+        year=selected_year,
+        session=session,
+        term=term
+    ).first()
     if check_term:
         try:
             check_term.academic_start = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
             check_term.academic_end = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
             check_term.application_start = datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None
             check_term.application_end = datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None
-            check_term.is_active = False
             db.session.commit()
-            return True, f"Term {data.get('term_name')} updated successfully!"
+            return True, f"Term {term_name} updated successfully!"
 
         except Exception as e:
             db.session.rollback()
@@ -37,8 +57,8 @@ def set_term_date(data):
     else:
         try:
             new_term = Date(
-                name=data.get("session") + " " + data.get("term") + " " + str(data.get("year")),
-                year=int(data.get("year")),
+                name=term_name,
+                year=selected_year,
                 session=data.get("session"),
                 term=data.get("term"),
                 academic_start=datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None,
@@ -49,7 +69,7 @@ def set_term_date(data):
             )
             db.session.add(new_term)
             db.session.commit()
-            return True, f"Term {data.get('term_name')} saved successfully!"
+            return True, f"Term {term_name} saved successfully!"
         except Exception as e:
             db.session.rollback()
             return False, str(e)
@@ -94,14 +114,26 @@ def get_users(role=None, name=None):
             query = query.filter(Role.name == role)
 
         if name:
-            name_like = f"%{name}%"
-            query = query.filter(
-                or_(
-                    User.firstname.ilike(name_like),
-                    User.lastname.ilike(name_like),
-                    User.email.ilike(name_like)
+            name_parts = name.strip().split()
+
+            if len(name_parts) == 1:  # only one word
+                part_like = f"%{name_parts[0]}%"
+                query = query.filter(
+                    or_(
+                        User.firstname.ilike(part_like),
+                        User.lastname.ilike(part_like),
+                        User.email.ilike(part_like)
+                    )
                 )
-            )
+            elif len(name_parts) >= 2:  # two or more parts
+                first_like = f"%{name_parts[0]}%"
+                last_like = f"%{name_parts[1]}%"
+                query = query.filter(
+                    and_(
+                        User.firstname.ilike(first_like),  # first name match first part
+                        User.lastname.ilike(last_like)  # last name match second part
+                    )
+                )
 
         users_data = query.all()
 
@@ -196,7 +228,7 @@ def create_new_user(firstname, lastname, email, password, role, student_number=N
          raise UserCreationError(f"Could not create user due to error: {e}")
 
 
-def edit_user_profile(user_id, firstname, lastname, email, password, role, student_number=None, student_program=None, student_year=None):
+def edit_user_profile(user_id, firstname, lastname, email, role, student_program=None, student_year=None):
     print("Entered edit_user_profile")
 
     user_to_edit = db.session.get(User, user_id)
@@ -207,7 +239,6 @@ def edit_user_profile(user_id, firstname, lastname, email, password, role, stude
         user_to_edit.firstname = firstname
         user_to_edit.lastname = lastname
         user_to_edit.email = email
-        user_to_edit.password = hash_password(password)
 
         user_role = UserRole.query.filter_by(user_id=user_id).first()
 
@@ -216,11 +247,9 @@ def edit_user_profile(user_id, firstname, lastname, email, password, role, stude
             print("Role updated.")
 
         if role == '1':
-            user_to_edit.student_number = student_number
             user_to_edit.student_program = student_program
             user_to_edit.student_year = student_year
         else:
-            user_to_edit.student_number = None
             user_to_edit.student_program = None
             user_to_edit.student_year = None
         
@@ -247,6 +276,7 @@ def get_courses(name=None):
                 Course.title,
                 Course.section,
                 Course.is_active,
+                Course.instructor_id,
                 User.firstname,
                 User.lastname
             )
@@ -271,6 +301,7 @@ def get_courses(name=None):
                 'course_code': course.course_code,
                 'title': course.title,
                 'section': course.section,
+                'instructor_id': course.instructor_id,
                 'instructor_name': f"{course.firstname} {course.lastname}",
                 'is_active': 1 if course.is_active else 0
             }
@@ -320,6 +351,7 @@ def get_applications(name=None):
                 TAApplication.is_active,
                 Student.firstname.label('student_firstname'),
                 Student.lastname.label('student_lastname'),
+                Student.id.label('student_id'),
                 Course.course_code,
                 Course.title,
                 Course.section,
@@ -348,7 +380,9 @@ def get_applications(name=None):
         for app in application_data:
             application_info = {
                 'id': app.id,
+                'student_id': app.student_id,
                 'student_name': f"{app.student_firstname} {app.student_lastname}",
+                'course_id': app.course_id,
                 'course_code': app.course_code,
                 'title': app.title,
                 'section': app.section,
@@ -366,10 +400,17 @@ def get_applications(name=None):
 def remove_applications_info(application_id):
 
     application_to_remove = db.session.query(TAApplication).filter_by(id=application_id).first()
+    student_id = application_to_remove.student_id if application_to_remove else None
+    course_id = application_to_remove.course_id if application_to_remove else None
+    assignments_to_remove = db.session.query(TAAssignment).filter_by(student_id=student_id, course_id=course_id).all()
+
     if application_to_remove is None:
             abort(404)
     try:
         application_to_remove.is_active = False
+        for assignment_to_remove in assignments_to_remove:
+            if assignment_to_remove.is_active:
+                assignment_to_remove.is_active = False
         db.session.commit()
     except Exception as e:
         db.session.rollback()
@@ -417,9 +458,11 @@ def get_requests(name=None):
         for request in request_data:
             request_info = {
                 'id': request.id,
+                'course_id': request.course_id,
                 'course_code': request.course_code,
                 'title': request.title,
                 'section': request.section,
+                'instructor_id': request.instructor_id,
                 'instructor_name': f"{request.firstname} {request.lastname}",
                 'is_active': 1 if request.is_active else 0
             }
@@ -484,9 +527,11 @@ def get_assignments(name=None):
         for assignment in assignment_data:
             assignment_info = {
                 'id': assignment.id,
+                'course_id': assignment.course_id,
                 'course_code': assignment.course_code,
                 'title': assignment.title,
                 'section': assignment.section,
+                'student_id': assignment.student_id,
                 'student_name': f"{assignment.firstname} {assignment.lastname}",
                 'is_active': 1 if assignment.is_active else 0
             }
@@ -523,6 +568,7 @@ def get_reviews(name=None):
             db.session.query(
                 TAReview.id,
                 TAReview.student_id,
+                TAReview.reviewer_id,
                 TAReview.course_id,
                 TAReview.is_active,
                 Course.course_code,
@@ -557,7 +603,10 @@ def get_reviews(name=None):
         for review in review_data:
             review_info = {
                 'id': review.id,
+                'student_id': review.student_id,
+                'reviewer_id': review.reviewer_id,
                 'student_name': f"{review.student_firstname} {review.student_lastname}",
+                'course_id': review.course_id,
                 'course_code': review.course_code,
                 'title': review.title,
                 'section': review.section,
