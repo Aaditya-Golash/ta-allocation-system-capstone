@@ -7,7 +7,7 @@ from app import db
 
 def test_create_user_page_get(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
@@ -17,7 +17,7 @@ def test_create_user_page_get(client):
 
 def test_create_user_success(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
@@ -44,7 +44,7 @@ def test_create_user_success(client):
 
 def test_create_user_duplicate_email(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
@@ -73,7 +73,7 @@ def test_create_user_duplicate_email(client):
 
 def test_edit_user_get(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
@@ -101,7 +101,7 @@ def test_edit_user_get(client):
 
 def test_edit_user_post(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
