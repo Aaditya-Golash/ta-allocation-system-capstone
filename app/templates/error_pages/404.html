@@ -1,0 +1,60 @@
+{# templates/404.html #}
+{% extends "base.html" %}
+
+{% block title %}404 – Page Not Found{% endblock %}
+
+{% block content %}
+<style>
+  .error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;       /* horizontal centering */
+    justify-content: center;   /* vertical centering */
+    min-height: 60vh;          /* take up most of the screen */
+    text-align: center;
+    gap: 1.5rem;               /* space between items */
+    padding: 0 1rem;           /* small side padding */
+  }
+  .error-container h1 {
+    font-size: 3rem;
+    margin: 0;
+  }
+  .error-illustration {
+    max-height: 300px;
+    width: auto;
+  }
+  .error-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+</style>
+
+<div class="error-container">
+
+  <!-- Illustration -->
+  <img
+    src="{{ url_for('static', filename='images/404-illustration.svg') }}"
+    alt="Page not found"
+    class="error-illustration"
+  />
+
+  <!-- Friendly message -->
+  <p class="lead">
+    Oops! We can’t find the page you’re looking for.
+  </p>
+
+  <!-- Actions -->
+  <div class="error-actions">
+    <!-- Go back in history -->
+    <button onclick="history.back()" class="blue-btn">
+      ← Go Back
+    </button>
+
+    <!-- Return to dashboard -->
+    <a href="{{ back_url }}" class="blue-btn">
+    ← Return to {{ role_label }}  </a>
+  </div>
+</div>
+{% endblock %}

@@ -72,14 +72,14 @@ def seed():
         # 4. Insert courses
         courses = [
             Course(course_code='COSC101', title='Intro to Programming', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC222', title='Data Structures', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC222', title='Data Structures', term='2025W2', section='001', instructor_id=users[0].id, category='Computer Science'),
             Course(course_code='COSC304', title='Intro to Databases', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
             Course(course_code='STAT121', title='Elementary Statistics', term='2025W2', section='001', instructor_id=users[5].id, category='Statistics'),
             Course(course_code='STAT203', title='Statistics for Life Sciences', term='2025W2', section='001', instructor_id=users[1].id, category='Statistics'),
-            Course(course_code='MATH100', title='Differential Calculus', term='2025W2', section='001', instructor_id=users[5].id, category='Mathematics'),
+            Course(course_code='MATH100', title='Differential Calculus', term='2025W2', section='001', instructor_id=users[0].id, category='Mathematics'),
             Course(course_code='MATH221', title='Matrix Algebra', term='2025W2', section='001', instructor_id=users[5].id, category='Mathematics'),
             Course(course_code='MATH317', title='Probability and Statistics', term='2025W2', section='001', instructor_id=users[1].id, category='Mathematics'),
-            Course(course_code='PHYS111', title='Introductory Physics I', term='2025W2', section='001', instructor_id=users[1].id, category='Physics'),
+            Course(course_code='PHYS111', title='Introductory Physics I', term='2025W2', section='001', instructor_id=users[0].id, category='Physics'),
             Course(course_code='PHYS117', title='Electricity, Magnetism, and Waves', term='2025W2', section='001', instructor_id=users[5].id, category='Physics'),
             Course(course_code='PHYS215', title='Thermodynamics and Modern Physics', term='2025W2', section='001', instructor_id=users[5].id, category='Physics'),
                     
@@ -143,9 +143,9 @@ def seed():
                 status=TARequestStatus.Pending
             ),
             TARequest(
-                instructor_id=2,
+                instructor_id=1,
                 course_id=2,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Filled
             ),
             TARequest(
                 instructor_id=2,
@@ -153,12 +153,12 @@ def seed():
                 status=TARequestStatus.Pending
             ),
             TARequest(
-                instructor_id=2,
+                instructor_id=1,
                 course_id=9,
                 status=TARequestStatus.Pending
             ),
             TARequest(
-                instructor_id=6,
+                instructor_id=1,
                 course_id=6,
                 status=TARequestStatus.Pending
             ),
@@ -385,6 +385,20 @@ def seed():
                 expired_by_admin=False,
                 status=AssignmentStatus.Accepted
             ),
+            TAAssignment(
+                student_id=1,
+                course_id=1,
+                scheduler_id=3,
+                admin_id=4,
+                staff_email="student102@example.com",
+                assignment_start_date=date(2025, 9, 1),
+                assignment_end_date=date(2025, 12, 15),
+                lab_section="Lab2",
+                is_active=True,
+                auto_expire=False,
+                expired_by_admin=False,
+                status=AssignmentStatus.Accepted
+            ),
         ]
         db.session.add_all(ta_assignments)
         db.session.commit()
@@ -482,6 +496,9 @@ def seed():
         dates = [
             Date(
                 name="Winter T1 2025",
+                session="Winter",
+                term="T1",
+                year=2025,
                 academic_start=date(2025, 9, 1),
                 academic_end=date(2025, 12, 15),
                 application_start=date(2025, 7, 1),
@@ -490,6 +507,9 @@ def seed():
             ),
             Date(
                 name="Winter T2 2026",
+                session="Winter",
+                term="T2",
+                year=2026,
                 academic_start=date(2026, 1, 5),
                 academic_end=date(2026, 4, 20),
                 application_start=date(2025, 11, 1),
