@@ -1,8 +1,11 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField
+from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, FieldList, FormField
+from flask_wtf.file import FileField, FileRequired, FileAllowed
 from wtforms.validators import DataRequired, Email, EqualTo, ValidationError, Length, Regexp
 from app.models import User, UserRole, Role
 import re
+from flask import request
+
 
 
 class CreateUserForm(FlaskForm):
@@ -14,17 +17,6 @@ class CreateUserForm(FlaskForm):
         if self.user_id is not None:
             self.password.validators = []
             self.confirm_password.validators = []
-
-    role = role = SelectField(
-        'User Type',
-        choices=[
-            ('', 'Select your role'),
-            ('1', 'Student'),
-            ('2', 'Instructor'),
-            ('3', 'TA Coordinator'),
-        ],
-        validators=[DataRequired(message="Please select your role.")]
-    )
         
     firstname = StringField('First Name', validators=[DataRequired()])
     lastname = StringField('Last Name', validators=[DataRequired()])
@@ -87,23 +79,19 @@ class CreateUserForm(FlaskForm):
         if not super().validate():
             return False
 
-        role_check = UserRole.query.filter_by(user_id = self.user_id, role_id=self.role.data).first()
-        role_object = Role.query.filter_by(name=self.original_role).first()
+        selected_roles = [
+            int(value) for key, value in request.form.items()
+            if key.startswith("roles-") and key.endswith("-role") and value.isdigit()
+        ]
 
-        if role_check is not None:
-            if int(self.role.data) != role_object.id:
-                self.role.errors.append('User already has this role.')
+        if 1 in selected_roles:  # Student role selected
+            # if self.user_id is None:
+            if not self.student_number.data:
+                self.student_number.errors.append('Student number is required for students.')
                 return False
-        
-        if self.role.data == '1':  # If Student
-            # Validate student_number presence and pattern
-            if self.user_id is None:
-                if not self.student_number.data:
-                    self.student_number.errors.append('Student number is required for students.')
-                    return False
-                if not re.fullmatch(r'\d{8}', self.student_number.data):
-                    self.student_number.errors.append('Student number must be exactly 8 digits.')
-                    return False
+            if not re.fullmatch(r'\d{8}', self.student_number.data):
+                self.student_number.errors.append('Student number must be exactly 8 digits.')
+                return False
             
             # Validate student_program presence
             if not self.student_program.data or self.student_program.data == '':
