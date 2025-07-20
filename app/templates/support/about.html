@@ -12,5 +12,34 @@
             The system supports students, instructors, coordinators, and administrators in managing TA assignments efficiently.
         </p>
     </div>
+    
+    <div class="page-header" style="margin-top: 40px;">
+        <h2>Technology Stack</h2>
+        <hr>
+    </div>
+    <br><br>
+    <div class="card">
+        <p>
+            This application uses a monolithic architecture built with modular Flask blueprints. It manages teaching assistant allocation for students, instructors, coordinators, and admins.
+        </p>
+        <div class="tech-stack-grid">
+            <ul class="tech-list">
+                <li><strong>Frontend:</strong> HTML, CSS, JavaScript (with Jinja2 templating via Flask)</li>
+                <li><strong>Backend:</strong> Python (Flask framework)</li>
+                <li><strong>Database:</strong> MySQL</li>
+                <li><strong>Authentication:</strong> Flask-Security</li>
+                <li><strong>Email:</strong> Flask-Mail via Gmail SMTP</li>
+            </ul>
+            <ul class="tech-list">
+                <li><strong>Testing:</strong> pytest + Vitest</li>
+                <li><strong>Deployment:</strong> Docker + NGINX</li>
+                <li><strong>Version Control:</strong> Git + GitHub</li>
+                <li><strong>Architecture:</strong> Modular blueprints within a single deployable Flask app</li>
+            </ul>
+        </div>
+        <p>
+            The structure promotes separation of concerns while remaining easy to maintain and deploy as a cohesive system.
+        </p>
+    </div>
 </div>
 {% endblock %}
