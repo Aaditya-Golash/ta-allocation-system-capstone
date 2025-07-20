@@ -1,5 +1,5 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
-from flask_security import current_user, login_required
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session
+from flask_security import current_user, login_required, login_user
 from flask_security.utils import hash_password
 
 from app.backend.forms.signup_form import ExtendedRegisterForm
@@ -39,17 +39,42 @@ def user_register():
                 student_year=form.student_year.data
             )
             
+            # Handle post-registration tasks
             post_register_handler(form, user)
+            
+            # Refresh user object from database to ensure all data is properly loaded
+            db.session.refresh(user)
 
-            flash("Registration successful! Please log in.", "success")
-            return redirect(url_for('security.login'))
+            # Automatically log in the new user
+            login_user(user)
+            
+            # Clear any existing profile data from session for new user
+            session.pop('student_profile', None)
+            
+            # For students, redirect to build profile page
+            if user.has_role('student'):
+                # Mark this as a new user signup so post_login_router knows to redirect to build profile
+                session['new_user_signup'] = True
+                # Remove flash message to avoid clutter
+                return redirect(url_for('students.build_profile'))
+            else:
+                # For other roles, redirect to their respective dashboards
+                flash("Registration successful!", "success")
+                return redirect(url_for('auth.post_login_router'))
 
         except Exception as e:
-            # The handler already rolled back, but we catch the exception
-            # to prevent a server crash and show an error message.
-            print(f"REGISTER VIEW: An exception was caught from the handler: {e}")
-            print(f"\n--- FORM VALIDATION FAILED WITH ERRORS: {form.errors} ---\n")
-            flash("An error occurred during registration. Please try again.", "error")
+            # Ensure proper rollback if anything went wrong
+            db.session.rollback()
+            print(f"REGISTER VIEW: An exception was caught: {e}")
+            
+            # Provide more specific error messages
+            error_msg = str(e)
+            if "email" in error_msg.lower():
+                flash("This email address is already registered. Please use a different email or try logging in.", "error")
+            elif "student_number" in error_msg.lower():
+                flash("This student number is already registered. Please check your student number or contact support.", "error")
+            else:
+                flash(f"Registration failed: {error_msg}", "error")
             # Fall through to re-render the form
 
     elif request.method == 'POST':
@@ -77,5 +102,43 @@ def post_login_router():
     if current_user.has_role('instructor'):
         return redirect(url_for('instructors.dashboard'))
     if current_user.has_role('student'):
-        return redirect(url_for('students.student_dashboard'))
+        # For returning users, go directly to candidate home
+        # Only redirect to build profile if it's a brand new user (just signed up)
+        from flask import session
+        
+        # Check if this is a new user who just signed up (has a flag in session)
+        is_new_signup = session.get('new_user_signup', False)
+        
+        if is_new_signup:
+            # Clear the flag and check if they need to complete profile
+            session.pop('new_user_signup', None)
+            profile = session.get('student_profile')
+            
+            # If profile exists but doesn't match current user, clear it
+            if profile and profile.get('email') and profile.get('email') != current_user.email:
+                session.pop('student_profile', None)
+                profile = None
+            
+            if not profile or not profile.get('student_number'):
+                return redirect(url_for('students.build_profile'))
+        
+        # For all other cases (returning users), go to candidate home
+        return redirect(url_for('students.candidate_home'))
     return redirect('/')
+
+
+@auth_bp.route('/logout')
+@login_required  
+def logout():
+    """Custom logout to clear session data"""
+    from flask_security import logout_user
+    from flask import session
+    
+    # Clear all session data
+    session.clear()
+    
+    # Log out the user
+    logout_user()
+    
+    # Don't show logout message to keep login page clean
+    return redirect(url_for('security.login'))

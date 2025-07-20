@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+
+{% block title %}Build Profile{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    {% if is_editing %}
+        <h1 class="page-title">Edit Your Profile</h1>
+        <p class="subtitle">Update your information and preferences</p>
+    {% else %}
+        <h1 class="page-title">Build Your Profile</h1>
+        <p class="subtitle">Complete your profile to start applying for TA positions</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('students.build_profile') }}" class="profile-form">
+        
+        <!-- Personal Information Section -->
+        <div class="form-section">
+            <h2 class="section-title">Personal Information</h2>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" name="name" value="{{ profile.name or (user.firstname + ' ' + user.lastname if user.firstname and user.lastname else '') }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" value="{{ user.email or '' }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="student_number">Student Number *</label>
+                    <input type="text" id="student_number" name="student_number" value="{{ profile.student_number or user.student_number or '' }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="employee_id">Employee ID (if previously worked at UBCO)</label>
+                    <input type="text" id="employee_id" name="employee_id" value="{{ profile.employee_id or '' }}">
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Information Section -->
+        <div class="form-section">
+            <h2 class="section-title">Academic Information</h2>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="year_of_study">Year of Study *</label>
+                    <select id="year_of_study" name="year_of_study" required>
+                        <option value="">Select Year</option>
+                        <option value="1" {% if (profile.year_of_study == '1') or (not profile.year_of_study and user.student_year|string == '1') %}selected{% endif %}>1st Year</option>
+                        <option value="2" {% if (profile.year_of_study == '2') or (not profile.year_of_study and user.student_year|string == '2') %}selected{% endif %}>2nd Year</option>
+                        <option value="3" {% if (profile.year_of_study == '3') or (not profile.year_of_study and user.student_year|string == '3') %}selected{% endif %}>3rd Year</option>
+                        <option value="4" {% if (profile.year_of_study == '4') or (not profile.year_of_study and user.student_year|string == '4') %}selected{% endif %}>4th Year</option>
+                        <option value="5+" {% if (profile.year_of_study == '5+') or (not profile.year_of_study and user.student_year|string == '5') %}selected{% endif %}>5+ Year</option>
+                        <option value="Graduate" {% if (profile.year_of_study == 'Graduate') or (not profile.year_of_study and user.student_year == 'Graduate') %}selected{% endif %}>Graduate Student</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="program">Program *</label>
+                    <input type="text" id="program" name="program" value="{{ profile.program or user.student_program or '' }}" placeholder="e.g., Computer Science" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="degree">Degree *</label>
+                    <select id="degree" name="degree" required>
+                        <option value="">Select Degree</option>
+                        <option value="Bachelor" {% if profile.degree == 'Bachelor' %}selected{% endif %}>Bachelor's</option>
+                        <option value="Master" {% if profile.degree == 'Master' %}selected{% endif %}>Master's</option>
+                        <option value="PhD" {% if profile.degree == 'PhD' %}selected{% endif %}>PhD</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="faculty">Faculty *</label>
+                    <select id="faculty" name="faculty" required>
+                        <option value="">Select Faculty</option>
+                        <option value="Science" {% if profile.faculty == 'Science' %}selected{% endif %}>Faculty of Science</option>
+                        <option value="Arts" {% if profile.faculty == 'Arts' %}selected{% endif %}>Faculty of Arts</option>
+                        <option value="Engineering" {% if profile.faculty == 'Engineering' %}selected{% endif %}>Faculty of Engineering</option>
+                        <option value="Business" {% if profile.faculty == 'Business' %}selected{% endif %}>Faculty of Business</option>
+                        <option value="Education" {% if profile.faculty == 'Education' %}selected{% endif %}>Faculty of Education</option>
+                        <option value="Health" {% if profile.faculty == 'Health' %}selected{% endif %}>Faculty of Health and Social Development</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- TA Preferences Section -->
+        <div class="form-section">
+            <h2 class="section-title">TA Preferences</h2>
+            
+            <div class="form-group">
+                <label>Top 3 Subject Preferences * (Select up to 3)</label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="pref_astr" name="subject_preferences" value="ASTR" 
+                               {% if 'ASTR' in (profile.subject_preferences or []) %}checked{% endif %}>
+                        <span>ASTR - Astronomy</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="pref_cosc" name="subject_preferences" value="COSC" 
+                               {% if 'COSC' in (profile.subject_preferences or []) %}checked{% endif %}>
+                        <span>COSC - Computer Science</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="pref_math" name="subject_preferences" value="MATH" 
+                               {% if 'MATH' in (profile.subject_preferences or []) %}checked{% endif %}>
+                        <span>MATH - Mathematics</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="pref_stat" name="subject_preferences" value="STAT" 
+                               {% if 'STAT' in (profile.subject_preferences or []) %}checked{% endif %}>
+                        <span>STAT - Statistics</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="pref_phys" name="subject_preferences" value="PHYS" 
+                               {% if 'PHYS' in (profile.subject_preferences or []) %}checked{% endif %}>
+                        <span>PHYS - Physics</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="pref_data" name="subject_preferences" value="DATA" 
+                               {% if 'DATA' in (profile.subject_preferences or []) %}checked{% endif %}>
+                        <span>DATA - Data Science</span>
+                    </label>
+                </div>
+                <small class="form-hint">Please select up to 3 subjects you would like to TA for</small>
+            </div>
+        </div>
+
+        <!-- Experience and Qualifications Section -->
+        <div class="form-section">
+            <h2 class="section-title">Experience & Qualifications</h2>
+            
+            <div class="form-group">
+                <label for="previous_ta_experience">Previous TA Experience</label>
+                <textarea id="previous_ta_experience" name="previous_ta_experience" rows="4" 
+                          placeholder="Describe any previous teaching assistant or tutoring experience...">{{ profile.previous_ta_experience or '' }}</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="skills_qualifications">Skills / Qualifications</label>
+                <textarea id="skills_qualifications" name="skills_qualifications" rows="4" 
+                          placeholder="Describe relevant skills, certifications, or qualifications...">{{ profile.skills_qualifications or '' }}</textarea>
+            </div>
+        </div>
+
+        <!-- Position Information Section -->
+        <div class="form-section">
+            <h2 class="section-title">Position Information</h2>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="position_type">Position Applying For *</label>
+                    <select id="position_type" name="position_type" required>
+                        <option value="">Select Position</option>
+                        <option value="UTA" {% if profile.position_type == 'UTA' %}selected{% endif %}>UTA - Undergraduate Teaching Assistant</option>
+                        <option value="GTA_Masters" {% if profile.position_type == 'GTA_Masters' %}selected{% endif %}>GTA (Masters) - Graduate Teaching Assistant</option>
+                        <option value="GTA_PhD" {% if profile.position_type == 'GTA_PhD' %}selected{% endif %}>GTA (PhD) - Graduate Teaching Assistant</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="term_applying">Term Applying For *</label>
+                    <select id="term_applying" name="term_applying" required>
+                        <option value="">Select Term</option>
+                        <option value="Fall 2024" {% if profile.term_applying == 'Fall 2024' %}selected{% endif %}>Fall 2024</option>
+                        <option value="Winter 2025" {% if profile.term_applying == 'Winter 2025' %}selected{% endif %}>Winter 2025</option>
+                        <option value="Summer 2025" {% if profile.term_applying == 'Summer 2025' %}selected{% endif %}>Summer 2025</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hours_per_week">Number of Hours Available Per Week *</label>
+                    <input type="number" id="hours_per_week" name="hours_per_week" min="1" max="20" 
+                           value="{{ profile.hours_per_week or '' }}" required>
+                    <small class="form-hint">Maximum 20 hours per week</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Information Section -->
+        <div class="form-section">
+            <h2 class="section-title">Status Information</h2>
+            
+            <div class="form-group">
+                <label>Do you reside in Kelowna? *</label>
+                <div class="radio-group horizontal">
+                    <label class="radio-item">
+                        <input type="radio" id="kelowna_yes" name="resides_in_kelowna" value="yes" 
+                               {% if profile.resides_in_kelowna == 'yes' %}checked{% endif %} required>
+                        <span>Yes</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" id="kelowna_no" name="resides_in_kelowna" value="no" 
+                               {% if profile.resides_in_kelowna == 'no' %}checked{% endif %} required>
+                        <span>No</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="residence_status">Residence Status *</label>
+                <select id="residence_status" name="residence_status" required>
+                    <option value="">Select Status</option>
+                    <option value="Canadian_Resident" {% if profile.residence_status == 'Canadian_Resident' %}selected{% endif %}>Canadian Resident</option>
+                    <option value="Study_Permit" {% if profile.residence_status == 'Study_Permit' %}selected{% endif %}>On Study Permit</option>
+                    <option value="Permanent_Resident" {% if profile.residence_status == 'Permanent_Resident' %}selected{% endif %}>Permanent Resident</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Will you be a full-time student in the terms you are applying for? *</label>
+                <div class="radio-group horizontal">
+                    <label class="radio-item">
+                        <input type="radio" id="fulltime_yes" name="full_time_student" value="yes" 
+                               {% if profile.full_time_student == 'yes' %}checked{% endif %} required>
+                        <span>Yes</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" id="fulltime_no" name="full_time_student" value="no" 
+                               {% if profile.full_time_student == 'no' %}checked{% endif %} required>
+                        <span>No</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other Positions Section -->
+        <div class="form-section">
+            <h2 class="section-title">Other Positions</h2>
+            
+            <div class="form-group">
+                <label>Have you accepted or applied for any other student positions? *</label>
+                <div class="radio-group horizontal">
+                    <label class="radio-item">
+                        <input type="radio" id="other_positions_yes" name="other_positions" value="yes" 
+                               {% if profile.other_positions == 'yes' %}checked{% endif %} required>
+                        <span>Yes</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" id="other_positions_no" name="other_positions" value="no" 
+                               {% if profile.other_positions == 'no' %}checked{% endif %} required>
+                        <span>No</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group" id="other_positions_details" style="display: none;">
+                <label for="other_positions_description">Please provide details</label>
+                <textarea id="other_positions_description" name="other_positions_description" rows="3" 
+                          placeholder="Describe the other positions you have applied for or accepted...">{{ profile.other_positions_description or '' }}</textarea>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+            {% if is_editing %}
+                <button type="submit" class="btn-primary">Update Profile</button>
+            {% else %}
+                <button type="submit" class="btn-primary">Save Profile</button>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<script>
+// Show/hide other positions details based on radio selection
+document.addEventListener('DOMContentLoaded', function() {
+    const otherPositionsRadios = document.querySelectorAll('input[name="other_positions"]');
+    const detailsDiv = document.getElementById('other_positions_details');
+    
+    function toggleOtherPositionsDetails() {
+        const selectedValue = document.querySelector('input[name="other_positions"]:checked')?.value;
+        if (selectedValue === 'yes') {
+            detailsDiv.style.display = 'block';
+        } else {
+            detailsDiv.style.display = 'none';
+        }
+    }
+    
+    otherPositionsRadios.forEach(radio => {
+        radio.addEventListener('change', toggleOtherPositionsDetails);
+    });
+    
+    // Initialize on page load
+    toggleOtherPositionsDetails();
+    
+    // Limit subject preferences to 3
+    const subjectCheckboxes = document.querySelectorAll('input[name="subject_preferences"]');
+    subjectCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const checkedBoxes = document.querySelectorAll('input[name="subject_preferences"]:checked');
+            if (checkedBoxes.length > 3) {
+                this.checked = false;
+                alert('You can select a maximum of 3 subject preferences.');
+            }
+        });
+    });
+});
+</script>
+
+
+{% endblock %} 

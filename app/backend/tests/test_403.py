@@ -18,8 +18,8 @@ def login_helper(client):
 @pytest.mark.parametrize(
     "email,password,forbidden_url,role,endpoint",
     [
-        # student: cannot access coordinator → back to Student Dashboard
-        ("aaa@gmail.com", "dummyhash1", "/coordinator/",      "Student",     "students.student_dashboard"),
+        # student: cannot access coordinator → back to Student Home
+        ("aaa@gmail.com", "dummyhash1", "/coordinator/",      "Student",     "students.candidate_home"),
         # instructor: cannot access admin → back to Instructor Dashboard
         ("zzz@gmail.com", "dummyhash2", "/admin/",            "Instructor",  "instructors.dashboard"),
         # coordinator: cannot access student → back to Coordinator Dashboard

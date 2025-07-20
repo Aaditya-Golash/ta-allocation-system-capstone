@@ -36,8 +36,8 @@
 
                 <!-- student sidebar -->
                 {% elif 'student' in current_user.roles  and session['current_role'] == 'student' %}
-                <li><a href="{{ url_for('students.student_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
-                <li><a href="{{ url_for('students.candidate_home') }}"><span class="icon">👤</span><span class="label">Candidate Home</span></a></li>
+                <li><a href="{{ url_for('students.candidate_home') }}"><span class="icon">🏠</span><span class="label">Home</span></a></li>
+                <li><a href="{{ url_for('students.build_profile') }}"><span class="icon">👤</span><span class="label">Edit Profile</span></a></li>
                 <li><a href="{{ url_for('students.availability') }}"><span class="icon">📅</span><span class="label">Timetable</span></a></li> 
                 
                 {% endif %}
@@ -56,7 +56,7 @@
                 {% endif %}
 
                 {% if 'student' in current_user.roles and not session['current_role'] == 'student' %}
-                <li><a href="{{ url_for('students.student_dashboard')}}"><span class="icon">🏠</span><span class="label">To Student Dashboard</span></a></li>
+                <li><a href="{{ url_for('students.candidate_home')}}"><span class="icon">🏠</span><span class="label">To Student Home</span></a></li>
                 {% endif %}
 
 
@@ -71,7 +71,7 @@
         <ul>
             <!-- TODO replace hashtag below with settings route -->
             <li><a href="#">  <span class="icon">⚙️</span><span class="label">Settings</span></a></li>
-            <li><a href="{{url_for('security.logout')}}"><span class="icon">↩️</span><span class="label">Logout</span></a></li>
+            <li><a href="{{url_for('auth.logout')}}"><span class="icon">↩️</span><span class="label">Logout</span></a></li>
             <li><a href="#"><span class="icon">ℹ️</span><span class="label">About</span></a></li>
             <li><a href="#"><span class="icon">❓</span><span class="label">Help</span></a></li>
         </ul>

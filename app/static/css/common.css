@@ -1694,3 +1694,209 @@ textarea {
     justify-content: center;
     margin-top: 1rem;
 }
+
+/* ==============================
+   BUILD PROFILE PAGE STYLES
+   ============================== */
+
+.profile-form {
+    max-width: 1200px;
+    width: 95%;
+    margin: 0 auto;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+/* Profile form sections - extending existing form-section styles */
+.profile-form .form-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.profile-form .section-title {
+    color: #002145;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0e0e0;
+    font-size: 1.2rem;
+}
+
+/* Profile form grids - extending existing form-grid styles */
+.profile-form .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Profile form groups - extending existing form-group styles */
+.profile-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.profile-form .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.profile-form .form-group input,
+.profile-form .form-group select,
+.profile-form .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.profile-form .form-group input:focus,
+.profile-form .form-group select:focus,
+.profile-form .form-group textarea:focus {
+    outline: none;
+    border-color: #002145;
+    box-shadow: 0 0 0 2px rgba(0, 33, 69, 0.1);
+}
+
+/* Checkbox and radio styling for profile form */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.checkbox-item,
+.radio-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.checkbox-item:hover,
+.radio-item:hover {
+    background: #f0f7ff;
+    border-color: #002145;
+    box-shadow: 0 2px 4px rgba(0, 33, 69, 0.1);
+}
+
+.checkbox-item input,
+.radio-item input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    margin-top: 2px;
+    accent-color: #002145;
+    cursor: pointer;
+}
+
+.checkbox-item span,
+.radio-item span {
+    margin: 0;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.checkbox-item input:checked + span,
+.radio-item input:checked + span {
+    color: #002145;
+    font-weight: 600;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* For horizontal radio groups */
+.radio-group.horizontal {
+    flex-direction: row;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.form-hint {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Profile form actions */
+.profile-form .form-actions {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* Extend existing btn-primary for profile form */
+.profile-form .btn-primary {
+    background-color: #002145;
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.profile-form .btn-primary:hover {
+    background-color: #003366;
+}
+
+/* Full width layout when sidebar is hidden */
+.no-sidebar .main-area {
+    margin-left: 0;
+    width: 100%;
+}
+
+.no-sidebar .app-container {
+    display: block;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .profile-form {
+        width: 100%;
+        max-width: none;
+    }
+    
+    .profile-form .form-section {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .profile-form .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .radio-group.horizontal {
+        gap: 1rem;
+    }
+}

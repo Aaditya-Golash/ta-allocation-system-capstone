@@ -47,7 +47,7 @@ class ExtendedRegisterForm(RegisterFormV2):
     student_profile_picture = FileField('Profile Photo (Optional)', validators=[
         FileAllowed(['jpg', 'jpeg', 'png'], 'Only jpg, jpeg, or png images are allowed.'),
         FileSizeLimit(max_size_in_mb=5)
-    ])
+    ], render_kw={'required': False})
 
     # printing to see if the form validates properly
     def validate(self, **kwargs):
