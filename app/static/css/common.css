@@ -1704,3 +1704,10 @@ textarea {
     justify-content: center;
     margin-top: 1rem;
 }
+
+.tech-stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 1.5rem 0;
+}
