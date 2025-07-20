@@ -31,3 +31,18 @@ def test_contact_form_success(client, sample_users):
 
     assert b'Contact Us' in res.data
     assert res.status_code == 200
+
+
+def test_contact_form_missing_fields(client, sample_users):
+    login(client, email=sample_users['student'].email)
+
+    res = client.post('/support/contact', data={
+        'name': 'Alice',
+        'email': '',
+        'subject': '',
+        'recipient': 'admin',
+        'message': ''
+    }, follow_redirects=True)
+
+    assert res.status_code == 200
+    assert b'Failed to send message' in res.data or b'required' in res.data
