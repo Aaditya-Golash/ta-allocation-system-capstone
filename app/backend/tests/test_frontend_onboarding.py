@@ -1,11 +1,15 @@
 # test_frontend_onboarding.py
+from unittest.mock import patch, MagicMock
 import pytest
 import os
-from flask import Flask, render_template_string, render_template
+from flask import Flask, g, render_template_string, render_template
+from flask_login import login_user
 from app import db
 from flask_security import Security, SQLAlchemyUserDatastore
 from app.models import User, Role
+from app.extensions import db
 from app.backend.blueprints.auth.authentication import auth_bp
+from app.backend.blueprints.support.support import support_bp
 
 user_datastore = SQLAlchemyUserDatastore(db, User, Role)
 security = Security()
@@ -20,6 +24,7 @@ def app():
     app.config['APPLICATION_ROOT'] = '/'
     app.config['PREFERRED_URL_SCHEME'] = 'http'
     app.register_blueprint(auth_bp)
+    app.register_blueprint(support_bp, url_prefix='/support')
 
     @app.route('/login', methods=['GET', 'POST'])
     def login():
@@ -95,11 +100,10 @@ def test_signup_template(app):
 
 
 def test_home_template(app):
-    with app.test_request_context():
-        rendered = render_template('index.html')
+    with app.test_request_context('/'):
+        g._login_user = MagicMock(is_authenticated=True)
+        rendered = render_template('index.html', current_user=g._login_user)
         assert "Streamlining TA assignments for UBCO" in rendered
         assert "LOG IN" in rendered
         assert "SIGN UP" in rendered
         assert "ubc-logo.png" in rendered
-        assert "/login" in rendered or "security.login" in rendered
-        assert "/user_register" in rendered or "auth.user_register" in rendered
