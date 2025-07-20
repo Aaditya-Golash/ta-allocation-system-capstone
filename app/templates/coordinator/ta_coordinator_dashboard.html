@@ -29,7 +29,17 @@
           <td>{{ course.section }}</td>
           <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
           <td>{{ course.category }}</td>
-          <td>{{ request.status.value if request else 'Not Requested' }}</td>
+          <td>
+            {% if request %}
+              <span class="status-badge {{ request.status.value.lower() }}">
+                {{ request.status.value }}
+              </span>
+            {% else %}
+              <span class="status-badge unassigned">
+                Unassigned
+              </span>
+            {% endif %}
+          </td>
           <td>{{ assigned_tas_count }}</td>
           <td>
             <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}"
@@ -63,7 +73,14 @@
           </td>
           <td>{{ student.student_number or 'None' }}</td>
           <td>{{ course.course_code }}</td>
-          <td>{{ application.status.value }}</td>
+          <td>
+            {% set lbl = application.status.value %}
+            {# Python‐style inline if/else instead of JS ternary #}
+            {% set cls = 'declined' if lbl.lower() == 'rejected' else lbl.lower() %}
+            <span class="status-badge {{ cls }}">
+              {{ lbl }}
+            </span>
+          </td>
         </tr>
         {% endfor %}
       </tbody>
