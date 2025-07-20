@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, flash, url_for, session, abort, request
 from app.models import User, UserRole, Role, AuditLog, ActionType
-from app.backend.blueprints.admin.services import ( set_term_date, get_dates, manage_term_dates,
+from app.backend.blueprints.admin.services import ( search_logs, set_term_date, get_dates, manage_term_dates,
                                                    get_users, deactivate_user_account, activate_user_account, edit_user_profile, 
                                                    get_courses, remove_courses_info,get_applications,
                                                    remove_applications_info, get_requests, remove_requests_info,
@@ -30,12 +30,27 @@ def before_admin_request():
 @admin_bp.route('/', methods=["GET", "POST"])
 def admin_dashboard():
     terms = get_dates()
-    audit_logs = AuditLog.query.all()
+    logs = AuditLog.query.order_by(AuditLog.timestamp.desc())
+
+    if request.method == "POST":
+        query = request.form.get("query", "").strip()
+        action_label = request.form.get("action_label", "All Actions")
+        date_from = request.form.get("date_from") or None
+        date_to = request.form.get("date_to") or None
+
+        if date_from:
+            date_from = datetime.strptime(date_from, "%Y-%m-%d")
+        if date_to:
+            date_to = datetime.strptime(date_to, "%Y-%m-%d")
+            date_to = date_to.replace(hour=23, minute=59, second=59)
+
+        logs = search_logs(query=query, date_from=date_from, date_to=date_to, action_label=action_label)
+
     return render_template(
         'admin/dashboard.html',
         current_year=datetime.now().year,
         terms=terms,
-        audit_logs=audit_logs
+        audit_logs=logs
     )
 
 # ==============Audit Log==============

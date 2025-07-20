@@ -1,7 +1,7 @@
 from app.extensions import db
 from flask import flash, abort
 import secrets
-from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview, Date)
+from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview, Date, ActionType, AuditLog)
 from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
 from sqlalchemy import or_, and_, func
@@ -10,6 +10,38 @@ from datetime import datetime
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
 # get the user role as a part of the query
+
+# ==========Audit Log==========
+ACTION_LABEL_TO_ENUM = {
+    "Account Creation": ActionType.NEW_USER,
+    "Login": ActionType.LOGIN,
+    "Account Activation": ActionType.ACTIVATE,
+    "Account Deactivation": ActionType.DEACTIVATE,
+    "Account Update": ActionType.UPDATE_ACCOUNT,
+    "Application Submission": ActionType.APPLICATION,
+    "TA Request Creation": ActionType.REQUEST,
+    "TA Request Update": ActionType.UPDATE_REQUEST,
+    "TA Allocation": ActionType.ASSIGNMENT,
+}
+
+def search_logs(query, date_from=None, date_to=None, action_label=None):
+    user = get_users(name=query)
+    if not user:
+        return AuditLog.query.filter(False)
+
+    filters = [AuditLog.user_id == user[0]['id']]
+
+    if date_from:
+        filters.append(AuditLog.timestamp >= date_from)
+    if date_to:
+        filters.append(AuditLog.timestamp <= date_to)
+
+    if action_label and action_label != "All Actions":
+        action_type = ACTION_LABEL_TO_ENUM.get(action_label)
+        if action_type:
+            filters.append(AuditLog.action_type == action_type)
+
+    return AuditLog.query.filter(*filters)
 
 # ==========Dates==========
 
@@ -134,8 +166,6 @@ def get_users(role=None, name=None):
                         User.lastname.ilike(last_like)  # last name match second part
                     )
                 )
-
-        # query = query.group_by(User.id, User.firstname, User.lastname, User.email, User.active)
 
         users_data = query.all()
 
