@@ -4,9 +4,9 @@
 
 {% block content %}
 <div class="review-form-container">
-    <h1>Leave a review for Teaching Assistant: {{ ta_name }}</h1>
+    <h1>Leave a review for Teaching Assistant: {{ ta.firstname }} {{ ta.lastname }}</h1>
 
-    <form action="{{ url_for('instructors.ta_reviews', ta_id=ta_id) }}" method="POST" onsubmit="return validateForm()">
+    <form action="{{ url_for('instructors.ta_reviews', ta_id=ta.id, course_id=course_id) }}" method="POST" onsubmit="return validateForm()">
         <div class="form-group overall-rating">
             <label>Overall Rating:</label>
             <div class="stars">
@@ -68,7 +68,7 @@
 
     <div class="form-actions">
         <button type="submit" class="btn btn-primary">Submit</button>
-        <a href="{{ url_for('instructors.index') }}" class="btn btn-secondary">Discard</a>
+        <a href="{{ url_for('instructors.ta_profile', ta_id=ta.id, course_id=course_id) }}" class="btn btn-secondary">Discard</a>
     </div>
 </form>
 </div>

@@ -34,13 +34,13 @@
     </button>
 
     {# if anonymous, role_name == 'Login', so link to login #}
-    {% if role_name == 'Login' %}
+    {% if role_label == 'Login' %}
       <a href="{{ back_url }}" class="blue-btn">
         Return to Login
       </a>
     {% else %}
       <a href="{{ back_url }}" class="blue-btn">
-        Return to {{ role_name }} Dashboard
+        Return to {{ role_label }} Dashboard
       </a>
     {% endif %}
   </div>
