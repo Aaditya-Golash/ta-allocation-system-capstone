@@ -16,3 +16,18 @@ def test_contact_requires_login(client):
 def test_contact_redirects_after_login(client):
     res = client.get('/support/contact')
     assert '/login?next=/support/contact' in res.headers['Location']
+
+
+def test_contact_form_success(client, sample_users):
+    login(client, email=sample_users['student'].email)
+
+    res = client.post('/support/contact', data={
+        'name': 'Alice',
+        'email': 'alice@example.com',
+        'subject': 'Test Submission',
+        'recipient': 'admin',
+        'message': 'This is a test message.'
+    }, follow_redirects=True)
+
+    assert b'Contact Us' in res.data
+    assert res.status_code == 200
