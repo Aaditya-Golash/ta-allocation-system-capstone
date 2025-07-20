@@ -45,5 +45,6 @@ def faq():
 
 
 @support_bp.route('/about')
+@login_required
 def about():
     return render_template('support/about.html')
