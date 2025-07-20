@@ -10,3 +10,13 @@ def test_about_redirects_if_not_logged_in(client):
     assert response.status_code == 302
     assert "/login" in response.headers["Location"]
 
+
+def test_about_accessible_when_logged_in(client, new_user):
+    client.post("/login", data={
+        "email": new_user.email,
+        "password": "Password123!"
+    }, follow_redirects=True)
+
+    response = client.get("/support/about")
+    assert response.status_code == 200
+
