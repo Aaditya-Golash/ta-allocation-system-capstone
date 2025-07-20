@@ -10,9 +10,7 @@
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}
-          <div class="flash-message flash-{{ category }}">
-            {{ message }}
-          </div>
+          <div class="flash-message flash-{{ category }}">{{ message }}</div>
         {% endfor %}
       {% endif %}
     {% endwith %}
@@ -37,7 +35,7 @@
           {% for item in courses %}
             <tr>
               <td>
-                <a href="{{ url_for('ta_coordinator.request_details', course_id=item.course.id) }}">
+                <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id, course_code=item.course.course_code, course_title=item.course.title) }}">
                   <strong>{{ item.course.course_code }}</strong><br>
                   {{ item.course.title }}<br>
                   {{ item.course.term }} {{ item.course.section }}
@@ -45,37 +43,44 @@
               </td>
               <td class="text-center">{{ item.lab_count }}</td>
               <td class="text-center">{{ item.assigned_count }}/{{ item.requested_count }}</td>
-              <td class="text-center">{{ item.request_status }}</td>
               <td class="text-center">
-                {% if item.request_status != "Not Requested" %}
-                  <div class="actions">
-                    <a
-                      href="{{ url_for('instructors.instructor_requests',
-                                       course_id=item.course.id,
-                                       course_code=item.course.course_code,
-                                       course_title=item.course.title) }}"
-                      class="btn btn-primary btn-sm">
+                {% if item.requested_count > 0 and item.assigned_count == item.requested_count %}
+                  Completed
+                {% else %}
+                  {{ item.request_status }}
+                {% endif %}
+              </td>
+              <td class="text-center">
+                <div class="action-buttons" style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:center;">
+                  {# No request yet #}
+                  {% if item.request_status == 'Not Requested' %}
+                    <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id, course_code=item.course.course_code, course_title=item.course.title) }}" class="btn btn-primary btn-sm">
+                      Request TAs
+                    </a>
+
+                  {# Fully completed: show Completed + Update Request #}
+                  {% elif item.requested_count > 0 and item.assigned_count == item.requested_count %}
+                    <form method="post"
+                          action="{{ url_for('instructors.complete_request', req_id=item.request_id) }}"
+                          style="margin:0;">
+                      <button type="submit" class="btn btn-success btn-sm">Completed</button>
+                    </form>
+                    <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id, course_code=item.course.course_code, course_title=item.course.title) }}" class="btn btn-secondary btn-sm">
                       Update Request
                     </a>
-                    <form
-                      method="post"
-                      action="{{ url_for('instructors.deactivate_request', req_id=item.request_id) }}"
-                      style="display:inline; margin-left:0.5rem;">
-                      <button type="submit" class="btn btn-warning btn-sm">
-                        Deactivate
-                      </button>
+
+                  {# Partial or no assignment: Update + Deactivate #}
+                  {% else %}
+                    <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id, course_code=item.course.course_code, course_title=item.course.title) }}" class="btn btn-primary btn-sm">
+                      Update Request
+                    </a>
+                    <form method="post"
+                          action="{{ url_for('instructors.deactivate_request', req_id=item.request_id) }}"
+                          style="margin:0;">
+                      <button type="submit" class="btn btn-warning btn-sm">Deactivate</button>
                     </form>
-                  </div>
-                {% else %}
-                  <a
-                    href="{{ url_for('instructors.instructor_requests',
-                                     course_id=item.course.id,
-                                     course_code=item.course.course_code,
-                                     course_title=item.course.title) }}"
-                    class="btn btn-primary btn-sm">
-                    Request TAs
-                  </a>
-                {% endif %}
+                  {% endif %}
+                </div>
               </td>
             </tr>
           {% endfor %}
@@ -102,15 +107,14 @@
           {% for item in courses %}
             <tr>
               <td class="text-center">
-                <a href="{{ url_for('ta_coordinator.request_details', course_id=item.course.id) }}">
+                <a href="{{ url_for('instructors.instructor_requests', course_id=item.course.id, course_code=item.course.course_code, course_title=item.course.title) }}">
                   <strong>{{ item.course.course_code }} – {{ item.course.title }}</strong>
                 </a>
               </td>
               <td class="text-center">
                 {% if item.assigned_students %}
                   {% for student in item.assigned_students %}
-                    <a href="{{ url_for('instructors.ta_profile', ta_id=student.id, course_id=item.course.id) }}"
-                       class="clickable-link">
+                    <a href="{{ url_for('instructors.ta_profile', ta_id=student.id, course_id=item.course.id) }}" class="clickable-link">
                       {{ student.firstname }} {{ student.lastname }}
                     </a>{% if not loop.last %}, {% endif %}
                   {% endfor %}

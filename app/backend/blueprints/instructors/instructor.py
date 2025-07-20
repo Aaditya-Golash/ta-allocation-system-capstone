@@ -287,3 +287,15 @@ def deactivate_request(req_id):
     db.session.commit()
     flash('Request deactivated.', 'info')
     return redirect(url_for('instructors.dashboard'))
+
+@instructors_bp.route('/requests/<int:req_id>/complete', methods=['POST'])
+def complete_request(req_id):
+    req = TARequest.query.get_or_404(req_id)
+    if req.instructor_id != current_user.id:
+        abort(403)
+    # mark filled and hide from dashboard
+    req.status = TARequestStatus.Filled
+    req.is_active = False
+    db.session.commit()
+    flash('Request marked as completed.', 'success')
+    return redirect(url_for('instructors.dashboard'))
