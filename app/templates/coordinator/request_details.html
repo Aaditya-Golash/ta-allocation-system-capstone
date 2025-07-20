@@ -37,7 +37,7 @@
         <p><strong>Preferred Students:</strong> {{ request.preferred_students }}</p>
         <p><strong>Minimum TA Rating:</strong> {{ request.min_rating }}</p>
     </div>
-
+    {% if user_role == 'scheduler' %}
     <div class="button-group">
         <form method="POST" action="{{ url_for('ta_coordinator.delete_full_request', course_id=course.id) }}">
             <button type="submit" class="btn-primary">Delete Request</button>
@@ -46,6 +46,7 @@
         <a href="{{ url_for('ta_coordinator.edit_request', course_id=course.id) }}" class="btn-primary">Edit Request</a>
         <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">Assign TAs</a>
     </div>
+    {% endif %}
 </div>
 {% endblock %}
 

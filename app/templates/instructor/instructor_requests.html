@@ -5,172 +5,199 @@
 {% block content %}
 <div class="form-container">
   <h2 class="form-title">TA Request Form</h2>
-
-  <form method="POST"
-        action="{{ url_for('instructors.instructor_requests', course_id=course_id) }}"
-        onsubmit="return validateForm(event)">
-    <input type="hidden" name="course_id" value="{{ course_id }}">
-
-    <div class="form-grid">
-      {% if course_id == 0 %}
-      <div class="form-group">
-        <label class="form-label">Course</label>
-        <select name="selected_course_id" class="form-select" required>
-          <option value="">Select course</option>
-          {% for course in courses %}
-          <option value="{{ course.id }}">{{ course.course_code }} - {{ course.title }}</option>
-          {% endfor %}
-        </select>
-      </div>
-      {% endif %}
-      <div class="form-group">
-        <label class="form-label">Number of TAs Required</label>
-        <input type="number"
-               name="numTAs"
-               min="1"
-               class="form-input"
-               required
-               value="{{ existing.num_tas or '' }}" />
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Minimum GPA</label>
-        <input type="number"
-               name="minGPA"
-               min="0" max="4.33" step="0.01"
-               class="form-input"
-               required
-               value="{{ existing.min_gpa or '' }}" />
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Minimum Grade in Course</label>
-        <select name="minGrade" class="form-select" required>
-          <option value="" disabled {% if not existing.min_grade %}selected{% endif %}>
-            Select a grade
+  <!-- Select the course -->
+  <div class="form-grid">
+    {% if course_id == 0 %}
+    <div class="form-group">
+      <label class="form-label">Course</label>
+      <select id="course-select" name="selected_course_id" class="form-select" required>
+        <option value="">Select a course</option>
+        {% for course in courses %}
+          <option value="{{ course.id }}" data-code="{{ course.course_code }}"
+          data-title="{{ course.title }}">
+            {{ course.course_code }} - {{ course.title }}
           </option>
-          {% for grade in ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-"] %}
-          <option value="{{ grade }}" {% if existing.min_grade == grade %}selected{% endif %}>
-            {{ grade }}
-          </option>
-          {% endfor %}
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">How Recently Taken</label>
-        <select name="howRecent" class="form-select" required>
-          <option value="" disabled {% if not existing.how_recent %}selected{% endif %}>
-            Select recency
-          </option>
-          {% for option in ["Within 1 year", "Within 2 years", "Within 3 years"] %}
-          <option value="{{ option }}" {% if existing.how_recent == option %}selected{% endif %}>
-            {{ option }}
-          </option>
-          {% endfor %}
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Required Academic Level</label>
-        <select name="academicLevel" class="form-select" required>
-          <option value="" disabled {% if not existing.academic_level %}selected{% endif %}>
-            Select level
-          </option>
-          {% for level in ["Year 2", "Year 3", "Year 4", "Graduate"] %}
-          <option value="{{ level }}" {% if existing.academic_level == level %}selected{% endif %}>
-            {{ level }}
-          </option>
-          {% endfor %}
-        </select>
-      </div>
+        {% endfor %}
+      </select>
     </div>
+    <button id="select-course-btn" class="submit-button" type="button">Select Course</button>
+    {% endif %}
+  </div>
 
-    <div class="form-grid" style="margin-bottom: 1.5rem; align-items: center;">
-      <div class="checkbox-group">
-        <input type="checkbox"
-               name="mustHaveTaken"
-               id="mustHaveTaken"
-               {% if existing.must_have_taken %}checked{% endif %} />
-        <label for="mustHaveTaken" class="checkbox-label">
-          Must have taken the course before
-        </label>
-      </div>
-      <div class="checkbox-group">
-        <input type="checkbox"
-               name="hasTAdBefore"
-               id="hasTAdBefore"
-               {% if existing.has_tad_before %}checked{% endif %} />
-        <label for="hasTAdBefore" class="checkbox-label">
-          Student must have TA'd before
-        </label>
-      </div>
-    </div>
 
-    <div class="form-grid">
-      <div class="form-group">
-        <label class="form-label">Minimum Previous TA Rating</label>
-        <input type="number"
-               name="minRating"
-               min="1" max="5" step="0.1"
-               class="form-input"
-               required
-               value="{{ existing.min_rating or '' }}" />
-      </div>
+  <!-- TA Request form -->
+  <div id="request-form-container" class="request-form-container" {% if course_id == 0 %}style="display: none;"{% endif %}>
+    <form method="POST"
+          action="{{ url_for('instructors.instructor_requests', course_id=course_id) }}"
+          onsubmit="return validateForm(event)">
+      <input type="hidden" name="course_id" value="{{ course_id }}">
 
-      <div class="form-group">
-        <h4 class="form-label">Preferred TA Roles <small>(pick at least one)</small></h4>
-        <div class="roles-container">
-          {% set roles = existing.preferred_roles if existing.preferred_roles else [] %}
-          {% for role in ["Grading", "Lab Support", "Office Hours", "Leading Tutorials"] %}
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Number of TAs Required</label>
+          <input type="number"
+                 name="numTAs"
+                 min="1"
+                 class="form-input"
+                 required
+                 value="{{ existing.num_tas or '' }}" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Minimum GPA</label>
+          <input type="number"
+                 name="minGPA"
+                 min="0" max="4.33" step="0.01"
+                 class="form-input"
+                 required
+                 value="{{ existing.min_gpa or '' }}" />
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 1.5rem; align-items: center;">
           <div class="checkbox-group">
             <input type="checkbox"
-                   name="roles"
-                   id="role_{{ role }}"
-                   value="{{ role }}"
-                   {% if role in roles %}checked{% endif %} />
-            <label for="role_{{ role }}" class="checkbox-label">{{ role }}</label>
+                   name="hasTAdBefore"
+                   id="hasTAdBefore"
+                   {% if existing.has_tad_before %}checked{% endif %} />
+            <label for="hasTAdBefore" class="checkbox-label">
+              Student must have TA'd before
+            </label>
           </div>
-          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Minimum Grade in Course</label>
+          <select name="minGrade" class="form-select" required>
+            <option value="" disabled {% if not existing.min_grade %}selected{% endif %}>
+              Select a grade
+            </option>
+            {% for grade in ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-"] %}
+            <option value="{{ grade }}" {% if existing.min_grade == grade %}selected{% endif %}>
+              {{ grade }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">How Recently Taken</label>
+          <select name="howRecent" class="form-select" required>
+            <option value="" disabled {% if not existing.how_recent %}selected{% endif %}>
+              Select recency
+            </option>
+            {% for option in ["Within 1 year", "Within 2 years", "Within 3 years"] %}
+            <option value="{{ option }}" {% if existing.how_recent == option %}selected{% endif %}>
+              {{ option }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Required Academic Level</label>
+          <select name="academicLevel" class="form-select" required>
+            <option value="" disabled {% if not existing.academic_level %}selected{% endif %}>
+              Select level
+            </option>
+            {% for level in ["Year 2", "Year 3", "Year 4", "Graduate"] %}
+            <option value="{{ level }}" {% if existing.academic_level == level %}selected{% endif %}>
+              {{ level }}
+            </option>
+            {% endfor %}
+          </select>
         </div>
       </div>
-    </div>
 
-    <button type="submit" name="submit_request" class="submit-button">
-      Submit TA Request
-    </button>
-  </form>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">Minimum Previous TA Rating</label>
+          <input type="number"
+                 name="minRating"
+                 min="1" max="5" step="0.1"
+                 class="form-input"
+                 required
+                 value="{{ existing.min_rating or '' }}" />
+        </div>
+
+        <div class="form-group">
+          <h4 class="form-label">Preferred TA Roles <small>(pick at least one)</small></h4>
+          <div class="roles-container">
+            {% set roles = existing.preferred_roles if existing.preferred_roles else [] %}
+            {% for role in ["Grading", "Lab Support", "Office Hours", "Leading Tutorials"] %}
+            <div class="checkbox-group">
+              <input type="checkbox"
+                     name="roles"
+                     id="role_{{ role }}"
+                     value="{{ role }}"
+                     {% if role in roles %}checked{% endif %}/>
+              <label for="role_{{ role }}" class="checkbox-label">{{ role }}</label>
+            </div>
+            {% endfor %}
+            <div id="role-error" class="error-message">
+              You should select at least one role.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" name="submit_request" class="submit-button">
+        Submit TA Request
+      </button>
+    </form>
+  </div>
+
+  <hr style="margin: 2rem 0;">
 </div>
 
-<hr style="margin: 2rem 0;">
-
 <script>
-function validateForm(evt) {
-  // 1) Native HTML5 validation for required fields
-  if (!evt.target.checkValidity()) {
-    return false;  // browser will show its own messages
-  }
+  document.getElementById('select-course-btn')?.addEventListener('click', function() {
+    const select = document.getElementById('course-select');
+    if (!select.value) {
+      alert('Please select a course before proceeding.');
+      return;
+    }
+    // Redirect to the form URL for the selected course
+    const urlTemplate = "{{ url_for('instructors.instructor_requests', course_id=0) }}";
+    const selectedOption = select.options[select.selectedIndex];
+    const courseCode = encodeURIComponent(selectedOption.dataset.code);
+    const courseTitle = encodeURIComponent(selectedOption.dataset.title);
+    const targetUrl = urlTemplate.replace('0', select.value) + `?course_code=${courseCode}&course_title=${courseTitle}`;
+    window.location.href = targetUrl;
+  });
 
-  // 2) Ensure at least one preferred-role checkbox is checked
-  const checkboxes = Array.from(document.querySelectorAll('input[name="roles"]'));
-  if (!checkboxes.some(cb => cb.checked)) {
-    checkboxes[0].setCustomValidity('Please select at least one preferred role.');
-    checkboxes[0].reportValidity();
-    checkboxes[0].setCustomValidity('');
+  window.addEventListener('pageshow', function(event) {
+    if (event.persisted) {
+      const courseSelect = document.getElementById('course-select');
+      if (courseSelect) {
+        courseSelect.selectedIndex = 0;  // reset to "Select a course"
+      }
+    }
+  });
+  
+function validateForm(evt) {
+  if (!evt.target.checkValidity()) {
     return false;
   }
 
-  const courseSelect = document.querySelector('select[name="selected_course_id"]');
-
-  if (courseSelect) {
-    // course from dropdown
-    request_course_name = courseSelect ? courseSelect.options[courseSelect.selectedIndex].text : '';
+  const checkboxes = Array.from(document.querySelectorAll('input[name="roles"]'));
+  const errorDiv = document.getElementById('role-error');
+  if (!checkboxes.some(cb => cb.checked)) {
+    evt.preventDefault();
+    errorDiv.classList.add('show');
+    checkboxes[0].focus();
+    return false;
   } else {
-    // course is passed in
+    errorDiv.classList.remove('show');
+  }
+
+  const courseSelect = document.querySelector('select[name="selected_course_id"]');
+  let request_course_name;
+  if (courseSelect) {
+    request_course_name = courseSelect.options[courseSelect.selectedIndex].text;
+  } else {
     request_course_name = "{{ course_code }} - {{ course_title }}";
   }
 
-  // Confirmation
   const confirmMsg = "Are you sure you want to submit/update TA request for " + request_course_name + "?";
   if (!confirm(confirmMsg)) {
     evt.preventDefault();
