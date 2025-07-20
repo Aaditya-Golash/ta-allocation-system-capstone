@@ -45,7 +45,17 @@
             <td>{{ course.section }}</td>
             <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
             <td>{{ course.category or '—' }}</td>
-            <td>{{ request.status.value if request else 'Not Requested' }}</td>
+            <td>
+              {% if request %}
+                <span class="status-badge {{ request.status.value.lower() }}">
+                  {{ request.status.value }}
+                </span>
+              {% else %}
+                <span class="status-badge unassigned">
+                  Not Requested
+                </span>
+              {% endif %}
+            </td>
             <td>{{ assigned_tas_count }}</td>
             <td>
               {% for slot in availability.get(course.id, []) %}
@@ -92,15 +102,20 @@
             <td>{{ student.student_number or 'None' }}</td>
             <td>{{ course.course_code }}</td>
             <td>
-              {% if assignment and assignment.status == 'Accepted' %}
-                <span class="badge badge-success">Hired</span>
-              {% elif assignment and assignment.status == 'Pending' %}
-                <span class="badge badge-warning">Pending</span>
+              {% if assignment %}
+                {% if assignment.status == 'Accepted' %}
+                  <span class="status-badge active">Hired</span>
+                {% elif assignment.status == 'Pending' %}
+                  <span class="status-badge inactive">Pending</span>
+                {% elif assignment.status == 'Declined' %}
+                  <span class="status-badge declined">Declined</span>
+                {% else %}
+                  <span class="status-badge unassigned">{{ assignment.status }}</span>
+                {% endif %}
               {% else %}
-                <span class="badge badge-secondary">Unassigned</span>
+                <span class="status-badge unassigned">Unassigned</span>
               {% endif %}
             </td>
-
           </tr>
         {% endfor %}
       </tbody>
