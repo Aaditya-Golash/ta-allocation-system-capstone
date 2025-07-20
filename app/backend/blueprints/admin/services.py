@@ -4,7 +4,7 @@ import secrets
 from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview, Date)
 from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
-from sqlalchemy import or_, and_
+from sqlalchemy import or_, and_, func
 from datetime import datetime
 
 # service that returns a list of the users in the database.
@@ -135,6 +135,8 @@ def get_users(role=None, name=None):
                     )
                 )
 
+        # query = query.group_by(User.id, User.firstname, User.lastname, User.email, User.active)
+
         users_data = query.all()
 
         user_list = [
@@ -192,7 +194,7 @@ class UserCreationError(Exception):
      pass
 
 
-def create_new_user(firstname, lastname, email, password, role, student_number=None, student_program=None, student_year=None):
+def create_new_user(firstname, lastname, email, password, selected_roles, student_number=None, student_program=None, student_year=None):
      
     if User.query.filter_by(email=email).first():
          raise UserCreationError(f"A user with the email '{email}' already exists")
@@ -204,31 +206,37 @@ def create_new_user(firstname, lastname, email, password, role, student_number=N
             email=email,
             password = hash_password(password),
             fs_uniquifier = secrets.token_hex(32)
-            # role=RoleEnum[role]
         )
 
-        if role == '1':
+        if 1 in selected_roles:
             new_user.student_number = student_number
             new_user.student_program = student_program
             new_user.student_year = student_year
 
         db.session.add(new_user)
         db.session.flush()
+        roles = []
 
-        role=Role.query.filter_by(id=int(role)).first()
-        new_user_role = UserRole(user_id=new_user.id, role_id=role.id)
-        
-        db.session.add(new_user_role)
+        for role_id in selected_roles:
+            new_user_role = UserRole(user_id=new_user.id, role_id=role_id, created_at=datetime.now())
+            db.session.add(new_user_role)
+            role = Role.query.filter_by(id=role_id).first()
+            if role:
+                roles.append(role.name)
+
+        roles_str = ", ".join(roles)
+
         db.session.commit()
 
-        return new_user
+        return new_user, roles_str
     
     except Exception as e:
-         db.session.rollback()
-         raise UserCreationError(f"Could not create user due to error: {e}")
+        db.session.rollback()
+        flash(f"Error creating user: {e}", "error")
+        raise UserCreationError(f"Could not create user due to error: {e}")
 
 
-def edit_user_profile(user_id, firstname, lastname, email, role, student_program=None, student_year=None):
+def edit_user_profile(user_id, firstname, lastname, email, selected_roles, student_number=None, student_program=None, student_year=None):
     print("Entered edit_user_profile")
 
     user_to_edit = db.session.get(User, user_id)
@@ -240,20 +248,20 @@ def edit_user_profile(user_id, firstname, lastname, email, role, student_program
         user_to_edit.lastname = lastname
         user_to_edit.email = email
 
-        user_role = UserRole.query.filter_by(user_id=user_id).first()
+        UserRole.query.filter_by(user_id=user_id).delete()
 
-        if user_role.role_id != int(role):
-            user_role.role_id = int(role)
-            print("Role updated.")
+        for role_id in selected_roles:
+            new_user_role = UserRole(user_id=user_id, role_id=role_id, created_at=datetime.now())
+            db.session.add(new_user_role)
 
-        if role == '1':
+        if 1 in selected_roles:
+            user_to_edit.student_number = student_number
             user_to_edit.student_program = student_program
             user_to_edit.student_year = student_year
         else:
             user_to_edit.student_program = None
             user_to_edit.student_year = None
         
-        db.session.add(user_role)
         db.session.add(user_to_edit)
         db.session.commit()
     

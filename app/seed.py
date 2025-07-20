@@ -46,17 +46,17 @@ def seed():
 
         # Create UserRole entries
         user_roles = [
-            UserRole(user_id=users[0].id, role_id=role_map['student']),
-            UserRole(user_id=users[0].id, role_id=role_map['instructor']),
-            UserRole(user_id=users[0].id, role_id=role_map['scheduler']),
-            UserRole(user_id=users[0].id, role_id=role_map['admin']),
-            UserRole(user_id=users[1].id, role_id=role_map['instructor']),
-            UserRole(user_id=users[2].id, role_id=role_map['scheduler']),
-            UserRole(user_id=users[3].id, role_id=role_map['admin']),
-            UserRole(user_id=users[4].id, role_id=role_map['student']),
-            UserRole(user_id=users[5].id, role_id=role_map['instructor']),
-            UserRole(user_id=users[6].id, role_id=role_map['scheduler']),
-            UserRole(user_id=users[7].id, role_id=role_map['admin'])
+            UserRole(user_id=users[0].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[0].id, role_id=role_map['instructor'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[0].id, role_id=role_map['scheduler'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[0].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[1].id, role_id=role_map['instructor'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[2].id, role_id=role_map['scheduler'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[3].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[4].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[5].id, role_id=role_map['instructor'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[6].id, role_id=role_map['scheduler'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[7].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc))
         ]
         db.session.add_all(user_roles)
         db.session.commit()

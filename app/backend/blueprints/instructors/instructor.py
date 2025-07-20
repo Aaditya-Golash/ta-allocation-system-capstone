@@ -3,9 +3,12 @@ from flask_security import auth_required, current_user
 from app.extensions import db
 from app.models import (
     User, Course, TARequest, TAReview, LabSchedule, TAAssignment,
-    TARequestStatus, InstructorRequestResponse
+    TARequestStatus, InstructorRequestResponse, ActionType
 )
 from sqlalchemy import func
+from app.backend.blueprints.admin.admin import log_action
+from datetime import datetime
+
 
 instructors_bp = Blueprint('instructors', __name__, url_prefix='/instructors')
 
@@ -142,6 +145,12 @@ def instructor_requests(course_id):
                     r_responses_details=response_data
                 )
                 db.session.add(new_resp)
+            log_action(
+                current_user.id,
+                datetime.now(),
+                ActionType.UPDATE_REQUEST,
+                f"Instructor {current_user.firstname} {current_user.lastname} updated TA request for course {course_code} - {course_title}."
+            )
         else:
             ta_request = TARequest(
                 course_id=course_id,
@@ -157,7 +166,12 @@ def instructor_requests(course_id):
                 r_responses_details=response_data
             )
             db.session.add(new_resp)
-
+            log_action(
+                current_user.id,
+                datetime.now(),
+                ActionType.REQUEST,
+                f"Instructor {current_user.firstname} {current_user.lastname} updated TA request for course {course_code} - {course_title}."
+            )
         db.session.commit()
         flash('TA request submitted/updated.', 'success')
         course = Course.query.get(course_id)
