@@ -69,7 +69,7 @@ def log_action(user_id=None, timestamp=None,  action_type=None, description=None
 # ==============Dates==============
 
 @admin_bp.route("/dates", methods=["GET", "POST"])
-def dates():
+def admin_dates():
     terms = get_dates()
     current_role_id = UserRole.query.filter_by(user_id=current_user.id).first()
     current_role = Role.query.filter_by(id=current_role_id.role_id).first()
