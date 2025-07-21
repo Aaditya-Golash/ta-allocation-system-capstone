@@ -231,11 +231,7 @@ def deactivate_user(user_id):
         ActionType.DEACTIVATE,
         f"Admin deactivated user \"{firstname} {lastname}\"."
     )
-    return render_template(
-        'admin/user-accounts.html',
-        current_year=datetime.now().year,
-        users=users
-    )
+    return redirect(url_for('admin.admin_user_accounts'))
 
 
 @admin_bp.route('/activate/<int:user_id>', methods=['POST'])
@@ -248,11 +244,7 @@ def activate_user(user_id):
         ActionType.ACTIVATE,
         f"Admin activated user \"{firstname} {lastname}\"."
     )
-    return render_template(
-        'admin/user-accounts.html',
-        current_year=datetime.now().year,
-        users=users
-    )
+    return redirect(url_for('admin.admin_user_accounts'))
 
 @admin_bp.route('/user-account/<int:user_id>', methods=['GET'])
 def user_profile(user_id):
