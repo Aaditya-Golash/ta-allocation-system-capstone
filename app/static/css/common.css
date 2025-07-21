@@ -1704,3 +1704,10 @@ textarea {
     justify-content: center;
     margin-top: 1rem;
 }
+
+.no-data-message {
+    text-align: center;
+    color: #888;
+    padding: 1em;
+    font-style: italic;
+}

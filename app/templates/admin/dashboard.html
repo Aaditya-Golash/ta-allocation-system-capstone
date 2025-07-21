@@ -20,20 +20,20 @@
     <form method="POST" action="{{ url_for('admin.admin_dashboard') }}">
         <div class="search-bar">
             <select name="action_label">
-                <option>All Actions</option>
-                <option>Account Creation</option>
-                <option>Login</option>
-                <option>Account Update</option>
-                <option>Account Deactivation</option>
-                <option>Account Activation</option>
-                <option>Application Submission</option>
-                <option>TA Request Creation</option>
-                <option>TA Request Update</option>
-                <option>TA Allocation</option>
-            </select>
-            <input type="text" name="query" placeholder="Search by name…">
-            <input type="date" name="date_from">
-            <input type="date" name="date_to">
+            <option {% if request.form.get('action_label') == 'All Actions' %}selected{% endif %}>All Actions</option>
+            <option {% if request.form.get('action_label') == 'Account Creation' %}selected{% endif %}>Account Creation</option>
+            <option {% if request.form.get('action_label') == 'Login' %}selected{% endif %}>Login</option>
+            <option {% if request.form.get('action_label') == 'Account Update' %}selected{% endif %}>Account Update</option>
+            <option {% if request.form.get('action_label') == 'Account Deactivation' %}selected{% endif %}>Account Deactivation</option>
+            <option {% if request.form.get('action_label') == 'Account Activation' %}selected{% endif %}>Account Activation</option>
+            <option {% if request.form.get('action_label') == 'Application Submission' %}selected{% endif %}>Application Submission</option>
+            <option {% if request.form.get('action_label') == 'TA Request Creation' %}selected{% endif %}>TA Request Creation</option>
+            <option {% if request.form.get('action_label') == 'TA Request Update' %}selected{% endif %}>TA Request Update</option>
+            <option {% if request.form.get('action_label') == 'TA Allocation' %}selected{% endif %}>TA Allocation</option>
+        </select>
+            <input type="text" name="query" placeholder="Search by name…" value="{{ request.form.get('query', '') }}">
+            <input type="date" name="date_from" value="{{ request.form.get('date_from', '') }}">
+            <input type="date" name="date_to" value="{{ request.form.get('date_to', '') }}">
             <button type="submit">Apply</button>
         </div>
     </form>
@@ -43,23 +43,31 @@
             <tr><th>Timestamp</th><th>Action Type</th><th>Performed By</th></tr>
             </thead>
             <tbody>
-            {% for logs in audit_logs %}
-            <tr class="log-row"
-                data-time="{{ logs.timestamp.strftime('%Y-%m-%d %H:%M') }}"
-                data-action="{{ logs.action_type.value }}"
-                data-user="{% if logs.generated_by_user %}{{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}{% else %}Unknown User{% endif %}"
-                data-description="{{ logs.description|default('No description available') }}">
-                <td>{{ logs.timestamp }}</td>
-                <td>{{ logs.action_type.value }}</td>
-                <td>
-                    {% if logs.generated_by_user %}
-                        {{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}
-                    {% else %}
-                        Unknown User
-                    {% endif %}
-                </td>
-            </tr>
-            {% endfor %}
+            {% if not audit_logs %}
+                <tr>
+                    <td colspan="3">
+                        <p class="no-data-message">No logs found.</p>
+                    </td>
+                </tr>
+            {% else %}
+                {% for logs in audit_logs %}
+                <tr class="log-row"
+                    data-time="{{ logs.timestamp.strftime('%Y-%m-%d %H:%M') }}"
+                    data-action="{{ logs.action_type.value }}"
+                    data-user="{% if logs.generated_by_user %}{{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}{% else %}Unknown User{% endif %}"
+                    data-description="{{ logs.description|default('No description available') }}">
+                    <td>{{ logs.timestamp }}</td>
+                    <td>{{ logs.action_type.value }}</td>
+                    <td>
+                        {% if logs.generated_by_user %}
+                            {{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}
+                        {% else %}
+                            Unknown User
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            {% endif %}
             </tbody>
         </table>
     </div>

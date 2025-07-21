@@ -25,11 +25,13 @@ ACTION_LABEL_TO_ENUM = {
 }
 
 def search_logs(query, date_from=None, date_to=None, action_label=None):
-    user = get_users(name=query)
-    if not user:
-        return AuditLog.query.filter(False)
-
-    filters = [AuditLog.user_id == user[0]['id']]
+    filters = []
+    if query:
+        users = get_users(name=query)
+        if users:
+            filters.append(AuditLog.user_id == users[0]['id'])
+        else:
+            return AuditLog.query.filter(False).order_by(AuditLog.timestamp.desc())
 
     if date_from:
         filters.append(AuditLog.timestamp >= date_from)
@@ -41,8 +43,7 @@ def search_logs(query, date_from=None, date_to=None, action_label=None):
         if action_type:
             filters.append(AuditLog.action_type == action_type)
 
-    return AuditLog.query.filter(*filters)
-
+    return AuditLog.query.filter(*filters).order_by(AuditLog.timestamp.desc())
 # ==========Dates==========
 
 def set_term_date(data):

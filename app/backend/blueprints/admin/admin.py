@@ -33,7 +33,7 @@ def admin_dashboard():
     logs = AuditLog.query.order_by(AuditLog.timestamp.desc())
 
     if request.method == "POST":
-        query = request.form.get("query", "").strip()
+        query = request.form.get("query", None).strip()
         action_label = request.form.get("action_label", "All Actions")
         date_from = request.form.get("date_from") or None
         date_to = request.form.get("date_to") or None
