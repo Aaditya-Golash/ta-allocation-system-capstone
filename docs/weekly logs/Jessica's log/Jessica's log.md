@@ -711,6 +711,47 @@ Time tracking via Clockify was consistent except for Sunday. Meetings were produ
 - Begin documenting testing guidelines and findings for the final submission.
 
 
+# **Cycle 18: Tuesday (15/7) ~ Thursday (17/7)**
+
+### **Tuesday (15/7)**  
+**Timesheet**  
+**Clockify Report:** 03:41:01 – Logged via Clockify  
+
+**Current Tasks**  
+- Participated in the peer testing session and gathered feedback from testers.  
+- Attended a team meeting prior to testing to align on progress and preparation.
+- Added my personal log for Cycle 17. 
+
+### **Wednesday (16/7)**  
+**Timesheet**  
+**Clockify Report:** 03:55:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Worked on fixing errors in my open edge case testing PR for the admin portal.  
+- Reviewed 2 pull requests from teammates.[#450](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/450),[#451](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/451)  
+
+### **Thursday (17/7)**  
+**Timesheet**  
+**Clockify Report:** 00:00:00 – No activity  
+
+<img width="832" height="447" alt="Screenshot 2025-07-20 at 21 34 21" src="https://github.com/user-attachments/assets/235762cc-429c-41e5-b493-0613269bc671" />
+
+## **Cycle 18 – Goal Review**
+
+### **Reflection**  
+This cycle was largely centered around the peer testing event, which provided valuable insights on the system’s usability and stability. Mid-week efforts focused on refining testing implementations and reviewing teammate work. While Thursday was inactive, the main testing priorities for the week were met.
+
+### **Retrospective**  
+Clockify tracking remained consistent for active days. Peer testing and follow-up debugging were beneficial steps for improving app quality. Time could have been better allocated on Thursday for additional testing or minor feature enhancements.
+
+
+## **Next Cycle Goals (Cycle 19: Friday 18/7 ~ Monday 21/7)**  
+- Enhance and add new features for the Student Portal. 
+- Merge the edge case testing PR after final corrections and successful verification.  
+- Assist teammates with testing, debugging, and PR reviews.  
+- Maintain consistent daily time tracking via Clockify.  
+- Start preparing for the final testing documentation and QA findings.
+
 
 
 
