@@ -243,3 +243,134 @@
 .action-badge.ta-allocated {
   background-color: #607D8B;
 }
+
+/* Date-picker row layout */
+.date-row {
+  display: flex;              /* Inline layout */
+  align-items: center;        /* Vertical centering */
+  gap: 0.5rem;                /* Space between items */
+  margin-top: 3rem;           /* Space above */
+}
+.date-row input {
+  flex: 1;                /* Fill available space */
+  padding: 0.5rem;        /* Inner spacing */
+  border: 1px solid #ccc; /* Light gray border */
+  border-radius: 4px;     /* Rounded corners */
+}
+.date-row button {
+  padding: 0.5rem 1rem;      /* Inner spacing */
+  background-color: #002145; /* Accent blue */
+  color: white;              /* White text */
+  border: none;              /* No border */
+  border-radius: 4px;        /* Rounded corners */
+  cursor: pointer;           /* Pointer cursor */
+}
+.year-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.year-row select input{
+  width: 150px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+#term-name{
+  width: 150px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.form-box {
+  padding: 0.5rem 1.5rem 1.5rem 1.5rem; /* top right bottom left */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  margin-top: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+#session-picker,
+#term-picker,
+#dates-table-container{
+  margin-left: 1rem;
+}
+#date-row{
+  margin-top:1rem;
+}
+#dates-second-table-container{
+  margin-top: 2rem;
+  overflow-y: scroll;
+}
+#term-actions{
+  display: inline;
+}
+
+.term-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.term-card {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.term-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.term-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.term-details p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+}
+
+.status-badge {
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+.status-badge.active {
+  background-color: #4CAF50;
+}
+
+.status-badge.inactive {
+  background-color: #F44336;
+}
+
+.term-card button {
+  align-self: flex-end;
+  background-color: #3F51B5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.term-card button:hover {
+  background-color: #303F9F;
+}

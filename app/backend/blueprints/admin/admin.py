@@ -68,14 +68,28 @@ def log_action(user_id=None, timestamp=None,  action_type=None, description=None
 
 # ==============Dates==============
 
+@admin_bp.route("/dates", methods=["GET", "POST"])
+def dates():
+    terms = get_dates()
+    current_role_id = UserRole.query.filter_by(user_id=current_user.id).first()
+    current_role = Role.query.filter_by(id=current_role_id.role_id).first()
+
+    return render_template(
+        "/setting_dates.html",
+        current_year=datetime.now().year,
+        terms=terms,
+        current_role=current_role
+    )
+
+
 @admin_bp.route("/term-dates", methods=["GET", "POST"])
 def term_dates():
     if request.method == "POST":
         success, message = set_term_date(request.form)
         flash(message, "success" if success else "danger")
-        return redirect(url_for("admin.admin_dashboard"))
+        return redirect(url_for('admin.dates'))
 
-    return render_template("admin/dashboard.html")
+    return render_template("/setting_dates.html")
 
 @admin_bp.route("/manage-term", methods=["GET", "POST"])
 def manage_term():
@@ -83,7 +97,7 @@ def manage_term():
     term = manage_term_dates(term_id)
     status = 'activated' if term.is_active else 'deactivated'    
     flash(f"Term: {term.name} {status} successfully.", "success")
-    return redirect(url_for('admin.admin_dashboard'))
+    return redirect(url_for('admin.dates'))
 
 # ==============Users==============
 

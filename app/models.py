@@ -312,6 +312,8 @@ class Date(db.Model):
     academic_end = Column(Date)
     application_start = Column(Date)
     application_end = Column(Date)
+    ta_request_start = Column(Date)
+    ta_request_end = Column(Date)
     coordinator_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
     is_active = Column(Boolean, default=True)
 

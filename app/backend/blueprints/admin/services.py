@@ -79,8 +79,10 @@ def set_term_date(data):
         try:
             check_term.academic_start = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
             check_term.academic_end = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
-            check_term.application_start = datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None
-            check_term.application_end = datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None
+            check_term.application_start = datetime.strptime(data.get("student-app-start-date"), "%Y-%m-%d") if data.get("student-app-start-date") else None
+            check_term.application_end = datetime.strptime(data.get("student-app-end-date"), "%Y-%m-%d") if data.get("student-app-end-date") else None
+            check_term.ta_request_start = datetime.strptime(data.get("req-start-date"), "%Y-%m-%d") if data.get("req-start-date") else None
+            check_term.ta_request_end = datetime.strptime(data.get("req-end-date"), "%Y-%m-%d") if data.get("req-end-date") else None
             db.session.commit()
             return True, f"Term {term_name} updated successfully!"
 
@@ -98,6 +100,8 @@ def set_term_date(data):
                 academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
                 application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
                 application_end=datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None,
+                ta_request_start=datetime.strptime(data.get("req-start-date"), "%Y-%m-%d") if data.get("req-start-date") else None,
+                ta_request_end=datetime.strptime(data.get("req-end-date"), "%Y-%m-%d") if data.get("req-end-date") else None,
                 is_active=False
             )
             db.session.add(new_term)

@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Display Flashed Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message flash-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+<h2 class="section-title" id="date-title">Date Setting</h2>
+
+<div class="form-box">
+  <form method="POST" action="{{ url_for('admin.term_dates') }}">
+    <!-- Term Info -->
+    <div class="year-row">
+      <label for="year-input">Year:</label>
+      <input type="text" id="year-input" name="year" placeholder="e.g. 2025/26" pattern="^\d{4}/\d{2}$" required />
+
+      <label for="session-picker">Session:</label>
+      <select id="session-picker" name="session" required>
+        <option value="Winter">Winter (W)</option>
+        <option value="Summer">Summer (S)</option>
+      </select>
+
+      <label for="term-picker">Term:</label>
+      <select id="term-picker" name="term" required>
+        <option value="T1">Term 1</option>
+        <option value="T2">Term 2</option>
+      </select>
+    </div>
+
+    <!-- Academic Term Dates -->
+    <div class="date-row">
+      <label>Academic Term Start Date:</label>
+      <input type="date" name="term-start-date" required />
+      <label>Academic Term End Date:</label>
+      <input type="date" name="term-end-date" required />
+    </div>
+
+    {% if current_role.name == 'admin' %}
+    <!-- TA Request Dates -->
+    <div class="date-row">
+      <label>TA Request Start Date:</label>
+      <input type="date" name="req-start-date" required />
+      <label>TA Request End Date:</label>
+      <input type="date" name="req-end-date" required />
+    </div>
+
+    <!-- Student Application Dates -->
+    <div class="date-row">
+      <label>Student Application Start Date:</label>
+      <input type="date" name="student-app-start-date" required />
+      <label>Student Application End Date:</label>
+      <input type="date" name="student-app-end-date" required />
+    </div>
+    {% endif %}
+
+    <div style="text-align: right; margin-top: 1rem;">
+      <button type="submit" onclick="return confirm('Are you sure you want to add/update the term?')">Save Changes</button>
+    </div>
+  </form>
+</div>
+
+<h2 class="section-title">Existing Terms</h2>
+<div class="term-card-list">
+  {% for term in terms %}
+  <div class="term-card">
+    <div class="term-header">
+      <h3>{{ term.name }}</h3>
+      <span class="status-badge {{ 'active' if term.is_active else 'inactive' }}">
+        {{ 'Active' if term.is_active else 'Inactive' }}
+      </span>
+    </div>
+    <div class="term-details">
+      <p><strong>Term:</strong> {{ term.academic_start }} → {{ term.academic_end }}</p>
+      <p><strong>TA Request:</strong>{% if term.ta_request_start and term.ta_request_end %} {{ term.ta_request_start }} → {{ term.ta_request_end }} {% else %} N/A {% endif %}</p>
+      <p><strong>Student Application:</strong>{% if term.application_start and term.application_end %} {{ term.application_start }} → {{ term.application_end }} {% else %} N/A {% endif %}</p>
+    </div>
+    <form method="POST" action="{{ url_for('admin.manage_term') }}">
+      <input type="hidden" name="term_id" value="{{ term.id }}">
+      <button type="submit" name="action" value="toggle_term"
+        onclick="return confirm('Are you sure you want to change the status of {{ term.name }}?')">
+        {{ 'Deactivate' if term.is_active else 'Activate' }}
+      </button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+
+<script>
+    document.querySelector("form[action='{{ url_for('admin.term_dates') }}']").addEventListener("submit", function(event) {
+        let error = "";
+
+        function parseDateInput(value) {
+            const [year, month, day] = value.split("-").map(Number);
+            return new Date(year, month - 1, day); // no time zone shift
+        }
+
+        const termStart = parseDateInput(document.querySelector("[name='term-start-date']").value);
+        const termEnd = parseDateInput(document.querySelector("[name='term-end-date']").value);
+        const appStart = parseDateInput(document.querySelector("[name='student-app-start-date']").value);
+        const appEnd = parseDateInput(document.querySelector("[name='student-app-end-date']").value);
+        const taStart = parseDateInput(document.querySelector("[name='req-start-date']").value);
+        const taEnd = parseDateInput(document.querySelector("[name='req-end-date']").value);
+        yearInput = document.querySelector("[name='year']");
+        const session = document.querySelector("#session-picker").value;
+        const term = document.querySelector("#term-picker").value;
+        const yearValue = yearInput.value;
+        const parts = yearValue.split('/');
+
+        if (parts.length !== 2) {
+            error += "Year format must be YYYY/YY, e.g. 2025/26.\n";
+        } else {
+            const leftYear = parseInt(parts[0], 10);
+            const rightYear = parts[1];
+
+            if (isNaN(leftYear)) {
+                error += "Invalid left part of year; must be a 4-digit number.\n";
+            } else {
+                let correctRightYear = (leftYear + 1) % 100;
+                correctRightYear = correctRightYear < 10 ? '0' + correctRightYear : correctRightYear.toString();
+
+                if (rightYear !== correctRightYear) {
+                    error += `Right side of year must be last two digits of (${leftYear} + 1), i.e. ${correctRightYear}.\n`;
+                }
+
+                // Determine selectedYear
+                var selectedYear;
+                if (session === "Winter" && term === "T1") {
+                    selectedYear = leftYear;
+                } else if (session === "Winter" && term === "T2") {
+                    selectedYear = leftYear + 1;
+                } else if (session === "Summer") {
+                    selectedYear = leftYear;
+                } else {
+                    error += "Invalid session or term selection.\n";
+                }
+            }
+        }
+
+        function stripTime(date) {
+            return (
+                date.getFullYear() + "-" +
+                ("0" + (date.getMonth() + 1)).slice(-2) + "-" +
+                ("0" + date.getDate()).slice(-2)
+            );
+        }
+
+        // term end dates should be after term start dates
+        if (stripTime(termStart) && stripTime(termEnd) && stripTime(termEnd) <= stripTime(termStart)) {
+            error += "Academic term end date must be after start date.\n";
+        }
+        // application end dates should be after application start dates
+        if (stripTime(appStart) && stripTime(appEnd) && stripTime(appEnd) <= stripTime(appStart)) {
+            error += "Application end date must be after start date.\n";
+        }
+        // ta request end dates should be after term start dates
+        if (stripTime(taStart) && stripTime(taEnd) && stripTime(taEnd) <= stripTime(taStart)) {
+            error += "TA Request end date must be after start date.\n";
+        }
+        // term dates should be within the selected year
+        if (
+            termStart.getFullYear() !== selectedYear ||
+            termEnd.getFullYear() !== selectedYear
+        ) {
+            error += `Academic term dates must be within the selected year (${selectedYear}).\n`;
+        }
+        // application dates should be in the selected year or the previous year
+        const appStartYear = appStart.getFullYear();
+        const appEndYear = appEnd.getFullYear();
+        // term/application year should align with the year selected with dropdown
+        if (
+            (appStartYear !== selectedYear && appStartYear !== selectedYear - 1) ||
+            (appEndYear !== selectedYear && appEndYear !== selectedYear - 1)
+        ) {
+            error += `Application years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
+        }
+        // application end dates should be before term start dates
+        if (
+            (stripTime(appEnd) >= stripTime(termStart))
+        )  {
+            error += `Application end dates must be before ${stripTime(termStart)}.\n`;
+        }
+        const taStartYear = taStart.getFullYear();
+        const taEndYear = taEnd.getFullYear();
+        if (
+            (taStartYear !== selectedYear && taStartYear !== selectedYear - 1) ||
+            (taEndYear !== selectedYear && taEndYear !== selectedYear - 1)
+        ) { 
+            error += `TA Request years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
+        }
+        // ta request end dates should be before student application start dates
+        if (
+            (stripTime(taEnd) >= stripTime(appStart))
+        )  {
+            error += `TA Request end dates must be before ${stripTime(appStart)}.\n`;
+        }
+        if (error) {
+            alert(error);
+            event.preventDefault();
+        }
+    });
+</script>
+{% endblock %}
