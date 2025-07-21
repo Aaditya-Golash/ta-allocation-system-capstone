@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Build Profile{% endblock %}
+{% block title %}{% if is_editing %}Edit Profile{% else %}Build Profile{% endif %}{% endblock %}
 
 {% block content %}
 <div class="dashboard-container">
@@ -12,7 +12,7 @@
         <p class="subtitle">Complete your profile to start applying for TA positions</p>
     {% endif %}
 
-    <form method="POST" action="{{ url_for('students.build_profile') }}" class="profile-form">
+    <form method="POST" action="{{ url_for('students.build_profile') }}" class="profile-form" enctype="multipart/form-data">
         
         <!-- Personal Information Section -->
         <div class="form-section">
@@ -89,45 +89,82 @@
             </div>
         </div>
 
-        <!-- TA Preferences Section -->
+        <!-- Course Preferences Ranking Section -->
         <div class="form-section">
-            <h2 class="section-title">TA Preferences</h2>
+            <h2 class="section-title">Course Preferences Ranking</h2>
+            <p class="section-description">Please rank your top 3 subject preferences in order of preference:</p>
             
-            <div class="form-group">
-                <label>Top 3 Subject Preferences * (Select up to 3)</label>
-                <div class="checkbox-grid">
-                    <label class="checkbox-item">
-                        <input type="checkbox" id="pref_astr" name="subject_preferences" value="ASTR" 
-                               {% if 'ASTR' in (profile.subject_preferences or []) %}checked{% endif %}>
-                        <span>ASTR - Astronomy</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" id="pref_cosc" name="subject_preferences" value="COSC" 
-                               {% if 'COSC' in (profile.subject_preferences or []) %}checked{% endif %}>
-                        <span>COSC - Computer Science</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" id="pref_math" name="subject_preferences" value="MATH" 
-                               {% if 'MATH' in (profile.subject_preferences or []) %}checked{% endif %}>
-                        <span>MATH - Mathematics</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" id="pref_stat" name="subject_preferences" value="STAT" 
-                               {% if 'STAT' in (profile.subject_preferences or []) %}checked{% endif %}>
-                        <span>STAT - Statistics</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" id="pref_phys" name="subject_preferences" value="PHYS" 
-                               {% if 'PHYS' in (profile.subject_preferences or []) %}checked{% endif %}>
-                        <span>PHYS - Physics</span>
-                    </label>
-                    <label class="checkbox-item">
-                        <input type="checkbox" id="pref_data" name="subject_preferences" value="DATA" 
-                               {% if 'DATA' in (profile.subject_preferences or []) %}checked{% endif %}>
-                        <span>DATA - Data Science</span>
-                    </label>
+            <div class="preferences-container">
+                <div class="preference-ranking">
+                    <div class="form-group">
+                        <label for="first_preference">First Preference *</label>
+                        <select id="first_preference" name="first_preference" required>
+                            <option value="">Select First Preference</option>
+                            <option value="ASTR" {% if profile.first_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
+                            <option value="COSC" {% if profile.first_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
+                            <option value="MATH" {% if profile.first_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
+                            <option value="STAT" {% if profile.first_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
+                            <option value="PHYS" {% if profile.first_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
+                            <option value="DATA" {% if profile.first_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="second_preference">Second Preference *</label>
+                        <select id="second_preference" name="second_preference" required>
+                            <option value="">Select Second Preference</option>
+                            <option value="ASTR" {% if profile.second_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
+                            <option value="COSC" {% if profile.second_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
+                            <option value="MATH" {% if profile.second_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
+                            <option value="STAT" {% if profile.second_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
+                            <option value="PHYS" {% if profile.second_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
+                            <option value="DATA" {% if profile.second_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="third_preference">Third Preference *</label>
+                        <select id="third_preference" name="third_preference" required>
+                            <option value="">Select Third Preference</option>
+                            <option value="ASTR" {% if profile.third_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
+                            <option value="COSC" {% if profile.third_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
+                            <option value="MATH" {% if profile.third_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
+                            <option value="STAT" {% if profile.third_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
+                            <option value="PHYS" {% if profile.third_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
+                            <option value="DATA" {% if profile.third_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
+                        </select>
+                    </div>
                 </div>
-                <small class="form-hint">Please select up to 3 subjects you would like to TA for</small>
+                
+                <div class="course-reference-sidebar">
+                    <h3>Course Descriptions</h3>
+                    <div class="course-list">
+                        <div class="course-item">
+                            <h4>ASTR - Astronomy</h4>
+                            <p>Courses in astronomy and astrophysics, including observational astronomy, stellar evolution, and cosmology. Example courses: ASTR 101 (Introduction to Astronomy), ASTR 201 (Observational Astronomy), ASTR 301 (Stellar Astrophysics).</p>
+                        </div>
+                        <div class="course-item">
+                            <h4>COSC - Computer Science</h4>
+                            <p>Programming, algorithms, data structures, software engineering, and computer systems. Example courses: COSC 101 (Intro to Programming), COSC 121 (Intro to Programming II), COSC 222 (Data Structures), COSC 304 (Intro to Databases), COSC 310 (Software Engineering).</p>
+                        </div>
+                        <div class="course-item">
+                            <h4>MATH - Mathematics</h4>
+                            <p>Calculus, linear algebra, differential equations, discrete mathematics, and mathematical analysis. Example courses: MATH 100 (Calculus I), MATH 101 (Calculus II), MATH 200 (Linear Algebra), MATH 221 (Discrete Mathematics), MATH 300 (Differential Equations).</p>
+                        </div>
+                        <div class="course-item">
+                            <h4>STAT - Statistics</h4>
+                            <p>Probability theory, statistical inference, regression analysis, and experimental design. Example courses: STAT 230 (Intro to Probability), STAT 251 (Intro to Statistics), STAT 302 (Regression Analysis), STAT 401 (Statistical Inference), STAT 450 (Experimental Design.</p>
+                        </div>
+                        <div class="course-item">
+                            <h4>PHYS - Physics</h4>
+                            <p>Classical mechanics, electromagnetism, quantum physics, thermodynamics, and modern physics. Example courses: PHYS 111 (Mechanics), PHYS 112 (Electricity and Magnetism), PHYS 200 (Modern Physics), PHYS 301 (Quantum Mechanics), PHYS 302 (Thermodynamics).</p>
+                        </div>
+                        <div class="course-item">
+                            <h4>DATA - Data Science</h4>
+                            <p>Data analysis, machine learning, statistical computing, and data visualization techniques. Example courses: DATA 201 (Data Analysis), DATA 301 (Machine Learning), DATA 401 (Statistical Computing), DATA 450 (Data Visualization), DATA 500 (Advanced Data Science).</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -141,10 +178,49 @@
                           placeholder="Describe any previous teaching assistant or tutoring experience...">{{ profile.previous_ta_experience or '' }}</textarea>
             </div>
             
+            <!-- Skills Selection Section -->
             <div class="form-group">
-                <label for="skills_qualifications">Skills / Qualifications</label>
-                <textarea id="skills_qualifications" name="skills_qualifications" rows="4" 
-                          placeholder="Describe relevant skills, certifications, or qualifications...">{{ profile.skills_qualifications or '' }}</textarea>
+                <label for="skills_input">Skills / Qualifications</label>
+                <div class="skills-container">
+                    <div class="skills-input-area">
+                        <input type="text" id="skills_input" placeholder="Search for skills..." class="skills-input">
+                        <button type="button" id="add_skill_btn" class="btn-secondary">Add</button>
+                    </div>
+                    
+                    <!-- Skills Dropdown -->
+                    <div class="skills-dropdown" id="skills_dropdown" style="display: none;">
+                        <div class="skills-dropdown-content">
+                            <!-- Skills will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="skills-list" id="skills_list">
+                        <!-- Selected skills will be displayed here -->
+                    </div>
+                    <input type="hidden" id="skills_qualifications" name="skills_qualifications" value="{{ profile.skills_qualifications or '' }}">
+                </div>
+                <small class="form-hint">Search and select skills from the list. Drag skills to reorder them. Click the X to remove a skill.</small>
+            </div>
+        </div>
+
+        <!-- Transcript Upload Section -->
+        <div class="form-section">
+            <h2 class="section-title">Unofficial Transcript</h2>
+            
+            <div class="form-group">
+                <label for="transcript_upload">Upload Unofficial Transcript *</label>
+                <div class="file-upload-container">
+                    <input type="file" id="transcript_upload" name="transcript_upload" accept=".pdf" required>
+                    <div class="file-upload-info">
+                        <p>Please upload your unofficial transcript in PDF format.</p>
+                        <p>Maximum file size: 10MB</p>
+                    </div>
+                </div>
+                {% if profile.transcript_filename %}
+                <div class="current-file">
+                    <p>Current file: {{ profile.transcript_filename }}</p>
+                </div>
+                {% endif %}
             </div>
         </div>
 
@@ -175,10 +251,78 @@
                 
                 <div class="form-group">
                     <label for="hours_per_week">Number of Hours Available Per Week *</label>
-                    <input type="number" id="hours_per_week" name="hours_per_week" min="1" max="20" 
+                    <input type="number" id="hours_per_week" name="hours_per_week" min="1" max="12" 
                            value="{{ profile.hours_per_week or '' }}" required>
-                    <small class="form-hint">Maximum 20 hours per week</small>
+                    <small class="form-hint">Maximum 12 hours per week</small>
                 </div>
+            </div>
+        </div>
+
+        <!-- Weekly Schedule Conflicts Section -->
+        <div class="form-section">
+            <h2 class="section-title">Weekly Schedule Conflicts</h2>
+            <p class="section-description">Mark time slots when you are NOT available due to classes or commitments.</p>
+            
+            <div class="availability-calendar">
+                <div class="calendar-header">
+                    <div class="time-header">Time</div>
+                    <div class="day-header">Monday</div>
+                    <div class="day-header">Tuesday</div>
+                    <div class="day-header">Wednesday</div>
+                    <div class="day-header">Thursday</div>
+                    <div class="day-header">Friday</div>
+                </div>
+                
+                <div class="calendar-body" id="calendar_body">
+                    <!-- Time slots will be generated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="calendar-legend">
+                <div class="legend-item">
+                    <div class="legend-color available"></div>
+                    <span>Available for TA work </span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color unavailable"></div>
+                    <span>Not available due to classes/commitments </span>
+                </div>
+            </div>
+            
+            <input type="hidden" id="availability_data" name="availability_data" value="{{ profile.availability_data or '{}' }}">
+        </div>
+
+        <!-- Final Exam Period Availability (GTA Only) -->
+        <div class="form-section" id="final_exam_section" style="display: none;">
+            <h2 class="section-title">Final Exam Period Availability</h2>
+            <p class="section-description">As a Graduate Teaching Assistant, you may be required to assist during final exam periods. Please indicate your availability during these critical periods.</p>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="final_exam_availability">Availability During Final Exam Periods *</label>
+                    <select id="final_exam_availability" name="final_exam_availability" required>
+                        <option value="">Select Availability</option>
+                        <option value="fully_available" {% if profile.final_exam_availability == 'fully_available' %}selected{% endif %}>Fully Available - Can assist with all exam-related duties</option>
+                        <option value="partially_available" {% if profile.final_exam_availability == 'partially_available' %}selected{% endif %}>Partially Available - Limited availability during exam periods</option>
+                        <option value="not_available" {% if profile.final_exam_availability == 'not_available' %}selected{% endif %}>Not Available - Cannot assist during exam periods</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="exam_period_details">Additional Details (Optional)</label>
+                    <textarea id="exam_period_details" name="exam_period_details" rows="3" 
+                              placeholder="Please provide any specific details about your availability during final exam periods, including any constraints or preferences...">{{ profile.exam_period_details or '' }}</textarea>
+                </div>
+            </div>
+            
+            <div class="exam-period-info">
+                <h4>Final Exam Period Information:</h4>
+                <ul>
+                    <li><strong>Fall Term:</strong> December 9-21, 2024</li>
+                    <li><strong>Winter Term:</strong> April 15-27, 2025</li>
+                    <li><strong>Summer Term:</strong> August 11-23, 2025</li>
+                </ul>
+                <p><em>Note: GTA duties during exam periods may include proctoring, grading, and office hours.</em></p>
             </div>
         </div>
 
@@ -268,8 +412,17 @@
 </div>
 
 <script>
-// Show/hide other positions details based on radio selection
 document.addEventListener('DOMContentLoaded', function() {
+    // Initialize skills drag and drop
+    initializeSkillsDragDrop();
+    
+    // Initialize availability calendar
+    initializeAvailabilityCalendar();
+    
+    // Initialize preference validation
+    initializePreferenceValidation();
+    
+    // Show/hide other positions details based on radio selection
     const otherPositionsRadios = document.querySelectorAll('input[name="other_positions"]');
     const detailsDiv = document.getElementById('other_positions_details');
     
@@ -289,19 +442,591 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize on page load
     toggleOtherPositionsDetails();
     
-    // Limit subject preferences to 3
-    const subjectCheckboxes = document.querySelectorAll('input[name="subject_preferences"]');
-    subjectCheckboxes.forEach(checkbox => {
-        checkbox.addEventListener('change', function() {
-            const checkedBoxes = document.querySelectorAll('input[name="subject_preferences"]:checked');
-            if (checkedBoxes.length > 3) {
-                this.checked = false;
-                alert('You can select a maximum of 3 subject preferences.');
-            }
-        });
-    });
+    // Initialize final exam section visibility
+    toggleFinalExamSection();
 });
+
+// Skills Selection Functionality (Indeed-style)
+function initializeSkillsDragDrop() {
+    const skillsInput = document.getElementById('skills_input');
+    const addSkillBtn = document.getElementById('add_skill_btn');
+    const skillsList = document.getElementById('skills_list');
+    const skillsHiddenInput = document.getElementById('skills_qualifications');
+    const skillsDropdown = document.getElementById('skills_dropdown');
+    const skillsDropdownContent = skillsDropdown.querySelector('.skills-dropdown-content');
+    
+    // Predefined list of skills (like Indeed)
+    const availableSkills = [
+        'Python', 'JavaScript', 'Java', 'C++', 'C#', 'PHP', 'Ruby', 'Swift', 'Kotlin', 'Go',
+        'HTML', 'CSS', 'React', 'Angular', 'Vue.js', 'Node.js', 'Express.js', 'Django', 'Flask', 'Spring',
+        'SQL', 'MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Oracle', 'SQLite',
+        'Git', 'GitHub', 'GitLab', 'Bitbucket', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'Google Cloud',
+        'Machine Learning', 'Deep Learning', 'TensorFlow', 'PyTorch', 'Scikit-learn', 'Pandas', 'NumPy',
+        'Data Analysis', 'Data Visualization', 'Tableau', 'Power BI', 'Excel', 'R', 'MATLAB',
+        'Agile', 'Scrum', 'Kanban', 'JIRA', 'Confluence', 'Trello', 'Asana',
+        'REST APIs', 'GraphQL', 'Microservices', 'CI/CD', 'Jenkins', 'Travis CI', 'CircleCI',
+        'Linux', 'Unix', 'Windows', 'macOS', 'Shell Scripting', 'Bash', 'PowerShell',
+        'Computer Networks', 'Cybersecurity', 'Cryptography', 'Penetration Testing', 'Ethical Hacking',
+        'Database Design', 'System Design', 'Architecture', 'Design Patterns', 'Object-Oriented Programming',
+        'Functional Programming', 'Test-Driven Development', 'Unit Testing', 'Integration Testing',
+        'Technical Writing', 'Documentation', 'Teaching', 'Mentoring', 'Public Speaking',
+        'Problem Solving', 'Critical Thinking', 'Analytical Skills', 'Communication', 'Teamwork',
+        'Leadership', 'Project Management', 'Time Management', 'Research', 'Statistics',
+        'Calculus', 'Linear Algebra', 'Discrete Mathematics', 'Algorithms', 'Data Structures',
+        'Computer Architecture', 'Operating Systems', 'Compiler Design', 'Software Engineering',
+        'Web Development', 'Mobile Development', 'Game Development', 'DevOps', 'Site Reliability Engineering'
+    ];
+    
+    // Load existing skills from hidden input
+    const existingSkills = skillsHiddenInput.value ? skillsHiddenInput.value.split(',').map(s => s.trim()).filter(s => s) : [];
+    existingSkills.forEach(skill => addSkillToList(skill));
+    
+    function addSkillToList(skillText) {
+        if (!skillText.trim()) return;
+        
+        // Check if skill already exists
+        const existingSkillItems = Array.from(skillsList.querySelectorAll('.skill-text'));
+        if (existingSkillItems.some(item => item.textContent.toLowerCase() === skillText.toLowerCase())) {
+            return; // Skill already exists
+        }
+        
+        const skillItem = document.createElement('div');
+        skillItem.className = 'skill-item';
+        skillItem.draggable = true;
+        skillItem.innerHTML = `
+            <span class="skill-text">${skillText.trim()}</span>
+            <button type="button" class="skill-remove" onclick="removeSkill(this)">×</button>
+        `;
+        
+        skillItem.addEventListener('dragstart', handleDragStart);
+        skillItem.addEventListener('dragover', handleDragOver);
+        skillItem.addEventListener('drop', handleDrop);
+        skillItem.addEventListener('dragend', handleDragEnd);
+        
+        skillsList.appendChild(skillItem);
+        updateSkillsHiddenInput();
+    }
+    
+    function removeSkill(button) {
+        button.parentElement.remove();
+        updateSkillsHiddenInput();
+    }
+    
+    function updateSkillsHiddenInput() {
+        const skills = Array.from(skillsList.querySelectorAll('.skill-text')).map(span => span.textContent);
+        skillsHiddenInput.value = skills.join(', ');
+    }
+    
+    // Search and filter skills
+    function filterSkills(searchTerm) {
+        const filteredSkills = availableSkills.filter(skill => 
+            skill.toLowerCase().includes(searchTerm.toLowerCase()) &&
+            !Array.from(skillsList.querySelectorAll('.skill-text')).some(item => 
+                item.textContent.toLowerCase() === skill.toLowerCase()
+            )
+        );
+        
+        return filteredSkills.slice(0, 10); // Limit to 10 results
+    }
+    
+    // Show dropdown with filtered skills
+    function showSkillsDropdown(searchTerm) {
+        if (!searchTerm.trim()) {
+            skillsDropdown.style.display = 'none';
+            return;
+        }
+        
+        const filteredSkills = filterSkills(searchTerm);
+        
+        if (filteredSkills.length === 0) {
+            skillsDropdown.style.display = 'none';
+            return;
+        }
+        
+        skillsDropdownContent.innerHTML = '';
+        
+        filteredSkills.forEach(skill => {
+            const skillOption = document.createElement('div');
+            skillOption.className = 'skill-option';
+            skillOption.textContent = skill;
+            skillOption.addEventListener('click', () => {
+                addSkillToList(skill);
+                skillsInput.value = '';
+                skillsDropdown.style.display = 'none';
+            });
+            skillsDropdownContent.appendChild(skillOption);
+        });
+        
+        skillsDropdown.style.display = 'block';
+    }
+    
+    // Input event handlers
+    skillsInput.addEventListener('input', (e) => {
+        showSkillsDropdown(e.target.value);
+    });
+    
+    skillsInput.addEventListener('focus', () => {
+        if (skillsInput.value.trim()) {
+            showSkillsDropdown(skillsInput.value);
+        }
+    });
+    
+    // Hide dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!skillsInput.contains(e.target) && !skillsDropdown.contains(e.target)) {
+            skillsDropdown.style.display = 'none';
+        }
+    });
+    
+    // Add skill button click (for custom skills)
+    addSkillBtn.addEventListener('click', () => {
+        const skillText = skillsInput.value.trim();
+        if (skillText) {
+            addSkillToList(skillText);
+            skillsInput.value = '';
+            skillsDropdown.style.display = 'none';
+        }
+    });
+    
+    // Add skill on Enter key
+    skillsInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            addSkillBtn.click();
+        }
+    });
+    
+    // Drag and drop functionality
+    let draggedElement = null;
+    
+    function handleDragStart(e) {
+        draggedElement = this;
+        this.style.opacity = '0.5';
+    }
+    
+    function handleDragOver(e) {
+        e.preventDefault();
+    }
+    
+    function handleDrop(e) {
+        e.preventDefault();
+        if (draggedElement !== this) {
+            const allSkills = [...skillsList.children];
+            const draggedIndex = allSkills.indexOf(draggedElement);
+            const droppedIndex = allSkills.indexOf(this);
+            
+            if (draggedIndex < droppedIndex) {
+                skillsList.insertBefore(draggedElement, this.nextSibling);
+            } else {
+                skillsList.insertBefore(draggedElement, this);
+            }
+            updateSkillsHiddenInput();
+        }
+    }
+    
+    function handleDragEnd(e) {
+        this.style.opacity = '1';
+    }
+}
+
+// Availability Calendar Functionality
+function initializeAvailabilityCalendar() {
+    const calendarBody = document.getElementById('calendar_body');
+    const availabilityDataInput = document.getElementById('availability_data');
+    
+    // Load existing availability data
+    let availabilityData = {};
+    try {
+        availabilityData = JSON.parse(availabilityDataInput.value || '{}');
+    } catch (e) {
+        availabilityData = {};
+    }
+    
+    const timeSlots = [
+        '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
+        '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM',
+        '7:00 PM', '8:00 PM', '9:00 PM'
+    ];
+    
+    const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+    
+    timeSlots.forEach(time => {
+        const row = document.createElement('div');
+        row.className = 'calendar-row';
+        
+        const timeCell = document.createElement('div');
+        timeCell.className = 'time-cell';
+        timeCell.textContent = time;
+        row.appendChild(timeCell);
+        
+        days.forEach(day => {
+            const cell = document.createElement('div');
+            cell.className = 'availability-cell';
+            cell.dataset.day = day;
+            cell.dataset.time = time;
+            
+            // Check if this slot is blocked
+            const slotKey = `${day}_${time}`;
+            if (availabilityData[slotKey]) {
+                cell.classList.add('blocked');
+            }
+            
+            cell.addEventListener('click', () => {
+                cell.classList.toggle('blocked');
+                updateAvailabilityData();
+            });
+            
+            // Add tooltip for better UX
+            cell.title = 'Click to mark as unavailable due to classes/commitments';
+            
+            row.appendChild(cell);
+        });
+        
+        calendarBody.appendChild(row);
+    });
+    
+    function updateAvailabilityData() {
+        const blockedCells = document.querySelectorAll('.availability-cell.blocked');
+        const newAvailabilityData = {};
+        
+        blockedCells.forEach(cell => {
+            const slotKey = `${cell.dataset.day}_${cell.dataset.time}`;
+            newAvailabilityData[slotKey] = true;
+        });
+        
+        availabilityDataInput.value = JSON.stringify(newAvailabilityData);
+    }
+}
+
+// Preference Validation
+function initializePreferenceValidation() {
+    const preferences = ['first_preference', 'second_preference', 'third_preference'];
+    
+    preferences.forEach(prefId => {
+        const select = document.getElementById(prefId);
+        select.addEventListener('change', validatePreferences);
+    });
+    
+    function validatePreferences() {
+        const selectedValues = preferences.map(id => document.getElementById(id).value);
+        const uniqueValues = [...new Set(selectedValues.filter(v => v))];
+        
+        if (uniqueValues.length !== selectedValues.filter(v => v).length) {
+            alert('Please select different preferences for each ranking.');
+            return false;
+        }
+        return true;
+    }
+}
+
+// Course Reference Toggle
+function toggleCourseReference() {
+    const content = document.getElementById('course-reference-content');
+    const toggleText = document.getElementById('reference-toggle-text');
+    const toggleIcon = document.getElementById('reference-toggle-icon');
+    
+    if (content.style.display === 'none') {
+        content.style.display = 'block';
+        toggleText.textContent = 'Hide Course Descriptions';
+        toggleIcon.textContent = '▲';
+    } else {
+        content.style.display = 'none';
+        toggleText.textContent = 'Show Course Descriptions';
+        toggleIcon.textContent = '▼';
+    }
+}
+
+// Global function for removing skills
+function removeSkill(button) {
+    button.parentElement.remove();
+    const skillsList = document.getElementById('skills_list');
+    const skillsHiddenInput = document.getElementById('skills_qualifications');
+    const skills = Array.from(skillsList.querySelectorAll('.skill-text')).map(span => span.textContent);
+    skillsHiddenInput.value = skills.join(', ');
+}
+
+// Final Exam Section Visibility
+function toggleFinalExamSection() {
+    const positionTypeSelect = document.getElementById('position_type');
+    const finalExamSection = document.getElementById('final_exam_section');
+    const finalExamAvailabilitySelect = document.getElementById('final_exam_availability');
+    
+    function updateFinalExamSection() {
+        const selectedPosition = positionTypeSelect.value;
+        const isGTA = selectedPosition === 'GTA_Masters' || selectedPosition === 'GTA_PhD';
+        
+        if (isGTA) {
+            finalExamSection.style.display = 'block';
+            finalExamAvailabilitySelect.required = true;
+        } else {
+            finalExamSection.style.display = 'none';
+            finalExamAvailabilitySelect.required = false;
+            finalExamAvailabilitySelect.value = '';
+        }
+    }
+    
+    // Add event listener for position type changes
+    positionTypeSelect.addEventListener('change', updateFinalExamSection);
+    
+    // Initialize on page load
+    updateFinalExamSection();
+}
 </script>
 
+<style>
+/* Skills Drag and Drop Styling */
+.skills-container {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    background-color: #f9f9f9;
+}
+
+.skills-input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.skills-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.skills-list {
+    min-height: 50px;
+    border: 2px dashed #ccc;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: white;
+}
+
+.skill-item {
+    display: inline-flex;
+    align-items: center;
+    background-color: #002145;
+    color: white;
+    padding: 5px 10px;
+    margin: 5px;
+    border-radius: 20px;
+    cursor: move;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+.skill-item:hover {
+    background-color: #003366;
+}
+
+.skill-text {
+    margin-right: 8px;
+}
+
+.skill-remove {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.skill-remove:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Availability Calendar Styling */
+.availability-calendar {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: 100px repeat(5, 1fr);
+    background-color: #002145;
+    color: white;
+}
+
+.time-header, .day-header {
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    border-right: 1px solid #003366;
+}
+
+.calendar-body {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.calendar-row {
+    display: grid;
+    grid-template-columns: 100px repeat(5, 1fr);
+    border-bottom: 1px solid #ddd;
+}
+
+.time-cell {
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-right: 1px solid #ddd;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.availability-cell {
+    padding: 10px;
+    border-right: 1px solid #ddd;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+}
+
+.availability-cell:hover {
+    background-color: #e3f2fd;
+}
+
+.availability-cell.blocked {
+    background-color: #ffcdd2;
+    color: #c62828;
+}
+
+.availability-cell.blocked:hover {
+    background-color: #ef9a9a;
+}
+
+/* Course Reference Styling */
+.course-reference {
+    margin-top: 15px;
+}
+
+.course-reference-content {
+    margin-top: 15px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.course-list {
+    display: grid;
+    gap: 15px;
+}
+
+.course-item {
+    padding: 15px;
+    background-color: white;
+    border-radius: 4px;
+    border-left: 4px solid #002145;
+}
+
+.course-item h4 {
+    color: #002145;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.course-item p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Preference Ranking Styling */
+.preference-ranking {
+    display: grid;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.section-description {
+    color: #666;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* File Upload Styling */
+.file-upload-container {
+    border: 2px dashed #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    background-color: #f9f9f9;
+    transition: border-color 0.2s;
+}
+
+.file-upload-container:hover {
+    border-color: #002145;
+}
+
+.file-upload-container input[type="file"] {
+    margin-bottom: 15px;
+}
+
+.file-upload-info {
+    color: #666;
+    font-size: 14px;
+}
+
+.file-upload-info p {
+    margin: 5px 0;
+}
+
+.current-file {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #e8f5e8;
+    border-radius: 4px;
+    border-left: 4px solid #4caf50;
+}
+
+.current-file p {
+    margin: 0;
+    color: #2e7d32;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .calendar-header,
+    .calendar-row {
+        grid-template-columns: 80px repeat(5, 1fr);
+    }
+    
+    .time-header, .time-cell {
+        font-size: 12px;
+        padding: 8px 4px;
+    }
+    
+    .availability-cell {
+        padding: 8px 4px;
+        min-height: 40px;
+    }
+    
+    .skills-input-area {
+        flex-direction: column;
+    }
+    
+    .preference-ranking {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 
 {% endblock %} 

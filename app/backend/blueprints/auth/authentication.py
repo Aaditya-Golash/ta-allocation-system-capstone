@@ -4,11 +4,7 @@ from flask_security.utils import hash_password
 
 from app.backend.forms.signup_form import ExtendedRegisterForm
 from app.backend.blueprints.auth.services import post_register_handler
-from app.backend.blueprints.admin.admin import log_action
-from app.models import ActionType
-from app.extensions import security
-from datetime import datetime
-
+from app.extensions import security, db
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -45,7 +41,7 @@ def user_register():
             
             # Handle post-registration tasks
             post_register_handler(form, user)
-            
+
             # Refresh user object from database to ensure all data is properly loaded
             db.session.refresh(user)
 
@@ -99,12 +95,6 @@ def user_register():
 @auth_bp.route('/post-login-router')
 @login_required
 def post_login_router():
-    log_action(
-        current_user.id,
-        datetime.now(),
-        ActionType.LOGIN,
-        f"User {current_user.firstname} {current_user.lastname} logged in."
-    )
     if current_user.has_role('admin'):
         return redirect(url_for('admin.admin_dashboard'))
     if current_user.has_role('scheduler'):
