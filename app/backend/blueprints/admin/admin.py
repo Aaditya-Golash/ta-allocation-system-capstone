@@ -81,7 +81,6 @@ def term_dates():
 def manage_term():
     term_id = request.form.get("term_id")
     term = manage_term_dates(term_id)
-    terms=get_dates()
     status = 'activated' if term.is_active else 'deactivated'    
     flash(f"Term: {term.name} {status} successfully.", "success")
     return redirect(url_for('admin.admin_dashboard'))
@@ -140,7 +139,7 @@ def create_user():
                 current_user.id,
                 datetime.now(),
                 ActionType.NEW_USER,
-                f"Admin created user \"{new_user.firstname} {new_user.lastname}\" with user type: {role}."
+                f"Admin created user \"ID{new_user.id}: {new_user.firstname} {new_user.lastname}\" with user type: {role}."
             )
             return redirect(url_for('admin.admin_user_accounts'))
         except UserCreationError as e:
@@ -213,7 +212,7 @@ def edit_user(user_id):
                     current_user.id,
                     datetime.now(),
                     ActionType.UPDATE_ACCOUNT,
-                    f"Admin updated user \"{updated_user.firstname} {updated_user.lastname}\" 's account information."
+                    f"Admin updated user \"ID{updated_user.id} {updated_user.firstname} {updated_user.lastname}\" 's account information."
                 )
                 return redirect(url_for('admin.admin_user_accounts'))
             except UserCreationError as e:
@@ -229,7 +228,7 @@ def deactivate_user(user_id):
         current_user.id,
         datetime.now(),
         ActionType.DEACTIVATE,
-        f"Admin deactivated user \"{firstname} {lastname}\"."
+        f"Admin deactivated user \"ID{user_id}: {firstname} {lastname}\"."
     )
     return redirect(url_for('admin.admin_user_accounts'))
 
@@ -242,7 +241,7 @@ def activate_user(user_id):
         current_user.id,
         datetime.now(),
         ActionType.ACTIVATE,
-        f"Admin activated user \"{firstname} {lastname}\"."
+        f"Admin activated user \"ID{user_id}: {firstname} {lastname}\"."
     )
     return redirect(url_for('admin.admin_user_accounts'))
 
