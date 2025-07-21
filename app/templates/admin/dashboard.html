@@ -35,10 +35,19 @@
             <tr><th>Timestamp</th><th>Action Type</th><th>Performed By</th></tr>
             </thead>
             <tbody>
-            <!-- example rows -->
-            <tr><td>2025-06-03 14:12</td><td>Application Submitted</td><td>Bob Smith</td></tr>
-            <tr><td>2025-06-01 09:45</td><td>TA Request Submitted</td><td>James Ducharme</td></tr>
-            <tr><td>2025-05-30 16:20</td><td>TA Allocated</td><td>Sophie Lee</td></tr>
+            {% for logs in audit_logs %}
+            <tr>
+                <td>{{ logs.timestamp }}</td>
+                <td>{{ logs.action_type.value }}</td>
+                <td>
+                    {% if logs.generated_by_user %}
+                        {{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}
+                    {% else %}
+                        Unknown User
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
             </tbody>
         </table>
     </div>

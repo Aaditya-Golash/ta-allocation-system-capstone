@@ -1,11 +1,21 @@
 {% extends "base.html" %}
 
-{% block title %}{{ ta.name }}'s Profile{% endblock %}
+{% block title %}{{ ta.firstname }} {{ ta.lastname }}'s Profile{% endblock %}
 
 {% block content %}
 <div class="profile-container">
+    <!-- Display Flashed Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
     <div class="profile-header">
-        <h1>{{ ta.name }}'s Profile</h1>
+        <h1>{{ ta.firstname }} {{ ta.lastname }}'s Profile</h1>
     </div>
 
     <div class="profile-card">
@@ -15,32 +25,35 @@
                 <img src="https://via.placeholder.com/150" alt="Profile Picture">
             </div>
             <div class="profile-info">
-                <p><strong>Name:</strong> {{ ta.name }}</p>
+                <p><strong>Name:</strong> {{ ta.firstname }} {{ ta.lastname }}</p>
                 <p><strong>Email:</strong> {{ ta.email }}</p>
             </div>
         </div>
 
         <div class="student-details">
             <h2>Student Details</h2>
-            <p><strong>Program:</strong> {{ ta.program }}</p>
-            <p><strong>Year:</strong> {{ ta.year }}</p>
+            <p><strong>Program:</strong> {{ ta.student_program }}</p>
+            <p><strong>Year:</strong> {{ ta.student_year }}</p>
         </div>
 
         <div class="ta-rating">
             <h2>TA Rating</h2>
-            <p><strong>TA Rating:</strong> {{ ta.rating }}/5 ★</p>
+            <p><strong>TA Rating:</strong> {{ rating }} / 5 ★</p>
         </div>
 
         <div class="ta-comments">
             <h2>TA Comments</h2>
             <div class="comments-box">
-                <p>{{ ta.comments }}</p>
+                {% for comment in comments %}
+                <p class="comment">{{ comment }}</p>
+                {% endfor %}
+            </div>
+                <br>
+            <div>
+                <a href="{{ url_for('instructors.ta_reviews', ta_id=ta.id, course_id=course_id) }}" class="btn btn-primary">Leave a Review</a>
             </div>
         </div>
 
-        <div class="profile-actions">
-            <a href="{{ url_for('instructors.ta_reviews', ta_id=ta.id) }}" class="btn btn-primary">Leave a Review</a>
-        </div>
     </div>
 </div>
 {% endblock %} 

@@ -13,14 +13,40 @@
             {% endfor %}
         {% endif %}
     {% endwith %}
-
-    <form method="POST" action="" id="form-wrapper">
-        <div>
-            <label>{{ form.role.label }}</label>
-            <p class="form-text" id="user-type">{{ role }}</p>
+  <form method="POST" action="" id="form-wrapper">
+    <label>User Type</label>
+    <div id="role-list">
+      {% if selected_roles %}
+      <span class="role-label">{{ role_names[original_role] }}</span>
+        {% for role_id in selected_roles %}
+          <div class="role-box">
+            <select name="roles-{{ loop.index0 }}-role" class="role-select">
+              <option value="">Select a role</option>
+              <option value="1" {% if role_id == 1 %}selected{% endif %}>Student</option>
+              <option value="2" {% if role_id == 2 %}selected{% endif %}>Instructor</option>
+              <option value="3" {% if role_id == 3 %}selected{% endif %}>Scheduler</option>
+              <option value="4" {% if role_id == 4 %}selected{% endif %}>Admin</option>
+            </select>
+            <button type="button" class="remove-role red-btn small">Remove</button>
+          </div>
+        {% endfor %}
+      {% else %}
+        <!-- no roles assigned yet -->
+        <div class="role-box">
+          <select name="roles-0-role" class="role-select">
+            <option value="">Select a role</option>
+            <option value="1">Student</option>
+            <option value="2">Instructor</option>
+            <option value="3">Scheduler</option>
+            <option value="4">Admin</option>
+          </select>
+          <button type="button" class="remove-role red-btn small">Remove</button>
         </div>
+      {% endif %}
+    </div>
+      <button type="button" id="add-role" class="blue-btn small">+ Add Role</button>
 
-        {{ form.hidden_tag() }}
+    {{ form.hidden_tag() }}
 
         <div class="grid">
             <div>
@@ -56,15 +82,17 @@
         <div id="criteria-student" class="hidden">
             <div class="grid">
                 <div>
-                    <label>{{ form.student_number.label }}</label>
-                    {% if user.student_number %}
-                        <p class="form-text">{{ user.student_number }}</p>
-                    {% else %}
-                        <p class="form-text">N/A</p>
-                    {% endif %}
-                    {% for error in form.student_number.errors %}
-                        <p class="error">{{ error }}</p>
-                    {% endfor %}
+                    <div>
+                        <label>{{ form.student_number.label }}</label>
+                          {% if original_role != 1 %}
+                              {{ form.student_number(placeholder="Enter student number") }}
+                          {% else %}
+                              {{ form.student_number(readonly=True, class_='readonly-field') }}
+                          {% endif %}
+                          {% for error in form.student_number.errors %}
+                              <p class="error">{{ error }}</p>
+                          {% endfor %}
+                    </div>
                 </div>
                 <div>
                     <label>{{ form.student_program.label }}</label>
@@ -83,27 +111,142 @@
             </div>
         </div>
 
-        <div id="submit-btn">
+        <div id="submit-btn" onclick="return confirm('Are you sure you want to update this user?')">
             {{ form.submit(class="blue-btn") }}
         </div>
     </form>
 </div>
 
 <script>
+  const addBtn = document.getElementById('add-role');
+  const roleList = document.getElementById('role-list');
   const studentSection = document.getElementById('criteria-student');
-  const formWrapper = document.getElementById('form-wrapper');
-  const userTypeSelect = document.getElementById('user-type');
 
-  function toggleSections() {
-    const selectedValue = userTypeSelect.textContent.trim().toLowerCase();
-    const isStudent = selectedValue === 'student';
+  const roleOptions = [
+    { value: "1", label: "Student" },
+    { value: "2", label: "Instructor" },
+    { value: "3", label: "Scheduler" },
+    { value: "4", label: "Admin" },
+  ];
 
-    studentSection.classList.toggle('hidden', !isStudent);
-    formWrapper.classList.toggle('max-h-80', isStudent);
-    formWrapper.classList.toggle('overflow-y-auto', isStudent);
+  // Return array of selected role values from all selects
+  function getSelectedRoles() {
+    return Array.from(document.querySelectorAll('.role-select'))
+      .map(select => select.value)
+      .filter(val => val !== '');
   }
 
-  userTypeSelect.addEventListener('change', toggleSections);
-  toggleSections();
+  // Return how many roles currently exist (for name indexing)
+  function getRoleCount() {
+    return document.querySelectorAll('.role-select').length;
+  }
+
+  // Show/hide the Student Criteria section
+  function updateStudentVisibility() {
+    const roleSelects = document.querySelectorAll('.role-select');
+    let hasStudent = false;
+
+    roleSelects.forEach(select => {
+      if (select.value === '1') hasStudent = true;
+    });
+
+    studentSection.classList.toggle('hidden', !hasStudent);
+  }
+
+  // Rebuild options inside a single select based on selected values
+  function rebuildOptions(select, selectedValues, currentValue) {
+    select.innerHTML = '<option value="">Select a role</option>';
+    roleOptions.forEach(opt => {
+      if (!selectedValues.includes(opt.value) || opt.value === currentValue) {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent = opt.label;
+        if (opt.value === currentValue) option.selected = true;
+        select.appendChild(option);
+      }
+    });
+  }
+
+  // Refresh all select options on page
+  function refreshAllRoleOptions() {
+    const selectedValues = getSelectedRoles();
+    document.querySelectorAll('.role-select').forEach(select => {
+      const currentValue = select.value;
+      rebuildOptions(select, selectedValues, currentValue);
+    });
+    updateStudentVisibility();
+  }
+
+  // Add new role select box + remove button
+  function addRoleField() {
+    const selected = getSelectedRoles();
+    if (selected.length >= 4) return; // max 4 roles
+
+    const newDiv = document.createElement('div');
+    newDiv.classList.add('role-box');
+
+    const select = document.createElement('select');
+    select.name = `roles-${getRoleCount()}-role`;
+    select.classList.add('role-select');
+
+    // add default option
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = 'Select a role';
+    select.appendChild(defaultOption);
+
+    // add only roles not selected yet
+    roleOptions.forEach(opt => {
+      if (!selected.includes(opt.value)) {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent = opt.label;
+        select.appendChild(option);
+      }
+    });
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'remove-role red-btn small';
+    removeBtn.textContent = 'Remove';
+
+    newDiv.appendChild(select);
+    newDiv.appendChild(removeBtn);
+    roleList.appendChild(newDiv);
+
+    select.addEventListener('change', () => {
+      refreshAllRoleOptions();
+    });
+
+    updateStudentVisibility();
+  }
+
+  addBtn.addEventListener('click', addRoleField);
+
+  // Delegate remove button click to remove the role box
+  roleList.addEventListener('click', e => {
+    if (e.target.classList.contains('remove-role')) {
+      e.target.parentElement.remove();
+      refreshAllRoleOptions();
+    }
+  });
+
+  // Refresh options on existing selects change
+  document.querySelectorAll('.role-select').forEach(select => {
+    select.addEventListener('change', () => {
+      refreshAllRoleOptions();
+    });
+  });
+
+  // Initial refresh to disable already selected options
+  refreshAllRoleOptions();
+
+  // Hide the first role box on page load
+  const firstRoleBox = roleList.querySelector('.role-box');
+  if (firstRoleBox) {
+    firstRoleBox.style.display = 'none';
+  }
 </script>
+
+
 {% endblock %}

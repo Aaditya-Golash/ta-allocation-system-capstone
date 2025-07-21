@@ -42,17 +42,17 @@
                     {% if review.is_active %}
                         <tr>
                             <td>
-                                <a href="{{ url_for('instructors.ta_profile', ta_id=review.student_id) }}">
+                                <a href="{{ url_for('instructors.ta_profile', ta_id=review.student_id, course_id=review.course_id) }}">
                                 {{ review.id }}
                                 </a>
                             </td>
                             <td>
-                                <a href="{{ url_for('admin.user_profile', user_id=review.student_id, role_param='student') }}">
+                                <a href="{{ url_for('admin.user_profile', user_id=review.student_id) }}">
                                     {{ review.student_name }}
                                 </a>
                             </td>
                             <td>
-                                <a href="{{ url_for('admin.user_profile', user_id=review.reviewer_id, role_param='instructor') }}">
+                                <a href="{{ url_for('admin.user_profile', user_id=review.reviewer_id) }}">
                                     {{ review.instructor_name }}
                             </a>
                             </td><td>

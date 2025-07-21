@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
-from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role
+from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole
 from flask_login import current_user
 from flask_security import auth_required
 from datetime import date, datetime
@@ -207,12 +207,16 @@ def request_details(course_id):
             "preferred_students": response_dict.get("preferred_students"),
             "min_rating": response_dict.get("min_rating")
         }
+    user_role=UserRole.query.filter_by(user_id=current_user.id).first()
+    role=Role.query.filter_by(id=user_role.role_id).first()
+    role_name = role.name if role else None
 
     return render_template(
         'coordinator/request_details.html',
         course=course,
         instructor=instructor,
-        request=request_data
+        request=request_data,
+        user_role=role_name
     )
 
 # Editting a request from coordinator pov
