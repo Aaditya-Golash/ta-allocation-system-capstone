@@ -140,7 +140,7 @@ def create_user():
                 current_user.id,
                 datetime.now(),
                 ActionType.NEW_USER,
-                f"Admin created user {new_user.firstname} {new_user.lastname} with user type: {role}."
+                f"Admin created user \"{new_user.firstname} {new_user.lastname}\" with user type: {role}."
             )
             return redirect(url_for('admin.admin_user_accounts'))
         except UserCreationError as e:
@@ -213,7 +213,7 @@ def edit_user(user_id):
                     current_user.id,
                     datetime.now(),
                     ActionType.UPDATE_ACCOUNT,
-                    f"Admin updated user {updated_user.firstname} {updated_user.lastname}'s account information."
+                    f"Admin updated user \"{updated_user.firstname} {updated_user.lastname}\" 's account information."
                 )
                 return redirect(url_for('admin.admin_user_accounts'))
             except UserCreationError as e:
@@ -229,7 +229,7 @@ def deactivate_user(user_id):
         current_user.id,
         datetime.now(),
         ActionType.DEACTIVATE,
-        f"Admin deactivated user {firstname} {lastname}."
+        f"Admin deactivated user \"{firstname} {lastname}\"."
     )
     return render_template(
         'admin/user-accounts.html',
@@ -246,7 +246,7 @@ def activate_user(user_id):
         current_user.id,
         datetime.now(),
         ActionType.ACTIVATE,
-        f"Admin activated user {firstname} {lastname}."
+        f"Admin activated user \"{firstname} {lastname}\"."
     )
     return render_template(
         'admin/user-accounts.html',

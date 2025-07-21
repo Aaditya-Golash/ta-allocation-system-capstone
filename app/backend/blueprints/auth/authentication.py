@@ -50,7 +50,7 @@ def user_register():
                 user_id,
                 datetime.now(),
                 ActionType.NEW_USER,
-                f"User {user.firstname} {user.lastname} was registered."
+                f"User \"{user.firstname} {user.lastname}\" was registered."
             )
             return redirect(url_for('security.login'))
 
@@ -84,7 +84,7 @@ def post_login_router():
         current_user.id,
         datetime.now(),
         ActionType.LOGIN,
-        f"User {current_user.firstname} {current_user.lastname} logged in."
+        f"User \"{current_user.firstname} {current_user.lastname}\" logged in."
     )
     if current_user.has_role('admin'):
         return redirect(url_for('admin.admin_dashboard'))
