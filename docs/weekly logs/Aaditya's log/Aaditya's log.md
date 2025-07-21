@@ -1074,3 +1074,77 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
 * Continue contributing to team documentation and dev process cleanup
 
 ---
+# Cycle 18 Friday(18/7) - Monday(21/7)
+
+## Friday(18/7)
+
+### Timesheet  
+![Clockify](image-43.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: Meeting with TA
+* #2: Team logs
+* #3: Team meeting
+* #4: [Reviewed PR #452](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/452)
+* #5: [Reviewed PR #455](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/455)
+* #6: Development + debugging
+
+---
+
+## Saturday(05/7)
+
+### Timesheet  
+![clockify](image-44.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: dev 
+* #2: Peer review
+
+
+## Sunday(06/07)
+
+### Timesheet  
+![clockify](image-45.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Personal logs
+* #2: Debugging/issue fixing
+* #3: Team meeting
+* #4: [Reviewed PR #452](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/452)
+* #5: [Reviewed PR #459](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/459)
+* #6: [Reviewed PR #445](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/445)
+
+
+## Monday(07/07)
+
+### Timesheet  
+![clockify](image-40.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Developing 404
+* #2: personal logs
+* #3: team logs
+* #4: [Reviewed PR #441](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/441)
+* #5: [Reviewed PR #428](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/428)
+* #6: [Reviewed PR #440](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/440)
+
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- This week, we were doing bug fixes, implementing features, and more testing. I had to travel, which made my work times more inconsistent and I couldn't be online with the team as much.
+
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Plan next goals
+
+* Finish reintegration and cleanup and testing for current PRs
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Work on assigned tasks and test cases
+
+* Continue contributing to team documentation and dev process cleanup 
+
+---
