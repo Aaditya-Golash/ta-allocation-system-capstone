@@ -183,6 +183,8 @@
     <p><strong>Description:</strong> <span id="log-description"></span></p>
   </div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
 <script>
     document.querySelector("form[action='{{ url_for('admin.term_dates') }}']").addEventListener("submit", function(event) {
         let error = "";
@@ -276,35 +278,76 @@
             event.preventDefault();
         }
     });
+
     const modal = document.getElementById("log-modal");
     const overlay = document.getElementById("modal-overlay");
 
     document.querySelectorAll(".log-row").forEach(row => {
-    row.addEventListener("click", () => {
-        const logAction = row.dataset.action;
-        const badgeClass = "action-badge " + logAction.toLowerCase().replace(/\s+/g, "-");
+        row.addEventListener("click", () => {
+            const logAction = row.dataset.action;
+            const badgeClass = "action-badge " + logAction.toLowerCase().replace(/\s+/g, "-");
 
-        const actionElem = document.getElementById("log-action");
-        actionElem.innerText = logAction;
-        actionElem.className = badgeClass;
-        document.getElementById("log-time").innerText = row.dataset.time;
-        document.getElementById("log-action").innerText = row.dataset.action;
-        document.getElementById("log-user").innerText = row.dataset.user;
-        document.getElementById("log-description").innerText = row.dataset.description;
+            const actionElem = document.getElementById("log-action");
+            actionElem.innerText = logAction;
+            actionElem.className = badgeClass;
+            document.getElementById("log-time").innerText = row.dataset.time;
+            document.getElementById("log-action").innerText = row.dataset.action;
+            document.getElementById("log-user").innerText = row.dataset.user;
+            document.getElementById("log-description").innerText = row.dataset.description;
 
-        modal.classList.remove("hidden");
-        overlay.classList.remove("hidden");
+            modal.classList.remove("hidden");
+            overlay.classList.remove("hidden");
+        });
     });
-  });
 
-  document.querySelector(".close-btn").addEventListener("click", () => {
-    modal.classList.add("hidden");
-    overlay.classList.add("hidden");
-  });
+    document.querySelector(".close-btn").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        overlay.classList.add("hidden");
+    });
 
-  overlay.addEventListener("click", () => {
-    modal.classList.add("hidden");
-    overlay.classList.add("hidden");
-  });
+    overlay.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        overlay.classList.add("hidden");
+    });
+
+
+  document.querySelector("#download-btn button").addEventListener("click", () => {
+        const doc = new window.jspdf.jsPDF();
+
+        // Headers: add Description here even if not visible in the table
+        const headers = ["Timestamp", "Action Type", "Performed By", "Description"];
+
+        // Get the table rows
+        const table = document.querySelector("table tbody");
+        if (!table) {
+            alert("No logs found.");
+            return;
+        }
+
+        // Extract rows with data-description from each tr
+        const rows = Array.from(table.querySelectorAll("tr")).map(tr => {
+            // If this row is the 'No logs found' message, skip it
+            if (tr.querySelector(".no-data-message")) return null;
+
+            const timestamp = tr.children[0]?.innerText.trim() || "";
+            const actionType = tr.children[1]?.innerText.trim() || "";
+            const performedBy = tr.children[2]?.innerText.trim() || "";
+            const description = tr.dataset.description || "No description available";
+
+            return [timestamp, actionType, performedBy, description];
+        }).filter(row => row !== null);
+
+        if (rows.length === 0) {
+            alert("No logs to download.");
+            return;
+        }
+
+        doc.autoTable({
+            head: [headers],
+            body: rows,
+        });
+
+        doc.save(`logs_summary_${new Date().toISOString().slice(0,10)}.pdf`);
+    });
 </script>
 {% endblock %}
