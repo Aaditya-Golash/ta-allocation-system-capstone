@@ -57,7 +57,11 @@
                     data-user="{% if logs.generated_by_user %}{{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}{% else %}Unknown User{% endif %}"
                     data-description="{{ logs.description|default('No description available') }}">
                     <td>{{ logs.timestamp }}</td>
-                    <td>{{ logs.action_type.value }}</td>
+                    <td>
+                        <span class="action-badge {{ logs.action_type.value|lower|replace(' ', '-') }}">
+                            {{ logs.action_type.value }}
+                        </span>
+                    </td>
                     <td>
                         {% if logs.generated_by_user %}
                             {{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}
@@ -174,7 +178,7 @@
     <span class="close-btn">&times;</span>
     <h3>Log Details</h3>
     <p><strong>Time:</strong> <span id="log-time"></span></p>
-    <p><strong>Action Type:</strong> <span id="log-action"></span></p>
+    <p><strong>Action Type:</strong> <span id="log-action" class="action-badge"></span></p>
     <p><strong>Performed By:</strong> <span id="log-user"></span></p>
     <p><strong>Description:</strong> <span id="log-description"></span></p>
   </div>
@@ -273,17 +277,23 @@
         }
     });
     const modal = document.getElementById("log-modal");
-  const overlay = document.getElementById("modal-overlay");
+    const overlay = document.getElementById("modal-overlay");
 
-  document.querySelectorAll(".log-row").forEach(row => {
+    document.querySelectorAll(".log-row").forEach(row => {
     row.addEventListener("click", () => {
-      document.getElementById("log-time").innerText = row.dataset.time;
-      document.getElementById("log-action").innerText = row.dataset.action;
-      document.getElementById("log-user").innerText = row.dataset.user;
-      document.getElementById("log-description").innerText = row.dataset.description;
+        const logAction = row.dataset.action;
+        const badgeClass = "action-badge " + logAction.toLowerCase().replace(/\s+/g, "-");
 
-      modal.classList.remove("hidden");
-      overlay.classList.remove("hidden");
+        const actionElem = document.getElementById("log-action");
+        actionElem.innerText = logAction;
+        actionElem.className = badgeClass;
+        document.getElementById("log-time").innerText = row.dataset.time;
+        document.getElementById("log-action").innerText = row.dataset.action;
+        document.getElementById("log-user").innerText = row.dataset.user;
+        document.getElementById("log-description").innerText = row.dataset.description;
+
+        modal.classList.remove("hidden");
+        overlay.classList.remove("hidden");
     });
   });
 
