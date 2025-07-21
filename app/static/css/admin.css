@@ -374,3 +374,16 @@
 .term-card button:hover {
   background-color: #303F9F;
 }
+
+#download-btn {
+  display: flex; 
+  justify-content: flex-end; 
+  align-items: center;
+  display: flex; 
+  justify-content: flex-end; 
+  align-items: center;
+}
+
+#log{
+  overflow-y: hidden;
+}

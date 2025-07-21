@@ -46,14 +46,6 @@ button,
     font-size: 1rem;           /* Standard font size */
     transition: background 0.2s; /* Smooth background transition */
 }
-#download-btn {
-  display: flex; 
-  justify-content: flex-end; 
-  align-items: center;
-  display: flex; 
-  justify-content: flex-end; 
-  align-items: center;
-}
 
 /* Button hover state */
 button:hover,
