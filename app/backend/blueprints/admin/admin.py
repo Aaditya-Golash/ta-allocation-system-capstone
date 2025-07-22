@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, flash, url_for, session, abort, request
 from app.models import User, UserRole, Role, AuditLog, ActionType
-from app.backend.blueprints.admin.services import ( set_term_date, get_dates, manage_term_dates,
+from app.backend.blueprints.admin.services import ( search_logs, set_term_date, get_dates, manage_term_dates,
                                                    get_users, deactivate_user_account, activate_user_account, edit_user_profile, 
                                                    get_courses, remove_courses_info,get_applications,
                                                    remove_applications_info, get_requests, remove_requests_info,
@@ -30,12 +30,27 @@ def before_admin_request():
 @admin_bp.route('/', methods=["GET", "POST"])
 def admin_dashboard():
     terms = get_dates()
-    audit_logs = AuditLog.query.all()
+    logs = AuditLog.query.order_by(AuditLog.timestamp.desc())
+
+    if request.method == "POST":
+        query = request.form.get("query", None).strip()
+        action_label = request.form.get("action_label", "All Actions")
+        date_from = request.form.get("date_from") or None
+        date_to = request.form.get("date_to") or None
+
+        if date_from:
+            date_from = datetime.strptime(date_from, "%Y-%m-%d")
+        if date_to:
+            date_to = datetime.strptime(date_to, "%Y-%m-%d")
+            date_to = date_to.replace(hour=23, minute=59, second=59)
+
+        logs = search_logs(query=query, date_from=date_from, date_to=date_to, action_label=action_label)
+
     return render_template(
         'admin/dashboard.html',
         current_year=datetime.now().year,
         terms=terms,
-        audit_logs=audit_logs
+        audit_logs=logs
     )
 
 # ==============Audit Log==============
@@ -66,7 +81,6 @@ def term_dates():
 def manage_term():
     term_id = request.form.get("term_id")
     term = manage_term_dates(term_id)
-    terms=get_dates()
     status = 'activated' if term.is_active else 'deactivated'    
     flash(f"Term: {term.name} {status} successfully.", "success")
     return redirect(url_for('admin.admin_dashboard'))
@@ -125,7 +139,7 @@ def create_user():
                 current_user.id,
                 datetime.now(),
                 ActionType.NEW_USER,
-                f"Admin created user {new_user.firstname} {new_user.lastname} with user type: {role}."
+                f"Admin created user \"ID{new_user.id}: {new_user.firstname} {new_user.lastname}\" with user type: {role}."
             )
             return redirect(url_for('admin.admin_user_accounts'))
         except UserCreationError as e:
@@ -198,7 +212,7 @@ def edit_user(user_id):
                     current_user.id,
                     datetime.now(),
                     ActionType.UPDATE_ACCOUNT,
-                    f"Admin updated user {updated_user.firstname} {updated_user.lastname}'s account information."
+                    f"Admin updated user \"ID{updated_user.id} {updated_user.firstname} {updated_user.lastname}\" 's account information."
                 )
                 return redirect(url_for('admin.admin_user_accounts'))
             except UserCreationError as e:
@@ -214,13 +228,9 @@ def deactivate_user(user_id):
         current_user.id,
         datetime.now(),
         ActionType.DEACTIVATE,
-        f"Admin deactivated user {firstname} {lastname}."
+        f"Admin deactivated user \"ID{user_id}: {firstname} {lastname}\"."
     )
-    return render_template(
-        'admin/user-accounts.html',
-        current_year=datetime.now().year,
-        users=users
-    )
+    return redirect(url_for('admin.admin_user_accounts'))
 
 
 @admin_bp.route('/activate/<int:user_id>', methods=['POST'])
@@ -231,13 +241,9 @@ def activate_user(user_id):
         current_user.id,
         datetime.now(),
         ActionType.ACTIVATE,
-        f"Admin activated user {firstname} {lastname}."
+        f"Admin activated user \"ID{user_id}: {firstname} {lastname}\"."
     )
-    return render_template(
-        'admin/user-accounts.html',
-        current_year=datetime.now().year,
-        users=users
-    )
+    return redirect(url_for('admin.admin_user_accounts'))
 
 @admin_bp.route('/user-account/<int:user_id>', methods=['GET'])
 def user_profile(user_id):
