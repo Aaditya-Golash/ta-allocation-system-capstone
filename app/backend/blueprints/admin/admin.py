@@ -1,6 +1,6 @@
-from flask import Blueprint, render_template, request, redirect, flash, url_for, session, abort
-from app.models import User, UserRole, Role, Date
-from app.backend.blueprints.admin.services import ( set_term_date, get_dates, manage_term_dates,
+from flask import Blueprint, render_template, request, redirect, flash, url_for, session, abort, request
+from app.models import User, UserRole, Role, AuditLog, ActionType
+from app.backend.blueprints.admin.services import ( search_logs, set_term_date, get_dates, manage_term_dates,
                                                    get_users, deactivate_user_account, activate_user_account, edit_user_profile, 
                                                    get_courses, remove_courses_info,get_applications,
                                                    remove_applications_info, get_requests, remove_requests_info,
@@ -10,6 +10,7 @@ from .services import create_new_user, UserCreationError
 from app.extensions import db
 from datetime import datetime, timezone
 from flask_security import auth_required, current_user
+from sqlalchemy.orm import joinedload
 
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
@@ -29,11 +30,41 @@ def before_admin_request():
 @admin_bp.route('/', methods=["GET", "POST"])
 def admin_dashboard():
     terms = get_dates()
+    logs = AuditLog.query.order_by(AuditLog.timestamp.desc())
+
+    if request.method == "POST":
+        query = request.form.get("query", None).strip()
+        action_label = request.form.get("action_label", "All Actions")
+        date_from = request.form.get("date_from") or None
+        date_to = request.form.get("date_to") or None
+
+        if date_from:
+            date_from = datetime.strptime(date_from, "%Y-%m-%d")
+        if date_to:
+            date_to = datetime.strptime(date_to, "%Y-%m-%d")
+            date_to = date_to.replace(hour=23, minute=59, second=59)
+
+        logs = search_logs(query=query, date_from=date_from, date_to=date_to, action_label=action_label)
+
     return render_template(
         'admin/dashboard.html',
         current_year=datetime.now().year,
-        terms=terms
+        terms=terms,
+        audit_logs=logs
     )
+
+# ==============Audit Log==============
+
+def log_action(user_id=None, timestamp=None,  action_type=None, description=None):
+    audit = AuditLog(
+        user_id=user_id,
+        timestamp=timestamp,
+        action_type=action_type,
+        description=description,
+    )
+    db.session.add(audit)
+    db.session.commit()
+
 
 # ==============Dates==============
 
@@ -50,7 +81,6 @@ def term_dates():
 def manage_term():
     term_id = request.form.get("term_id")
     term = manage_term_dates(term_id)
-    terms=get_dates()
     status = 'activated' if term.is_active else 'deactivated'    
     flash(f"Term: {term.name} {status} successfully.", "success")
     return redirect(url_for('admin.admin_dashboard'))
@@ -79,102 +109,147 @@ def admin_user_accounts():
 @admin_bp.route('/create', methods=['GET', 'POST'])
 def create_user():
     form = CreateUserForm(submit_label='Create User')
+    selected_roles = [
+        int(value) for key, value in request.form.items()
+        if key.startswith("roles-") and key.endswith("-role") and value.isdigit()
+    ]
 
     if form.validate_on_submit():
+        if not selected_roles:
+            flash("Please assign at least one role to the user.", "error")
+            return render_template("admin/create_user.html", form=form, selected_roles=[])
+
         try:
             kwargs = {
                 'firstname': form.firstname.data,
                 'lastname': form.lastname.data,
                 'email': form.email.data,
                 'password': form.password.data,
-                'role': form.role.data
+                'selected_roles': selected_roles
             }
 
-            if form.role.data == '1':
+            if 1 in selected_roles:
                 kwargs.update({
                     'student_number': form.student_number.data,
                     'student_program': form.student_program.data,
                     'student_year': form.student_year.data
                 })
 
-            new_user = create_new_user(**kwargs)
-
+            new_user, role = create_new_user(**kwargs)
+            
             flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")
+            log_action(
+                current_user.id,
+                datetime.now(),
+                ActionType.NEW_USER,
+                f"Admin created user \"ID{new_user.id}: {new_user.firstname} {new_user.lastname}\" with user type: {role}."
+            )
             return redirect(url_for('admin.admin_user_accounts'))
         except UserCreationError as e:
             flash(str(e), "danger")
+            return redirect(url_for('admin.admin_user_accounts'))
 
-    return render_template('admin/create_user.html', form=form)
+    return render_template('admin/create_user.html', form=form, selected_roles=selected_roles)
 
 
-@admin_bp.route('/user/<int:user_id>/<string:role>/edit', methods=['GET', 'POST'])
-def edit_user(user_id, role):
+@admin_bp.route('/user/<int:user_id>/edit', methods=['GET', 'POST'])
+def edit_user(user_id):
     user = User.query.get_or_404(user_id)
-    form = CreateUserForm(user_id=user.id, submit_label='Update User', role_name=role)
-    role_name = role
+    form = CreateUserForm(user_id=user.id, submit_label='Update User')
+    selected_roles = [
+        int(value) for key, value in request.form.items()
+        if key.startswith("roles-") and key.endswith("-role") and value.isdigit()
+    ]
+    role_names = {
+        1: "Student",
+        2: "Instructor",
+        3: "Scheduler",
+        4: "Admin"
+    }
+    oldest_user_role = (
+        UserRole.query
+        .filter_by(user_id=user_id)
+        .order_by(UserRole.created_at.asc())
+        .first()
+    )
     
     if request.method == 'GET':
         form.firstname.data = user.firstname
         form.lastname.data = user.lastname
         form.email.data = user.email
-        
-        user_role = UserRole.query.filter_by(user_id=user_id).first()
-        form.role.data = str(user_role.role_id)
-        role = Role.query.filter_by(id=user_role.role_id).first()
-        if role.name == 'student':
+
+        # user's current roles as list of role ids
+        user_roles = UserRole.query.filter_by(user_id=user_id).all()
+        selected_roles = [ur.role_id for ur in user_roles]
+
+        if 1 in selected_roles:
+            form.student_number.data = user.student_number
             form.student_program.data = user.student_program
             form.student_year.data = str(user.student_year)
     else:
-        role_id = UserRole.query.filter_by(user_id=user_id).first()
-        role = Role.query.filter_by(id=role_id.role_id).first()
+        selected_roles = [
+            int(value) for key, value in request.form.items()
+            if key.startswith("roles-") and key.endswith("-role") and value.isdigit()
+        ]
 
-    if form.validate_on_submit():
-        try:
-            kwargs = {
-                'firstname': form.firstname.data,
-                'lastname': form.lastname.data,
-                'email': form.email.data,
-                'role': form.role.data,
-            }
+        if form.validate_on_submit():
+            try:
+                kwargs = {
+                    'firstname': form.firstname.data,
+                    'lastname': form.lastname.data,
+                    'email': form.email.data,
+                    'selected_roles': selected_roles
+                }
 
-            if form.role.data == '1':
-                kwargs.update({
-                    'student_program': form.student_program.data,
-                    'student_year': form.student_year.data
-                })
+                if 1 in selected_roles:
+                    kwargs.update({
+                        'student_number': user.student_number if user.student_number else form.student_number.data,
+                        'student_program': form.student_program.data,
+                        'student_year': form.student_year.data
+                    })
 
-            updated_user = edit_user_profile(user.id, **kwargs)
+                updated_user = edit_user_profile(user.id, **kwargs)
 
-            flash(f"User {updated_user.firstname} {updated_user.lastname}'s profile updated successfully.", "success")
-            return redirect(url_for('admin.admin_user_accounts'))
-        except UserCreationError as e:
-            flash(str(e), "danger")
+                flash(f"User {updated_user.firstname} {updated_user.lastname}'s profile updated successfully.", "success")
+                log_action(
+                    current_user.id,
+                    datetime.now(),
+                    ActionType.UPDATE_ACCOUNT,
+                    f"Admin updated user \"ID{updated_user.id} {updated_user.firstname} {updated_user.lastname}\" 's account information."
+                )
+                return redirect(url_for('admin.admin_user_accounts'))
+            except UserCreationError as e:
+                flash(str(e), "danger")
     
-    return render_template('admin/edit_user.html', user=user, form=form, role=role_name)
+    return render_template('admin/edit_user.html', user=user, form=form, selected_roles=selected_roles, original_role=oldest_user_role.role_id, role_names=role_names)
 
 @admin_bp.route('/deactivate/<int:user_id>', methods=['POST'])
 def deactivate_user(user_id):
     users, firstname, lastname = deactivate_user_account(user_id)
     flash(f"User '{firstname} {lastname}' deactivated successfully.", "success")
-    return render_template(
-        'admin/user-accounts.html',
-        current_year=datetime.now().year,
-        users=users
+    log_action(
+        current_user.id,
+        datetime.now(),
+        ActionType.DEACTIVATE,
+        f"Admin deactivated user \"ID{user_id}: {firstname} {lastname}\"."
     )
+    return redirect(url_for('admin.admin_user_accounts'))
 
 
 @admin_bp.route('/activate/<int:user_id>', methods=['POST'])
 def activate_user(user_id):
     users, firstname, lastname = activate_user_account(user_id)
     flash(f"User '{firstname} {lastname}' activated successfully.", "success")
-    return render_template(
-        'admin/user-accounts.html',
-        current_year=datetime.now().year,
-        users=users
+    log_action(
+        current_user.id,
+        datetime.now(),
+        ActionType.ACTIVATE,
+        f"Admin activated user \"ID{user_id}: {firstname} {lastname}\"."
     )
+    return redirect(url_for('admin.admin_user_accounts'))
 
-@admin_bp.route('/user-account/<int:user_id>/<string:role_param>', methods=['GET'])
-def user_profile(user_id, role_param):
+@admin_bp.route('/user-account/<int:user_id>', methods=['GET'])
+def user_profile(user_id):
     user = User.query.get_or_404(user_id)
     role_ids = UserRole.query.filter_by(user_id=user_id).all()
     role = Role.query.filter(Role.id.in_([role.role_id for role in role_ids])).all()
@@ -184,7 +259,6 @@ def user_profile(user_id, role_param):
         'profile.html',
         current_year=datetime.now().year,
         user=user,
-        role_name = role_param
     )
 
 

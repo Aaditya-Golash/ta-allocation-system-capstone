@@ -52,7 +52,7 @@ def db_session(app):
 @pytest.fixture
 def sample_users(app, sample_roles):
     """Create and return sample users with roles."""
-    student = User(firstname="Jane", lastname="Doe", email="aaa@gmail.com", password=hash_password("dummyhash1"), fs_uniquifier=secrets.token_hex(16))
+    student = User(firstname="Jane", lastname="Doe", email="aaa@gmail.com", password=hash_password("dummyhash1"), fs_uniquifier=secrets.token_hex(16), student_number="12345678", student_program="Computer Science", student_year=4)
     instructor = User(firstname="Alex", lastname="Smith", email="zzz@gmail.com", password=hash_password("dummyhash2"), fs_uniquifier=secrets.token_hex(16))
     coordinator = User(firstname="Sam", lastname="Brown", email="bbb@gmail.com", password=hash_password("dummyhash3"), fs_uniquifier=secrets.token_hex(16))
     admin = User(firstname="Admin", lastname="User", email="ccc@gmail.com", password=hash_password("dummyhash4"), fs_uniquifier=secrets.token_hex(16))

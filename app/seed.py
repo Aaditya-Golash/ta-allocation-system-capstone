@@ -28,8 +28,8 @@ def seed():
         users = [
             User(email='superuser@gmail.com', firstname='Student', lastname='One', password=hash_password('password'), student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='instructor@gmail.com', firstname='Instructor', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='scheduler@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='admin@gmail.com', firstname='Admin', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='coordinatortas@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='adm.tas31@gmail.com', firstname='Admin', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='student@gmail.com', firstname='Student', lastname='Two', password=hash_password('password'), student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='Instructor2@gmail.com', firstname='Instructor', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='scheduler2@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
@@ -46,17 +46,17 @@ def seed():
 
         # Create UserRole entries
         user_roles = [
-            UserRole(user_id=users[0].id, role_id=role_map['student']),
-            UserRole(user_id=users[0].id, role_id=role_map['instructor']),
-            UserRole(user_id=users[0].id, role_id=role_map['scheduler']),
-            UserRole(user_id=users[0].id, role_id=role_map['admin']),
-            UserRole(user_id=users[1].id, role_id=role_map['instructor']),
-            UserRole(user_id=users[2].id, role_id=role_map['scheduler']),
-            UserRole(user_id=users[3].id, role_id=role_map['admin']),
-            UserRole(user_id=users[4].id, role_id=role_map['student']),
-            UserRole(user_id=users[5].id, role_id=role_map['instructor']),
-            UserRole(user_id=users[6].id, role_id=role_map['scheduler']),
-            UserRole(user_id=users[7].id, role_id=role_map['admin'])
+            UserRole(user_id=users[0].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[0].id, role_id=role_map['instructor'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[0].id, role_id=role_map['scheduler'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[0].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[1].id, role_id=role_map['instructor'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[2].id, role_id=role_map['scheduler'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[3].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[4].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[5].id, role_id=role_map['instructor'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[6].id, role_id=role_map['scheduler'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[7].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc))
         ]
         db.session.add_all(user_roles)
         db.session.commit()

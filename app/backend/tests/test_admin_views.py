@@ -44,7 +44,9 @@ def test_admin_user_accounts(client, sample_users):
     }, follow_redirects=True)
     
     response = client.get('/admin/user-accounts')
+    print(response.data)
     assert response.status_code == 200
+
     
     response_data = response.get_data(as_text=True)
     
@@ -61,6 +63,9 @@ def test_admin_user_accounts(client, sample_users):
     assert any(action in response_data.lower() for action in [
         'edit', 'view', 'delete', 'create', 'manage'
     ]), "Page should contain user management actions"
+    assert b'User Accounts' in response.data
+    assert b'Jane Doe' in response.data
+
 
 
 def test_create_user_post(client, sample_users):
@@ -80,14 +85,13 @@ def test_create_user_post(client, sample_users):
         'confirm_email': 'jane@example.com',
         'password': 'Password123!',
         'confirm_password': 'Password123!',
-        'role': '1',
+        'roles-0-role': '1',
         'student_number': '87654321',
         'student_program': 'Computer Science',
         'student_year': '3',
     }, follow_redirects=True)
 
     assert response.status_code == 200
-    # assert b"User 'Jane Doe' created successfully." in response.data
 
     from app.models import User
     created_user = User.query.filter_by(email='jane@example.com').first()
@@ -115,7 +119,7 @@ def test_deactivate_user(client, sample_users):
     }, follow_redirects=True)
     user_id = sample_users['student'].id
     response = client.post(f'/admin/deactivate/{user_id}')
-    assert response.status_code == 200
+    assert response.status_code == 302
     user = User.query.get(user_id)
     assert user is not None
     assert user.active is False
@@ -130,7 +134,7 @@ def test_activate_user(client, sample_users):
     # First deactivate user to test activation
     client.post(f'/admin/deactivate/{user_id}')
     response = client.post(f'/admin/activate/{user_id}')
-    assert response.status_code == 200
+    assert response.status_code == 302
     user = User.query.get(user_id)
     assert user is not None
     assert user.active is True
@@ -143,7 +147,7 @@ def test_user_profile_view(client, sample_users):
         'password': 'dummyhash4'
     }, follow_redirects=True)
     student = sample_users['student']
-    response = client.get(f'/admin/user-account/{student.id}/student')
+    response = client.get(f'/admin/user-account/{student.id}')
     assert response.status_code == 200
     assert b'\'s Profile' in response.data
     assert str(datetime.now().year).encode() in response.data

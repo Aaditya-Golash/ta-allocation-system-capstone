@@ -4,7 +4,11 @@ from flask_security.utils import hash_password
 
 from app.backend.forms.signup_form import ExtendedRegisterForm
 from app.backend.blueprints.auth.services import post_register_handler
-from app.extensions import security, db
+from app.backend.blueprints.admin.admin import log_action
+from app.models import ActionType
+from app.extensions import security
+from datetime import datetime
+
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -39,9 +43,15 @@ def user_register():
                 student_year=form.student_year.data
             )
             
-            post_register_handler(form, user)
+            user_id = post_register_handler(form, user)
 
             flash("Registration successful! Please log in.", "success")
+            log_action(
+                user_id,
+                datetime.now(),
+                ActionType.NEW_USER,
+                f"User \"ID{user.id}: {user.firstname} {user.lastname}\" was registered."
+            )
             return redirect(url_for('security.login'))
 
         except Exception as e:
@@ -70,6 +80,12 @@ def user_register():
 @auth_bp.route('/post-login-router')
 @login_required
 def post_login_router():
+    log_action(
+        current_user.id,
+        datetime.now(),
+        ActionType.LOGIN,
+        f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" logged in."
+    )
     if current_user.has_role('admin'):
         return redirect(url_for('admin.admin_dashboard'))
     if current_user.has_role('scheduler'):
