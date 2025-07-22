@@ -1,4 +1,5 @@
 import pytest
+import base64
 from datetime import datetime, date, time
 
 from app import create_app
@@ -435,4 +436,96 @@ def test_applicant_info_requires_scheduler(client, sample_users):
         follow_redirects=True
     )
     rv = client.get("/coordinator/applicant/1")
+    assert rv.status_code == 403
+
+#Popup student info testing
+
+
+# -------------------------------------------------------------------
+# Test full profile JSON from new /applicant/details/<user_id> endpoint
+# -------------------------------------------------------------------
+def test_applicant_info_details_returns_full_profile(auth, sample_users):
+    scheduler = sample_users["coordinator"]
+    with auth.application.app_context():
+        # create a user with explicit profile_picture_data and created_at
+        blob = b'\x01\x02\x03'
+        u = User(
+            firstname="Full", lastname="Profile",
+            email="full@example.com", password="h",
+            fs_uniquifier="uniquefull",
+            student_number="S12345",
+            student_program="Engineering",
+            student_year="3",
+            profile_picture_data=blob,
+            created_at=datetime(2020, 1, 1),
+            active=True
+        )
+        db.session.add(u)
+        db.session.commit()
+        uid = u.id
+
+    rv = auth.get(f"/coordinator/applicant/details/{uid}")
+    assert rv.status_code == 200
+    data = rv.get_json()
+
+    # basic fields
+    assert data["id"] == uid
+    assert data["firstname"] == "Full"
+    assert data["lastname"] == "Profile"
+    assert data["email"] == "full@example.com"
+    assert data["student_number"] == "S12345"
+    assert data["student_program"] == "Engineering"
+    assert data["student_year"] == 3
+    assert data["active"] is True
+    # created_at isoformat
+    assert data["created_at"].startswith("2020-01-01T")
+    # profile picture base64
+    expected_b64 = base64.b64encode(blob).decode("ascii")
+    assert data["profile_picture"] == expected_b64
+
+# -------------------------------------------------------------------
+# Test null profile_picture_data yields empty string
+# -------------------------------------------------------------------
+def test_applicant_info_details_default_picture_empty(auth, sample_users):
+    scheduler = sample_users["coordinator"]
+    with auth.application.app_context():
+        # create a user with no picture
+        u = User(
+            firstname="NoPic", lastname="User",
+            email="nopic@example.com", password="h",
+            fs_uniquifier="uniquepic",
+            student_number="S67890",
+            student_program="Arts",
+            student_year="2",
+            profile_picture_data=None,
+            created_at=datetime(2021, 6, 15),
+            active=False
+        )
+        db.session.add(u)
+        db.session.commit()
+        uid = u.id
+
+    rv = auth.get(f"/coordinator/applicant/details/{uid}")
+    assert rv.status_code == 200
+    data = rv.get_json()
+    assert data["profile_picture"] == ""
+
+# -------------------------------------------------------------------
+# Test invalid user ID returns 404
+# -------------------------------------------------------------------
+def test_applicant_info_details_invalid_user(auth):
+    rv = auth.get("/coordinator/applicant/details/99999")
+    assert rv.status_code == 404
+
+# -------------------------------------------------------------------
+# Test that applicant details endpoint requires scheduler role
+# -------------------------------------------------------------------
+def test_applicant_info_details_requires_scheduler(client, sample_users):
+    student = sample_users["student"]
+    client.post(
+        "/login",
+        data={"email": student.email, "password": "dummyhash1"},
+        follow_redirects=True
+    )
+    rv = client.get("/coordinator/applicant/details/1")
     assert rv.status_code == 403
