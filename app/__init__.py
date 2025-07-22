@@ -15,6 +15,7 @@ from app.extensions import db, security, mail
 from app.seed import seed
 from app.models import User, Role
 from app.backend.forms.signup_form import ExtendedRegisterForm
+from app.backend.forms.reset_password_form import ExtendedResetForm
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
@@ -76,8 +77,9 @@ def create_app(test_config=None):
 
 
     app.config['SECURITY_RECOVERABLE'] = True
-    app.config['SECURITY_RESET_PASSWORD_TEMPLATE'] = 'security/custom_reset_password.html'
+    app.config['SECURITY_RESET_PASSWORD_TEMPLATE'] = 'security/custom_reset_password.html' 
     app.config['SECURITY_FORGOT_PASSWORD_TEMPLATE'] = 'security/custom_password_recovery.html'
+    app.config['SECURITY_RESET_PASSWORD_FORM'] = ExtendedResetForm
     app.config['SECURITY_RESET_PASSWORD_WITHIN'] = "1 days"
     app.config['SECURITY_SEND_PASSWORD_RESET_EMAIL'] = True
     app.config['SECURITY_SEND_PASSWORD_RESET_NOTICE_EMAIL'] = True
@@ -103,6 +105,14 @@ def create_app(test_config=None):
 
     # mail config for Flask-Security
     app.config['SECURITY_EMAIL_SENDER'] = 'no-reply@localhost'
+
+    print("\n" + "="*50)
+    print("      !!! DEBUGGING FLASK-SECURITY CONFIG !!!")
+    print(f"Reset Form in Config: {app.config.get('SECURITY_RESET_PASSWORD_FORM')}")
+    print(f"Reset Template in Config: {app.config.get('SECURITY_RESET_PASSWORD_TEMPLATE')}")
+    print("="*50 + "\n")
+
+
 
     # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)
