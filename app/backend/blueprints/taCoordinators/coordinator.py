@@ -104,13 +104,12 @@ def set_dates():
 
 @ta_coordinators_bp.route("/term-dates", methods=["POST"])
 def coordinator_term_dates():
-    # Optional: permission check, e.g. allow admin or coordinator roles
     role_ids = [ur.role_id for ur in UserRole.query.filter_by(user_id=current_user.id).all()]
-    if not any(r in [4, 3] for r in role_ids):  # 4 = admin, 3 = coordinator (example)
+    if not any(r in [4, 3] for r in role_ids):
         abort(403)
     success, message = set_term_date(request.form)
     flash(message, "success" if success else "danger")
-    return redirect(request.referrer or url_for('ta_coordinators_bp.set_dates'))
+    return redirect(request.referrer or url_for('ta_coordinator.set_dates'))
 
 
 # View assignment details for a specific course, including instructor request and candidates

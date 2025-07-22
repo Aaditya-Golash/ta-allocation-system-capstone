@@ -231,12 +231,6 @@
           ) {
               error += `Application years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
           }
-          // application end dates should be before term start dates
-          if (
-              (stripTime(appEnd) >= stripTime(termStart))
-          )  {
-              error += `Application end dates must be before ${stripTime(termStart)}.\n`;
-          }
         }
 
         if (taStart && taEnd){

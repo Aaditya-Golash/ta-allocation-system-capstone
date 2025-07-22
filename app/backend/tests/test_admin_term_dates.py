@@ -16,8 +16,10 @@ def test_create_term(client):
         "term_name": "Winter T1 2029",
         "term-start-date": "2029-01-01",
         "term-end-date": "2029-04-30",
-        "app-start-date": "2028-11-01",
-        "app-end-date": "2028-12-15"
+        "student-app-start-date": "2028-11-01",
+        "student-app-end-date": "2028-12-15",
+        "req-start-date": "2028-11-01",
+        "req-end-date": "2028-12-15",
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
@@ -51,7 +53,9 @@ def test_update_term(client):
         "term-start-date": "2026-9-01",
         "term-end-date": "2026-12-26",
         "app-start-date": "2025-11-01",
-        "app-end-date": "2025-12-15"
+        "app-end-date": "2025-12-15",
+        "req-start-date": "2025-11-01",
+        "req-end-date": "2025-12-15",
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
@@ -89,3 +93,31 @@ def test_toggle_term_activation(client):
     assert b"deactivated successfully" in response.data
     db.session.refresh(updated)
     assert not updated.is_active
+
+
+def test_coordinator_create_term(client, sample_users):
+    scheduler = sample_users['coordinator']
+    client.post('/login', data={
+        'email': scheduler.email,
+        'password': "dummyhash3"
+    }, follow_redirects=True)
+
+    data = {
+        "year": "2029",
+        "session": "Winter",
+        "term": "T1",
+        "term_name": "Winter T1 2029",
+        "term-start-date": "2029-01-01",
+        "term-end-date": "2029-04-30",
+        "student-app-start-date": "2028-11-01",
+        "student-app-end-date": "2028-12-15",
+        "req-start-date": "2028-11-01",
+        "req-end-date": "2028-12-15",
+    }
+    response = client.post("/coordinator/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    assert b"Term Winter T1 2029 saved successfully!" in response.data
+
+    saved_term = db.session.query(Date).first()
+    assert saved_term is not None
+    assert saved_term.name == "Winter T1 2025"
