@@ -1,38 +1,33 @@
 ## Tuesday (15/7)
 
-### Timesheet
-
-
-
 ### Current Tasks (Provide sufficient detail)
-  * 
+  * Testing Class
 
 ---
     
 ## Wednesday (16/7)
 
-### Timesheet
-
-
-
 ### Current Tasks (Provide sufficient detail)
-  * 
+  * upload feedback from testing
+  * Reviewing PRs
+    * [#446](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/446), [#447](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/447), [#448](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/448), [#451](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/451)
 
 ---
     
 ## Thursday (17/7)
 
+### Current Tasks (Provide sufficient detail)
+ * inactive
+---
+
 ### Timesheet
 
-### Current Tasks (Provide sufficient detail)
+<img width="1392" height="369" alt="image" src="https://github.com/user-attachments/assets/6a0ed08f-2447-4050-adaa-25d95304bf21" />
 
 ---
 
 ### Misc. Tasks from the week (05/7-17/7)
-  * #1: 
-  * #2: 
-  * #3: 
-
+ * 1. upload feedback from testing
 ---
 
 ### Progress Update (since 05/7/2024) 
@@ -43,21 +38,9 @@
     </tr>
     <tr>
         <!-- Task/Issue # -->
-        <td> System Architecture Design </td>
+        <td>  </td>
         <!-- Status -->
-        <td> In Progress </td>
-    </tr>
-    <tr>
-        <!-- Task/Issue # -->
-        <td> Convert Logs to Cycle-based </td>
-        <!-- Status -->
-        <td> In Progress </td>
-    </tr>
-    <tr>
-        <!-- Task/Issue # -->
-        <td> Draft Minutes Template </td>
-        <!-- Status -->
-        <td> In Progress </td>
+        <td>  </td>
     </tr>
 </table>
 
