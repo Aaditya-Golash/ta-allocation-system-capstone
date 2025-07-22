@@ -1117,21 +1117,19 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
 ## Monday(07/07)
 
 ### Timesheet  
-![clockify](image-40.png)
+![clockify](image-46.png)
 
 ### Current Tasks (Provide sufficient detail)  
-* #1: Developing 404
+* #1: Dev
 * #2: personal logs
-* #3: team logs
-* #4: [Reviewed PR #441](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/441)
-* #5: [Reviewed PR #428](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/428)
-* #6: [Reviewed PR #440](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/440)
+* #3: Student portal backend
+* #4: [Reviewed PR #462](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/462)
+* #5: [Reviewed PR #464](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/464)
 
 ---
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
 
-- This week, we were doing bug fixes, implementing features, and more testing. I had to travel, which made my work times more inconsistent and I couldn't be online with the team as much.
-
+- This week, our efforts were primarily focused on addressing existing pull requests and advancing the development of the student portal. Unfortunately, several team members were either sick or out of town, which led to some communication challenges and difficulties in aligning our goals. Overall, it was a struggle to stay on the same page.
 ---
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)   
