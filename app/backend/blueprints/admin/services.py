@@ -9,10 +9,7 @@ from datetime import datetime
 from markupsafe import escape
 
 # Simple object class to make dictionary data accessible as attributes for templates
-class DictAsAttr:
-    def __init__(self, dictionary):
-        for key, value in dictionary.items():
-            setattr(self, key, value)
+
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
@@ -136,15 +133,16 @@ def get_users(role=None, name=None):
 
         users_data = query.all()
 
+ 
         user_list = [
-            DictAsAttr({
+            {
                 'id': user.id,
                 'firstname': user.firstname,
                 'lastname': user.lastname,
                 'email': user.email,
                 'role': user.name,
                 'active': 1 if user.active else 0
-            })
+            }
             for user in users_data
         ]
 
@@ -192,18 +190,7 @@ class UserCreationError(Exception):
 
 
 def create_new_user(firstname, lastname, email, password, role, student_number=None, student_program=None, student_year=None):
-    # Input validation
-    if not firstname or not firstname.strip():
-        raise UserCreationError("First name cannot be empty")
-    if not lastname or not lastname.strip():
-        raise UserCreationError("Last name cannot be empty")
-    if not email or not email.strip():
-        raise UserCreationError("Email cannot be empty")
-    if not password or not password.strip():
-        raise UserCreationError("Password cannot be empty")
-    if not role or not str(role).strip():
-        raise UserCreationError("Role cannot be empty")
-     
+    # Only keep unique email check; WTForms handles empty/whitespace validation
     if User.query.filter_by(email=email).first():
          raise UserCreationError(f"A user with the email '{email}' already exists")
     
@@ -309,6 +296,7 @@ def get_courses(name=None):
 
         course_data = query.all()
 
+ 
         course_list = []
         for course in course_data:
             course_info = {
@@ -320,7 +308,7 @@ def get_courses(name=None):
                 'instructor_name': f"{course.firstname} {course.lastname}",
                 'is_active': 1 if course.is_active else 0
             }
-            course_list.append(DictAsAttr(course_info))
+            course_list.append(course_info)
     except Exception as e:
         print(f"Error querying database: {e}")
         course_list = []
@@ -394,6 +382,7 @@ def get_applications(name=None):
 
         application_data = query.all()
 
+       
         application_list = []
         for app in application_data:
             application_info = {
@@ -407,7 +396,7 @@ def get_applications(name=None):
                 'instructor_name': f"{app.instructor_firstname} {app.instructor_lastname}",
                 'is_active': 1 if app.is_active else 0
             }
-            application_list.append(DictAsAttr(application_info))
+            application_list.append(application_info)
 
     except Exception as e:
         print(f"Error querying database: {e}")
@@ -472,6 +461,7 @@ def get_requests(name=None):
 
         request_data = query.all()
 
+ 
         request_list = []
         for request in request_data:
             request_info = {
@@ -484,7 +474,7 @@ def get_requests(name=None):
                 'instructor_name': f"{request.firstname} {request.lastname}",
                 'is_active': 1 if request.is_active else 0
             }
-            request_list.append(DictAsAttr(request_info))
+            request_list.append(request_info)
 
     except Exception as e:
         print(f"Error querying database: {e}")
@@ -541,6 +531,7 @@ def get_assignments(name=None):
 
         assignment_data = query.all()
 
+  
         assignment_list = []
         for assignment in assignment_data:
             assignment_info = {
@@ -553,7 +544,7 @@ def get_assignments(name=None):
                 'student_name': f"{assignment.firstname} {assignment.lastname}",
                 'is_active': 1 if assignment.is_active else 0
             }
-            assignment_list.append(DictAsAttr(assignment_info))
+            assignment_list.append(assignment_info)
     except Exception as e:
         print(f"Error querying database: {e}")
         assignment_list = []
@@ -617,6 +608,7 @@ def get_reviews(name=None):
 
         review_data = query.all()
 
+       
         review_list = []
         for review in review_data:
             review_info = {
@@ -631,7 +623,7 @@ def get_reviews(name=None):
                 'instructor_name': f"{review.instructor_firstname} {review.instructor_lastname}",
                 'is_active': 1 if review.is_active else 0
             }
-            review_list.append(DictAsAttr(review_info))
+            review_list.append(review_info)
     except Exception as e:
         print(f"Error querying database: {e}")
         review_list = []
