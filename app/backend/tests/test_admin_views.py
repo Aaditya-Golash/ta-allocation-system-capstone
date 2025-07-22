@@ -83,7 +83,7 @@ def test_deactivate_user(client, sample_users):
     }, follow_redirects=True)
     user_id = sample_users['student'].id
     response = client.post(f'/admin/deactivate/{user_id}')
-    assert response.status_code == 200
+    assert response.status_code == 302
     user = User.query.get(user_id)
     assert user is not None
     assert user.active is False
@@ -98,7 +98,7 @@ def test_activate_user(client, sample_users):
     # First deactivate user to test activation
     client.post(f'/admin/deactivate/{user_id}')
     response = client.post(f'/admin/activate/{user_id}')
-    assert response.status_code == 200
+    assert response.status_code == 302
     user = User.query.get(user_id)
     assert user is not None
     assert user.active is True

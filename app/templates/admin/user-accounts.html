@@ -44,13 +44,14 @@
     <table>
       <thead>
         <tr>
-          <th>Name</th><th>Email</th><th>Role</th><th>Actions</th>
+          <th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Actions</th>
         </tr>
       </thead>
       <tbody>
       {% if users %}
         {% for info in users %}
           <tr>
+            <td>{{ info.id }}</td>
             <td><a href="{{ url_for('admin.user_profile', user_id=info.id) }}">{{ info.firstname }} {{ info.lastname }}</a></td>
             <td>{{ info.email }}</td>
             {% if info.role == None %}
