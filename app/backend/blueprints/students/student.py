@@ -1,7 +1,7 @@
 from flask import Blueprint, redirect, render_template, request, url_for, abort, session, flash
 from flask_login import login_required, current_user
 from flask_security import auth_required, current_user
-from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
+from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion, ExamAssignment, ExamAssignmentType
 from app.extensions import db
 from sqlalchemy.orm import aliased
 from datetime import datetime, timedelta
@@ -324,27 +324,100 @@ def availability():
     user_id = current_user.id
 
     if request.method == 'POST':
-        selected = request.form.getlist('availability')
+        # Handle new calendar format
+        availability_data = request.form.get('availability_data')
+        if availability_data:
+            try:
+                selected_slots = json.loads(availability_data)
+                
+                # Clear existing availability
+                StudentAvailability.query.filter_by(user_id=user_id).delete()
+                
+                # Add new availability slots
+                for slot_key in selected_slots:
+                    day, time = slot_key.split('_', 1)
+                    # Convert time format from "8:00 AM" to "08:00"
+                    time_obj = datetime.strptime(time, "%I:%M %p")
+                    time_str = time_obj.strftime("%H:%M")
+                    
+                    new_slot = StudentAvailability(
+                        user_id=user_id,
+                        day_of_week=day.capitalize(), 
+                        start_time=time_str,
+                        end_time=(datetime.strptime(time_str, "%H:%M") + timedelta(hours=1)).time()
+                    )
+                    db.session.add(new_slot)
+                
+                db.session.commit()
+                flash('Availability updated successfully!', 'success')
+            except (json.JSONDecodeError, ValueError) as e:
+                flash('Error processing availability data. Please try again.', 'error')
+                print(f"Error processing availability data: {e}")
+        else:
+            # Fallback to old checkbox format
+            selected = request.form.getlist('availability')
+            StudentAvailability.query.filter_by(user_id=user_id).delete()
 
-        StudentAvailability.query.filter_by(user_id=user_id).delete()
+            for entry in selected:
+                day, time = entry.split('_')
+                new_slot = StudentAvailability(
+                    user_id=user_id,
+                    day_of_week=day, 
+                    start_time=time,
+                    end_time=(datetime.strptime(time, "%H:%M") + timedelta(hours=1)).time()
+                )
+                db.session.add(new_slot)
 
-        for entry in selected:
-            day, time = entry.split('_')
-            new_slot = StudentAvailability(
-                user_id=user_id,
-                day_of_week=day, 
-                start_time=time,
-                end_time=(datetime.strptime(time, "%H:%M") + timedelta(hours=1)).time()
-            )
-            db.session.add(new_slot)
-
-        db.session.commit()
+            db.session.commit()
+        
         return redirect(url_for('students.availability'))
     
     existing = StudentAvailability.query.filter_by(user_id=user_id).all()
     saved_slots = {f"{entry.day_of_week.name}_{entry.start_time.strftime('%H:%M')}" for entry in existing}
 
-    return render_template('student/timetable.html', saved_slots=saved_slots)
+    # Get exam assignments for the current student
+    exam_assignments = (
+        db.session.query(ExamAssignment, Course)
+        .join(Course, ExamAssignment.course_id == Course.id)
+        .filter(ExamAssignment.student_id == user_id)
+        .filter(ExamAssignment.is_active == True)
+        .all()
+    )
+
+    exam_data = []
+    for exam, course in exam_assignments:
+        # Format date and time for display
+        date_str = exam.date.strftime('%B %d, %Y') if exam.date else 'TBD'
+        start_time_str = exam.start_time.strftime('%I:%M %p') if exam.start_time else 'TBD'
+        end_time_str = exam.end_time.strftime('%I:%M %p') if exam.end_time else 'TBD'
+        
+        # Get day of week from date
+        day_of_week = exam.date.strftime('%A') if exam.date else 'Unknown'
+        
+        # Convert time to 12-hour format for comparison
+        start_hour = exam.start_time.hour if exam.start_time else 0
+        start_minute = exam.start_time.minute if exam.start_time else 0
+        
+        exam_data.append({
+            'id': exam.id,
+            'title': exam.title,
+            'description': exam.description,
+            'type': exam.assignment_type.value,
+            'date': date_str,
+            'day_of_week': day_of_week,
+            'start_time': start_time_str,
+            'end_time': end_time_str,
+            'start_hour': start_hour,
+            'start_minute': start_minute,
+            'location': exam.location,
+            'course_code': course.course_code,
+            'course_title': course.title
+        })
+
+    # Convert saved_slots set to a dictionary for JSON serialization
+    saved_slots_dict = {slot: True for slot in saved_slots}
+
+    return render_template('student/timetable.html', saved_slots=saved_slots_dict, exam_assignments=exam_data)
 
 
 
