@@ -1,9 +1,10 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
-from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole
+from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
 from flask_login import current_user
 from flask_security import auth_required
 from datetime import date, datetime
+from app.backend.blueprints.admin.services import set_term_date
 # from markupsafe import escape
 import re
 from sqlalchemy import func, case
@@ -81,6 +82,36 @@ def dashboard():
         no_applications_count=no_applications_count,
         declined_applications_count=declined_applications_count
     )
+
+
+# ==============Dates==============
+
+@ta_coordinators_bp.route("/dates", methods=["GET", "POST"])
+def set_dates():
+    terms = db.session.query(Date).all()
+    has_admin_role = False
+    current_user_roles = UserRole.query.filter_by(user_id=current_user.id).all()
+    role_ids = [ur.role_id for ur in current_user_roles]
+    if 4 in role_ids:
+        has_admin_role = True
+
+    return render_template(
+        "/setting_dates.html",
+        current_year=datetime.now().year,
+        terms=terms,
+        has_admin_role=has_admin_role
+    )
+
+@ta_coordinators_bp.route("/term-dates", methods=["POST"])
+def coordinator_term_dates():
+    # Optional: permission check, e.g. allow admin or coordinator roles
+    role_ids = [ur.role_id for ur in UserRole.query.filter_by(user_id=current_user.id).all()]
+    if not any(r in [4, 3] for r in role_ids):  # 4 = admin, 3 = coordinator (example)
+        abort(403)
+    success, message = set_term_date(request.form)
+    flash(message, "success" if success else "danger")
+    return redirect(request.referrer or url_for('ta_coordinators_bp.set_dates'))
+
 
 # View assignment details for a specific course, including instructor request and candidates
 @ta_coordinators_bp.route('/assignments/<int:course_id>')

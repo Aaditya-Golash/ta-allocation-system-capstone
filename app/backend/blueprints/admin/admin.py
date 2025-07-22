@@ -71,16 +71,17 @@ def log_action(user_id=None, timestamp=None,  action_type=None, description=None
 @admin_bp.route("/dates", methods=["GET", "POST"])
 def admin_dates():
     terms = get_dates()
-    current_user_roles_ids = UserRole.query.filter_by(user_id=current_user.id).all()
-    current_rol
-    
-
+    has_admin_role = False
+    current_user_roles = UserRole.query.filter_by(user_id=current_user.id).all()
+    role_ids = [ur.role_id for ur in current_user_roles]
+    if 4 in role_ids:
+        has_admin_role = True
 
     return render_template(
         "/setting_dates.html",
         current_year=datetime.now().year,
         terms=terms,
-        current_role=current_role
+        has_admin_role=has_admin_role
     )
 
 

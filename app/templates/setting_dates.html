@@ -16,7 +16,8 @@
 <h2 class="section-title" id="date-title">Date Setting</h2>
 
 <!-- Academic Term Dates Form -->
-<form method="POST" action="{{ url_for('admin.term_dates') }}" class="form-box">
+<form method="POST" action="{{ url_for('admin.term_dates') if has_admin_role else url_for('ta_coordinator.coordinator_term_dates') }}" class="form-box">
+  <input type="hidden" name="next" value="{{ request.path }}">
   <h3 class="form-title-dates">Academic Term Period</h3>
   <input type="hidden" name="date_type" value="term" />
   
@@ -47,9 +48,10 @@
   </div>
 
 </form>
-{% if current_role == "admin" %}
+{% if has_admin_role %}
 <!-- TA Request Dates Form -->
-<form method="POST" action="{{ url_for('admin.term_dates') }}" class="form-box mt-6">
+<form method="POST" action="{{ url_for('admin.term_dates') if has_admin_role else url_for('ta_coordinator.coordinator_term_dates') }}" class="form-box mt-6">
+  <input type="hidden" name="next" value="{{ request.path }}">
   <h3 class="form-title-dates">TA Request Period</h3>
   <input type="hidden" name="date_type" value="ta_request" />
   
@@ -82,7 +84,8 @@
 </form>
 
 <!-- Student Application Dates Form -->
-<form method="POST" action="{{ url_for('admin.term_dates') }}" class="form-box mt-6">
+<form method="POST" action="{{ url_for('admin.term_dates') if has_admin_role else url_for('ta_coordinator.coordinator_term_dates') }}" class="form-box mt-6">
+  <input type="hidden" name="next" value="{{ request.path }}">
   <input type="hidden" name="date_type" value="application" />
   <h3 class="form-title-dates">Student Application Period</h3>
   <div class="year-row">

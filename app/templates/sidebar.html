@@ -29,6 +29,7 @@
                 <!-- TODO fill in with view assignments page-->
                 <li><a href="#"><span class="icon">📁</span><span class="label">Assignments</span></a></li>
                 <li><a href="{{ url_for('ta_coordinator.issue_board') }}"><span class="icon">❗</span><span class="label">Issue Board</span></a></li>
+                <li><a href="{{ url_for('ta_coordinator.set_dates') }}"><span class="icon">📆</span><span class="label">Dates</span></a></li>
 
                 <!-- instructor sidebar -->
                 {% elif 'instructor' in current_user.roles and session['current_role'] == 'instructor' %}
