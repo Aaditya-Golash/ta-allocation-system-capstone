@@ -1095,7 +1095,7 @@ Due to schedule conflicts, we were unable to have a team sync-up this cycle, whi
 ## Sunday (7/20)
 
 ### Timesheet
-<img width="1337" height="169" alt="Image" src="https://github.com/user-attachments/assets/d68e521d-5f76-4fef-a7de-b9a83992a7fa" />
+<img width="1339" height="292" alt="Image" src="https://github.com/user-attachments/assets/51cdf73d-af52-4f32-8798-8998893e7397" />
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Implemented Audit Log filtering and download functionality [#462](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/462).
