@@ -1081,19 +1081,18 @@ Due to schedule conflicts, we were unable to have a team sync-up this cycle, whi
 
 --- 
 
-## Saturday (7/12)
+## Saturday (7/19)
 
 ### Timesheet
 <img width="1339" height="292" alt="Image" src="https://github.com/user-attachments/assets/c0ef6fa8-ea58-466f-b51f-248be0511e09" />
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Started working on Audit Log popup.
-* #2: Merge develop branch to [#272](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/272) and fixed files.
 * #2: Did a PR Review for [#458](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/458) and [#459](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/459).
 
 --- 
 
-## Sunday (7/13)
+## Sunday (7/20)
 
 ### Timesheet
 <img width="1337" height="169" alt="Image" src="https://github.com/user-attachments/assets/d68e521d-5f76-4fef-a7de-b9a83992a7fa" />
@@ -1105,7 +1104,7 @@ Due to schedule conflicts, we were unable to have a team sync-up this cycle, whi
 
 --- 
 
-## Monday (7/14)
+## Monday (7/21)
 
 ### Timesheet
 <img width="1333" height="169" alt="Image" src="https://github.com/user-attachments/assets/aac413f3-6b0a-4a1b-8589-33faaf7e6f48" />
