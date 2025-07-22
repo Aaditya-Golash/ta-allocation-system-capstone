@@ -1,13 +1,13 @@
-from datetime import date, timedelta
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from app.models import TARequest, TAApplication, ApplicationStatus
 from app.backend.notifications_service import notify_user
 
+PACIFIC = ZoneInfo("America/Vancouver")
+
 def remind_application_deadlines(days_before: int = 2) -> int:
-    """
-    Send a reminder to students with PENDING applications when the TARequest
-    deadline is `days_before` days away.
-    """
-    target = date.today() + timedelta(days=days_before)
+    today_pst = datetime.now(PACIFIC).date()
+    target = today_pst + timedelta(days=days_before)
 
     requests = (TARequest.query
                 .filter(TARequest.is_active == True)
@@ -16,7 +16,6 @@ def remind_application_deadlines(days_before: int = 2) -> int:
 
     total_sent = 0
     for req in requests:
-        # All pending apps for this course
         pending_apps = (TAApplication.query
                         .filter_by(course_id=req.course_id, status=ApplicationStatus.Pending)
                         .all())
