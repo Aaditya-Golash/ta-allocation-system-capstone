@@ -76,7 +76,7 @@ def create_app(test_config=None):
 
 
     app.config['SECURITY_RECOVERABLE'] = True
-    app.config['SECURITY_RESET_PASSWORD_TEMPLATE'] = 'security/reset_password.html'
+    app.config['SECURITY_RESET_PASSWORD_TEMPLATE'] = 'security/custom_reset_password.html'
     app.config['SECURITY_FORGOT_PASSWORD_TEMPLATE'] = 'security/custom_password_recovery.html'
     app.config['SECURITY_RESET_PASSWORD_WITHIN'] = "1 days"
     app.config['SECURITY_SEND_PASSWORD_RESET_EMAIL'] = True
