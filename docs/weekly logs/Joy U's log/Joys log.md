@@ -1084,7 +1084,7 @@ Due to schedule conflicts, we were unable to have a team sync-up this cycle, whi
 ## Saturday (7/19)
 
 ### Timesheet
-<img width="1339" height="292" alt="Image" src="https://github.com/user-attachments/assets/c0ef6fa8-ea58-466f-b51f-248be0511e09" />
+<img width="1336" height="169" alt="Image" src="https://github.com/user-attachments/assets/2a16fcc4-bc37-4fee-9d69-c6f4f9e24a43" />
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Started working on Audit Log popup.
