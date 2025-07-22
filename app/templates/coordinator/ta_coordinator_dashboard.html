@@ -103,14 +103,15 @@
             <td>{{ course.course_code }}</td>
             <td>
               {% if assignment %}
-                {% if assignment.status == 'Accepted' %}
+                {% set st = assignment.status.value %}
+                {% if st == 'Accepted' %}
                   <span class="status-badge active">Hired</span>
-                {% elif assignment.status == 'Pending' %}
+                {% elif st == 'Pending' %}
                   <span class="status-badge inactive">Pending</span>
-                {% elif assignment.status == 'Declined' %}
+                {% elif st == 'Declined' %}
                   <span class="status-badge declined">Declined</span>
                 {% else %}
-                  <span class="status-badge unassigned">{{ assignment.status }}</span>
+                  <span class="status-badge unassigned">{{ st }}</span>
                 {% endif %}
               {% else %}
                 <span class="status-badge unassigned">Unassigned</span>
