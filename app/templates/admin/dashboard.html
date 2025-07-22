@@ -17,37 +17,61 @@
             {% endif %}
         {% endwith %}
     </div>
-    <div class="search-bar">
-        <select>
-            <option>All Actions</option>
-            <option>Application Submitted</option>
-            <option>TA Request Submitted</option>
-            <option>TA Allocated</option>
+    <form method="POST" action="{{ url_for('admin.admin_dashboard') }}">
+        <div class="search-bar">
+            <select name="action_label">
+            <option {% if request.form.get('action_label') == 'All Actions' %}selected{% endif %}>All Actions</option>
+            <option {% if request.form.get('action_label') == 'Account Creation' %}selected{% endif %}>Account Creation</option>
+            <option {% if request.form.get('action_label') == 'Login' %}selected{% endif %}>Login</option>
+            <option {% if request.form.get('action_label') == 'Account Update' %}selected{% endif %}>Account Update</option>
+            <option {% if request.form.get('action_label') == 'Account Deactivation' %}selected{% endif %}>Account Deactivation</option>
+            <option {% if request.form.get('action_label') == 'Account Activation' %}selected{% endif %}>Account Activation</option>
+            <option {% if request.form.get('action_label') == 'Application Submission' %}selected{% endif %}>Application Submission</option>
+            <option {% if request.form.get('action_label') == 'TA Request Creation' %}selected{% endif %}>TA Request Creation</option>
+            <option {% if request.form.get('action_label') == 'TA Request Update' %}selected{% endif %}>TA Request Update</option>
+            <option {% if request.form.get('action_label') == 'TA Allocation' %}selected{% endif %}>TA Allocation</option>
         </select>
-        <input type="text" placeholder="Search by name…">
-        <input type="date">
-        <input type="date">
-        <button>Apply</button>
-    </div>
+            <input type="text" name="query" placeholder="Search by name…" value="{{ request.form.get('query', '') }}">
+            <input type="date" name="date_from" value="{{ request.form.get('date_from', '') }}">
+            <input type="date" name="date_to" value="{{ request.form.get('date_to', '') }}">
+            <button type="submit">Apply</button>
+        </div>
+    </form>
     <div class="course-container">
         <table>
             <thead>
             <tr><th>Timestamp</th><th>Action Type</th><th>Performed By</th></tr>
             </thead>
             <tbody>
-            {% for logs in audit_logs %}
-            <tr>
-                <td>{{ logs.timestamp }}</td>
-                <td>{{ logs.action_type.value }}</td>
-                <td>
-                    {% if logs.generated_by_user %}
-                        {{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}
-                    {% else %}
-                        Unknown User
-                    {% endif %}
-                </td>
-            </tr>
-            {% endfor %}
+            {% if not audit_logs %}
+                <tr>
+                    <td colspan="3">
+                        <p class="no-data-message">No logs found.</p>
+                    </td>
+                </tr>
+            {% else %}
+                {% for logs in audit_logs %}
+                <tr class="log-row"
+                    data-time="{{ logs.timestamp.strftime('%Y-%m-%d %H:%M') }}"
+                    data-action="{{ logs.action_type.value }}"
+                    data-user="{% if logs.generated_by_user %}{{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}{% else %}Unknown User{% endif %}"
+                    data-description="{{ logs.description|default('No description available') }}">
+                    <td>{{ logs.timestamp }}</td>
+                    <td>
+                        <span class="action-badge {{ logs.action_type.value|lower|replace(' ', '-') }}">
+                            {{ logs.action_type.value }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if logs.generated_by_user %}
+                            {{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}
+                        {% else %}
+                            Unknown User
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            {% endif %}
             </tbody>
         </table>
     </div>
@@ -147,8 +171,22 @@
         </div>
     </div>
 </div>
+<div id="modal-overlay" class="hidden"></div>
+
+<div id="log-modal" class="modal hidden">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h3>Log Details</h3>
+    <p><strong>Time:</strong> <span id="log-time"></span></p>
+    <p><strong>Action Type:</strong> <span id="log-action" class="action-badge"></span></p>
+    <p><strong>Performed By:</strong> <span id="log-user"></span></p>
+    <p><strong>Description:</strong> <span id="log-description"></span></p>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
 <script>
-    document.querySelector("form").addEventListener("submit", function(event) {
+    document.querySelector("form[action='{{ url_for('admin.term_dates') }}']").addEventListener("submit", function(event) {
         let error = "";
 
         function parseDateInput(value) {
@@ -239,6 +277,77 @@
             alert(error);
             event.preventDefault();
         }
+    });
+
+    const modal = document.getElementById("log-modal");
+    const overlay = document.getElementById("modal-overlay");
+
+    document.querySelectorAll(".log-row").forEach(row => {
+        row.addEventListener("click", () => {
+            const logAction = row.dataset.action;
+            const badgeClass = "action-badge " + logAction.toLowerCase().replace(/\s+/g, "-");
+
+            const actionElem = document.getElementById("log-action");
+            actionElem.innerText = logAction;
+            actionElem.className = badgeClass;
+            document.getElementById("log-time").innerText = row.dataset.time;
+            document.getElementById("log-action").innerText = row.dataset.action;
+            document.getElementById("log-user").innerText = row.dataset.user;
+            document.getElementById("log-description").innerText = row.dataset.description;
+
+            modal.classList.remove("hidden");
+            overlay.classList.remove("hidden");
+        });
+    });
+
+    document.querySelector(".close-btn").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        overlay.classList.add("hidden");
+    });
+
+    overlay.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        overlay.classList.add("hidden");
+    });
+
+
+  document.querySelector("#download-btn button").addEventListener("click", () => {
+        const doc = new window.jspdf.jsPDF();
+
+        // Headers: add Description here even if not visible in the table
+        const headers = ["Timestamp", "Action Type", "Performed By", "Description"];
+
+        // Get the table rows
+        const table = document.querySelector("table tbody");
+        if (!table) {
+            alert("No logs found.");
+            return;
+        }
+
+        // Extract rows with data-description from each tr
+        const rows = Array.from(table.querySelectorAll("tr")).map(tr => {
+            // If this row is the 'No logs found' message, skip it
+            if (tr.querySelector(".no-data-message")) return null;
+
+            const timestamp = tr.children[0]?.innerText.trim() || "";
+            const actionType = tr.children[1]?.innerText.trim() || "";
+            const performedBy = tr.children[2]?.innerText.trim() || "";
+            const description = tr.dataset.description || "No description available";
+
+            return [timestamp, actionType, performedBy, description];
+        }).filter(row => row !== null);
+
+        if (rows.length === 0) {
+            alert("No logs to download.");
+            return;
+        }
+
+        doc.autoTable({
+            head: [headers],
+            body: rows,
+        });
+
+        doc.save(`logs_summary_${new Date().toISOString().slice(0,10)}.pdf`);
     });
 </script>
 {% endblock %}

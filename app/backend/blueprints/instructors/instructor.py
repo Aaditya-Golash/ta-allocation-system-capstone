@@ -9,7 +9,6 @@ from sqlalchemy import func
 from app.backend.blueprints.admin.admin import log_action
 from datetime import datetime
 
-
 instructors_bp = Blueprint('instructors', __name__, url_prefix='/instructors')
 
 @instructors_bp.before_request
@@ -26,9 +25,9 @@ def instructor_dashboard():
 
     course_info = []
     for course in courses:
-        assignments = TAAssignment.query.filter_by(course_id=course.id, is_active=True).all()
-        lab_count = LabSchedule.query.filter_by(course_id=course.id).count()
-        assigned_tas = len(assignments)
+        assignments    = TAAssignment.query.filter_by(course_id=course.id, is_active=True).all()
+        lab_count      = LabSchedule.query.filter_by(course_id=course.id).count()
+        assigned_tas   = len(assignments)
 
         # Determine request status
         all_requests = TARequest.query.filter_by(
@@ -46,30 +45,27 @@ def instructor_dashboard():
             status = "In Progress"
 
         assigned_students = [
-            User.query.get(a.student_id)
-            for a in assignments
+            User.query.get(a.student_id) for a in assignments
         ]
 
-        # Grab newest request + response for this instructor
+        # Grab newest request + response
         latest_req = (
-            TARequest
-            .query
-            .filter_by(course_id=course.id, instructor_id=instructor_id, is_active=True)
-            .order_by(TARequest.id.desc())
-            .first()
+            TARequest.query
+                     .filter_by(course_id=course.id, instructor_id=instructor_id, is_active=True)
+                     .order_by(TARequest.id.desc())
+                     .first()
         )
         requested_count = 0
-        response_data = {}
+        response_data   = {}
         if latest_req:
             latest_resp = (
-                InstructorRequestResponse
-                .query
-                .filter_by(request_id=latest_req.id)
-                .order_by(InstructorRequestResponse.id.desc())
-                .first()
+                InstructorRequestResponse.query
+                                          .filter_by(request_id=latest_req.id)
+                                          .order_by(InstructorRequestResponse.id.desc())
+                                          .first()
             )
             if latest_resp and latest_resp.r_responses_details:
-                response_data = latest_resp.r_responses_details or {}
+                response_data = latest_resp.r_responses_details
                 try:
                     requested_count = int(response_data.get("num_tas", 0))
                 except (TypeError, ValueError):
@@ -97,30 +93,33 @@ def instructor_requests(course_id):
         is_active=True
     ).first()
 
-    course_code = request.args.get("course_code", "")
+    course_code  = request.args.get("course_code", "")
     course_title = request.args.get("course_title", "")
 
     if request.method == 'POST':
         # Parse form data
         cid = request.form.get('course_id')
+        course = Course.query.get(course_id)
+
         try:
-            course_id = int(cid)
+            course_id = int(course_id_str)
         except (TypeError, ValueError):
-            course_id = 0
-        if course_id == 0:
             try:
                 course_id = int(request.form.get('selected_course_id', 0))
             except (TypeError, ValueError):
                 course_id = 0
 
-        num_tas = request.form.get('numTAs')
-        min_gpa = request.form.get('minGPA')
-        min_grade = request.form.get('minGrade')
-        how_recent = request.form.get('howRecent')
+        # Fetch Course object for logs & flash
+        course = Course.query.get(course_id)
+
+        num_tas        = request.form.get('numTAs')
+        min_gpa        = request.form.get('minGPA')
+        min_grade      = request.form.get('minGrade')
+        how_recent     = request.form.get('howRecent')
         academic_level = request.form.get('academicLevel')
         has_tad_before = bool(request.form.get('hasTAdBefore'))
-        min_rating = request.form.get('minRating')
-        roles = request.form.getlist('roles')
+        min_rating     = request.form.get('minRating')
+        roles          = request.form.getlist('roles')
 
         response_data = {
             "num_tas": num_tas,
@@ -145,11 +144,12 @@ def instructor_requests(course_id):
                     r_responses_details=response_data
                 )
                 db.session.add(new_resp)
+
             log_action(
                 current_user.id,
                 datetime.now(),
                 ActionType.UPDATE_REQUEST,
-                f"Instructor {current_user.firstname} {current_user.lastname} updated TA request for course {course_code} - {course_title}."
+                f"Instructor ID:{current_user.id} updated TA request for {course.course_code} - {course.title}."
             )
         else:
             ta_request = TARequest(
@@ -160,37 +160,41 @@ def instructor_requests(course_id):
             )
             db.session.add(ta_request)
             db.session.flush()
+
             new_resp = InstructorRequestResponse(
                 request_id=ta_request.id,
                 r_question_id=1,
                 r_responses_details=response_data
             )
             db.session.add(new_resp)
+
             log_action(
                 current_user.id,
                 datetime.now(),
                 ActionType.REQUEST,
-                f"Instructor {current_user.firstname} {current_user.lastname} updated TA request for course {course_code} - {course_title}."
+                f"Instructor ID:{current_user.id} created TA request for {course_code} - {course_title}."
             )
+
         db.session.commit()
-        flash('TA request submitted/updated.', 'success')
-        course = Course.query.get(course_id)
+
         if course:
-            flash(f"Request for Course '{course.course_code} - {course.title}' submitted successfully!", 'success')
+            flash(f"Request for Course '{course.course_code} - {course.title}' submitted successfully!", "success")
+        else:
+            flash("TA request submitted/updated.", "success")
+
         return redirect(url_for('instructors.dashboard'))
 
     # GET: prefill existing response
     existing_response_data = {}
     if ta_request:
         latest_resp = (
-            InstructorRequestResponse
-            .query
-            .filter_by(request_id=ta_request.id)
-            .order_by(InstructorRequestResponse.id.desc())
-            .first()
+            InstructorRequestResponse.query
+                                      .filter_by(request_id=ta_request.id)
+                                      .order_by(InstructorRequestResponse.id.desc())
+                                      .first()
         )
         if latest_resp and latest_resp.r_responses_details:
-            existing_response_data = latest_resp.r_responses_details or {}
+            existing_response_data = latest_resp.r_responses_details
 
     # Historical requests
     all_reqs = TARequest.query.filter_by(
@@ -201,9 +205,9 @@ def instructor_requests(course_id):
     for req in all_reqs:
         req.request_responses = (
             InstructorRequestResponse.query
-            .filter_by(request_id=req.id)
-            .order_by(InstructorRequestResponse.id.desc())
-            .all()
+                                      .filter_by(request_id=req.id)
+                                      .order_by(InstructorRequestResponse.id.desc())
+                                      .all()
         )
 
     courses = Course.query.filter_by(instructor_id=instructor_id, is_active=True).all()
@@ -224,45 +228,45 @@ def ta_reviews(ta_id, course_id):
     if not ta:
         return "TA not found", 404
     if request.method == 'POST':
-        overall = request.form.get('overall_rating')
-        q_1 = request.form.get('q1')
-        q_2 = request.form.get('q2')
-        q_3 = request.form.get('q3')
-        q_4 = request.form.get('q4')
-        q_5 = request.form.get('q5')
-        comment = request.form.get('comments')
+        overall  = request.form.get('overall_rating')
+        q_1      = request.form.get('q1')
+        q_2      = request.form.get('q2')
+        q_3      = request.form.get('q3')
+        q_4      = request.form.get('q4')
+        q_5      = request.form.get('q5')
+        comment  = request.form.get('comments')
 
         review_details = {
-            "timeliness": q_1,
-            "understanding": q_2,
-            "communication": q_3,
+            "timeliness":     q_1,
+            "understanding":  q_2,
+            "communication":  q_3,
             "recommendation": q_4,
-            "interaction": q_5,
-            "comments": comment
+            "interaction":    q_5,
+            "comments":       comment
         }
-        assignment = TAAssignment.query.filter_by(student_id=ta.id, course_id=course_id, is_active=True).first()
+        assignment = TAAssignment.query.filter_by(
+            student_id=ta.id,
+            course_id=course_id,
+            is_active=True
+        ).first()
         if assignment:
             review = TAReview(
-                student_id=ta.id,
-                course_id=course_id,
-                ta_assignment_id=assignment.id,
-                reviewer_id=current_user.id,
-                action="Review Submitted",
-                content=comment,
-                rating=int(overall) if overall else None,
-                review_details=review_details,
-                is_active=True
+                student_id      = ta.id,
+                course_id       = course_id,
+                ta_assignment_id= assignment.id,
+                reviewer_id     = current_user.id,
+                action          = "Review Submitted",
+                content         = comment,
+                rating          = int(overall) if overall else None,
+                review_details  = review_details,
+                is_active       = True
             )
             db.session.add(review)
             db.session.commit()
             flash("Review submitted successfully!", "success")
         return redirect(url_for('instructors.ta_profile', ta_id=ta.id, course_id=course_id))
 
-    return render_template(
-        'instructor/ta_reviews.html',
-        ta=ta,
-        course_id=course_id
-    )
+    return render_template('instructor/ta_reviews.html', ta=ta, course_id=course_id)
 
 @instructors_bp.route('/profile/<int:ta_id>/<int:course_id>')
 def ta_profile(ta_id, course_id):
@@ -270,17 +274,15 @@ def ta_profile(ta_id, course_id):
     if not ta:
         return "TA not found", 404
 
-    average_rating = (
-        db.session.query(func.avg(TAReview.rating))
-        .filter(TAReview.student_id == ta_id)
+    average_rating = db.session.query(func.avg(TAReview.rating)) \
+        .filter(TAReview.student_id == ta_id) \
         .scalar()
-    )
     average_rating = round(average_rating, 1) if average_rating is not None else None
 
     comments = [
         c[0] for c in db.session.query(TAReview.content)
-        .filter(TAReview.student_id == ta_id)
-        .all()
+                              .filter(TAReview.student_id == ta_id)
+                              .all()
     ]
 
     return render_template(
@@ -308,7 +310,7 @@ def complete_request(req_id):
     if req.instructor_id != current_user.id:
         abort(403)
     # mark filled and hide from dashboard
-    req.status = TARequestStatus.Filled
+    req.status    = TARequestStatus.Filled
     req.is_active = False
     db.session.commit()
     flash('Request marked as completed.', 'success')
