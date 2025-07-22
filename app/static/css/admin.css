@@ -195,54 +195,62 @@
   margin-top: 1rem;
 }
 
-.action-badge {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 12px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #fff;
-  text-transform: capitalize;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
-  user-select: none;
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
-.action-badge.account-created {
-  background-color: #2196F3;
+.status-badge.logged-in {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
 }
 
-.action-badge.logged-in {
-  background-color: #4CAF50;
+.status-badge.account-activated {
+  background: #e0f2f1;
+  color: #00695c;
+  border: 1px solid #b2dfdb;
 }
 
-.action-badge.account-activated {
-  background-color: #009688;
+.status-badge.account-deactivated {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
 }
 
-.action-badge.account-deactivated {
-  background-color: #f44336;
+.status-badge.account-updated {
+  background: #fff8e1;
+  color: #ff8f00;
+  border: 1px solid #ffe082;
 }
 
-.action-badge.account-updated {
-  background-color: #FFC107;
+.status-badge.ta-request-updated {
+  background: #f5f5f5;
+  color: #424242;
+  border: 1px solid #bdbdbd;
 }
 
-.action-badge.ta-request-updated {
-  background-color: #9E9E9E;
+.status-badge.ta-request-created {
+  background: #e8eaf6;
+  color: #303f9f;
+  border: 1px solid #c5cae9;
 }
 
-.action-badge.ta-request-created {
-  background-color: #3F51B5;
+.status-badge.ta-application-submitted {
+  background: #f3e5f5;
+  color: #6a1b9a;
+  border: 1px solid #ce93d8;
 }
 
-.action-badge.ta-application-submitted {
-  background-color: #9C27B0;
+.status-badge.ta-allocated {
+  background: #eceff1;
+  color: #37474f;
+  border: 1px solid #b0bec5;
 }
 
-.action-badge.ta-allocated {
-  background-color: #607D8B;
-}
 
 /* Date-picker row layout */
 .date-row {
