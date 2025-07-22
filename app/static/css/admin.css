@@ -347,7 +347,7 @@
 
 .term-card button {
   align-self: flex-end;
-  background-color: #3F51B5;
+  background-color: #002145;
   color: white;
   border: none;
   border-radius: 6px;
@@ -359,7 +359,7 @@
 }
 
 .term-card button:hover {
-  background-color: #303F9F;
+  background-color: #133c65;
 }
 
 #download-btn {
