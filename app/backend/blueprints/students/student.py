@@ -4,7 +4,7 @@ from flask_security import auth_required, current_user
 from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
 from sqlalchemy.orm import aliased
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
 from app.backend.notifications_service import notify_user
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
@@ -303,12 +303,15 @@ def availability():
         StudentAvailability.query.filter_by(user_id=user_id).delete()
 
         for entry in selected:
-            day, time = entry.split('_')
+            day_str, time_str = entry.split('_')
+            start_t = datetime.strptime(time_str, "%H:%M").time()                     # proper Python time
+            end_t   = (datetime.combine(date.today(), start_t) + timedelta(hours=1)).time()
+
             new_slot = StudentAvailability(
                 user_id=user_id,
-                day_of_week=day,
-                start_time=time,
-                end_time=(datetime.strptime(time, "%H:%M") + timedelta(hours=1)).time()
+                day_of_week=DayOfWeek[day_str],   # enum member, not raw string
+                start_time=start_t,
+                end_time=end_t
             )
             db.session.add(new_slot)
 
