@@ -14,7 +14,7 @@
 
 
 ### Summary Dashboard:
-[View the PDF]([Clockify_Time_Report_Summary_07_18_2025-07_21_2025.pdf](https://github.com/user-attachments/files/21371337/Clockify_Time_Report_Summary_07_18_2025-07_21_2025.pdf))
+[View the PDF](https://github.com/user-attachments/files/21371337/Clockify_Time_Report_Summary_07_18_2025-07_21_2025.pdf)
 
 ### Individual Summary: 
 
