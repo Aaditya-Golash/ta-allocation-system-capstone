@@ -4,6 +4,7 @@ from flask_security import SQLAlchemyUserDatastore, current_user
 import os
 import mysql.connector
 from pprint import pformat
+from zoneinfo import ZoneInfo
 
 import json as _json
 import flask.json
@@ -15,6 +16,10 @@ from app.extensions import db, security
 from app.seed import seed
 from app.models import User, Role
 from app.backend.forms.signup_form import ExtendedRegisterForm
+from app.backend.notifications import notifications_bp
+from apscheduler.schedulers.background import BackgroundScheduler
+import atexit
+from app.backend.deadlines import remind_application_deadlines
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
@@ -34,8 +39,8 @@ def create_app(test_config=None):
         template_folder='templates'
     )
 
-    
-    
+
+
     @app.route('/static/css/<path:filename>')
     def css_static(filename):
         return send_from_directory(css_path, filename)
@@ -96,6 +101,25 @@ def create_app(test_config=None):
 
     db.init_app(app)
     register_blueprints(app)
+    app.register_blueprint(notifications_bp)
+
+    # ─── APScheduler: run every 5 minutes ───────────────────────────────────────────
+    if not app.debug or os.environ.get("WERKZEUG_RUN_MAIN") == "true":
+        scheduler = BackgroundScheduler(daemon=True, timezone=ZoneInfo("America/Vancouver"))
+
+        def _deadline_job():
+            with app.app_context():
+                remind_application_deadlines(days_before=2)
+
+        scheduler.add_job(
+            _deadline_job,
+            trigger='interval',
+            minutes=5,
+            id='deadline_reminder',
+            replace_existing=True
+        )
+        scheduler.start()
+        atexit.register(lambda: scheduler.shutdown(wait=False))
 
         # ─── 404 ERROR HANDLER ────────────────────────────────────────────────────────
     # Renders a custom “Page Not Found” template, with a back‐link
@@ -195,7 +219,7 @@ def create_app(test_config=None):
         cursor.close()
         conn.close()
         return jsonify(tas)
-    
+
     create_database(app)
 
     return app
