@@ -1,16 +1,49 @@
 from app.extensions import db
 from flask import flash, abort
 import secrets
-from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview, Date)
+from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview, Date, ActionType, AuditLog)
 from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
-from sqlalchemy import or_, and_
+from sqlalchemy import or_, and_, func
 from datetime import datetime
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
 # get the user role as a part of the query
 
+# ==========Audit Log==========
+ACTION_LABEL_TO_ENUM = {
+    "Account Creation": ActionType.NEW_USER,
+    "Login": ActionType.LOGIN,
+    "Account Activation": ActionType.ACTIVATE,
+    "Account Deactivation": ActionType.DEACTIVATE,
+    "Account Update": ActionType.UPDATE_ACCOUNT,
+    "Application Submission": ActionType.APPLICATION,
+    "TA Request Creation": ActionType.REQUEST,
+    "TA Request Update": ActionType.UPDATE_REQUEST,
+    "TA Allocation": ActionType.ASSIGNMENT,
+}
+
+def search_logs(query, date_from=None, date_to=None, action_label=None):
+    filters = []
+    if query:
+        users = get_users(name=query)
+        if users:
+            filters.append(AuditLog.user_id == users[0]['id'])
+        else:
+            return AuditLog.query.filter(False).order_by(AuditLog.timestamp.desc())
+
+    if date_from:
+        filters.append(AuditLog.timestamp >= date_from)
+    if date_to:
+        filters.append(AuditLog.timestamp <= date_to)
+
+    if action_label and action_label != "All Actions":
+        action_type = ACTION_LABEL_TO_ENUM.get(action_label)
+        if action_type:
+            filters.append(AuditLog.action_type == action_type)
+
+    return AuditLog.query.filter(*filters).order_by(AuditLog.timestamp.desc())
 # ==========Dates==========
 
 def set_term_date(data):
@@ -192,7 +225,7 @@ class UserCreationError(Exception):
      pass
 
 
-def create_new_user(firstname, lastname, email, password, role, student_number=None, student_program=None, student_year=None):
+def create_new_user(firstname, lastname, email, password, selected_roles, student_number=None, student_program=None, student_year=None):
      
     if User.query.filter_by(email=email).first():
          raise UserCreationError(f"A user with the email '{email}' already exists")
@@ -204,31 +237,37 @@ def create_new_user(firstname, lastname, email, password, role, student_number=N
             email=email,
             password = hash_password(password),
             fs_uniquifier = secrets.token_hex(32)
-            # role=RoleEnum[role]
         )
 
-        if role == '1':
+        if 1 in selected_roles:
             new_user.student_number = student_number
             new_user.student_program = student_program
             new_user.student_year = student_year
 
         db.session.add(new_user)
         db.session.flush()
+        roles = []
 
-        role=Role.query.filter_by(id=int(role)).first()
-        new_user_role = UserRole(user_id=new_user.id, role_id=role.id)
-        
-        db.session.add(new_user_role)
+        for role_id in selected_roles:
+            new_user_role = UserRole(user_id=new_user.id, role_id=role_id, created_at=datetime.now())
+            db.session.add(new_user_role)
+            role = Role.query.filter_by(id=role_id).first()
+            if role:
+                roles.append(role.name)
+
+        roles_str = ", ".join(roles)
+
         db.session.commit()
 
-        return new_user
+        return new_user, roles_str
     
     except Exception as e:
-         db.session.rollback()
-         raise UserCreationError(f"Could not create user due to error: {e}")
+        db.session.rollback()
+        flash(f"Error creating user: {e}", "error")
+        raise UserCreationError(f"Could not create user due to error: {e}")
 
 
-def edit_user_profile(user_id, firstname, lastname, email, role, student_program=None, student_year=None):
+def edit_user_profile(user_id, firstname, lastname, email, selected_roles, student_number=None, student_program=None, student_year=None):
     print("Entered edit_user_profile")
 
     user_to_edit = db.session.get(User, user_id)
@@ -240,20 +279,20 @@ def edit_user_profile(user_id, firstname, lastname, email, role, student_program
         user_to_edit.lastname = lastname
         user_to_edit.email = email
 
-        user_role = UserRole.query.filter_by(user_id=user_id).first()
+        UserRole.query.filter_by(user_id=user_id).delete()
 
-        if user_role.role_id != int(role):
-            user_role.role_id = int(role)
-            print("Role updated.")
+        for role_id in selected_roles:
+            new_user_role = UserRole(user_id=user_id, role_id=role_id, created_at=datetime.now())
+            db.session.add(new_user_role)
 
-        if role == '1':
+        if 1 in selected_roles:
+            user_to_edit.student_number = student_number
             user_to_edit.student_program = student_program
             user_to_edit.student_year = student_year
         else:
             user_to_edit.student_program = None
             user_to_edit.student_year = None
         
-        db.session.add(user_role)
         db.session.add(user_to_edit)
         db.session.commit()
     

@@ -44,20 +44,25 @@
     <table>
       <thead>
         <tr>
-          <th>Name</th><th>Email</th><th>Role</th><th>Actions</th>
+          <th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Actions</th>
         </tr>
       </thead>
       <tbody>
       {% if users %}
         {% for info in users %}
           <tr>
-            <td><a href="{{ url_for('admin.user_profile', user_id=info.id, role_param=info.role) }}">{{ info.firstname }} {{ info.lastname }}</a></td>
+            <td>{{ info.id }}</td>
+            <td><a href="{{ url_for('admin.user_profile', user_id=info.id) }}">{{ info.firstname }} {{ info.lastname }}</a></td>
             <td>{{ info.email }}</td>
-            <td>{{ info.role }}</td>
+            {% if info.role == None %}
+              <td>N/A</td>
+            {% else %}
+              <td>{{ info.role }}</td>
+            {% endif %}
           {% if info.role != 'admin' and info.id != current_user_id%}
               {% if info.active %}
                 <td>
-                  <form method="GET" action="{{ url_for('admin.edit_user', user_id=info.id, role=info.role) }}" style="display:inline;">
+                  <form method="GET" action="{{ url_for('admin.edit_user', user_id=info.id)}}" style="display:inline;">
                     <button type="submit">Edit</button>
                   </form>
                   <form method="POST" action="{{ url_for('admin.deactivate_user', user_id=info.id) }}" style="display:inline;">
