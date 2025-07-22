@@ -24,7 +24,7 @@
 ### Timesheet
 
 <img width="1366" height="389" alt="image" src="https://github.com/user-attachments/assets/5258d9e6-9629-4415-9028-6fe7fac63784" />
-<sub> includes Tuesday because of time spilling over past midnight into the next day </sub>
+<sub> *includes Tuesday because of time spilling over past midnight into the next day* </sub>
 
 
 ### Current Tasks (Provide sufficient detail)
