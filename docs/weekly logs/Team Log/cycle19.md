@@ -78,6 +78,8 @@ This cycle we worked on resolving bugs and adding testing, as well as resuming d
 - The automated testing framework is under review [#272](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/272).
 - Testing for notifications is up in [#467](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/467)
 - All PRs introducing new features now accompanied with testing.
+  
+<img width="1347" height="335" alt="Screenshot 2025-07-22 at 09 33 07" src="https://github.com/user-attachments/assets/ae15aa9e-9404-4adb-b344-9934081f8cb1" />
 
 ## Overview:
 
