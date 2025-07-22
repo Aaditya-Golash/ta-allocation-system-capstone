@@ -99,10 +99,8 @@ def instructor_requests(course_id):
     if request.method == 'POST':
         # Parse form data
         cid = request.form.get('course_id')
-        course = Course.query.get(course_id)
-
         try:
-            course_id = int(course_id_str)
+            course_id = int(cid)
         except (TypeError, ValueError):
             try:
                 course_id = int(request.form.get('selected_course_id', 0))
