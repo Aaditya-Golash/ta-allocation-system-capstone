@@ -110,6 +110,7 @@ def create_app(test_config=None):
             'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
             'instructor': ('instructors.dashboard',     'Instructor'),
             'student':    ('students.candidate_home',   'Student'),
+
             'admin':      ('admin.admin_dashboard',     'Admin'),
         }
 
@@ -143,7 +144,9 @@ def create_app(test_config=None):
         role_map = {
             'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
             'instructor': ('instructors.dashboard',     'Instructor'),
+
             'student':    ('students.candidate_home',   'Student'),
+
             'admin':      ('admin.admin_dashboard',     'Admin'),
         }
 

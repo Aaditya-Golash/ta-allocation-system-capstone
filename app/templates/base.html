@@ -12,6 +12,7 @@
 <div class="app-container">
 
       {% if current_user.is_authenticated and not hide_sidebar %}
+
     {% include 'sidebar.html' %}
   {% endif %}
 
