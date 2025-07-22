@@ -1071,7 +1071,7 @@ Due to schedule conflicts, we were unable to have a team sync-up this cycle, whi
 ## Friday (7/18)
 
 ### Timesheet
-<img width="1336" height="169" alt="Image" src="https://github.com/user-attachments/assets/4aa6cc11-cd83-44e7-b092-8d43930b538a" />
+<img width="1337" height="231" alt="Image" src="https://github.com/user-attachments/assets/be124bc2-dc76-4f93-bdde-771565442ea2" />
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Attended meetings with team and with TA.
@@ -1108,19 +1108,23 @@ Due to schedule conflicts, we were unable to have a team sync-up this cycle, whi
 ## Monday (7/14)
 
 ### Timesheet
-<img width="1336" height="355" alt="Image" src="https://github.com/user-attachments/assets/18b60330-2d97-4303-a68f-52587236017b" />
+<img width="1333" height="169" alt="Image" src="https://github.com/user-attachments/assets/aac413f3-6b0a-4a1b-8589-33faaf7e6f48" />
 
 ### Current Tasks (Provide sufficient detail)
-* #1: Implemented setting page which both Admin and Coordinator can use.
-* #2: Wrote down my personal log
+* #1: Implemented setting page which both Admin and Coordinator can use [#463](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/463).
+* #2: Wrote down my personal log.
 
 --- 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
 Reflection:
-
+This cycle went well overall. I was able to complete several key feature implementations, including the Role Management functionality, the Audit Log popup with filtering and download, and the Setting page for both Admins and Coordinators.The functionality I implemented was tested and integrated smoothly.
 
 Retrospective:
+The process is progressing well, but one area we fell short on was completing the Student Portal. While the frontend is mostly done, we weren’t able to fully wrap it up this cycle. For the next cycle, we plan to split up remaining tasks more strategically so we can finalize the Student Portal while also beginning work on the Coordinator Portal in parallel. 
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Review PRs currently open.
+- Devide work among the team.
+- Fix bugs in the Admin Portal based on the feedback from Testing Event.
