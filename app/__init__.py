@@ -106,14 +106,6 @@ def create_app(test_config=None):
     # mail config for Flask-Security
     app.config['SECURITY_EMAIL_SENDER'] = 'no-reply@localhost'
 
-    print("\n" + "="*50)
-    print("      !!! DEBUGGING FLASK-SECURITY CONFIG !!!")
-    print(f"Reset Form in Config: {app.config.get('SECURITY_RESET_PASSWORD_FORM')}")
-    print(f"Reset Template in Config: {app.config.get('SECURITY_RESET_PASSWORD_TEMPLATE')}")
-    print("="*50 + "\n")
-
-
-
     # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)
     # register user handler is being called in the init and not in the app config because the handler needs to interact with the user before it is saved
