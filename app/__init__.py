@@ -72,8 +72,16 @@ def create_app(test_config=None):
 
     # Flask-Security service configs. Currently set to false for now
     app.config['SECURITY_SEND_REGISTER_EMAIL'] = False
-    app.config['SECURITY_RECOVERABLE'] = False
     app.config['SECURITY_CHANGEABLE'] = False
+
+
+    app.config['SECURITY_RECOVERABLE'] = True
+    app.config['SECURITY_RESET_PASSWORD_TEMPLATE'] = 'security/reset_password.html'
+    app.config['SECURITY_FORGOT_PASSWORD_TEMPLATE'] = 'security/forgot_password.html'
+    app.config['SECURITY_RESET_PASSWORD_WITHIN'] = "1 days"
+    app.config['SECURITY_SEND_PASSWORD_RESET_EMAIL'] = True
+    app.config['SECURITY_SEND_PASSWORD_RESET_NOTICE_EMAIL'] = True
+    
 
     # Specifying custom templates
     app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'security/custom_login.html'
