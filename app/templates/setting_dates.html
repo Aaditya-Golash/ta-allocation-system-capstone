@@ -131,7 +131,7 @@
       <p><strong>TA Request:</strong>{% if term.ta_request_start and term.ta_request_end %} {{ term.ta_request_start }} → {{ term.ta_request_end }} {% else %} N/A {% endif %}</p>
       <p><strong>Student Application:</strong>{% if term.application_start and term.application_end %} {{ term.application_start }} → {{ term.application_end }} {% else %} N/A {% endif %}</p>
     </div>
-    <form method="POST" action="{{ url_for('admin.manage_term') }}">
+    <form method="POST" action="{{ url_for('admin.manage_term') if has_admin_role else url_for('ta_coordinator.coordinator_manage_term') }}">
       <input type="hidden" name="term_id" value="{{ term.id }}">
       <button type="submit" name="action" value="toggle_term" class="btn-primary"
         onclick="return confirm('Are you sure you want to change the status of {{ term.name }}?')">

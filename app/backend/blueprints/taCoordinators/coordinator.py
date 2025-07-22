@@ -4,7 +4,7 @@ from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequ
 from flask_login import current_user
 from flask_security import auth_required
 from datetime import date, datetime
-from app.backend.blueprints.admin.services import set_term_date
+from app.backend.blueprints.admin.services import set_term_date, manage_term_dates
 # from markupsafe import escape
 import re
 from sqlalchemy import func, case
@@ -110,6 +110,19 @@ def coordinator_term_dates():
     success, message = set_term_date(request.form)
     flash(message, "success" if success else "danger")
     return redirect(request.referrer or url_for('ta_coordinator.set_dates'))
+
+
+@ta_coordinators_bp.route("/manage-term", methods=["POST"])
+def coordinator_manage_term():
+    role_ids = [ur.role_id for ur in UserRole.query.filter_by(user_id=current_user.id).all()]
+    if not any(r in [4, 3] for r in role_ids):
+        abort(403)
+    term_id = request.form.get("term_id")
+    term = manage_term_dates(term_id)
+    status = 'activated' if term.is_active else 'deactivated'    
+    flash(f"Term: {term.name} {status} successfully.", "success")
+    return redirect(request.referrer or url_for('ta_coordinator.set_dates'))
+
 
 
 # View assignment details for a specific course, including instructor request and candidates
