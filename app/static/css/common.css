@@ -2941,9 +2941,24 @@ textarea {
     font-size: 14px;
 }
 
+
+.tech-stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 1.5rem 0;
+}
+
+.tech-list {
+    list-style-type: disc;
+    padding-left: 1.25rem;
+    margin: 0;
+}
+
 .no-data-message {
     text-align: center;
     color: #888;
     padding: 1em;
     font-style: italic;
 }
+
