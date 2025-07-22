@@ -1064,3 +1064,63 @@ Due to schedule conflicts, we were unable to have a team sync-up this cycle, whi
 - Devide work among the team.
 - Keep in mind to do testing for all features.
 - Refactor Admin Portal.
+
+
+# Cycle 19 Fri(7/18) ~ Mon(7/21)
+
+## Friday (7/18)
+
+### Timesheet
+<img width="1336" height="169" alt="Image" src="https://github.com/user-attachments/assets/4aa6cc11-cd83-44e7-b092-8d43930b538a" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended meetings with team and with TA.
+* #2: Implemented Role Management functioality in Admin Portal [#452](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/452).
+* #3: Did a PR Review for [#429](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/429) and [#442](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/442) and [#444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444) and [#429](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/445).
+* #5: Did a peer evaluation.
+
+--- 
+
+## Saturday (7/12)
+
+### Timesheet
+<img width="1339" height="292" alt="Image" src="https://github.com/user-attachments/assets/c0ef6fa8-ea58-466f-b51f-248be0511e09" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Started working on Audit Log popup.
+* #2: Merge develop branch to [#272](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/272) and fixed files.
+* #2: Did a PR Review for [#458](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/458) and [#459](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/459).
+
+--- 
+
+## Sunday (7/13)
+
+### Timesheet
+<img width="1337" height="169" alt="Image" src="https://github.com/user-attachments/assets/d68e521d-5f76-4fef-a7de-b9a83992a7fa" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented Audit Log filtering and download functionality [#462](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/462).
+* #2: Started working on implementing setting page.
+* #3: Did a PR Review for [#460](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/460) and [#461](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/461).
+
+--- 
+
+## Monday (7/14)
+
+### Timesheet
+<img width="1336" height="355" alt="Image" src="https://github.com/user-attachments/assets/18b60330-2d97-4303-a68f-52587236017b" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Implemented setting page which both Admin and Coordinator can use.
+* #2: Wrote down my personal log
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+Reflection:
+
+
+Retrospective:
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
