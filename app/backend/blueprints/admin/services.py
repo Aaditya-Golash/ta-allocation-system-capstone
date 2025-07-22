@@ -12,38 +12,96 @@ from datetime import datetime
 # get the user role as a part of the query
 
 # ==========Audit Log==========
+# ==========Audit Log==========
 ACTION_LABEL_TO_ENUM = {
-    "Account Creation": ActionType.NEW_USER,
-    "Login": ActionType.LOGIN,
+    "Account Creation":   ActionType.NEW_USER,
+    "Login":              ActionType.LOGIN,
     "Account Activation": ActionType.ACTIVATE,
     "Account Deactivation": ActionType.DEACTIVATE,
-    "Account Update": ActionType.UPDATE_ACCOUNT,
+    "Account Update":     ActionType.UPDATE_ACCOUNT,
     "Application Submission": ActionType.APPLICATION,
-    "TA Request Creation": ActionType.REQUEST,
-    "TA Request Update": ActionType.UPDATE_REQUEST,
-    "TA Allocation": ActionType.ASSIGNMENT,
+    "TA Request Creation":    ActionType.REQUEST,
+    "TA Request Update":      ActionType.UPDATE_REQUEST,
+    "TA Allocation":          ActionType.ASSIGNMENT,
 }
 
-def search_logs(query, date_from=None, date_to=None, action_label=None):
-    filters = []
-    if query:
-        users = get_users(name=query)
-        if users:
-            filters.append(AuditLog.user_id == users[0]['id'])
-        else:
-            return AuditLog.query.filter(False).order_by(AuditLog.timestamp.desc())
+def log_action(user_id: int,
+               timestamp: datetime,
+               action_type: ActionType,
+               description: str):
+    """
+    Create and persist a new AuditLog entry.
+    """
+    entry = AuditLog(
+        user_id=user_id,
+        timestamp=timestamp,
+        action_type=action_type,
+        description=description
+    )
+    db.session.add(entry)
+    db.session.commit()
+    return entry
 
-    if date_from:
-        filters.append(AuditLog.timestamp >= date_from)
-    if date_to:
-        filters.append(AuditLog.timestamp <= date_to)
+def search_logs(name_query=None,
+                date_from: datetime = None,
+                date_to: datetime = None,
+                action_label: str = None):
+    """
+    Returns a list of dicts:
+      id, timestamp, action_type (string), performed_by, user_id, description
+    Filters by:
+       - name_query: substring match on firstname or lastname
+       - date_from / date_to: timestamp range
+       - action_label (must be one of keys in ACTION_LABEL_TO_ENUM, or "All Actions")
+    """
+    q = db.session.query(
+        AuditLog.id,
+        AuditLog.timestamp,
+        AuditLog.action_type,
+        AuditLog.user_id,
+        User.firstname,
+        User.lastname,
+        AuditLog.description
+    ).join(User, AuditLog.user_id == User.id)
 
+    # action-type filter
     if action_label and action_label != "All Actions":
         action_type = ACTION_LABEL_TO_ENUM.get(action_label)
-        if action_type:
-            filters.append(AuditLog.action_type == action_type)
+        if action_type is not None:
+            q = q.filter(AuditLog.action_type == action_type)
 
-    return AuditLog.query.filter(*filters).order_by(AuditLog.timestamp.desc())
+    # date range filters
+    if date_from:
+        q = q.filter(AuditLog.timestamp >= date_from)
+    if date_to:
+        q = q.filter(AuditLog.timestamp <= date_to)
+
+    # name search filter
+    if name_query:
+        like_term = f"%{name_query.strip()}%"
+        q = q.filter(
+            or_(
+                User.firstname.ilike(like_term),
+                User.lastname.ilike(like_term)
+            )
+        )
+
+    # most recent first
+    q = q.order_by(AuditLog.timestamp.desc())
+
+    # build and return list of dicts
+    return [
+        {
+            "id":           log_id,
+            "timestamp":    ts,
+            "action_type":  action_type.name,
+            "performed_by": f"{first} {last}",
+            "user_id":      user_id,
+            "description":  desc
+        }
+        for log_id, ts, action_type, user_id, first, last, desc in q.all()
+    ]
+
 # ==========Dates==========
 
 def set_term_date(data):

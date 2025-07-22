@@ -6,7 +6,7 @@ from flask_security.utils import hash_password
 from app.backend.forms.signup_form import ExtendedRegisterForm
 from app.backend.blueprints.auth.services import post_register_handler
 # adjust this import to where you keep your audit‐log helpers:
-from app.backend.services.audit_log import log_action, ActionType
+from app.backend.blueprints.admin.services import log_action, ActionType
 
 from app.extensions import security, db
 

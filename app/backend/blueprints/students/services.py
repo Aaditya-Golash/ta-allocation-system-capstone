@@ -1,0 +1,110 @@
+import os
+from flask import current_app
+from werkzeug.utils import secure_filename
+from app.models import StudentProfile, StudentAvailability
+from app.extensions import db
+from datetime import datetime, timedelta
+
+
+def _get_transcripts_dir():
+    """
+    Ensure and return the transcripts upload directory path.
+    """
+    dir_path = os.path.join(current_app.root_path, 'static', 'uploads', 'transcripts')
+    os.makedirs(dir_path, exist_ok=True)
+    return dir_path
+
+
+def get_student_profile(user_id):
+    """
+    Retrieve the StudentProfile record for the given user_id, or None.
+    """
+    return StudentProfile.query.filter_by(user_id=user_id).first()
+
+
+def save_student_profile(user_id, form_data, transcript_file=None):
+    """
+    Upsert StudentProfile and save transcript file if provided.
+    form_data: dict from build_profile form
+    transcript_file: optional FileStorage for 'transcript_upload'
+    """
+    profile = get_student_profile(user_id)
+    if not profile:
+        profile = StudentProfile(user_id=user_id)
+        db.session.add(profile)
+
+    # Personal & Academic
+    profile.name             = form_data.get('name')
+    profile.student_number   = form_data.get('student_number')
+    profile.employee_id      = form_data.get('employee_id')
+    profile.year_of_study    = form_data.get('year_of_study')
+    profile.program          = form_data.get('program')
+    profile.degree           = form_data.get('degree')
+    profile.faculty          = form_data.get('faculty')
+
+    # Experience & Skills
+    profile.ta_experience    = form_data.get('previous_ta_experience', '')
+    profile.skill            = form_data.get('skills_qualifications', '')
+
+    # Ranked Preferences
+    profile.course_pref      = {
+        'first': form_data.get('first_preference'),
+        'second': form_data.get('second_preference'),
+        'third': form_data.get('third_preference')
+    }
+
+    # Application Info
+    profile.application_info = {
+        'position_type':            form_data.get('position_type'),
+        'term_applying':            form_data.get('term_applying'),
+        'hours_per_week':           form_data.get('hours_per_week'),
+        'resides_in_kelowna':       form_data.get('resides_in_kelowna'),
+        'residence_status':         form_data.get('residence_status'),
+        'full_time_student':        form_data.get('full_time_student'),
+        'other_positions':          form_data.get('other_positions'),
+        'other_positions_description': form_data.get('other_positions_description')
+    }
+
+    # Final Exam
+    profile.final_exam_avail = form_data.get('final_exam_availability')
+    profile.exam_details     = form_data.get('exam_period_details')
+
+    # Handle Transcript Upload
+    if transcript_file:
+        transcripts_dir = _get_transcripts_dir()
+        filename = secure_filename(transcript_file.filename)
+        save_path = os.path.join(transcripts_dir, f"user_{user_id}_{filename}")
+        transcript_file.save(save_path)
+        profile.transcript_filename = os.path.basename(save_path)
+
+    db.session.commit()
+    return profile
+
+
+def save_student_availability(user_id, availability_data):
+    """
+    Persist calendar availability slots to StudentAvailability rows.
+    availability_data: dict of slotKey->True
+    e.g. {'monday_8:00 AM': True, ...}
+    """
+    # Clear existing slots
+    StudentAvailability.query.filter_by(user_id=user_id).delete()
+
+    for slot, val in availability_data.items():
+        if not val:
+            continue
+        day, time = slot.split('_', 1)
+        # parse time like '8:00 AM'
+        t = datetime.strptime(time, '%I:%M %p').time()
+        # one-hour block
+        end_dt = (datetime.combine(datetime.now().date(), t) + timedelta(hours=1)).time()
+        entry = StudentAvailability(
+            user_id=user_id,
+            day_of_week=day.capitalize(),
+            start_time=t,
+            end_time=end_dt
+        )
+        db.session.add(entry)
+
+    db.session.commit()
+    return True

@@ -209,15 +209,27 @@ class InstructorRequestResponse(db.Model):
 class TAApplication(db.Model):
     __tablename__ = "ta_applications"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    student_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
-    course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
-    application_date = Column(TIMESTAMP, server_default=func.now())
-    status = Column(Enum(ApplicationStatus), default=ApplicationStatus.Pending)
-    is_active = Column(Boolean, default=True)
+    id                = Column(Integer, primary_key=True, autoincrement=True)
+    student_id        = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    course_id         = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    application_date  = Column(TIMESTAMP, server_default=func.now())
+    status            = Column(Enum(ApplicationStatus), default=ApplicationStatus.Pending)
+    is_active         = Column(Boolean, default=True)
 
-    student = relationship("User", back_populates="ta_applications")
-    course = relationship("Course", back_populates="ta_applications")
+    # ————————————————
+    # UR4.3: capture the student’s build-profile data at apply time
+    first_pref        = Column(String(16))
+    second_pref       = Column(String(16))
+    third_pref        = Column(String(16))
+    availability      = Column(JSON)
+    position_type     = Column(String(32))
+    term_applying     = Column(String(32))
+    hours_per_week    = Column(Integer)
+    # ————————————————
+
+    student           = relationship("User", back_populates="ta_applications")
+    course            = relationship("Course", back_populates="ta_applications")
+
 
 class TAAssignment(db.Model):
     __tablename__ = "ta_assignments"
@@ -323,14 +335,37 @@ class Date(db.Model):
 class StudentProfile(db.Model):
     __tablename__ = "student_profile"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
-    ta_experience = Column(JSON)
-    skill = Column(JSON)
-    course_pref = Column(JSON)
-    application_info = Column(JSON)
+    id                   = Column(Integer, primary_key=True, autoincrement=True)
+    user_id              = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
 
-    user = relationship("User", back_populates="student_profile")
+    # Personal & Academic Information
+    name                 = Column(String(128), nullable=False)
+    student_number       = Column(String(20), nullable=False)
+    employee_id          = Column(String(32))
+    year_of_study        = Column(String(16), nullable=False)
+    program              = Column(String(128), nullable=False)
+    degree               = Column(String(32), nullable=False)
+    faculty              = Column(String(64), nullable=False)
+
+    # Experience & Skills
+    ta_experience        = Column(JSON, default={})
+    skill                = Column(JSON, default=[])
+
+    # Ranked Preferences & Application Info
+    course_pref          = Column(JSON, default={})
+    application_info     = Column(JSON, default={})
+
+    # Final Exam Availability
+    final_exam_avail     = Column(String(32))
+    exam_details         = Column(Text)
+
+    # Transcript Upload
+    transcript_filename  = Column(String(256))
+
+    # Timestamps
+    updated_at           = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
+
+    user                 = relationship("User", back_populates="student_profile")
 
 class StudentAvailability(db.Model):
     __tablename__ = "student_availability"

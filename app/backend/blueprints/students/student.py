@@ -6,6 +6,9 @@ from app.extensions import db
 from sqlalchemy.orm import aliased
 from datetime import datetime, timedelta
 import json
+from app.backend.blueprints.students.services import (
+    get_student_profile, save_student_profile, save_student_availability
+)
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
 
@@ -22,24 +25,56 @@ def before_students_request():
 
 @students_bp.route('/apply/<int:course_id>', methods=['POST'])
 def apply_to_course(course_id):
-
     student_id = current_user.id
-    
+
     course = Course.query.get_or_404(course_id)
     if not course.is_active:
         return "This course is no longer accepting applications.", 403
-
-    new_application = TAApplication(
+    
+    
+    # Prevent double‐submits
+    existing = TAApplication.query.filter_by(
         student_id=student_id,
-        course_id=course_id,
-        status='Pending',
-        application_date=datetime.now()
+        course_id=course_id
+    ).first()
+    if existing:
+        flash("You’ve already applied to this course.", "info")
+        return redirect(url_for('students.candidate_home'))
+    
+
+    # Load the student's completed profile
+    profile = get_student_profile(student_id)
+    if not profile:
+        flash("Please complete your profile before applying.", "warning")
+        return redirect(url_for('students.build_profile'))
+
+    # Create the application, stamping in all the new fields
+    new_application = TAApplication(
+        student_id     = student_id,
+        course_id      = course_id,
+        status         = ApplicationStatus.Pending,
+        application_date = datetime.utcnow(),
+
+        # UR4.3: carry over ranked prefs
+        first_pref     = profile.course_pref.get('first'),
+        second_pref    = profile.course_pref.get('second'),
+        third_pref     = profile.course_pref.get('third'),
+
+        # UR4.3: carry over calendar availability JSON
+        availability   = profile.availability,
+
+        # UR4.3: carry over key position info
+        position_type  = profile.application_info.get('position_type'),
+        term_applying  = profile.application_info.get('term_applying'),
+        hours_per_week = profile.application_info.get('hours_per_week'),
     )
 
     db.session.add(new_application)
     db.session.commit()
 
+    flash("Your application has been submitted!", "success")
     return redirect(url_for('students.candidate_home'))
+
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
@@ -202,69 +237,80 @@ def candidate_home():
 
 
 @students_bp.route('/build-profile', methods=['GET', 'POST'])
+@login_required
 def build_profile():
-    """Handle build profile page - both display and form submission"""
-    
+    """Handle build/edit profile page."""
+    # POST: save to DB
     if request.method == 'POST':
-        # Handle form submission
         try:
-            # Get form data
-            form_data = {
-                'name': request.form.get('name'),
-                'email': request.form.get('email'),
-                'student_number': request.form.get('student_number'),
-                'employee_id': request.form.get('employee_id'),
-                'year_of_study': request.form.get('year_of_study'),
-                'program': request.form.get('program'),
-                'degree': request.form.get('degree'),
-                'faculty': request.form.get('faculty'),
-                'subject_preferences': request.form.getlist('subject_preferences'),
-                'previous_ta_experience': request.form.get('previous_ta_experience'),
-                'skills_qualifications': request.form.get('skills_qualifications'),
-                'position_type': request.form.get('position_type'),
-                'term_applying': request.form.get('term_applying'),
-                'hours_per_week': request.form.get('hours_per_week'),
-                'resides_in_kelowna': request.form.get('resides_in_kelowna'),
-                'residence_status': request.form.get('residence_status'),
-                'full_time_student': request.form.get('full_time_student'),
-                'other_positions': request.form.get('other_positions'),
-                'other_positions_description': request.form.get('other_positions_description')
-            }
-            
-            # Store profile data in user session or database
-            # For now, storing in session - you can modify to save to database
-            session['student_profile'] = form_data
-            
-            # Clear the new user signup flag since they've completed their profile
+            # Flatten form + file
+            form = request.form.to_dict()
+            transcript = request.files.get('transcript_upload')
+
+            # Persist profile and transcript
+            save_student_profile(current_user.id, form, transcript)
+
+            # Persist calendar availability JSON
+            availability = json.loads(form.get('availability_data', '{}'))
+            save_student_availability(current_user.id, availability)
+
+            # Clear the new‐user flag
             session.pop('new_user_signup', None)
-            
-            # Remove flash message to avoid clutter on login page
+
+            flash("Profile saved successfully!", "success")
             return redirect(url_for('students.candidate_home'))
-            
+
         except Exception as e:
-            flash('Error saving profile. Please try again.', 'error')
+            current_app.logger.error(f"Error saving profile: {e}")
+            flash("Error saving profile. Please try again.", "error")
             return redirect(url_for('students.build_profile'))
-    
-    # GET request - display form
-    # Get existing profile data (from session or database)
-    profile = session.get('student_profile', {})
-    
-    # If profile exists but doesn't match current user, clear it
-    if profile and profile.get('email') and profile.get('email') != current_user.email:
-        session.pop('student_profile', None)
+
+    # GET: load from DB
+    profile_obj = get_student_profile(current_user.id)
+    if profile_obj:
+        # Convert model -> flat dict for your template
+        profile = {
+            'name':                   profile_obj.name,
+            'email':                  current_user.email,
+            'student_number':         profile_obj.student_number,
+            'employee_id':            profile_obj.employee_id,
+            'year_of_study':          profile_obj.year_of_study,
+            'program':                profile_obj.program,
+            'degree':                 profile_obj.degree,
+            'faculty':                profile_obj.faculty,
+            'first_preference':       profile_obj.course_pref.get('first'),
+            'second_preference':      profile_obj.course_pref.get('second'),
+            'third_preference':       profile_obj.course_pref.get('third'),
+            'previous_ta_experience': profile_obj.ta_experience,
+            'skills_qualifications':  profile_obj.skill,
+            'position_type':          profile_obj.application_info.get('position_type'),
+            'term_applying':          profile_obj.application_info.get('term_applying'),
+            'hours_per_week':         profile_obj.application_info.get('hours_per_week'),
+            'resides_in_kelowna':     profile_obj.application_info.get('resides_in_kelowna'),
+            'residence_status':       profile_obj.application_info.get('residence_status'),
+            'full_time_student':      profile_obj.application_info.get('full_time_student'),
+            'other_positions':        profile_obj.application_info.get('other_positions'),
+            'other_positions_description':
+                                       profile_obj.application_info.get('other_positions_description'),
+            'availability_data':      json.dumps(profile_obj.availability),
+            'final_exam_availability':profile_obj.final_exam_avail,
+            'exam_period_details':    profile_obj.exam_details,
+            'transcript_filename':    profile_obj.application_info.get('transcript_filename')
+        }
+        is_editing = True
+    else:
         profile = {}
-    
-    # Determine if this is editing an existing profile
-    is_editing = bool(profile and (profile.get('student_number') or profile.get('name')))
-    
-    # Only hide sidebar for new users building profile, not for editing
+        is_editing = False
+
     hide_sidebar = not is_editing
-    
-    return render_template('student/build_profile.html', 
-                         user=current_user, 
-                         profile=profile,
-                         is_editing=is_editing,
-                         hide_sidebar=hide_sidebar)
+
+    return render_template(
+        'student/build_profile.html',
+        user=current_user,
+        profile=profile,
+        is_editing=is_editing,
+        hide_sidebar=hide_sidebar
+    )
 
 
 @students_bp.route('/submit-profile', methods=['POST'])
