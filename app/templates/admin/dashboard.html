@@ -62,8 +62,8 @@
                     data-user="{% if logs.generated_by_user %}{{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}{% else %}Unknown User{% endif %}"
                     data-description="{{ logs.description|default('No description available') }}">
                     <td>{{ logs.timestamp }}</td>
-                    <td>
-                        <span class="status-badge {{ logs.action_type.value|lower|replace(' ', '-') }}">
+                    <td class="status-badge {{ logs.action_type.value|lower|replace(' ', '-') }}">
+                        <span>
                             {{ logs.action_type.value }}
                         </span>
                     </td>
