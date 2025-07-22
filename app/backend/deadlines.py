@@ -1,11 +1,17 @@
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-from app.models import TARequest, TAApplication, ApplicationStatus
+from sqlalchemy import and_
+from app.models import TARequest, TAApplication, ApplicationStatus, Notification
 from app.backend.notifications_service import notify_user
 
 PACIFIC = ZoneInfo("America/Vancouver")
 
-def remind_application_deadlines(days_before: int = 2) -> int:
+
+def remind_application_deadlines(days_before: int = 1) -> int:
+    """
+    Send a reminder to students with PENDING applications when the TARequest
+    deadline is `days_before` days away. Only one reminder per course/student.
+    """
     today_pst = datetime.now(PACIFIC).date()
     target = today_pst + timedelta(days=days_before)
 
@@ -20,14 +26,21 @@ def remind_application_deadlines(days_before: int = 2) -> int:
                         .filter_by(course_id=req.course_id, status=ApplicationStatus.Pending)
                         .all())
 
-        notified = set()
         for app in pending_apps:
-            if app.student_id in notified:
+            # skip if we already sent this exact reminder for this course
+            prefix = f"Reminder: TA application for {req.course.course_code} "
+            already = (Notification.query
+                       .filter(and_(
+                           Notification.user_id == app.student_id,
+                           Notification.message.like(prefix + "%")
+                       ))
+                       .first())
+            if already:
                 continue
+
             msg = (f"Reminder: TA application for {req.course.course_code} "
                    f"closes on {req.application_deadline}.")
-            notify_user(app.student_id, msg, "/students/dashboard")
-            notified.add(app.student_id)
+            notify_user(app.student_id, msg, "/students/home")
             total_sent += 1
 
     return total_sent

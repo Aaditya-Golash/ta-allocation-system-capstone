@@ -1,10 +1,14 @@
-from flask import Flask, jsonify, send_from_directory, redirect, url_for, request, render_template
+from flask import Flask, jsonify, send_from_directory, url_for, request, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_security import SQLAlchemyUserDatastore, current_user
 import os
 import mysql.connector
+import time
 from pprint import pformat
 from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta
+from sqlalchemy import text
+from sqlalchemy.exc import OperationalError
 
 import json as _json
 import flask.json
@@ -17,17 +21,24 @@ from app.seed import seed
 from app.models import User, Role
 from app.backend.forms.signup_form import ExtendedRegisterForm
 from app.backend.notifications import notifications_bp
-from apscheduler.schedulers.background import BackgroundScheduler
-import atexit
+from app.backend.notification_stream import stream_bp
 from app.backend.deadlines import remind_application_deadlines
 
+from apscheduler.schedulers.background import BackgroundScheduler
+import atexit
+
+# ---------------------------------------------------------------------
+# Load env
+# ---------------------------------------------------------------------
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
-basedir = os.path.abspath(os.path.dirname(__file__))
-css_path = os.path.join(basedir, 'static', 'css')
-js_path = os.path.join(basedir, 'static', 'js')
-img_path = os.path.join(basedir, 'static', 'images')
+basedir   = os.path.abspath(os.path.dirname(__file__))
+css_path  = os.path.join(basedir, 'static', 'css')
+js_path   = os.path.join(basedir, 'static', 'js')
+img_path  = os.path.join(basedir, 'static', 'images')
 project_root = os.path.dirname(basedir)
+
+PACIFIC = ZoneInfo("America/Vancouver")
 
 
 def create_app(test_config=None):
@@ -39,8 +50,7 @@ def create_app(test_config=None):
         template_folder='templates'
     )
 
-
-
+    # ---------------- Static asset helpers ----------------
     @app.route('/static/css/<path:filename>')
     def css_static(filename):
         return send_from_directory(css_path, filename)
@@ -53,10 +63,11 @@ def create_app(test_config=None):
     def img_static(filename):
         return send_from_directory(img_path, filename)
 
+    # ---------------- Base config ----------------
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_secret')
 
-    user = os.environ.get('MYSQL_USER')
-    password = os.environ.get('MYSQL_PASSWORD')
+    user    = os.environ.get('MYSQL_USER')
+    password= os.environ.get('MYSQL_PASSWORD')
     db_name = os.environ.get('MYSQL_DATABASE')
     db_host = os.environ.get('MYSQL_HOST')
 
@@ -65,145 +76,129 @@ def create_app(test_config=None):
 
     app.config['UPLOAD_FOLDER'] = 'app/static/uploads'
 
-
-    # ============ Flask-Security Configuration ============
-
-    # set the system pepper and hashing
+    # Flask-Security
     app.config['SECURITY_PASSWORD_SALT'] = os.environ.get('SECURITY_PASSWORD_SALT')
     app.config['SECURITY_PASSWORD_HASH'] = 'pbkdf2_sha256'
-
     app.config['REMEMBER_COOKIE_SAMESITE'] = "strict"
     app.config['SESSION_COOKIE_SAMESITE'] = "strict"
-
-    # Flask-Security service configs. Currently set to false for now
     app.config['SECURITY_SEND_REGISTER_EMAIL'] = False
     app.config['SECURITY_RECOVERABLE'] = False
     app.config['SECURITY_CHANGEABLE'] = False
-
-    # Specifying custom templates
     app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'security/custom_login.html'
     app.config['SECURITY_POST_LOGIN_VIEW'] = 'auth.post_login_router'
-
     app.config['SECURITY_REGISTERABLE'] = True
     app.config['SECURITY_REGISTER_USER_TEMPLATE'] = 'security/custom_signup.html'
     app.config['SECURITY_REGISTER_FORM'] = ExtendedRegisterForm
     app.config['SECURITY_POST_REGISTER_HANDLER'] = 'app.backend.blueprints.auth.services.post_register_handler'
 
-
-    # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
-    user_datastore = SQLAlchemyUserDatastore(db, User, Role)
-    # register user handler is being called in the init and not in the app config because the handler needs to interact with the user before it is saved
-    security.init_app(app, user_datastore)
-
-    # Apply test config if provided
+    # Apply test overrides
     if test_config is not None:
         app.config.update(test_config)
+    app.testing = app.config.get("TESTING", False)
 
+    # Init extensions / blueprints
     db.init_app(app)
+    user_datastore = SQLAlchemyUserDatastore(db, User, Role)
+    security.init_app(app, user_datastore)
     register_blueprints(app)
     app.register_blueprint(notifications_bp)
+    app.register_blueprint(stream_bp)
 
-    # ─── APScheduler: run every 5 minutes ───────────────────────────────────────────
-    if not app.debug or os.environ.get("WERKZEUG_RUN_MAIN") == "true":
-        scheduler = BackgroundScheduler(daemon=True, timezone=ZoneInfo("America/Vancouver"))
+    # -------- Wait until DB responds --------
+    def _wait_for_db(timeout=60, interval=1):
+        start = time.time()
+        while time.time() - start < timeout:
+            try:
+                with app.app_context():
+                    db.session.execute(text("SELECT 1"))
+                return
+            except Exception:
+                time.sleep(interval)
+        raise RuntimeError("Database never became available")
+
+    _wait_for_db()
+
+    # -------- Create / seed DB --------
+    create_database(app)
+
+    # -------- APScheduler (skip in tests) --------
+    start_jobs = (
+        not app.testing and
+        not app.config.get("DISABLE_SCHEDULER") and
+        (not app.debug or os.environ.get("WERKZEUG_RUN_MAIN") == "true")
+    )
+
+    if start_jobs:
+        scheduler = BackgroundScheduler(daemon=True, timezone=PACIFIC)
 
         def _deadline_job():
-            with app.app_context():
-                remind_application_deadlines(days_before=2)
+            try:
+                with app.app_context():
+                    remind_application_deadlines(days_before=2)
+            except OperationalError:
+                app.logger.warning("Deadline job skipped; DB not ready yet.")
+
+        # Delay first run 6s so seed + initial polling finish
+        first_run = datetime.now(PACIFIC) + timedelta(seconds=6)
 
         scheduler.add_job(
             _deadline_job,
             trigger='interval',
             minutes=5,
             id='deadline_reminder',
-            replace_existing=True
+            replace_existing=True,
+            next_run_time=first_run,
+            misfire_grace_time=120,
+            coalesce=True
         )
         scheduler.start()
+        app.extensions['scheduler'] = scheduler
         atexit.register(lambda: scheduler.shutdown(wait=False))
 
-        # ─── 404 ERROR HANDLER ────────────────────────────────────────────────────────
-    # Renders a custom “Page Not Found” template, with a back‐link
-    # that returns the user to the dashboard for whichever role
-    # they’re currently using (falls back to login if none).
+    # ---------------- Error handlers ----------------
     @app.errorhandler(404)
     def page_not_found(err):
         from flask import session
-
-        # Map each role key → (endpoint, label text)
         role_map = {
             'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
             'instructor': ('instructors.dashboard',     'Instructor'),
             'student':    ('students.student_dashboard','Student'),
             'admin':      ('admin.admin_dashboard',     'Admin'),
         }
-
-        # Determine the user’s “current_role” from the session
         role = session.get('current_role')
         if role in role_map:
             endpoint, label = role_map[role]
             back_url   = url_for(endpoint)
             role_label = label
         else:
-            # Not logged in / no role set → send to login
             back_url   = url_for('security.login')
             role_label = 'Login'
+        return render_template('error_pages/404.html', back_url=back_url, role_label=role_label), 404
 
-        # Render the 404 page, passing back_url & role_label into the template
-        return render_template(
-            'error_pages/404.html',
-            back_url   = back_url,
-            role_label = role_label
-        ), 404
-
-
-    # ─── 403 FORBIDDEN HANDLER ────────────────────────────────────────────────────
-    # Renders a “Forbidden” template with a back‐link that returns
-    # the user to the dashboard of the role they’re actively using.
     @app.errorhandler(403)
     def forbidden(error):
-        from flask_security import current_user
-
-        # Same role→(endpoint, label) map as above
+        from flask_security import current_user as fs_user
         role_map = {
             'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
             'instructor': ('instructors.dashboard',     'Instructor'),
             'student':    ('students.student_dashboard','Student'),
             'admin':      ('admin.admin_dashboard',     'Admin'),
         }
-
-        # Loop through roles; render the first one the user actually has
         for role, (endpoint, label) in role_map.items():
-            if current_user.is_authenticated and current_user.has_role(role):
-                return render_template(
-                    'error_pages/403.html',
-                    back_url   = url_for(endpoint),
-                    role_label = label
-                ), 403
+            if fs_user.is_authenticated and fs_user.has_role(role):
+                return render_template('error_pages/403.html', back_url=url_for(endpoint), role_label=label), 403
+        return render_template('error_pages/403.html', back_url=url_for('security.login'), role_label='Login'), 403
 
-        # Fallback: anonymous users go back to login
-        return render_template(
-            'error_pages/403.html',
-            back_url   = url_for('security.login'),
-            role_label = 'Login'
-        ), 403
-
-
-
-    # This decorator runs after every request. It is responsible for ensuring that pages that contain sensitive info, like
-    # routes that require authentication and the login page, are not cached in the browser.
-    # Pages stored in browser cache leave it open for anyone with access to the computer to view and is accessible through browser
-    # back and forward buttons, so this prevents "access" (view) of pages that should be restricted from the user
+    # ---------------- Cache headers ----------------
     @app.after_request
     def add_nocache_header(response):
         if current_user and current_user.is_authenticated or request.endpoint == 'security.login':
             response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
             response.headers["Pragma"] = 'no-cache'
             response.headers["Expires"] = '0'
-
         return response
 
-
-
+    # ---------------- Example route ----------------
     @app.route("/tas")
     def get_tas():
         conn = mysql.connector.connect(
@@ -220,9 +215,8 @@ def create_app(test_config=None):
         conn.close()
         return jsonify(tas)
 
-    create_database(app)
-
     return app
+
 
 def create_database(app):
     with app.app_context():
@@ -230,5 +224,4 @@ def create_database(app):
         print("Database dropped!")
         db.create_all()
         seed()
-
     print("Database created!")

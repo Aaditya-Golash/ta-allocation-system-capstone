@@ -178,6 +178,12 @@ def seed():
                 course_id=10,
                 status=TARequestStatus.Pending,
                 application_deadline=date(2025, 8, 10)
+            ),
+            TARequest(
+                instructor_id=6,
+                course_id=3,
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 7, 24)
             )
         ]
         db.session.add_all(ta_requests)
