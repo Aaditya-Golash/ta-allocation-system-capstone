@@ -342,22 +342,6 @@
   font-size: 0.95rem;
 }
 
-.status-badge {
-  padding: 0.3rem 0.6rem;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.8rem;
-  color: #fff;
-}
-
-.status-badge.active {
-  background-color: #4CAF50;
-}
-
-.status-badge.inactive {
-  background-color: #F44336;
-}
-
 .term-card button {
   align-self: flex-end;
   background-color: #3F51B5;
