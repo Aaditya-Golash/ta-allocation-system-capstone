@@ -103,6 +103,8 @@ def instructor_requests(course_id):
     if request.method == 'POST':
         # Parse form data
         course_id_str = request.form.get('course_id')
+        course = Course.query.get(course_id)
+
         try:
             course_id = int(course_id_str)
         except (TypeError, ValueError):
@@ -146,7 +148,7 @@ def instructor_requests(course_id):
                 current_user.id,
                 datetime.now(),
                 ActionType.UPDATE_REQUEST,
-                f"Instructor {current_user.firstname} {current_user.lastname} updated TA request for course {course_code} - {course_title}."
+                f"Instructor \"ID:{current_user.id}: {current_user.firstname} {current_user.lastname}\" updated TA request for course {course.course_code} - {course.title}."
             )
         else:
             ta_request = TARequest(
@@ -166,10 +168,9 @@ def instructor_requests(course_id):
                 current_user.id,
                 datetime.now(),
                 ActionType.REQUEST,
-                f"Instructor {current_user.firstname} {current_user.lastname} updated TA request for course {course_code} - {course_title}."
+                f"Instructor \"ID:{current_user.id}: {current_user.firstname} {current_user.lastname}\" updated TA request for course {course_code} - {course_title}."
             )
         db.session.commit()
-        course = Course.query.get(course_id)
         flash(f"Request for Course '{course.course_code} {course.title}' submitted successfully!", "success")
         return redirect(url_for('instructors.dashboard'))
 
