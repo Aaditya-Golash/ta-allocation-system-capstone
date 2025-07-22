@@ -28,9 +28,9 @@
 
 
 ### Current Tasks (Provide sufficient detail)
-  * Reviewing PRs #429, #442, #444, #454, #458, #459, #460, #461, #462
-    * [#429](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/429), [#442](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/442), [#444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [#454}(https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/454), [#458](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/458), [#459](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/459), [#460](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/460), [#461](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/461), [#462](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/462)
- * Implementing feature: password recovery [#
+  * Reviewing PRs
+    * [#429](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/429), [#442](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/442), [#444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [#454](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/454), [#458](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/458), [#459](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/459), [#460](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/460), [#461](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/461), [#462](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/462)
+ * Implementing feature: password recovery
 ---
 
 ### Misc. Tasks from the cycle (18/7-21/7)
