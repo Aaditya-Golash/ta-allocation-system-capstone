@@ -1086,7 +1086,7 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
 * #3: Team meeting
 * #4: [Reviewed PR #452](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/452)
 * #5: [Reviewed PR #455](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/455)
-* #6: Development + debugging
+* #6: Development + debugging(PR fixing + stu portal)
 
 ---
 
@@ -1096,7 +1096,7 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
 ![clockify](image-44.png)
 
 ### Current Tasks (Provide sufficient detail)  
-* #1: dev 
+* #1: debugging(PR fixing)
 * #2: Peer review
 
 
@@ -1108,10 +1108,10 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
 ### Current Tasks (Provide sufficient detail)  
 * #1: Personal logs
 * #2: Debugging/issue fixing
-* #3: Team meeting
-* #4: [Reviewed PR #452](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/452)
-* #5: [Reviewed PR #459](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/459)
-* #6: [Reviewed PR #445](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/445)
+* #3: [Reviewed PR #452](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/452)
+* #4: [Reviewed PR #459](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/459)
+* #5: [Reviewed PR #445](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/445)
+ 
 
 
 ## Monday(07/07)
@@ -1120,11 +1120,10 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
 ![clockify](image-46.png)
 
 ### Current Tasks (Provide sufficient detail)  
-* #1: Dev
+* #1: Dev(Student portal backend)
 * #2: personal logs
-* #3: Student portal backend
-* #4: [Reviewed PR #462](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/462)
-* #5: [Reviewed PR #464](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/464)
+* #3: [Reviewed PR #462](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/462)
+* #4: [Reviewed PR #464](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/464)
 
 ---
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
