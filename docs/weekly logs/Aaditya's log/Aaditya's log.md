@@ -1074,3 +1074,74 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
 * Continue contributing to team documentation and dev process cleanup
 
 ---
+# Cycle 18 Friday(18/7) - Monday(21/7)
+
+## Friday(18/7)
+
+### Timesheet  
+![Clockify](image-43.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: Meeting with TA
+* #2: Team logs
+* #3: Team meeting
+* #4: [Reviewed PR #452](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/452)
+* #5: [Reviewed PR #455](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/455)
+* #6: Development + debugging(PR fixing + stu portal)
+
+---
+
+## Saturday(05/7)
+
+### Timesheet  
+![clockify](image-44.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: debugging(PR fixing)
+* #2: Peer review
+
+
+## Sunday(06/07)
+
+### Timesheet  
+![clockify](image-45.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Personal logs
+* #2: Debugging/issue fixing
+* #3: [Reviewed PR #452](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/452)
+* #4: [Reviewed PR #459](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/459)
+* #5: [Reviewed PR #445](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/445)
+ 
+
+
+## Monday(07/07)
+
+### Timesheet  
+![clockify](image-46.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Dev(Student portal backend)
+* #2: personal logs
+* #3: [Reviewed PR #462](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/462)
+* #4: [Reviewed PR #464](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/464)
+
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- This week, our efforts were primarily focused on addressing existing pull requests and advancing the development of the student portal. Unfortunately, several team members were either sick or out of town, which led to some communication challenges and difficulties in aligning our goals. Overall, it was a struggle to stay on the same page.
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Plan next goals
+
+* Finish reintegration and cleanup and testing for current PRs
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Work on assigned tasks and test cases
+
+* Continue contributing to team documentation and dev process cleanup 
+
+---
