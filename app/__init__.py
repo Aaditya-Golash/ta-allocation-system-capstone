@@ -32,10 +32,10 @@ import atexit
 # ---------------------------------------------------------------------
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
-basedir   = os.path.abspath(os.path.dirname(__file__))
-css_path  = os.path.join(basedir, 'static', 'css')
-js_path   = os.path.join(basedir, 'static', 'js')
-img_path  = os.path.join(basedir, 'static', 'images')
+basedir      = os.path.abspath(os.path.dirname(__file__))
+css_path     = os.path.join(basedir, 'static', 'css')
+js_path      = os.path.join(basedir, 'static', 'js')
+img_path     = os.path.join(basedir, 'static', 'images')
 project_root = os.path.dirname(basedir)
 
 PACIFIC = ZoneInfo("America/Vancouver")
@@ -66,10 +66,10 @@ def create_app(test_config=None):
     # ---------------- Base config ----------------
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_secret')
 
-    user    = os.environ.get('MYSQL_USER')
-    password= os.environ.get('MYSQL_PASSWORD')
-    db_name = os.environ.get('MYSQL_DATABASE')
-    db_host = os.environ.get('MYSQL_HOST')
+    user     = os.environ.get('MYSQL_USER')
+    password = os.environ.get('MYSQL_PASSWORD')
+    db_name  = os.environ.get('MYSQL_DATABASE')
+    db_host  = os.environ.get('MYSQL_HOST')
 
     app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
@@ -91,7 +91,6 @@ def create_app(test_config=None):
     app.config['SECURITY_REGISTER_FORM'] = ExtendedRegisterForm
     app.config['SECURITY_POST_REGISTER_HANDLER'] = 'app.backend.blueprints.auth.services.post_register_handler'
 
-
     # ─── MAIL CONFIG ───────────────────────────────────────────────────────
     app.config['MAIL_SERVER'] = 'smtp.gmail.com'
     app.config['MAIL_PORT'] = 587
@@ -100,23 +99,25 @@ def create_app(test_config=None):
     app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')
     app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_DEFAULT_SENDER')
 
-    # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
-    user_datastore = SQLAlchemyUserDatastore(db, User, Role)
-    # register user handler is being called in the init and not in the app config because the handler needs to interact with the user before it is saved
-    security.init_app(app, user_datastore)
-
     # Apply test config if provided
-
     if test_config is not None:
         app.config.update(test_config)
     app.testing = app.config.get("TESTING", False)
 
-    # Init extensions / blueprints
+    # Init extensions
     db.init_app(app)
-
-    user_datastore = SQLAlchemyUserDatastore(db, User, Role)
-    security.init_app(app, user_datastore)
     mail.init_app(app)
+
+    # ----- Flask-Security init (guard against double registration) -----
+    user_datastore = SQLAlchemyUserDatastore(db, User, Role)
+    if 'security' not in app.blueprints:
+        security.init_app(app, user_datastore)
+    else:
+        # blueprint already registered elsewhere; just ensure datastore is set
+        security.datastore = user_datastore
+    # -------------------------------------------------------------------
+
+    # Register project blueprints
     register_blueprints(app)
     app.register_blueprint(notifications_bp)
     app.register_blueprint(stream_bp)
