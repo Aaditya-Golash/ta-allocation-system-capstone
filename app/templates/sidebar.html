@@ -36,8 +36,9 @@
 
                 <!-- student sidebar -->
                 {% elif 'student' in current_user.roles  and session['current_role'] == 'student' %}
-                <li><a href="{{ url_for('students.home') }}"><span class="icon">🏠</span><span class="label">Home</span></a></li>
-                <li><a href="{{ url_for('students.build_profile') }}" id="profile-link"><span class="icon">👤</span><span class="label" id="profile-label">Edit Profile</span></a></li>
+                <li><a href="{{ url_for('students.student_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <li><a href="{{ url_for('students.candidate_home') }}"><span class="icon">👤</span><span class="label">Candidate Home</span></a></li>
+                <li><a href="{{ url_for('students.build_profile') }}" id="profile-link"><span class="icon">📝</span><span class="label" id="profile-label">Edit Profile</span></a></li>
                 <li><a href="{{ url_for('students.availability') }}"><span class="icon">📅</span><span class="label">Timetable</span></a></li> 
                 
                 {% endif %}
@@ -56,7 +57,7 @@
                 {% endif %}
 
                 {% if 'student' in current_user.roles and not session['current_role'] == 'student' %}
-                <li><a href="{{ url_for('students.home')}}"><span class="icon">🏠</span><span class="label">To Student Home</span></a></li>
+                <li><a href="{{ url_for('students.candidate_home')}}"><span class="icon">🏠</span><span class="label">To Student Home</span></a></li>
                 {% endif %}
 
 

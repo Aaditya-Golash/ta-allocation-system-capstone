@@ -18,6 +18,31 @@ def before_students_request():
         session['current_role'] = 'student'
 
 
+@students_bp.route('/dashboard')
+def student_dashboard():
+    session['current_role'] = 'student'
+
+    courses = (
+        db.session.query(Course, User)
+        .join(User, Course.instructor_id == User.id)
+        .join(TARequest, Course.id == TARequest.course_id)
+        .filter(Course.is_active == True, TARequest.is_active == True, TARequest.status != 'Filled')
+        .all()
+    )
+
+    course_data = []
+    for course, instructor in courses:
+        course_data.append({
+            'id': course.id,
+            'course_code': course.course_code,
+            'title': course.title,
+            'instructor': f"{instructor.firstname} {instructor.lastname}",
+            'eligible': True  # placeholder eligibility
+        })
+
+    return render_template('student/student_dashboard.html', courses=course_data)
+
+
 
 @students_bp.route('/apply/<int:course_id>', methods=['POST'])
 def apply_to_course(course_id):
@@ -38,7 +63,8 @@ def apply_to_course(course_id):
     db.session.add(new_application)
     db.session.commit()
 
-    return redirect(url_for('students.home'))
+    return redirect(url_for('students.student_dashboard'))
+
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
@@ -106,7 +132,7 @@ def view_position(course_id):
     return render_template('student/view_position.html', course=course_data)
 
 @students_bp.route('/home')
-def home():
+def candidate_home():
     student_id = current_user.id
     AssignmentAlias = aliased(TAAssignment)
 
@@ -241,7 +267,7 @@ def withdraw_application(application_id):
 
     db.session.delete(application)
     db.session.commit()
-    return redirect(url_for('students.home'))
+    return redirect(url_for('students.candidate_home'))
 
 
 @students_bp.route('/withdraw_offer/<int:course_id>', methods=['POST'])
@@ -251,7 +277,7 @@ def withdraw_offer(course_id):
         assignment.status = 'Withdrawn'
         assignment.is_active = False
         db.session.commit()
-    return redirect(url_for('students.home'))
+    return redirect(url_for('students.candidate_home'))
 
 @students_bp.route('/accept_offer/<int:course_id>', methods=['POST'])
 def accept_offer(course_id):
@@ -259,7 +285,7 @@ def accept_offer(course_id):
     if assignment:
         assignment.status = 'Accepted'
         db.session.commit()
-    return redirect(url_for('students.home'))
+    return redirect(url_for('students.candidate_home'))
 
 
 @students_bp.route('/decline_offer/<int:course_id>', methods=['POST'])
@@ -275,7 +301,7 @@ def decline_offer(course_id):
         application.status = ApplicationStatus.Rejected
 
     db.session.commit()
-    return redirect(url_for('students.home'))
+    return redirect(url_for('students.candidate_home'))
 
 @students_bp.route('/availability', methods=['GET', 'POST'])
 def availability():
@@ -310,16 +336,16 @@ def availability():
 
 @students_bp.route('/name/<string:name>')
 def get_student_by_name(name):
-    return redirect(url_for('students.home'))
+    return render_template('student_dashboard.html', name=name)
 
 @students_bp.route('/id/<int:id>')
 def get_student_by_id(id):
-    return redirect(url_for('students.home'))
+    return render_template('student_dashboard.html', id=id)
 
 @students_bp.route('/name/<string:name>/id/<int:id>')
 def get_student_by_name_and_id(name, id):
-    return redirect(url_for('students.home'))
+    return render_template('student_dashboard.html', name=name, id=id)
 
 @students_bp.route('/')
 def index():
-    return redirect(url_for('students.home'))
+    return render_template('student_dashboard.html')
