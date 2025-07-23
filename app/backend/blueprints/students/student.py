@@ -1,5 +1,4 @@
 from flask import Blueprint, redirect, render_template, request, url_for, abort, session, flash
-from flask_login import login_required, current_user
 from flask_security import auth_required, current_user
 from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
 from app.extensions import db
@@ -201,51 +200,10 @@ def candidate_home():
 )
 
 
-@students_bp.route('/build-profile', methods=['GET', 'POST'])
+@students_bp.route('/build-profile', methods=['GET'])
 def build_profile():
-    """Handle build profile page - both display and form submission"""
+    """Display build profile page - purely frontend"""
     
-    if request.method == 'POST':
-        # Handle form submission
-        try:
-            # Get form data
-            form_data = {
-                'name': request.form.get('name'),
-                'email': request.form.get('email'),
-                'student_number': request.form.get('student_number'),
-                'employee_id': request.form.get('employee_id'),
-                'year_of_study': request.form.get('year_of_study'),
-                'program': request.form.get('program'),
-                'degree': request.form.get('degree'),
-                'faculty': request.form.get('faculty'),
-                'subject_preferences': request.form.getlist('subject_preferences'),
-                'previous_ta_experience': request.form.get('previous_ta_experience'),
-                'skills_qualifications': request.form.get('skills_qualifications'),
-                'position_type': request.form.get('position_type'),
-                'term_applying': request.form.get('term_applying'),
-                'hours_per_week': request.form.get('hours_per_week'),
-                'resides_in_kelowna': request.form.get('resides_in_kelowna'),
-                'residence_status': request.form.get('residence_status'),
-                'full_time_student': request.form.get('full_time_student'),
-                'other_positions': request.form.get('other_positions'),
-                'other_positions_description': request.form.get('other_positions_description')
-            }
-            
-            # Store profile data in user session or database
-            # For now, storing in session - you can modify to save to database
-            session['student_profile'] = form_data
-            
-            # Clear the new user signup flag since they've completed their profile
-            session.pop('new_user_signup', None)
-            
-            # Remove flash message to avoid clutter on login page
-            return redirect(url_for('students.candidate_home'))
-            
-        except Exception as e:
-            flash('Error saving profile. Please try again.', 'error')
-            return redirect(url_for('students.build_profile'))
-    
-    # GET request - display form
     # Get existing profile data (from session or database)
     profile = session.get('student_profile', {})
     
@@ -257,8 +215,8 @@ def build_profile():
     # Determine if this is editing an existing profile
     is_editing = bool(profile and (profile.get('student_number') or profile.get('name')))
     
-    # Only hide sidebar for new users building profile, not for editing
-    hide_sidebar = not is_editing
+    # Always show sidebar for consistency with the rest of the app
+    hide_sidebar = False
     
     return render_template('student/build_profile.html', 
                          user=current_user, 

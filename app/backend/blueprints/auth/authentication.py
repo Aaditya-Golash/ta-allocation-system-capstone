@@ -127,18 +127,3 @@ def post_login_router():
     return redirect('/')
 
 
-@auth_bp.route('/logout')
-@login_required  
-def logout():
-    """Custom logout to clear session data"""
-    from flask_security import logout_user
-    from flask import session
-    
-    # Clear all session data
-    session.clear()
-    
-    # Log out the user
-    logout_user()
-    
-    # Don't show logout message to keep login page clean
-    return redirect(url_for('security.login'))
