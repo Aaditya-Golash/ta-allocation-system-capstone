@@ -3,6 +3,8 @@
 {% block title %}Student Timetable{% endblock %}
 
 {% block content %}
+{% set exam_assignments = exam_assignments if exam_assignments is defined else [] %}
+{% set is_gta = is_gta if is_gta is defined else false %}
 <div class="dashboard-container">
     <h1 class="page-title">My Timetable</h1>
 
@@ -44,6 +46,12 @@
                 <div class="legend-color coordination"></div>
                 <span>Coordination Assignment</span>
             </div>
+            {% if is_gta %}
+            <div class="legend-item">
+                <div class="legend-color final-exam"></div>
+                <span>Final Exam Period Assignment</span>
+            </div>
+            {% endif %}
         </div>
     </div>
 </div>
@@ -117,8 +125,8 @@
 
 /* Exam assignment styling in calendar cells */
 .availability-cell.has-exam.lab {
-    background-color: #f8bbd0;
-    color: #ad1457;
+    background-color: #43a047; /* Green */
+    color: #fff;
 }
 
 .availability-cell.has-exam.marking {
@@ -134,6 +142,11 @@
 .availability-cell.has-exam.coordination {
     background-color: #e1bee7;
     color: #7b1fa2;
+}
+
+.availability-cell.has-exam.final {
+    background-color: #ffd600;
+    color: #333;
 }
 
 .exam-tooltip {
@@ -200,8 +213,8 @@
 }
 
 .legend-color.lab {
-    background-color: #f8bbd0;
-    border-color: #ad1457;
+    background-color: #43a047; /* Green */
+    border-color: #2e7031;
 }
 
 .legend-color.marking {
@@ -217,6 +230,19 @@
 .legend-color.coordination {
     background-color: #e1bee7;
     border-color: #9c27b0;
+}
+
+.legend-color.final-exam {
+    background-color: #ffd600; /* Bright yellow for final exam */
+    border-color: #ffab00;
+}
+
+.availability-cell.has-exam.lab:hover {
+    background-color: #2e7031; /* Darker green on hover */
+}
+
+.availability-cell.has-exam.final:hover {
+    background-color: #ffab00;
 }
 
 .button-center {
@@ -249,9 +275,13 @@
 </style>
 
 <script>
+// Set isGTA from backend context
+const isGTA = {{ is_gta | tojson | safe }};
+
 document.addEventListener('DOMContentLoaded', function() {
     initializeCalendarView();
 });
+</script>
 
 function initializeCalendarView() {
     const calendarBody = document.getElementById('calendar_body');
@@ -264,6 +294,10 @@ function initializeCalendarView() {
         examAssignments = JSON.parse(examAssignmentsInput.value || '[]');
     } catch (e) {
         examAssignments = [];
+    }
+    // Restrict final exam assignments to GTAs only
+    if (!isGTA) {
+        examAssignments = examAssignments.filter(exam => exam.type !== 'Final');
     }
     // Load unavailable slots data
     let unavailableSlots = {};
