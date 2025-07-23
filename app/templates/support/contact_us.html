@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h2 class="form-title">Contact Us</h2>
+  <form method="POST" action="{{ url_for('support.contact') }}">
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label" for="name">Your Name</label>
+        <input class="form-input" type="text" id="name" name="name" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Your Email</label>
+        <input class="form-input" type="email" id="email" name="email" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="subject">Subject</label>
+      <input class="form-input" type="text" id="subject" name="subject" required>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="recipient">Reason for Contact</label>
+      <select class="form-select" id="recipient" name="recipient" required>
+        <option value="">-- Select --</option>
+        <option value="admin">System Issues or Technical Help</option>
+        <option value="coordinator">Course-Specific Questions or TA Assignments</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="message">Message</label>
+      <textarea class="form-input" id="message" name="message" rows="6" required></textarea>
+    </div>
+
+    <button class="submit-button" type="submit">Send Message</button>
+  </form>
+</div>
+{% endblock %}
