@@ -23,6 +23,39 @@ def test_login_valid_credentials(client, new_user):
         assert current_user.email == new_user.email
 
 
+def test_login_empty_credentials(client):
+    response = client.post("/login", data={}, follow_redirects=True)
+    assert response.status_code == 200
+    assert response.location is None
+
+
+def test_login_whitespace_email_and_password(client):
+    response = client.post("/login", data={
+        "email": "   ",
+        "password": "   "
+    }, follow_redirects=True)
+    assert response.status_code == 200
+    assert response.location is None
+
+
+def test_login_email_with_spaces(client, new_user):
+    response = client.post("/login", data={
+        "email": f"  {new_user.email}  ",
+        "password": "Password123!"
+    }, follow_redirects=True)
+    assert response.status_code in (200, 302)
+    assert response.location == None
+
+
+def test_login_password_with_spaces(client, new_user):
+    response = client.post("/login", data={
+        "email": new_user.email,
+        "password": "  Password123!  "
+    }, follow_redirects=True)
+    assert response.status_code == 200
+    assert response.location is None
+
+
 def test_login_nonexistent_user(client):
     response = client.post("/login", data={
         "email": "nosuchuser@example.com",
