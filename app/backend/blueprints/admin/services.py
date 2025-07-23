@@ -6,6 +6,9 @@ from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
 from sqlalchemy import or_, and_, func
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Vancouver")
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
@@ -268,7 +271,7 @@ def create_new_user(firstname, lastname, email, password, selected_roles, studen
         roles = []
 
         for role_id in selected_roles:
-            new_user_role = UserRole(user_id=new_user.id, role_id=role_id, created_at=datetime.now())
+            new_user_role = UserRole(user_id=new_user.id, role_id=role_id, created_at=datetime.now(PACIFIC))
             db.session.add(new_user_role)
             role = Role.query.filter_by(id=role_id).first()
             if role:
@@ -301,7 +304,7 @@ def edit_user_profile(user_id, firstname, lastname, email, selected_roles, stude
         UserRole.query.filter_by(user_id=user_id).delete()
 
         for role_id in selected_roles:
-            new_user_role = UserRole(user_id=user_id, role_id=role_id, created_at=datetime.now())
+            new_user_role = UserRole(user_id=user_id, role_id=role_id, created_at=datetime.now(PACIFIC))
             db.session.add(new_user_role)
 
         if 1 in selected_roles:
