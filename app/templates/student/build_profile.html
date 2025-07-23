@@ -288,7 +288,7 @@
         </div>
 
         <!-- Final Exam Period Availability (GTA Only) -->
-        <div class="form-section" id="final_exam_section" style="display: none;">
+        <div class="form-section" id="final_exam_section">
             <h2 class="section-title">Final Exam Period Availability</h2>
             <p class="section-description">As a Graduate Teaching Assistant, you may be required to assist during final exam periods. Please select your availability on the calendar below.</p>
             
@@ -499,6 +499,11 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize final exam section visibility
     toggleFinalExamSection();
+
+    // Show/hide final exam section based on initial position type
+    const positionType = document.getElementById('position_type').value;
+    const finalExamSection = document.getElementById('final_exam_section');
+    finalExamSection.style.display = positionType.startsWith('GTA') ? 'block' : 'none';
 });
 
 
@@ -732,9 +737,6 @@ function initializeAvailabilityCalendar() {
                 cell.classList.toggle('blocked');
                 updateAvailabilityData();
             });
-            
-            // Add tooltip for better UX
-            cell.title = 'Click to mark as unavailable due to classes/commitments';
             
             row.appendChild(cell);
         });

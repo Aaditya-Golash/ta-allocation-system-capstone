@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
-from flask_security import current_user, login_required
+from flask_security import current_user, login_required, login_user
 from flask_security.utils import hash_password
 
 from app.backend.forms.signup_form import ExtendedRegisterForm
@@ -41,21 +41,21 @@ def user_register():
             
             user_id = post_register_handler(form, user)
 
-            flash("Registration successful! Please log in.", "success")
+            flash("Registration successful! Please build your profile.", "success")
             log_action(
                 user_id,
                 datetime.now(),
                 ActionType.NEW_USER,
                 f"User \"ID{user.id}: {user.firstname} {user.lastname}\" was registered."
             )
-            return redirect(url_for('security.login'))
+            # Auto-login the user and redirect to build profile
+            login_user(user)
+            return redirect(url_for('students.build_profile'))
 
         except Exception as e:
-
             print(f"REGISTER VIEW: An exception was caught from the handler: {e}")
             print(f"\n--- FORM VALIDATION FAILED WITH ERRORS: {form.errors} ---\n")
             flash("An error occurred during registration. Please try again.", "error")
-
 
     elif request.method == 'POST':
         print(f"\nFORM VALIDATION FAILED WITH ERRORS: {form.errors}\n")
