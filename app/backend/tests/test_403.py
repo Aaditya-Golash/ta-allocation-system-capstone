@@ -19,11 +19,11 @@ def login_helper(client):
     "email,password,forbidden_url,role,endpoint",
     [
         # student: cannot access coordinator → back to Student Home
-        ("aaa@gmail.com", "dummyhash1", "/coordinator/",      "Student",     "students.candidate_home"),
+        ("aaa@gmail.com", "dummyhash1", "/coordinator/",      "Student",     "students.home"),
         # instructor: cannot access admin → back to Instructor Dashboard
         ("zzz@gmail.com", "dummyhash2", "/admin/",            "Instructor",  "instructors.dashboard"),
         # coordinator: cannot access student → back to Coordinator Dashboard
-        ("bbb@gmail.com", "dummyhash3", "/students/dashboard","Coordinator","ta_coordinator.dashboard"),
+        ("bbb@gmail.com", "dummyhash3", "/students/home","Coordinator","ta_coordinator.dashboard"),
         # admin: cannot access instructor → back to Admin Dashboard
         ("ccc@gmail.com", "dummyhash4", "/instructors/",      "Admin",       "admin.admin_dashboard"),
     ]

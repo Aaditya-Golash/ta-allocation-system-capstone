@@ -38,7 +38,7 @@ def apply_to_course(course_id):
     db.session.add(new_application)
     db.session.commit()
 
-    return redirect(url_for('students.candidate_home'))
+    return redirect(url_for('students.home'))
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
@@ -106,7 +106,7 @@ def view_position(course_id):
     return render_template('student/view_position.html', course=course_data)
 
 @students_bp.route('/home')
-def candidate_home():
+def home():
     student_id = current_user.id
     AssignmentAlias = aliased(TAAssignment)
 
@@ -241,7 +241,7 @@ def withdraw_application(application_id):
 
     db.session.delete(application)
     db.session.commit()
-    return redirect(url_for('students.candidate_home'))
+    return redirect(url_for('students.home'))
 
 
 @students_bp.route('/withdraw_offer/<int:course_id>', methods=['POST'])
@@ -251,7 +251,7 @@ def withdraw_offer(course_id):
         assignment.status = 'Withdrawn'
         assignment.is_active = False
         db.session.commit()
-    return redirect(url_for('students.candidate_home'))
+    return redirect(url_for('students.home'))
 
 @students_bp.route('/accept_offer/<int:course_id>', methods=['POST'])
 def accept_offer(course_id):
@@ -259,7 +259,7 @@ def accept_offer(course_id):
     if assignment:
         assignment.status = 'Accepted'
         db.session.commit()
-    return redirect(url_for('students.candidate_home'))
+    return redirect(url_for('students.home'))
 
 
 @students_bp.route('/decline_offer/<int:course_id>', methods=['POST'])
@@ -275,7 +275,7 @@ def decline_offer(course_id):
         application.status = ApplicationStatus.Rejected
 
     db.session.commit()
-    return redirect(url_for('students.candidate_home'))
+    return redirect(url_for('students.home'))
 
 @students_bp.route('/availability', methods=['GET', 'POST'])
 def availability():
@@ -310,16 +310,16 @@ def availability():
 
 @students_bp.route('/name/<string:name>')
 def get_student_by_name(name):
-    return redirect(url_for('students.candidate_home'))
+    return redirect(url_for('students.home'))
 
 @students_bp.route('/id/<int:id>')
 def get_student_by_id(id):
-    return redirect(url_for('students.candidate_home'))
+    return redirect(url_for('students.home'))
 
 @students_bp.route('/name/<string:name>/id/<int:id>')
 def get_student_by_name_and_id(name, id):
-    return redirect(url_for('students.candidate_home'))
+    return redirect(url_for('students.home'))
 
 @students_bp.route('/')
 def index():
-    return redirect(url_for('students.candidate_home'))
+    return redirect(url_for('students.home'))
