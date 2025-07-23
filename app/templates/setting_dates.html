@@ -50,7 +50,7 @@
 </form>
 {% if has_admin_role %}
 <!-- TA Request Dates Form -->
-<form method="POST" action="{{ url_for('admin.term_dates') if has_admin_role else url_for('ta_coordinator.coordinator_term_dates') }}" class="form-box mt-6">
+<form method="POST" action="{{ url_for('admin.term_dates') if has_admin_role else url_for('ta_coordinator.coordinator_term_dates') }}" class="form-box">
   <input type="hidden" name="next" value="{{ request.path }}">
   <h3 class="form-title-dates">TA Request Period</h3>
   <input type="hidden" name="date_type" value="ta_request" />
@@ -84,7 +84,7 @@
 </form>
 
 <!-- Student Application Dates Form -->
-<form method="POST" action="{{ url_for('admin.term_dates') if has_admin_role else url_for('ta_coordinator.coordinator_term_dates') }}" class="form-box mt-6">
+<form method="POST" action="{{ url_for('admin.term_dates') if has_admin_role else url_for('ta_coordinator.coordinator_term_dates') }}" class="form-box">
   <input type="hidden" name="next" value="{{ request.path }}">
   <input type="hidden" name="date_type" value="application" />
   <h3 class="form-title-dates">Student Application Period</h3>
@@ -144,113 +144,118 @@
 
 
 <script>
-    document.querySelectorAll("form[action='{{ url_for('admin.term_dates') }}']").addEventListener("submit", function(event) {
-        let error = "";
+  document.querySelectorAll("form").forEach(form => {
+    form.addEventListener("submit", function(event) {
+      const dateType = form.querySelector("[name='date_type']")?.value;
+      const yearInput = form.querySelector("[name='year']");
+      const session = form.querySelector("[name='session']")?.value;
+      const term = form.querySelector("[name='term']")?.value;
+      const yearValue = yearInput?.value || "";
+      const parts = yearValue.split('/');
+      let error = "";
 
-        function parseDateInput(value) {
-            const [year, month, day] = value.split("-").map(Number);
-            return new Date(year, month - 1, day); // no time zone shift
-        }
+      function parseDateInput(value) {
+        if (!value) return null;
+        const [year, month, day] = value.split("-").map(Number);
+        return new Date(year, month - 1, day);
+      }
 
-        const termStart = parseDateInput(document.querySelector("[name='term-start-date']").value);
-        const termEnd = parseDateInput(document.querySelector("[name='term-end-date']").value);
-        const appStart = parseDateInput(document.querySelector("[name='student-app-start-date']").value);
-        const appEnd = parseDateInput(document.querySelector("[name='student-app-end-date']").value);
-        const taStart = parseDateInput(document.querySelector("[name='req-start-date']").value);
-        const taEnd = parseDateInput(document.querySelector("[name='req-end-date']").value);
-        yearInput = document.querySelector("[name='year']");
-        const session = document.querySelector("#session-picker").value;
-        const term = document.querySelector("#term-picker").value;
-        const yearValue = yearInput.value;
-        const parts = yearValue.split('/');
+      function stripTime(date) {
+        return (
+          date.getFullYear() + "-" +
+          ("0" + (date.getMonth() + 1)).slice(-2) + "-" +
+          ("0" + date.getDate()).slice(-2)
+        );
+      }
 
-        if (parts.length !== 2) {
-            error += "Year format must be YYYY/YY, e.g. 2025/26.\n";
+      let selectedYear;
+
+      if (parts.length !== 2) {
+        error += "Year format must be YYYY/YY, e.g. 2025/26.\n";
+      } else {
+        const leftYear = parseInt(parts[0], 10);
+        const rightYear = parts[1];
+        if (isNaN(leftYear)) {
+          error += "Invalid left part of year; must be a 4-digit number.\n";
         } else {
-            const leftYear = parseInt(parts[0], 10);
-            const rightYear = parts[1];
-
-            if (isNaN(leftYear)) {
-                error += "Invalid left part of year; must be a 4-digit number.\n";
-            } else {
-                let correctRightYear = (leftYear + 1) % 100;
-                correctRightYear = correctRightYear < 10 ? '0' + correctRightYear : correctRightYear.toString();
-
-                if (rightYear !== correctRightYear) {
-                    error += `Right side of year must be last two digits of (${leftYear} + 1), i.e. ${correctRightYear}.\n`;
-                }
-
-                // Determine selectedYear
-                var selectedYear;
-                if (session === "Winter" && term === "T1") {
-                    selectedYear = leftYear;
-                } else if (session === "Winter" && term === "T2") {
-                    selectedYear = leftYear + 1;
-                } else if (session === "Summer") {
-                    selectedYear = leftYear;
-                } else {
-                    error += "Invalid session or term selection.\n";
-                }
-            }
-        }
-
-        function stripTime(date) {
-            return (
-                date.getFullYear() + "-" +
-                ("0" + (date.getMonth() + 1)).slice(-2) + "-" +
-                ("0" + date.getDate()).slice(-2)
-            );
-        }
-
-        if (termStart && termEnd){
-          // term end dates should be after term start dates
-          if (stripTime(termStart) && stripTime(termEnd) && stripTime(termEnd) <= stripTime(termStart)) {
-              error += "Academic term end date must be after start date.\n";
+          let correctRightYear = (leftYear + 1) % 100;
+          correctRightYear = correctRightYear < 10 ? '0' + correctRightYear : correctRightYear.toString();
+          if (rightYear !== correctRightYear) {
+            error += `Right side of year must be last two digits of (${leftYear} + 1), i.e. ${correctRightYear}.\n`;
           }
-          // term dates should be within the selected year
+
+          // Determine selected year
+          if (session === "Winter" && term === "T1") {
+            selectedYear = leftYear;
+          } else if (session === "Winter" && term === "T2") {
+            selectedYear = leftYear + 1;
+          } else if (session === "Summer") {
+            selectedYear = leftYear;
+          } else {
+            error += "Invalid session or term selection.\n";
+          }
+        }
+      }
+
+      // Validate each form based on its date_type
+      if (dateType === "term") {
+        const termStart = parseDateInput(form.querySelector("[name='term-start-date']")?.value);
+        const termEnd = parseDateInput(form.querySelector("[name='term-end-date']")?.value);
+        if (termStart && termEnd) {
+          if (stripTime(termEnd) <= stripTime(termStart)) {
+            error += "Academic term end date must be after start date.\n";
+          }
           if (
-              termStart.getFullYear() !== selectedYear ||
-              termEnd.getFullYear() !== selectedYear
+            termStart.getFullYear() !== selectedYear ||
+            termEnd.getFullYear() !== selectedYear
           ) {
-              error += `Academic term dates must be within the selected year (${selectedYear}).\n`;
+            error += `Academic term dates must be within the selected year (${selectedYear}).\n`;
           }
         }
+      }
 
-        if (appStart && appEnd){
-          // application end dates should be after application start dates
-          if (stripTime(appStart) && stripTime(appEnd) && stripTime(appEnd) <= stripTime(appStart)) {
-              error += "Application end date must be after start date.\n";
+      if (dateType === "application") {
+        const appStart = parseDateInput(form.querySelector("[name='student-app-start-date']")?.value);
+        const appEnd = parseDateInput(form.querySelector("[name='student-app-end-date']")?.value);
+        if (appStart && appEnd) {
+          if (stripTime(appEnd) <= stripTime(appStart)) {
+            error += "Application end date must be after start date.\n";
           }
-          // application dates should be in the selected year or the previous year
           const appStartYear = appStart.getFullYear();
           const appEndYear = appEnd.getFullYear();
-          // term/application year should align with the year selected with dropdown
           if (
-              (appStartYear !== selectedYear && appStartYear !== selectedYear - 1) ||
-              (appEndYear !== selectedYear && appEndYear !== selectedYear - 1)
+            (appStartYear !== selectedYear && appStartYear !== selectedYear - 1) ||
+            (appEndYear !== selectedYear && appEndYear !== selectedYear - 1)
           ) {
-              error += `Application years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
+            error += `Application years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
           }
         }
+      }
 
-        if (taStart && taEnd){
-          // ta request end dates should be after term start dates
-          if (stripTime(taStart) && stripTime(taEnd) && stripTime(taEnd) <= stripTime(taStart)) {
-              error += "TA Request end date must be after start date.\n";
+      if (dateType === "ta_request") {
+        const taStart = parseDateInput(form.querySelector("[name='req-start-date']")?.value);
+        const taEnd = parseDateInput(form.querySelector("[name='req-end-date']")?.value);
+        if (taStart && taEnd) {
+          if (stripTime(taEnd) <= stripTime(taStart)) {
+            error += "TA Request end date must be after start date.\n";
           }
           const taStartYear = taStart.getFullYear();
           const taEndYear = taEnd.getFullYear();
           if (
-              (taStartYear !== selectedYear && taStartYear !== selectedYear - 1) ||
-              (taEndYear !== selectedYear && taEndYear !== selectedYear - 1)
-          ) { 
-              error += `TA Request years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
+            (taStartYear !== selectedYear && taStartYear !== selectedYear - 1) ||
+            (taEndYear !== selectedYear && taEndYear !== selectedYear - 1)
+          ) {
+            error += `TA Request years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
           }
         }
-        if (error) {
-            alert(error);
-            event.preventDefault();
-        }
+      }
+
+      if (error) {
+        alert(error);
+        event.preventDefault();
+      }
     });
+  });
 </script>
+
 {% endblock %}
