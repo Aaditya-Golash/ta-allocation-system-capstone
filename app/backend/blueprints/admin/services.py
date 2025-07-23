@@ -51,7 +51,6 @@ def search_logs(query, date_from=None, date_to=None, action_label=None):
 # ==========Dates==========
 
 def set_term_date(data):
-    # Input validation
     year_str = data.get("year", "").strip()
     if not year_str:
         return False, "Year field is required"
@@ -67,7 +66,6 @@ def set_term_date(data):
     if not session or not term:
         return False, "Session and term fields are required"
 
-    # Check again with a fresh query to handle race conditions
     try:
         check_term = db.session.query(Date).filter_by(
             year=year,
@@ -98,7 +96,6 @@ def set_term_date(data):
             return True, f"Term {escape(session)} {escape(term)} {year} saved successfully!"
     except Exception as e:
         db.session.rollback()
-        # Check if it's a unique constraint error (duplicate term)
         if "UNIQUE constraint failed" in str(e) or "uq_year_session_term" in str(e):
             return False, f"A term for {escape(session)} {escape(term)} {year} already exists. Please choose a different combination."
         return False, str(e)
@@ -221,8 +218,7 @@ def activate_user_account(user_id):
 class UserCreationError(Exception):
      pass
 
-
-
+def create_new_user(firstname, lastname, email, password, selected_roles, student_number=None, student_program=None, student_year=None):
     if User.query.filter_by(email=email).first():
          raise UserCreationError(f"A user with the email '{email}' already exists")
     
@@ -270,10 +266,10 @@ def edit_user_profile(user_id, firstname, lastname, email, selected_roles, stude
     if user_to_edit is None:
         abort(404)
     
-    # Validate role exists
-    role_obj = Role.query.filter_by(id=int(role)).first()
-    if not role_obj:
-        raise Exception(f"Invalid role ID: {role}")
+    for role_id in selected_roles:
+        role_obj = Role.query.filter_by(id=role_id).first()
+        if not role_obj:
+            raise Exception(f"Invalid role ID: {role_id}")
 
     try:
         user_to_edit.firstname = firstname
