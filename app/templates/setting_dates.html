@@ -145,6 +145,7 @@
 
 <script>
   document.querySelectorAll("form").forEach(form => {
+    if (!form.querySelector("[name='date_type']")) return;
     form.addEventListener("submit", function(event) {
       const dateType = form.querySelector("[name='date_type']")?.value;
       const yearInput = form.querySelector("[name='year']");
