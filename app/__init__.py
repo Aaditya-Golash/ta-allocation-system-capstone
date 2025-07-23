@@ -211,17 +211,17 @@ def create_app(test_config=None):
 
 def create_database(app):
     with app.app_context():
-        # First, disable foreign key checks
-        db.session.execute('SET FOREIGN_KEY_CHECKS=0;')
-        db.session.commit()
+        # # First, disable foreign key checks
+        # db.session.execute('SET FOREIGN_KEY_CHECKS=0;')
+        # db.session.commit()
 
         # Drop all tables
         db.drop_all()
         print("Database dropped!")
 
-        # Re-enable foreign key checks
-        db.session.execute('SET FOREIGN_KEY_CHECKS=1;')
-        db.session.commit()
+        # # Re-enable foreign key checks
+        # db.session.execute('SET FOREIGN_KEY_CHECKS=1;')
+        # db.session.commit()
 
         # Create all tables
         db.create_all()

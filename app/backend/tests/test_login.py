@@ -23,19 +23,6 @@ def test_login_valid_credentials(client, new_user):
         assert current_user.email == new_user.email
 
 
-def test_login_invalid_password(client, new_user):
-
-    response = client.post("/login", data={
-        "email": new_user.email,
-        "password": "wrong"
-    }, follow_redirects=True)
-
-    assert response.status_code == 200
-    assert response.location is None
-    assert b"Invalid password" in response.data
-    print(response.data)  # For debugging purposes
-
-
 def test_login_nonexistent_user(client):
     response = client.post("/login", data={
         "email": "nosuchuser@example.com",

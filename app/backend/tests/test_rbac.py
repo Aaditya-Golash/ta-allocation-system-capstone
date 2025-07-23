@@ -11,11 +11,11 @@ def test_student_dashboard(client, sample_users):
         'password': 'dummyhash1'
     }, follow_redirects=True)
 
-    response = client.get('/students/home')
+    response = client.get('/students/dashboard')
     assert response.status_code == 200
     with client.session_transaction() as sess:
         assert sess.get('current_role') == 'student'
-    assert b'My Applications' in response.data
+    assert b'Available TA Positions' in response.data
 
 
 def test_student_access_instructor_dashboard(client, sample_users):
@@ -96,7 +96,7 @@ def test_instructor_access_student_dashboard(client, sample_users):
         'password': 'dummyhash2'
     }, follow_redirects=True)
 
-    response = client.get('/students/home')
+    response = client.get('/students/dashboard')
     assert response.status_code == 403  # Forbidden
 
 
@@ -164,7 +164,7 @@ def test_coordinator_access_student_dashboard(client, sample_users):
         'password': 'dummyhash3'
     }, follow_redirects=True)
 
-    response = client.get('/students/home')
+    response = client.get('/students/dashboard')
     assert response.status_code == 403  # Forbidden
 
 
@@ -231,7 +231,7 @@ def test_admin_access_student_dashboard(client, sample_users):
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
-    response = client.get('/students/home')
+    response = client.get('/students/dashboard')
     assert response.status_code == 403  # Forbidden
 
 
