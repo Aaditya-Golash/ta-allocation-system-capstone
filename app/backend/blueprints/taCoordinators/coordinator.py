@@ -5,6 +5,7 @@ from flask_login import current_user
 from flask_security import auth_required
 from datetime import date, datetime
 from app.backend.blueprints.admin.services import set_term_date, manage_term_dates
+from app.backend.blueprints.admin.admin import admin_bp
 # from markupsafe import escape
 import re
 from sqlalchemy import func, case
@@ -127,6 +128,7 @@ def coordinator_manage_term():
 
 # View assignment details for a specific course, including instructor request and candidates
 @ta_coordinators_bp.route('/assignments/<int:course_id>')
+@admin_bp.route('/assignments/<int:course_id>')
 def view_assignment(course_id):
     course = Course.query.get_or_404(course_id)
     instructor = User.query.get_or_404(course.instructor_id)
@@ -227,6 +229,7 @@ def assign_ta(course_id, lab_section):
 
 # View full student TA application details
 @ta_coordinators_bp.route('/request/<int:course_id>')
+@admin_bp.route('/request/<int:course_id>')
 def request_details(course_id):
     course = Course.query.get_or_404(course_id)
     instructor = User.query.get(course.instructor_id)
@@ -294,6 +297,7 @@ def edit_request(course_id):
 
 # Delete a student TA application
 @ta_coordinators_bp.route('/applications/<int:application_id>')
+@admin_bp.route('/applications/<int:application_id>')
 def view_application(application_id):
     result = (
         db.session.query(TAApplication, User, Course)

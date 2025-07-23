@@ -41,8 +41,8 @@
                 {% for review in active_ta_reviews %}
                     {% if review.is_active %}
                         <tr>
-                            <td>
-                                <a href="{{ url_for('instructors.ta_profile', ta_id=review.student_id, course_id=review.course_id) }}">
+                            <td class="link-page">
+                                <a href="{{ url_for('admin.ta_profile', ta_id=review.student_id, course_id=review.course_id) }}">
                                 {{ review.id }}
                                 </a>
                             </td>
@@ -56,7 +56,7 @@
                                     {{ review.instructor_name }}
                             </a>
                             </td><td>
-                                <a href="{{ url_for('ta_coordinator.request_details', course_id=review.course_id) }}">
+                                <a href="{{ url_for('admin.request_details', course_id=review.course_id) }}">
                                 {{ review.course_code }}: {{ review.title }}
                                 </a>
                             </td>

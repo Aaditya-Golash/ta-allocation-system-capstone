@@ -8,6 +8,7 @@ from app.models import (
 from sqlalchemy import func
 from app.backend.blueprints.admin.admin import log_action
 from datetime import datetime
+from app.backend.blueprints.admin.admin import admin_bp
 
 
 instructors_bp = Blueprint('instructors', __name__, url_prefix='/instructors')
@@ -272,6 +273,7 @@ def get_student_by_name_and_id(name, id):
     return render_template('instructor/instructor_dashboard.html', name=name, id=id)
 
 @instructors_bp.route('/profile/<int:ta_id>/<int:course_id>')
+@admin_bp.route('/profile/<int:ta_id>/<int:course_id>')
 def ta_profile(ta_id, course_id):
     ta = User.query.get(ta_id)
     average_rating = db.session.query(func.avg(TAReview.rating)).filter(TAReview.student_id == ta_id).scalar()

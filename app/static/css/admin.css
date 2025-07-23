@@ -375,3 +375,8 @@
 #log{
   overflow-y: hidden;
 }
+
+.link-page{
+  text-decoration:  underline;
+  color: #0055a5;
+}

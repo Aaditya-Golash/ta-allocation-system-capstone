@@ -42,16 +42,14 @@
                     {% if assignment.is_active %}
                         <tr>
                             <td>
-                                <a href="{{ url_for('ta_coordinator.view_assignment', course_id=assignment.course_id) }}">
                                 {{ assignment.id }}
-                                </a>
                             </td>
                             <td>
                                 <a href="{{ url_for('admin.user_profile', user_id=assignment.student_id) }}">
                                     {{ assignment.student_name }}
                                 </a>
                             </td><td>
-                                <a href="{{ url_for('ta_coordinator.request_details', course_id=assignment.course_id) }}">
+                                <a href="{{ url_for('admin.request_details', course_id=assignment.course_id) }}">
                                 {{ assignment.course_code }}: {{ assignment.title }}
                                 </a>
                             </td>
