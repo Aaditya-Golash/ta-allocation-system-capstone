@@ -12,11 +12,13 @@ from datetime import datetime
 
 auth_bp = Blueprint('auth', __name__)
 
-
+# Home Page
 @auth_bp.route('/')
 def index():
     return render_template('index.html')
-
+# ==============================
+# SIGNUP
+# ==============================
 
 @auth_bp.route('/user_register', methods=['GET', 'POST'])
 def user_register():
@@ -64,8 +66,15 @@ def user_register():
         'security/custom_signup.html',
         register_user_form=form
     )
+# ==============================
+# LOGIN
+# ==============================
+
+# this function is responsible for routing users to the correct page after they sign in.
 
 
+# if someone has multiple roles, it will route them from the highest privilege role they have.
+# these privileges, in order, are admin, coordinator, instructor, student
 
 @auth_bp.route('/post-login-router')
 @login_required
