@@ -110,29 +110,27 @@ def seed():
         db.session.add_all(course_schedules)
         db.session.commit()
 
-        lab_schedules = [
-            LabSchedule(
-                course_id=1,
-                section='Lab1',
-                day_of_week=DayOfWeek.Tuesday,
-                start_time=time(14, 0),
-                end_time=time(15, 30)
-            ),
-            LabSchedule(
-                course_id=2,
-                section='Lab2',
-                day_of_week=DayOfWeek.Thursday,
-                start_time=time(16, 0),
-                end_time=time(17, 30)
-            ),
-            LabSchedule(
-                course_id=3,
-                section='Lab3',
-                day_of_week=DayOfWeek.Wednesday,
-                start_time=time(9, 0),
-                end_time=time(10, 30)
-            ),
-        ]
+        lab_schedules = []
+        courses = Course.query.all()
+
+        for course in courses:
+            lab_schedules.extend([
+                LabSchedule(
+                    course_id=course.id,
+                    section='Lab1',
+                    day_of_week=DayOfWeek.Monday,
+                    start_time=time(14, 0),
+                    end_time=time(15, 30)
+                ),
+                LabSchedule(
+                    course_id=course.id,
+                    section='Lab2',
+                    day_of_week=DayOfWeek.Wednesday,
+                    start_time=time(16, 0),
+                    end_time=time(17, 30)
+                )
+            ])
+
         db.session.add_all(lab_schedules)
         db.session.commit()
 
