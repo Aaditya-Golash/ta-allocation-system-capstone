@@ -5,7 +5,6 @@
 {% block content %}
 <div class="dashboard-container">
   <h1 class="page-title">Coordinator Dashboard</h1>
-  <h1 class="page-title">Coordinator Dashboard</h1>
 
   {# — Flash messages — #}
   {% with msgs = get_flashed_messages(with_categories=true) %}
@@ -92,7 +91,7 @@
         </tr>
       </thead>
       <tbody>
-        {% for application, student, course, assignment in applications %}
+        {% for application, student, course in applications %}
           <tr>
             <td>
               <a href="{{ url_for('ta_coordinator.view_application', application_id=application.id) }}"
@@ -103,20 +102,10 @@
             <td>{{ student.student_number or 'None' }}</td>
             <td>{{ course.course_code }}</td>
             <td>
-              {% if assignment %}
-                {% set st = assignment.status.value %}
-                {% if st == 'Accepted' %}
-                  <span class="status-badge active">Hired</span>
-                {% elif st == 'Pending' %}
-                  <span class="status-badge inactive">Pending</span>
-                {% elif st == 'Declined' %}
-                  <span class="status-badge declined">Declined</span>
-                {% else %}
-                  <span class="status-badge unassigned">{{ st }}</span>
-                {% endif %}
-              {% else %}
-                <span class="status-badge unassigned">Unassigned</span>
-              {% endif %}
+              {% set lbl = application.status.value %}
+              <span class="status-badge {{ lbl.lower() }}">
+                {{ lbl }}
+              </span>
             </td>
           </tr>
         {% endfor %}
