@@ -413,7 +413,7 @@
 
         <!-- Submit Button -->
         <div class="form-actions">
-            <button type="submit" class="btn-primary" id="submit-button">Save Profile</button>
+            <button type="submit" class="btn-primary" id="submit-button" onclick="return confirm('Are you sure you want to save your profile?')">Save Profile</button>
         </div>
     </form>
 </div>
@@ -448,13 +448,10 @@ function handleFormSubmit(event) {
     // Mark that user has a profile
     localStorage.setItem('hasProfile', 'true');
     
-    // Show success message
-    alert('Profile completed! You will now be logged out.');
-    
     // Clear profile data and log out the user
     setTimeout(() => {
         localStorage.removeItem('hasProfile');
-        window.location.href = "{{ url_for('security.logout') }}";
+        window.location.href = "{{ url_for('students.student_dashboard') }}";
     }, 100);
 }
 
