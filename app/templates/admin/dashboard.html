@@ -69,7 +69,9 @@
                     </td>
                     <td>
                         {% if logs.generated_by_user %}
+                            <a href="{{ url_for('admin.user_profile', user_id=logs.generated_by_user.id) }}">
                             {{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}
+                            </a>
                         {% else %}
                             Unknown User
                         {% endif %}
