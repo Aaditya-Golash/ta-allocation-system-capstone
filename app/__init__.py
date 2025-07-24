@@ -95,7 +95,8 @@ def create_app(test_config=None):
     app.config['SECURITY_POST_REGISTER_HANDLER'] = 'app.backend.blueprints.auth.services.post_register_handler'
 
 
-        # ─── MAIL CONFIG ───────────────────────────────────────────────────────
+
+    # ─── MAIL CONFIG ───────────────────────────────────────────────────────
     app.config['MAIL_SERVER'] = 'smtp.gmail.com'
     app.config['MAIL_PORT'] = 587
     app.config['MAIL_USE_TLS'] = True
@@ -105,7 +106,6 @@ def create_app(test_config=None):
 
     # mail config for Flask-Security
     app.config['SECURITY_EMAIL_SENDER'] = 'no-reply@localhost'
-
     # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)
     # register user handler is being called in the init and not in the app config because the handler needs to interact with the user before it is saved
