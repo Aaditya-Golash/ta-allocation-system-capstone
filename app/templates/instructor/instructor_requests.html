@@ -155,9 +155,9 @@
                 </label>
               </div>
             {% endfor %}
-            <div id="role-error" class="error-message">
-              You should select at least one role.
-            </div>
+          </div>
+          <div id="role-error" class="error-message">
+            You should select at least one role.
           </div>
         </div>
       </div>
@@ -224,10 +224,22 @@ document.addEventListener('DOMContentLoaded', () => {
     mustHave.addEventListener('change', toggleRecency);
     toggleRecency();
   }
+
+  // Hide role-error immediately when any role is selected
+  const roleError = document.getElementById('role-error');
+  const roleCheckboxes = document.querySelectorAll('input[name="roles"]');
+  roleCheckboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (document.querySelector('input[name="roles"]:checked')) {
+        roleError.classList.remove('show');
+      }
+    });
+  });
 });
 
 // Final: Form validation + confirm
 function validateForm(evt) {
+  // Let HTML5 validation run first
   if (!evt.target.checkValidity()) return false;
 
   // Roles check
@@ -240,7 +252,7 @@ function validateForm(evt) {
   }
   document.getElementById('role-error').classList.remove('show');
 
-  // Confirmation
+  // Confirmation dialog
   const sel = document.getElementById('course-select');
   const name = sel
     ? sel.selectedOptions[0].text
