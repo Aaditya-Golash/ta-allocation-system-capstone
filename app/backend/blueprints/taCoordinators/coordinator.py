@@ -372,7 +372,7 @@ def schedule(course_id):
     ta_list = [u for _, u in applications]
 
     # load schedule rows
-    schedules = CourseSchedule.query.filter_by(course_id=course_id).all()
+    schedules = LabSchedule.query.filter_by(course_id=course_id).all()
     print(f">>> found {len(schedules)} schedule rows for course {course_id}")
     for s in schedules:
         print("   ", s.id, s.day_of_week, s.start_time, s.end_time)
