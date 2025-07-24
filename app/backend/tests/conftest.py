@@ -83,7 +83,7 @@ def new_user(app, client):
         'email': 'john.doe@gmail.com',
         'password': 'Password123!',
         'password_confirm': 'Password123!',
-        'student_number': '12345678',
+        'student_number': '24680864',
         'student_program': 'Computer Science',
         'student_year': '4',
     }
