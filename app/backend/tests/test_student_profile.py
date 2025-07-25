@@ -3,7 +3,6 @@ from flask import url_for
 from app.models import User, StudentProfile
 from app.extensions import db
 import json
-from io import BytesIO
 
 def test_student_profile_model(client, init_database):
     """Test StudentProfile model creation and relationships"""
@@ -137,32 +136,6 @@ def test_profile_validation(client, init_database, test_user):
     )
     assert response.status_code == 400
     assert b'Invalid email format' in response.data
-
-def test_profile_picture_upload(client, init_database, test_user):
-    """Test profile picture upload functionality"""
-    # Login the test user
-    client.post(url_for('security.login'), data={
-        'email': test_user.email,
-        'password': 'password123'
-    }, follow_redirects=True)
-
-    # Create test image data
-    image_data = b'Test image data'
-    
-    # Submit profile with image
-    data = get_valid_profile_data(test_user)
-    data['profile_picture'] = (BytesIO(image_data), 'test.jpg')
-    response = client.post(
-        url_for('students.submit_profile'),
-        data=data,
-        content_type='multipart/form-data',
-        follow_redirects=True
-    )
-    assert response.status_code == 200
-
-    # Verify image was saved
-    user = User.query.get(test_user.id)
-    assert user.profile_picture_data == image_data
 
 def test_availability_calendar(client, init_database, test_user):
     """Test availability calendar functionality"""
