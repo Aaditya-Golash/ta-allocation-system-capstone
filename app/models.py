@@ -1,5 +1,6 @@
 from sqlalchemy import (
-    Column, Integer, String, Boolean, Enum, ForeignKey, Date, Time, Text,
+    Column, Integer, String, Boolean, Enum, ForeignKey,
+    Date as SA_Date, Time, Text,
     TIMESTAMP, JSON, LargeBinary, UniqueConstraint, Index
 )
 from sqlalchemy.orm import relationship
@@ -253,8 +254,8 @@ class TAAssignment(db.Model):
     scheduler_id         = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), index=True)
     admin_id             = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), index=True)
     staff_email          = Column(String(100), nullable=False)
-    assignment_start_date= Column(Date, nullable=False)
-    assignment_end_date  = Column(Date, nullable=False)
+    assignment_start_date= Column(SA_Date, nullable=False)
+    assignment_end_date  = Column(SA_Date, nullable=False)
     lab_section          = Column(String(50))
     is_active            = Column(Boolean, default=True)
     auto_expire          = Column(Boolean, default=False)
@@ -337,10 +338,10 @@ class Date(db.Model):
     session            = Column(String(50))
     year               = Column(Integer)
     term               = Column(String(50))
-    academic_start     = Column(Date)
-    academic_end       = Column(Date)
-    application_start  = Column(Date)
-    application_end    = Column(Date)
+    academic_start     = Column(SA_Date)
+    academic_end       = Column(SA_Date)
+    application_start  = Column(SA_Date)
+    application_end    = Column(SA_Date)
     coordinator_id     = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
     is_active          = Column(Boolean, default=True)
 
@@ -428,11 +429,12 @@ class AuditLog(db.Model):
 class Term(db.Model):
     __tablename__ = 'terms'
 
-    code        = Column(String(10), primary_key=True)
-    name        = Column(String(100), nullable=False)
-    start_date  = Column(Date, nullable=False)
-    end_date    = Column(Date, nullable=False)
-    is_active   = Column(Boolean, default=True)
+    code = db.Column(db.String(10), primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    # use the aliased SQLAlchemy Date type
+    start_date = Column(SA_Date, nullable=False)
+    end_date   = Column(SA_Date, nullable=False)
+    is_active  = db.Column(db.Boolean, default=True)
 
     # One-to-many relationship with Course
     courses     = relationship("Course", back_populates="term_obj")
