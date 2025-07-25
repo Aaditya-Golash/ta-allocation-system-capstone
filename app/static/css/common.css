@@ -1737,6 +1737,7 @@ textarea {
 
 /* Hide the role-error by default, only show when JS adds .show */
 #role-error {
+  color: #dc3545;
   display: none;
 }
 
