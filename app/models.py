@@ -58,54 +58,57 @@ class ActionType(enum.Enum):
     REQUEST = "TA Request Created"
     ASSIGNMENT = "TA Allocated"
 
+
 class User(db.Model, UserMixin):
     __tablename__ = "users"
 
-    id = db.Column(Integer, primary_key=True, autoincrement=True)
-    email = db.Column(String(100), unique=True, nullable=False)
-    firstname = db.Column(String(100), nullable=False)
-    lastname = db.Column(String(100), nullable=False)
-    password = db.Column(String(255), nullable=False)
-    student_number = db.Column(String(20))
-    student_program = db.Column(String(100))
-    student_year = db.Column(Integer)
-    profile_picture_data = db.Column(LargeBinary().with_variant(MEDIUMBLOB, "mysql"), nullable=True)
-    created_at = db.Column(TIMESTAMP, server_default=func.now())
-    active = db.Column(Boolean, default=True)
-    fs_uniquifier = db.Column(db.String(64), unique=True, nullable=False)
+    id                    = Column(Integer, primary_key=True, autoincrement=True)
+    email                 = Column(String(100), unique=True, nullable=False)
+    firstname             = Column(String(100), nullable=False)
+    lastname              = Column(String(100), nullable=False)
+    password              = Column(String(255), nullable=False)
+    student_number        = Column(String(20))
+    student_program       = Column(String(100))
+    student_year          = Column(Integer)
+    profile_picture_data  = Column(LargeBinary().with_variant(MEDIUMBLOB, "mysql"), nullable=True)
+    created_at            = Column(TIMESTAMP, server_default=func.now())
+    active                = Column(Boolean, default=True)
+    fs_uniquifier         = Column(db.String(64), unique=True, nullable=False)
 
     # Relationships
-    roles = relationship("Role", secondary="user_roles", back_populates="users")
-    courses_instructing = relationship("Course", foreign_keys="Course.instructor_id", back_populates="instructor")
-    courses_coordinating = relationship("Course", foreign_keys="Course.coordinator_id", back_populates="coordinator")
+    roles                 = relationship("Role", secondary="user_roles", back_populates="users")
+    courses_instructing   = relationship("Course", foreign_keys="Course.instructor_id", back_populates="instructor")
+    courses_coordinating  = relationship("Course", foreign_keys="Course.coordinator_id", back_populates="coordinator")
 
-    ta_requests = relationship("TARequest", back_populates="instructor", foreign_keys="TARequest.instructor_id")
-    ta_applications = relationship("TAApplication", back_populates="student", foreign_keys="TAApplication.student_id")
-    ta_assignments = relationship("TAAssignment", back_populates="student", foreign_keys="TAAssignment.student_id")
+    ta_requests           = relationship("TARequest", back_populates="instructor", foreign_keys="TARequest.instructor_id")
+    ta_applications       = relationship("TAApplication", back_populates="student", foreign_keys="TAApplication.student_id")
+    ta_assignments        = relationship("TAAssignment", back_populates="student", foreign_keys="TAAssignment.student_id")
 
     scheduler_assignments = relationship("TAAssignment", back_populates="scheduler", foreign_keys="TAAssignment.scheduler_id")
-    admin_assignments = relationship("TAAssignment", back_populates="admin", foreign_keys="TAAssignment.admin_id")
+    admin_assignments     = relationship("TAAssignment", back_populates="admin", foreign_keys="TAAssignment.admin_id")
 
-    reviews_written = relationship("TAReview", back_populates="reviewer", foreign_keys="TAReview.reviewer_id")
-    reviews_received = relationship("TAReview", back_populates="student", foreign_keys="TAReview.student_id")
+    reviews_written       = relationship("TAReview", back_populates="reviewer", foreign_keys="TAReview.reviewer_id")
+    reviews_received      = relationship("TAReview", back_populates="student", foreign_keys="TAReview.student_id")
 
     student_application_responses = relationship("StudentApplicationResponse", back_populates="student")
-    student_profile = relationship("StudentProfile", uselist=False, back_populates="user")
-    student_availability = relationship("StudentAvailability", back_populates="user")
+    student_profile       = relationship("StudentProfile", uselist=False, back_populates="user")
+    student_availability  = relationship("StudentAvailability", back_populates="user")
 
-    export_logs = relationship("ExportLog", back_populates="generated_by_user")
-    audit_logs = relationship("AuditLog", back_populates="generated_by_user")
+    export_logs           = relationship("ExportLog", back_populates="generated_by_user")
+    audit_logs            = relationship("AuditLog", back_populates="generated_by_user")
+
 
 class Role(db.Model, RoleMixin):
     __tablename__ = "roles"
 
-    id = db.Column(Integer, primary_key=True, autoincrement=True)
-    name = db.Column(String(50), unique=True, nullable=False)
-
+    id    = Column(Integer, primary_key=True, autoincrement=True)
+    name  = Column(String(50), unique=True, nullable=False)
     users = relationship("User", secondary="user_roles", back_populates="roles")
+
 
 class UserRole(db.Model):
     __tablename__ = "user_roles"
+
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     role_id = Column(Integer, ForeignKey("roles.id", ondelete="CASCADE"), primary_key=True)
     created_at = Column(TIMESTAMP, server_default=func.now())
@@ -113,240 +116,270 @@ class UserRole(db.Model):
     Index('ix_user_roles_user_id', 'user_id')
     Index('ix_user_roles_role_id', 'role_id')
 
+
 class Course(db.Model):
     __tablename__ = "courses"
     __table_args__ = (UniqueConstraint("course_code", "term", "section", name="uix_course_term_section"),)
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    course_code = Column(String(100), nullable=False)
-    title = Column(String(255))
-    section = Column(String(10), nullable=False)
-    term = Column(String(50))
-    instructor_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), index=True)
-    category = Column(String(50))
+    id             = Column(Integer, primary_key=True, autoincrement=True)
+    course_code    = Column(String(100), nullable=False)
+    title          = Column(String(255))
+    section        = Column(String(10), nullable=False)
+    term           = Column(String(50))
+    instructor_id  = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    category       = Column(String(50))
     coordinator_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
-    is_active = Column(Boolean, default=True)
+    is_active      = Column(Boolean, default=True)
 
-    instructor = relationship("User", foreign_keys=[instructor_id], back_populates="courses_instructing")
-    coordinator = relationship("User", foreign_keys=[coordinator_id], back_populates="courses_coordinating")
+    instructor     = relationship("User", foreign_keys=[instructor_id], back_populates="courses_instructing")
+    coordinator    = relationship("User", foreign_keys=[coordinator_id], back_populates="courses_coordinating")
 
-    schedules = relationship("CourseSchedule", back_populates="course", cascade="all, delete-orphan")
-    lab_schedules = relationship("LabSchedule", back_populates="course", cascade="all, delete-orphan")
+    schedules      = relationship("CourseSchedule", back_populates="course", cascade="all, delete-orphan")
+    lab_schedules  = relationship("LabSchedule", back_populates="course", cascade="all, delete-orphan")
 
-    ta_requests = relationship("TARequest", back_populates="course")
-    ta_applications = relationship("TAApplication", back_populates="course")
+    ta_requests    = relationship("TARequest", back_populates="course")
+    ta_applications= relationship("TAApplication", back_populates="course")
     ta_assignments = relationship("TAAssignment", back_populates="course")
-    ta_reviews = relationship("TAReview", back_populates="course")
+    ta_reviews     = relationship("TAReview", back_populates="course")
     
-    term = db.Column(db.String(10), db.ForeignKey('terms.code'))
-    term_obj = db.relationship("Term", back_populates="courses")
+    term           = Column(String(10), ForeignKey('terms.code'))
+    term_obj       = relationship("Term", back_populates="courses")
 
 
 class CourseSchedule(db.Model):
     __tablename__ = "course_schedule"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
-    day_of_week = Column(Enum(DayOfWeek), nullable=False)
+    id         = Column(Integer, primary_key=True, autoincrement=True)
+    course_id  = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    day_of_week= Column(Enum(DayOfWeek), nullable=False)
     start_time = Column(Time, nullable=False)
-    end_time = Column(Time, nullable=False)
+    end_time   = Column(Time, nullable=False)
 
-    course = relationship("Course", back_populates="schedules")
+    course     = relationship("Course", back_populates="schedules")
+
 
 class LabSchedule(db.Model):
     __tablename__ = "lab_schedule"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
-    section = Column(String(10), nullable=False)
-    day_of_week = Column(Enum(DayOfWeek), nullable=False)
+    id         = Column(Integer, primary_key=True, autoincrement=True)
+    course_id  = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    section    = Column(String(10), nullable=False)
+    day_of_week= Column(Enum(DayOfWeek), nullable=False)
     start_time = Column(Time, nullable=False)
-    end_time = Column(Time, nullable=False)
+    end_time   = Column(Time, nullable=False)
 
-    course = relationship("Course", back_populates="lab_schedules")
+    course     = relationship("Course", back_populates="lab_schedules")
+
 
 class TARequest(db.Model):
     __tablename__ = "ta_requests"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    instructor_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), index=True)
-    course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
-    status = Column(Enum(TARequestStatus), default=TARequestStatus.Pending)
-    created_at = Column(TIMESTAMP, server_default=func.now())
-    updated_at = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
-    is_active = Column(Boolean, default=True)
+    id           = Column(Integer, primary_key=True, autoincrement=True)
+    instructor_id= Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    course_id    = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    status       = Column(Enum(TARequestStatus), default=TARequestStatus.Pending)
+    created_at   = Column(TIMESTAMP, server_default=func.now())
+    updated_at   = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
+    is_active    = Column(Boolean, default=True)
 
-    instructor = relationship("User", back_populates="ta_requests")
-    course = relationship("Course", back_populates="ta_requests")
+    instructor   = relationship("User", back_populates="ta_requests")
+    course       = relationship("Course", back_populates="ta_requests")
 
-    request_responses = relationship("InstructorRequestResponse", back_populates="ta_request", cascade="all, delete-orphan")
+    request_responses = relationship(
+        "InstructorRequestResponse",
+        back_populates="ta_request",
+        cascade="all, delete-orphan"
+    )
+
 
 class InstructorRequestQuestion(db.Model):
     __tablename__ = "instructor_request_questions"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
+    id            = Column(Integer, primary_key=True, autoincrement=True)
     question_text = Column(Text, nullable=False)
     question_type = Column(Enum(QuestionType), nullable=False)
-    is_required = Column(Boolean, default=True)
-    order_index = Column(Integer, nullable=False)
-    choices = Column(Text)
+    is_required   = Column(Boolean, default=True)
+    order_index   = Column(Integer, nullable=False)
+    choices       = Column(Text)
 
-    responses = relationship("InstructorRequestResponse", back_populates="question", cascade="all, delete-orphan")
+    responses     = relationship(
+        "InstructorRequestResponse", back_populates="question", cascade="all, delete-orphan"
+    )
+
 
 class InstructorRequestResponse(db.Model):
     __tablename__ = "instructor_request_responses"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    request_id = Column(Integer, ForeignKey("ta_requests.id", ondelete="CASCADE"), nullable=False, index=True)
-    r_question_id = Column(Integer, ForeignKey("instructor_request_questions.id", ondelete="CASCADE"), nullable=False, index=True)
-    r_responses_details = Column(JSON)
-    created_at = Column(TIMESTAMP, server_default=func.now())
-    updated_at = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
+    id                 = Column(Integer, primary_key=True, autoincrement=True)
+    request_id         = Column(Integer, ForeignKey("ta_requests.id", ondelete="CASCADE"), nullable=False, index=True)
+    r_question_id      = Column(Integer, ForeignKey("instructor_request_questions.id", ondelete="CASCADE"), nullable=False, index=True)
+    r_responses_details= Column(JSON)
+    created_at         = Column(TIMESTAMP, server_default=func.now())
+    updated_at         = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
 
-    ta_request = relationship("TARequest", back_populates="request_responses")
-    question = relationship("InstructorRequestQuestion", back_populates="responses")
+    ta_request         = relationship("TARequest", back_populates="request_responses")
+    question           = relationship("InstructorRequestQuestion", back_populates="responses")
+
 
 class TAApplication(db.Model):
     __tablename__ = "ta_applications"
 
-    id                = Column(Integer, primary_key=True, autoincrement=True)
-    student_id        = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
-    course_id         = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
-    application_date  = Column(TIMESTAMP, server_default=func.now())
-    status            = Column(Enum(ApplicationStatus), default=ApplicationStatus.Pending)
-    is_active         = Column(Boolean, default=True)
+    id               = Column(Integer, primary_key=True, autoincrement=True)
+    student_id       = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    course_id        = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    application_date = Column(TIMESTAMP, server_default=func.now())
+    status           = Column(Enum(ApplicationStatus), default=ApplicationStatus.Pending)
+    is_active        = Column(Boolean, default=True)
 
-    # ————————————————
-    # UR4.3: capture the student’s build-profile data at apply time
-    first_pref        = Column(String(16))
-    second_pref       = Column(String(16))
-    third_pref        = Column(String(16))
-    availability      = Column(JSON)
-    position_type     = Column(String(32))
-    term_applying     = Column(String(32))
-    hours_per_week    = Column(Integer)
-    # ————————————————
+    # — capture build-profile data at apply time
+    first_pref       = Column(String(16))
+    second_pref      = Column(String(16))
+    third_pref       = Column(String(16))
+    availability     = Column(JSON)
+    position_type    = Column(String(32))
+    term_applying    = Column(String(32))
+    hours_per_week   = Column(Integer)
 
-    student           = relationship("User", back_populates="ta_applications")
-    course            = relationship("Course", back_populates="ta_applications")
+    student          = relationship("User", back_populates="ta_applications")
+    course           = relationship("Course", back_populates="ta_applications")
 
 
 class TAAssignment(db.Model):
     __tablename__ = "ta_assignments"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    student_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
-    course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
-    scheduler_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), index=True)
-    admin_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), index=True)
-    staff_email = Column(String(100), nullable=False)
-    assignment_start_date = Column(Date, nullable=False)
-    assignment_end_date = Column(Date, nullable=False)
-    lab_section = Column(String(50))
-    is_active = Column(Boolean, default=True)
-    auto_expire = Column(Boolean, default=False)
-    expired_by_admin = Column(Boolean, default=False)
-    status = Column(Enum(AssignmentStatus), default=AssignmentStatus.Pending)
-    assigned_date = Column(TIMESTAMP, server_default=func.now())
+    id                   = Column(Integer, primary_key=True, autoincrement=True)
+    student_id           = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    course_id            = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    scheduler_id         = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    admin_id             = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    staff_email          = Column(String(100), nullable=False)
+    assignment_start_date= Column(Date, nullable=False)
+    assignment_end_date  = Column(Date, nullable=False)
+    lab_section          = Column(String(50))
+    is_active            = Column(Boolean, default=True)
+    auto_expire          = Column(Boolean, default=False)
+    expired_by_admin     = Column(Boolean, default=False)
+    status               = Column(Enum(AssignmentStatus), default=AssignmentStatus.Pending)
+    assigned_date        = Column(TIMESTAMP, server_default=func.now())
 
-    student = relationship("User", back_populates="ta_assignments", foreign_keys=[student_id])
-    course = relationship("Course", back_populates="ta_assignments")
-    scheduler = relationship("User", back_populates="scheduler_assignments", foreign_keys=[scheduler_id])
-    admin = relationship("User", back_populates="admin_assignments", foreign_keys=[admin_id])
+    student              = relationship("User", back_populates="ta_assignments", foreign_keys=[student_id])
+    course               = relationship("Course", back_populates="ta_assignments")
+    scheduler            = relationship("User", back_populates="scheduler_assignments", foreign_keys=[scheduler_id])
+    admin                = relationship("User", back_populates="admin_assignments", foreign_keys=[admin_id])
 
-    reviews = relationship("TAReview", back_populates="ta_assignment", cascade="all, delete-orphan")
+    reviews              = relationship("TAReview", back_populates="ta_assignment", cascade="all, delete-orphan")
+
 
 class InstructorReviewQuestion(db.Model):
     __tablename__ = "instructor_review_questions"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
+    id            = Column(Integer, primary_key=True, autoincrement=True)
     question_text = Column(Text, nullable=False)
     question_type = Column(Enum(QuestionType), nullable=False)
-    is_required = Column(Boolean, default=True)
-    order_index = Column(Integer, nullable=False)
-    choices = Column(Text)
+    is_required   = Column(Boolean, default=True)
+    order_index   = Column(Integer, nullable=False)
+    choices       = Column(Text)
+
 
 class TAReview(db.Model):
     __tablename__ = "ta_reviews"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    student_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
-    course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    id               = Column(Integer, primary_key=True, autoincrement=True)
+    student_id       = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    course_id        = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
     ta_assignment_id = Column(Integer, ForeignKey("ta_assignments.id", ondelete="CASCADE"), nullable=False, index=True)
-    reviewer_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
-    action = Column(String(20), nullable=False)
-    content = Column(Text)
-    review_date = Column(TIMESTAMP, server_default=func.now())
-    rating = Column(Integer)  # You may add validation in app code for 1-5
-    review_details = Column(JSON)
-    created_at = Column(TIMESTAMP, server_default=func.now())
-    is_active = Column(Boolean, default=True)
+    reviewer_id      = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    action           = Column(String(20), nullable=False)
+    content          = Column(Text)
+    review_date      = Column(TIMESTAMP, server_default=func.now())
+    rating           = Column(Integer)  # You may add validation in app code for 1-5
+    review_details   = Column(JSON)
+    created_at       = Column(TIMESTAMP, server_default=func.now())
+    is_active        = Column(Boolean, default=True)
 
+    ta_assignment    = relationship("TAAssignment", back_populates="reviews")
+    reviewer         = relationship("User", back_populates="reviews_written", foreign_keys=[reviewer_id])
+    student          = relationship("User", back_populates="reviews_received", foreign_keys=[student_id])
+    course           = relationship("Course", back_populates="ta_reviews")
 
-    ta_assignment = relationship("TAAssignment", back_populates="reviews")
-    reviewer = relationship("User", back_populates="reviews_written", foreign_keys=[reviewer_id])
-    student = relationship("User", back_populates="reviews_received", foreign_keys=[student_id])
-    course = relationship("Course", back_populates="ta_reviews")
 
 class StudentApplicationQuestion(db.Model):
     __tablename__ = "student_application_questions"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
+    id            = Column(Integer, primary_key=True, autoincrement=True)
     question_text = Column(Text, nullable=False)
     question_type = Column(Enum(QuestionType), nullable=False)
-    is_required = Column(Boolean, default=True)
-    order_index = Column(Integer, nullable=False)
-    choices = Column(Text)
+    is_required   = Column(Boolean, default=True)
+    order_index   = Column(Integer, nullable=False)
+    choices       = Column(Text)
 
-    responses = relationship("StudentApplicationResponse", back_populates="question", cascade="all, delete-orphan")
+    responses     = relationship("StudentApplicationResponse", back_populates="question", cascade="all, delete-orphan")
+
 
 class StudentApplicationResponse(db.Model):
     __tablename__ = "student_application_responses"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    s_question_id = Column(Integer, ForeignKey("student_application_questions.id", ondelete="CASCADE"), nullable=False, index=True)
-    student_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
-    s_responses_details = Column(JSON)
-    created_at = Column(TIMESTAMP, server_default=func.now())
+    id                 = Column(Integer, primary_key=True, autoincrement=True)
+    s_question_id      = Column(Integer, ForeignKey("student_application_questions.id", ondelete="CASCADE"), nullable=False, index=True)
+    student_id         = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    s_responses_details= Column(JSON)
+    created_at         = Column(TIMESTAMP, server_default=func.now())
 
-    question = relationship("StudentApplicationQuestion", back_populates="responses")
-    student = relationship("User", back_populates="student_application_responses")
+    question           = relationship("StudentApplicationQuestion", back_populates="responses")
+    student            = relationship("User", back_populates="student_application_responses")
+
 
 class Date(db.Model):
     __tablename__ = "dates"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    name = Column(String(100))
-    session= Column(String(50))
-    year = Column(Integer)
-    term = Column(String(50))
-    academic_start = Column(Date)
-    academic_end = Column(Date)
-    application_start = Column(Date)
-    application_end = Column(Date)
-    coordinator_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
-    is_active = Column(Boolean, default=True)
+    id                 = Column(Integer, primary_key=True, autoincrement=True)
+    name               = Column(String(100))
+    session            = Column(String(50))
+    year               = Column(Integer)
+    term               = Column(String(50))
+    academic_start     = Column(Date)
+    academic_end       = Column(Date)
+    application_start  = Column(Date)
+    application_end    = Column(Date)
+    coordinator_id     = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
+    is_active          = Column(Boolean, default=True)
 
-    coordinator = relationship("User")
-    __table_args__ = (
+    coordinator        = relationship("User")
+    __table_args__     = (
         UniqueConstraint('year', 'session', 'term', name='uq_year_session_term'),
     )
+
 
 class StudentProfile(db.Model):
     __tablename__ = "student_profile"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
-    ta_experience = Column(JSON)
-    skill = Column(JSON)
-    course_pref = Column(JSON)
-    application_info = Column(JSON)
+    id                   = Column(Integer, primary_key=True, autoincrement=True)
+    user_id              = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+
+    # Personal & Academic Information
+    name                 = Column(String(128), nullable=False)
+    student_number       = Column(String(20), nullable=False)
+    employee_id          = Column(String(32))
+    year_of_study        = Column(String(16), nullable=False)
+    program              = Column(String(128), nullable=False)
+    degree               = Column(String(32), nullable=False)
+    faculty              = Column(String(64), nullable=False)
+
+    # Experience & Skills
+    ta_experience        = Column(JSON, default={})
+    skill                = Column(JSON, default=[])
+
+    # Ranked Preferences & Application Info
+    course_pref          = Column(JSON, default={})
+    application_info     = Column(JSON, default={})
 
     # Final Exam Availability
     final_exam_avail     = Column(String(32))
     exam_details         = Column(Text)
+
     # Weekly availability JSON (to back the “availability_data” field in the form)
     availability         = Column(JSON, default={})
+
     # Transcript Upload
     transcript_filename  = Column(String(256))
 
@@ -355,49 +388,51 @@ class StudentProfile(db.Model):
 
     user                 = relationship("User", back_populates="student_profile")
 
+
 class StudentAvailability(db.Model):
     __tablename__ = "student_availability"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
-    day_of_week = Column(Enum(DayOfWeek), nullable=False)
-    start_time = Column(Time, nullable=False)
-    end_time = Column(Time, nullable=False)
+    id           = Column(Integer, primary_key=True, autoincrement=True)
+    user_id      = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    day_of_week  = Column(Enum(DayOfWeek), nullable=False)
+    start_time   = Column(Time, nullable=False)
+    end_time     = Column(Time, nullable=False)
 
-    user = relationship("User", back_populates="student_availability")
+    user         = relationship("User", back_populates="student_availability")
+
 
 class ExportLog(db.Model):
     __tablename__ = "export_logs"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    export_type = Column(Enum(ExportType), nullable=False)
-    file_data = Column(LargeBinary, nullable=False)
-    created_at = Column(TIMESTAMP, server_default=func.now())
-    generated_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
+    id            = Column(Integer, primary_key=True, autoincrement=True)
+    export_type   = Column(Enum(ExportType), nullable=False)
+    file_data     = Column(LargeBinary, nullable=False)
+    created_at    = Column(TIMESTAMP, server_default=func.now())
+    generated_by  = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
 
     generated_by_user = relationship("User", back_populates="export_logs")
+
 
 class AuditLog(db.Model):
     __tablename__ = "audit_logs"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    timestamp = Column(TIMESTAMP, server_default=func.now())
-    user_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
-    action_type = Column(Enum(ActionType), nullable=False)
-    description = Column(String(255))
+    id            = Column(Integer, primary_key=True, autoincrement=True)
+    timestamp     = Column(TIMESTAMP, server_default=func.now())
+    user_id       = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
+    action_type   = Column(Enum(ActionType), nullable=False)
+    description   = Column(String(255))
 
     generated_by_user = relationship("User", back_populates="audit_logs", foreign_keys=[user_id])
-    
+
+
 class Term(db.Model):
     __tablename__ = 'terms'
 
-    code = db.Column(db.String(10), primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
-    start_date = db.Column(db.Date, nullable=False)
-    end_date = db.Column(db.Date, nullable=False)
-    is_active = db.Column(db.Boolean, default=True)
+    code        = Column(String(10), primary_key=True)
+    name        = Column(String(100), nullable=False)
+    start_date  = Column(Date, nullable=False)
+    end_date    = Column(Date, nullable=False)
+    is_active   = Column(Boolean, default=True)
 
     # One-to-many relationship with Course
-    courses = db.relationship("Course", back_populates="term_obj")
-
-
+    courses     = relationship("Course", back_populates="term_obj")
