@@ -5,10 +5,19 @@ from flask_security.utils import hash_password
 
 from app.backend.forms.signup_form import ExtendedRegisterForm
 from app.backend.blueprints.auth.services import post_register_handler
+
 # audit‐log helper and enum
 from app.backend.blueprints.admin.services import log_action, ActionType
 
 from app.extensions import security, db
+
+from app.backend.blueprints.admin.admin import log_action
+from app.models import ActionType
+from app.extensions import security
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -50,8 +59,10 @@ def user_register():
 
             # log the registration event
             log_action(
-                user.id,
-                datetime.now(),
+
+                user_id,
+                datetime.now(PACIFIC),
+
                 ActionType.NEW_USER,
                 f'User "ID{user.id}: {user.firstname} {user.lastname}" registered.'
             )
@@ -96,7 +107,7 @@ def post_login_router():
     # log the login event
     log_action(
         current_user.id,
-        datetime.now(),
+        datetime.now(PACIFIC),
         ActionType.LOGIN,
         f'User "ID{current_user.id}: {current_user.firstname} {current_user.lastname}" logged in.'
     )

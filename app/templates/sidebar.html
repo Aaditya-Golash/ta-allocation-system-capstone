@@ -12,15 +12,16 @@
         <nav>
             <ul>
                 {% if current_user.is_authenticated %}
-                    {# admin sidebar #}
-                    {% if 'admin' in current_user.roles and session['current_role'] == 'admin' %}
-                        <li><a href="{{ url_for('admin.admin_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
-                        <li><a href="{{ url_for('admin.admin_user_accounts') }}"><span class="icon">👥</span><span class="label">User Accounts</span></a></li>
-                        <li><a href="{{ url_for('admin.admin_courses') }}"><span class="icon">📚</span><span class="label">Courses</span></a></li>
-                        <li><a href="{{ url_for('admin.admin_applications') }}"><span class="icon">📝</span><span class="label">Applications</span></a></li>
-                        <li><a href="{{ url_for('admin.admin_requests') }}"><span class="icon">📩</span><span class="label">Requests</span></a></li>
-                        <li><a href="{{ url_for('admin.admin_assignments') }}"><span class="icon">🗂️</span><span class="label">Assignments</span></a></li>
-                        <li><a href="{{ url_for('admin.admin_reviews') }}"><span class="icon">🔍</span><span class="label">Reviews</span></a></li>
+
+                {% if 'admin' in current_user.roles and session['current_role'] == 'admin'  %}
+                <li><a href="{{ url_for('admin.admin_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <li><a href="{{ url_for('admin.admin_user_accounts') }}"><span class="icon">👥</span><span class="label">User Accounts</span></a></li>
+                <li><a href="{{ url_for('admin.admin_courses') }}"><span class="icon">📚</span><span class="label">Courses</span></a></li>
+                <li><a href="{{ url_for('admin.admin_applications') }}"><span class="icon">📝</span><span class="label">Applications</span></a></li>
+                <li><a href="{{ url_for('admin.admin_requests') }}"><span class="icon">📩</span><span class="label">Requests</span></a></li>
+                <li><a href="{{ url_for('admin.admin_assignments') }}"><span class="icon">🗂️</span><span class="label">Assignments</span></a></li>
+                <li><a href="{{ url_for('admin.admin_reviews') }}"><span class="icon">🔍</span><span class="label">Reviews</span></a></li>
+                <li><a href="{{ url_for('admin.admin_dates') }}"><span class="icon">📆</span><span class="label">Dates</span></a></li>
 
                 <!-- ta coordinator sidebar -->
                {% elif 'scheduler' in current_user.roles and session['current_role'] == 'scheduler' %}
@@ -39,6 +40,7 @@
                     <span class="icon">❗</span><span class="label">Issue Board</span>
                     </a>
                 </li>
+                <li><a href="{{ url_for('ta_coordinator.set_dates') }}"><span class="icon">📆</span><span class="label">Dates</span></a></li>
                 <!-- instructor sidebar -->
                 {% elif 'instructor' in current_user.roles and session['current_role'] == 'instructor' %}
                 <li><a href="{{ url_for('instructors.dashboard') }}"><span class="icon">🏠</span><span class="label">Instructor Home</span></a></li>

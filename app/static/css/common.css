@@ -35,14 +35,17 @@ button,
 .search-bar button,
 .course-card button,
 .blue-btn {
-    background-color: #002145;
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    padding: 0.5rem 1rem;
-    cursor: pointer;
-    font-size: 1rem;
-    transition: background 0.2s;
+
+    background-color: #002145; /* Sidebar blue background */
+    color: #fff;               /* White text */
+    border: none;              /* Remove default border */
+    border-radius: 4px;        /* Rounded corners */
+    padding: 0.5rem 1rem;      /* Inner spacing */
+    cursor: pointer;           /* Pointer cursor on hover */
+    font-family: inherit;      /* Ensure Roboto font */
+    font-size: 1rem;           /* Standard font size */
+    transition: background 0.2s; /* Smooth background transition */
+
 }
 
 /* Button hover state */
@@ -212,8 +215,48 @@ textarea {
 
 /* Page title styling */
 .page-title {
-    font-size: 1.75rem;
-    font-weight: 500;
+
+    font-size: 1.75rem; /* Larger heading */
+    font-weight: 500;   /* Medium weight */
+    margin-bottom: 1rem; /* Spacing below */
+}
+
+#date-title{
+    margin-bottom: 0;
+}
+
+/* Search bar layout */
+.search-bar {
+    margin-bottom: 1.5rem; /* Space below */
+    display: flex;         /* Inline layout */
+    gap: 0.5rem;           /* Space between items */
+}
+.search-bar input {
+    flex: 1;                /* Fill available space */
+    padding: 0.5rem;        /* Inner spacing */
+    border: 1px solid #ccc; /* Light gray border */
+    border-radius: 4px;     /* Rounded corners */
+}
+.search-bar button {
+    padding: 0.5rem 1rem;      /* Inner spacing */
+    background-color: #0055a5; /* Accent blue */
+    color: white;              /* White text */
+    border: none;              /* No border */
+    border-radius: 4px;        /* Rounded corners */
+    cursor: pointer;           /* Pointer cursor */
+}
+
+/* Course list container */
+.course-container {
+    flex: 1;                          /* Fill available space */
+    overflow-y: auto;                /* Vertical scroll if needed */
+    padding: 1rem;                    /* Inner spacing */
+    margin-bottom: 1.25rem;
+    border: 1px solid #ccc;          /* Light gray border */
+    border-radius: 8px;              /* Rounded corners */
+    background-color: #fff;          /* White background */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Subtle shadow */
+
     margin-bottom: 1rem;
 }
 
@@ -431,11 +474,19 @@ button:hover {
 
 .data-table {
     width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-size: 1rem;
-    transition: border-color 0.2s;
+
+    border-collapse: collapse;
+}
+
+.data-table thead {
+    background-color: #f0f4f8;
+}
+
+.data-table th, .data-table td {
+    padding: 0.75rem 0.75rem;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+
 }
 .profile-form .form-group input:focus,
 .profile-form .form-group select:focus,
@@ -760,7 +811,20 @@ button:hover {
     background-color: #fff3cd;
     border-color: #ffeaa7;
 }
-/* Responsive design for exam calendar */
+
+
+/* Table container styling */
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 0.5rem;
+}
+
+.table-title{
+    margin: 0.5rem 0;
+}
+
+/* Responsive design for terms & courses */
+
 @media (max-width: 768px) {
     .exam-calendar-container { margin: 10px; }
     .exam-calendar-container .calendar-day { font-size: 12px; }
