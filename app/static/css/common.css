@@ -267,6 +267,169 @@ textarea {
 .profile-form .form-group input,
 .profile-form .form-group select,
 .profile-form .form-group textarea {
+.course-container table {
+    width: 100%;            /* Fill container width */
+    border-collapse: collapse; /* Merge borders */
+    table-layout: fixed;    /* Equal column widths */
+}
+
+/* Prevent text wrapping in table cells */
+.course-container table th,
+.course-container table td {
+    white-space: nowrap;         /* No wrap */
+    overflow: hidden;            /* Hide overflow */
+    text-overflow: ellipsis;     /* Ellipsis for overflow */
+}
+
+/* Use CSS grid for table rows */
+.course-container table thead tr,
+.course-container table tbody tr {
+    display: grid;             /* Grid layout */
+    grid-auto-flow: column;    /* One row per entry */
+    grid-auto-columns: 1fr;    /* Equal column widths */
+}
+
+/* Table header styling */
+.course-container table thead th {
+    padding: 0.75rem 1rem;            /* Inner spacing */
+    background: #f5f5f5;              /* Light gray header */
+    border-bottom: 2px solid #e0e0e0; /* Bold bottom border */
+    text-align: center;               /* Centered text */
+    font-weight: 500;                 /* Medium weight */
+}
+
+/* Table body styling */
+.course-container table tbody {
+    display: block;                      /* Enable block layout */
+}
+.course-container table tbody tr {
+    margin-top: 1rem;                /* Spacing above row */
+    padding: 0.75rem 1rem;           /* Inner spacing */
+    border: 1px solid #ccc;          /* Light gray border */
+    border-radius: 6px;              /* Rounded corners */
+    background: #fff;                /* White background */
+    transition: box-shadow 0.2s ease, transform 0.2s ease; /* Smooth hover */
+}
+
+/* Row hover effect */
+.course-container table tbody tr:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* Elevate shadow */
+    transform: translateY(-2px);           /* Slight lift */
+}
+
+/* Center-align table cells */
+.course-container table tbody td {
+    text-align: center; /* Center text */
+}
+/* Space between action buttons */
+.course-container table tbody td button + button {
+    margin-left: 0.5rem; /* Space to the left */
+}
+
+/* Extra padding on first header cell */
+.course-container table thead th:first-child {
+    padding-left: 2.5rem; /* Wider left padding */
+}
+
+/* Toggle switch container */
+.switch {
+    position: relative;     /* For absolute children */
+    display: inline-block;  /* Inline layout */
+    width: 50px;            /* Fixed width */
+    height: 24px;           /* Fixed height */
+    margin: 0 1rem;         /* Horizontal margin */
+}
+
+/* Hide native checkbox input */
+.switch input {
+    opacity: 0;  /* Invisible */
+    width: 0;    /* No width */
+    height: 0;   /* No height */
+}
+
+/* Slider track styling */
+.switch .slider {
+    position: absolute;         /* Overlay */
+    cursor: pointer;            /* Pointer on hover */
+    top: 0; left: 0; right: 0; bottom: 0; /* Fill parent */
+    background-color: #ccc;     /* Gray track */
+    border-radius: 24px;        /* Rounded ends */
+    transition: background 0.2s;/* Smooth change */
+}
+
+/* Slider knob styling */
+.switch .slider:before {
+    position: absolute;   /* Position inside track */
+    content: "";          /* Empty pseudo-element */
+    height: 20px; width: 20px; /* Knob size */
+    left: 2px; bottom: 2px;    /* Padding inside track */
+    background-color: white;   /* White knob */
+    border-radius: 50%;        /* Circular knob */
+    transition: transform 0.2s;/* Smooth movement */
+}
+
+/* Checked state track color */
+.switch input:checked + .slider {
+    background-color: #002145; /* Accent blue */
+}
+/* Checked state knob position */
+.switch input:checked + .slider:before {
+    transform: translateX(26px); /* Move right */
+}
+
+/* Focus outline for slider */
+.switch input:focus + .slider {
+    box-shadow: 0 0 1px #002145; /* Subtle outline */
+}
+
+/* Layout for toggle + download controls */
+.toggle-row {
+    display: flex;           /* Inline layout */
+    align-items: center;     /* Vertical centering */
+    gap: 0.5rem;             /* Space between items */
+}
+
+/* Push download button to right */
+.download-container {
+  display: flex;
+  justify-content: space-between; /* Push content to edges */
+  align-items: center;            /* Vertically center */
+}
+/* Ensure consistency for all buttons */
+.search-bar button,
+.date-row button,
+.course-card button,
+.button,           /* If using generic .button helper */
+.blue-btn,         /* Using .blue-btn helper */
+button {           /* Fallback for any button */
+    background-color: #002145; /* Sidebar blue */
+    color: #fff;               /* White text */
+}
+
+/* Hover state consistency */
+.search-bar button:hover,
+.course-card button:hover,
+.date-row button:hover,
+.button:hover,
+.blue-btn:hover,
+button:hover {
+    background-color: #003366; /* Lighter blue on hover */
+}
+
+/* Prevent internal scrolling on coordinator dashboard tables */
+.table-container {
+    height: auto !important;      /* Let content grow */
+    max-height: none !important;  /* No height cap */
+    overflow: visible !important; /* No nested scrollbar */
+}
+
+/* If you still want horizontally scrollable tables elsewhere, do that in a more specific selector: */
+.course-container .table-container {
+    overflow-x: auto;  /* only horizontal scroll where needed */
+}
+
+
+.data-table {
     width: 100%;
     padding: 0.75rem;
     border: 1px solid #ddd;

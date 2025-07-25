@@ -8,7 +8,8 @@ from app.models import (
 )
 from app.extensions import db
 from sqlalchemy.orm import aliased
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
+from app.backend.notifications_service import notify_user
 import json
 from app.backend.blueprints.students.services import (
     get_student_profile, save_student_profile, save_student_availability
@@ -132,6 +133,12 @@ def view_position(course_id):
                 "prior_course_taken":      details.get("must_have_taken"),
             }
 
+        request_data["application_deadline"] = request_record.application_deadline
+
+
+        request_data["application_deadline"] = request_record.application_deadline
+
+
     has_applied = (
         TAApplication.query
         .filter_by(student_id=student_id, course_id=course_id)
@@ -158,6 +165,7 @@ def view_position(course_id):
         'has_applied':        has_applied is not None,
         'assigned_status':    assignment.status.name if assignment else None,
         'application_status': application.status.name if application else None,
+        **request_data
         **request_data
     }
     return render_template('student/view_position.html', course=course_data)
@@ -357,8 +365,15 @@ def withdraw_application(application_id):
     if assigned:
         abort(403)
 
+    sid = application.student_id
+    course = Course.query.get(application.course_id)
+
     db.session.delete(application)
     db.session.commit()
+
+    notify_user(sid, f"You withdrew your application for {course.course_code}.",
+                url_for('students.view_position', course_id=course.id))
+
     return redirect(url_for('students.candidate_home'))
 
 
@@ -371,6 +386,10 @@ def withdraw_offer(course_id):
         assignment.status    = 'Withdrawn'
         assignment.is_active = False
         db.session.commit()
+
+        course = Course.query.get(course_id)
+        notify_user(current_user.id, f"You withdrew your offer/assignment for {course.course_code}.",
+                    url_for('students.candidate_home'))
     return redirect(url_for('students.candidate_home'))
 
 
@@ -382,6 +401,10 @@ def accept_offer(course_id):
     if assignment:
         assignment.status = 'Accepted'
         db.session.commit()
+
+        course = Course.query.get(course_id)
+        notify_user(current_user.id, f"Offer accepted for {course.course_code}.",
+                    url_for('students.candidate_home'))
     return redirect(url_for('students.candidate_home'))
 
 
@@ -401,6 +424,10 @@ def decline_offer(course_id):
         application.status = ApplicationStatus.Rejected
 
     db.session.commit()
+
+    course = Course.query.get(course_id)
+    notify_user(student_id, f"You declined the offer for {course.course_code}.",
+                url_for('students.candidate_home'))
     return redirect(url_for('students.candidate_home'))
 
 
@@ -411,7 +438,10 @@ def availability():
         selected = request.form.getlist('availability')
         StudentAvailability.query.filter_by(user_id=user_id).delete()
         for entry in selected:
-            day, time = entry.split('_')
+            day_str, time_str = entry.split('_')
+            start_t = datetime.strptime(time_str, "%H:%M").time()                     # proper Python time
+            end_t   = (datetime.combine(date.today(), start_t) + timedelta(hours=1)).time()
+
             new_slot = StudentAvailability(
                 user_id    = user_id,
                 day_of_week= day,
@@ -422,6 +452,9 @@ def availability():
             )
             db.session.add(new_slot)
         db.session.commit()
+
+        notify_user(user_id, "Your availability has been updated.",
+                    url_for('students.availability'))
         return redirect(url_for('students.availability'))
 
     existing   = StudentAvailability.query.filter_by(user_id=user_id).all()

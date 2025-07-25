@@ -22,16 +22,27 @@
                         <li><a href="{{ url_for('admin.admin_assignments') }}"><span class="icon">🗂️</span><span class="label">Assignments</span></a></li>
                         <li><a href="{{ url_for('admin.admin_reviews') }}"><span class="icon">🔍</span><span class="label">Reviews</span></a></li>
 
-                    {# ta coordinator sidebar #}
-                    {% elif 'scheduler' in current_user.roles and session['current_role'] == 'scheduler' %}
-                        <li><a href="{{ url_for('ta_coordinator.dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
-                        <li><a href="#"><span class="icon">📁</span><span class="label">Assignments</span></a></li>
-                        <li><a href="{{ url_for('ta_coordinator.issue_board') }}"><span class="icon">❗</span><span class="label">Issue Board</span></a></li>
-
-                    {# instructor sidebar #}
-                    {% elif 'instructor' in current_user.roles and session['current_role'] == 'instructor' %}
-                        <li><a href="{{ url_for('instructors.dashboard') }}"><span class="icon">🏠</span><span class="label">Instructor Home</span></a></li>
-                        <li><a href="{{ url_for('instructors.instructor_requests', course_id=0) }}"><span class="icon">📩</span><span class="label">TA Requests</span></a></li>
+                <!-- ta coordinator sidebar -->
+               {% elif 'scheduler' in current_user.roles and session['current_role'] == 'scheduler' %}
+                <li>
+                    <a href="{{ url_for('ta_coordinator.dashboard') }}">
+                    <span class="icon">🏠</span><span class="label">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('ta_coordinator.select_course') }}">
+                    <span class="icon">📁</span><span class="label">Assignments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('ta_coordinator.issue_board') }}">
+                    <span class="icon">❗</span><span class="label">Issue Board</span>
+                    </a>
+                </li>
+                <!-- instructor sidebar -->
+                {% elif 'instructor' in current_user.roles and session['current_role'] == 'instructor' %}
+                <li><a href="{{ url_for('instructors.dashboard') }}"><span class="icon">🏠</span><span class="label">Instructor Home</span></a></li>
+                <li><a href="{{ url_for('instructors.instructor_requests', course_id=0) }}"><span class="icon">📩</span><span class="label">TA Requests</span></a></li>
 
                     {# student sidebar #}
                     {% elif 'student' in current_user.roles and session['current_role'] == 'student' %}
