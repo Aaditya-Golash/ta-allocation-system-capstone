@@ -8,6 +8,7 @@ from app.models import (
 from sqlalchemy import func
 from app.backend.blueprints.admin.admin import log_action
 from datetime import datetime
+from app.backend.blueprints.admin.admin import admin_bp
 
 instructors_bp = Blueprint('instructors', __name__, url_prefix='/instructors')
 
@@ -267,6 +268,7 @@ def ta_reviews(ta_id, course_id):
     return render_template('instructor/ta_reviews.html', ta=ta, course_id=course_id)
 
 @instructors_bp.route('/profile/<int:ta_id>/<int:course_id>')
+@admin_bp.route('/profile/<int:ta_id>/<int:course_id>')
 def ta_profile(ta_id, course_id):
     ta = User.query.get(ta_id)
     if not ta:

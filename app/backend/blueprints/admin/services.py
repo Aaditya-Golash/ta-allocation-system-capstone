@@ -6,6 +6,9 @@ from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
 from sqlalchemy import or_, and_, func
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Vancouver")
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
@@ -47,10 +50,10 @@ def search_logs(query, date_from=None, date_to=None, action_label=None):
 # ==========Dates==========
 
 def set_term_date(data):
-
     year = data.get("year")  # e.g. "2025/26"
     session = data.get("session")
     term = data.get("term")
+    date_type = data.get('date_type')
 
     # Parse the year string "2025/26"
     parts = year.split('/')
@@ -77,10 +80,22 @@ def set_term_date(data):
     ).first()
     if check_term:
         try:
-            check_term.academic_start = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
-            check_term.academic_end = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
-            check_term.application_start = datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None
-            check_term.application_end = datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None
+            if date_type == "term":
+                if data.get("term-start-date"):
+                    check_term.academic_start = datetime.strptime(data["term-start-date"], "%Y-%m-%d")
+                if data.get("term-end-date"):
+                    check_term.academic_end = datetime.strptime(data["term-end-date"], "%Y-%m-%d")
+            elif date_type == "application":
+                if data.get("student-app-start-date"):
+                    check_term.application_start = datetime.strptime(data["student-app-start-date"], "%Y-%m-%d")
+                if data.get("student-app-end-date"):
+                    check_term.application_end = datetime.strptime(data["student-app-end-date"], "%Y-%m-%d")
+            elif date_type == "ta_request":
+                if data.get("req-start-date"):
+                    check_term.ta_request_start = datetime.strptime(data["req-start-date"], "%Y-%m-%d")
+                if data.get("req-end-date"):
+                    check_term.ta_request_end = datetime.strptime(data["req-end-date"], "%Y-%m-%d")
+
             db.session.commit()
             return True, f"Term {term_name} updated successfully!"
 
@@ -89,17 +104,24 @@ def set_term_date(data):
             return False, str(e)
     else:
         try:
-            new_term = Date(
+            new_term_kwargs = dict(
                 name=term_name,
                 year=selected_year,
-                session=data.get("session"),
-                term=data.get("term"),
-                academic_start=datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None,
-                academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
-                application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
-                application_end=datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None,
+                session=session,
+                term=term,
                 is_active=False
             )
+            if date_type == "term":
+                new_term_kwargs["academic_start"] = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
+                new_term_kwargs["academic_end"] = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
+            elif date_type == "application":
+                new_term_kwargs["application_start"] = datetime.strptime(data.get("student-app-start-date"), "%Y-%m-%d") if data.get("student-app-start-date") else None
+                new_term_kwargs["application_end"] = datetime.strptime(data.get("student-app-end-date"), "%Y-%m-%d") if data.get("student-app-end-date") else None
+            else:
+                new_term_kwargs["ta_request_start"] = datetime.strptime(data.get("req-start-date"), "%Y-%m-%d") if data.get("req-start-date") else None
+                new_term_kwargs["ta_request_end"] = datetime.strptime(data.get("req-end-date"), "%Y-%m-%d") if data.get("req-end-date") else None
+
+            new_term = Date(**new_term_kwargs)
             db.session.add(new_term)
             db.session.commit()
             return True, f"Term {term_name} saved successfully!"
@@ -249,7 +271,7 @@ def create_new_user(firstname, lastname, email, password, selected_roles, studen
         roles = []
 
         for role_id in selected_roles:
-            new_user_role = UserRole(user_id=new_user.id, role_id=role_id, created_at=datetime.now())
+            new_user_role = UserRole(user_id=new_user.id, role_id=role_id, created_at=datetime.now(PACIFIC))
             db.session.add(new_user_role)
             role = Role.query.filter_by(id=role_id).first()
             if role:
@@ -282,7 +304,7 @@ def edit_user_profile(user_id, firstname, lastname, email, selected_roles, stude
         UserRole.query.filter_by(user_id=user_id).delete()
 
         for role_id in selected_roles:
-            new_user_role = UserRole(user_id=user_id, role_id=role_id, created_at=datetime.now())
+            new_user_role = UserRole(user_id=user_id, role_id=role_id, created_at=datetime.now(PACIFIC))
             db.session.add(new_user_role)
 
         if 1 in selected_roles:
