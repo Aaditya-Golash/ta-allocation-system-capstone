@@ -6,6 +6,7 @@ from flask import url_for
 from app import create_app, db
 from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, StudentProfile,  LabSchedule, DayOfWeek
 
+# from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, LabSchedule, DayOfWeek,StudentProfile
 import secrets
 from flask_security import hash_password
 
@@ -18,12 +19,12 @@ def app():
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
         "SERVER_NAME": "localhost",
         "APPLICATION_ROOT": "/",
-        "PREFERRED_URL_SCHEME": "http"
+        "PREFERRED_URL_SCHEME": "http",
         "SECURITY_RECOVERABLE": True,
         "SECURITY_SEND_REGISTER_EMAIL": True,
         "SECURITY_CONFIRMABLE": False,
-
     }
+
     app = create_app(config)
     with app.app_context():
         db.create_all()
@@ -238,6 +239,7 @@ def test_user(app, sample_roles):
 
     return user
 
+
 @pytest.fixture
 def init_database(app):
     """Initialize database for testing"""
@@ -258,6 +260,7 @@ def login_helper(client):
         )
     return _login
 
+
 @pytest.fixture
 def fresh_course_id(app, db_session, instructor_user):
     from app.models import Course
@@ -274,6 +277,7 @@ def fresh_course_id(app, db_session, instructor_user):
         db.session.add(c)
         db.session.commit()
         return c.id
+
 
 @pytest.fixture
 def ta_request_for_course(app, db_session, fresh_course_id, instructor_user):

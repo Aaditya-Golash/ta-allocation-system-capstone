@@ -40,6 +40,9 @@ def user_register():
             # create user
             datastore = security.datastore
             hashed_password = hash_password(form.password.data)
+             # This creates the user object IN MEMORY and adds it to the session.
+             # It does NOT commit to the database yet.
+           
             user = datastore.create_user(
                 email            = form.email.data,
                 password         = hashed_password,
@@ -81,12 +84,19 @@ def user_register():
         except Exception as e:
             db.session.rollback()
             msg = str(e).lower()
+
+            # Debug prints (from feature-build-profile)
+            print(f"REGISTER VIEW: An exception was caught from the handler: {e}")
+            print(f"\n--- FORM VALIDATION FAILED WITH ERRORS: {form.errors} ---\n")
+
             if 'email' in msg:
                 flash("That email is already registered.", "error")
             elif 'student_number' in msg:
                 flash("That student number is already registered.", "error")
             else:
                 flash(f"Registration failed: {e}", "error")
+
+
 
     elif request.method == 'POST':
         # validation errors
