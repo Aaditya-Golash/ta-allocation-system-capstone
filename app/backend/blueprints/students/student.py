@@ -1,6 +1,6 @@
 from flask import Blueprint, redirect, render_template, request, url_for, abort, session, flash
 from flask_security import auth_required, current_user
-from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion
+from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion, StudentProfile
 from app.extensions import db
 from sqlalchemy.orm import aliased
 from datetime import datetime, timedelta
@@ -253,7 +253,82 @@ def build_profile():
 
 @students_bp.route('/submit-profile', methods=['POST'])
 def submit_profile():
-    """Alternative endpoint for form submission if needed"""
+    """Handle profile form submission"""
+    # Validate required fields
+    required_fields = ['name', 'email', 'student_number', 'program', 'year_of_study', 
+                      'degree', 'faculty', 'first_preference', 'second_preference', 
+                      'third_preference', 'position_type', 'term_applying', 
+                      'hours_per_week', 'resides_in_kelowna', 'residence_status', 
+                      'full_time_student']
+    
+    for field in required_fields:
+        if not request.form.get(field):
+            return f"{field.replace('_', ' ').title()} is required", 400
+
+    # Validate email format
+    email = request.form.get('email')
+    if '@' not in email or '.' not in email:
+        return "Invalid email format", 400
+
+    # Validate course preferences are unique
+    preferences = [
+        request.form.get('first_preference'),
+        request.form.get('second_preference'),
+        request.form.get('third_preference')
+    ]
+    if len(set(preferences)) != len(preferences):
+        return "Course preferences must be unique", 400
+
+    # Get or create student profile
+    profile = StudentProfile.query.filter_by(user_id=current_user.id).first()
+    if not profile:
+        profile = StudentProfile(user_id=current_user.id)
+        db.session.add(profile)
+
+    # Update profile data
+    profile.ta_experience = {
+        'previous_courses': [c.strip() for c in request.form.get('previous_ta_experience', '').split(',') if c.strip()],
+        'position_type': request.form.get('position_type'),
+        'term': request.form.get('term_applying'),
+        'hours_per_week': int(request.form.get('hours_per_week'))
+    }
+
+    profile.skill = {
+        'programming': [s.strip() for s in request.form.get('skills_qualifications', '').split(',') if s.strip()]
+    }
+
+    profile.course_pref = {
+        'first': request.form.get('first_preference'),
+        'second': request.form.get('second_preference'),
+        'third': request.form.get('third_preference')
+    }
+
+    profile.application_info = {
+        'resides_in_kelowna': request.form.get('resides_in_kelowna') == 'yes',
+        'residence_status': request.form.get('residence_status'),
+        'full_time_student': request.form.get('full_time_student') == 'yes',
+        'other_positions': request.form.get('other_positions') == 'yes',
+        'other_positions_details': request.form.get('other_positions_description', '')
+    }
+
+    # Handle profile picture
+    if 'profile_picture' in request.files:
+        file = request.files['profile_picture']
+        if file:
+            current_user.profile_picture_data = file.read()
+
+    # Handle availability data
+    if 'availability_data' in request.form:
+        try:
+            availability_data = json.loads(request.form['availability_data'])
+            profile.availability = availability_data
+        except json.JSONDecodeError:
+            return "Invalid availability data format", 400
+
+    # Save changes
+    db.session.commit()
+
+    flash('Profile saved successfully', 'success')
     return redirect(url_for('students.build_profile'))
 
 
