@@ -299,7 +299,7 @@ def ta_profile(ta_id, course_id):
     average_rating = db.session.query(func.avg(TAReview.rating)) \
         .filter(TAReview.student_id == ta_id) \
         .scalar()
-    average_rating = round(average_rating, 1) if average_rating is not None else None
+    average_rating = math.floor(average_rating) if average_rating is not None else None
 
     comments = [
         c[0] for c in db.session.query(TAReview.content)
