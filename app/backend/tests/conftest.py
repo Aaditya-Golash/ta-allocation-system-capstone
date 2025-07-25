@@ -15,10 +15,12 @@ def app():
         "TESTING": True,
         "WTF_CSRF_ENABLED": False,
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+        "SECURITY_PASSWORD_SALT": "test-salt-for-testing-only",
         "SECURITY_RECOVERABLE": True,
         "SECURITY_SEND_REGISTER_EMAIL": True,
-        "SECURITY_CONFIRMABLE": False,
+        "SECURITY_CONFIRMABLE": False
     }
+
     app = create_app(config)
     with app.app_context():
         db.create_all()
