@@ -1110,7 +1110,7 @@ Due to schedule conflicts, we were unable to have a team sync-up this cycle, whi
 <img width="1333" height="169" alt="Image" src="https://github.com/user-attachments/assets/aac413f3-6b0a-4a1b-8589-33faaf7e6f48" />
 
 ### Current Tasks (Provide sufficient detail)
-* #1: Implemented setting page which both Admin and Coordinator can use [#463](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/463).
+* #1: Implemented Date Setting page which both Admin and Coordinator can use [#463](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/463).
 * #2: Wrote down my personal log.
 
 --- 
@@ -1127,3 +1127,52 @@ The process is progressing well, but one area we fell short on was completing th
 - Review PRs currently open.
 - Devide work among the team.
 - Fix bugs in the Admin Portal based on the feedback from Testing Event.
+
+
+# Cycle 20 Tue(7/22) ~ Thu(7/24)
+
+## Tuesday(7/22)
+
+### Timesheet
+<img width="1338" height="230" alt="Image" src="https://github.com/user-attachments/assets/b5d0b173-18d9-4847-a534-f2abfdef9784" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended meetings with team and with Scott.
+* #2: Completed Date Setting page [#463](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/463).
+* #2: Did a PR review for [#460](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/460), [#467](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/467) and [#472](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/472).
+
+--- 
+
+## Wednesday (7/23)
+
+### Timesheet
+<img width="1337" height="172" alt="Image" src="https://github.com/user-attachments/assets/e0ea99bc-03b8-417a-b091-468ee73843e0" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Fixed Student Portal by restoring the original dashboard layout and correcting routing issues. [#460](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/460).
+* #2: Fixed authentication bugs [#474](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/474).
+
+--- 
+
+## Thursday (7/24)
+
+### Timesheet
+<img width="1336" height="231" alt="Image" src="https://github.com/user-attachments/assets/4b285a29-f028-4dee-93ea-170f020fd53e" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Fixed Audit Log linking issue based on feedback from Sammie in PR[#463](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/463)
+* #2: Fixed Coordinator dashboard [#476](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/476).
+
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+This cycle went smoothly on my end. I completed key bug fixes and enhancements for the Student Portal, including dashboard restoration, as well as the Date Setting page in both the Admin and Coordinator portals. I also addressed feedback from teammates and participated in multiple PR reviews to support overall team progress.
+
+Retrospective:
+With the Testing Event approaching, I hope we can improve coordination and ensure both the Student and Coordinator portals are completed on schedule rather than rushing at the last minute.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Review currently open PRs and provide feedback.
+- Help divide and assign remaining tasks among the team to ensure balanced progress.
+- Fix bugs as they arise, especially in preparation for the upcoming Testing Event.
