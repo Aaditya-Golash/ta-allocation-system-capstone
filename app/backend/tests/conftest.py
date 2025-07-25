@@ -18,6 +18,10 @@ def app():
         "SERVER_NAME": "localhost",
         "APPLICATION_ROOT": "/",
         "PREFERRED_URL_SCHEME": "http"
+        "SECURITY_RECOVERABLE": True,
+        "SECURITY_SEND_REGISTER_EMAIL": True,
+        "SECURITY_CONFIRMABLE": False,
+
     }
     app = create_app(config)
     with app.app_context():
