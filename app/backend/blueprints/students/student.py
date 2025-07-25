@@ -339,7 +339,7 @@ def build_profile():
         profile    = {}
         is_editing = False
 
-    hide_sidebar = not is_editing
+    hide_sidebar = False
     return render_template(
         'student/build_profile.html',
         user=current_user,
