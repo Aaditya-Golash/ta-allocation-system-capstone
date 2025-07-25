@@ -1,6 +1,7 @@
 /* Reset box model and remove default spacing */
 * {
-    box-sizing: border-box;
+    box-sizing: border-box; /* Include padding/border in element's total width/height */
+    box-sizing: border-box; /* Include padding/border in element's total width/height */
     margin: 0;
     padding: 0;
 }
@@ -8,15 +9,15 @@
 /* Ensure full height and base typography/colors */
 body,
 html {
-    height: 100%;
-    font-family: 'Roboto', sans-serif;
-    color: #333;
+    height: 100%;                           /* Fill viewport height */
+    font-family: 'Roboto', sans-serif;      /* Set base font */
+    color: #333;                            /* Set base text color */
 }
 
 /* Style links as plain text by default */
 a {
-    text-decoration: none;
-    color: inherit;
+    text-decoration: none; /* Remove underline */
+    color: inherit;         /* Inherit parent color */
 }
 
 /* Inherit page font across form elements and tables */
@@ -27,7 +28,7 @@ textarea,
 table,
 th,
 td {
-    font-family: inherit;
+    font-family: inherit; /* Use same font as body */
 }
 
 /* Base button style */
@@ -35,7 +36,6 @@ button,
 .search-bar button,
 .course-card button,
 .blue-btn {
-
     background-color: #002145; /* Sidebar blue background */
     color: #fff;               /* White text */
     border: none;              /* Remove default border */
@@ -45,7 +45,6 @@ button,
     font-family: inherit;      /* Ensure Roboto font */
     font-size: 1rem;           /* Standard font size */
     transition: background 0.2s; /* Smooth background transition */
-
 }
 
 /* Button hover state */
@@ -53,169 +52,197 @@ button:hover,
 .search-bar button:hover,
 .course-card button:hover,
 .blue-btn:hover {
-    background-color: #003366;
+    background-color: #003366; /* Slightly lighter blue on hover */
 }
 
 /* Disabled button state */
 button:disabled,
 .course-card button:disabled {
-    background-color: #555;
-    cursor: not-allowed;
+    background-color: #555;    /* Gray background */
+    cursor: not-allowed;       /* No interaction cursor */
 }
 
 /* Inputs, selects, and textareas inherit font and color */
 input,
 select,
 textarea {
-    color: #333;
+    font-family: inherit; /* Same as page font */
+    color: #333;          /* Same as body text color */
 }
 
 /* Styled link-buttons to look like buttons */
 .link-button {
-    display: inline-block;
-    background-color: #002145;
-    color: #fff;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    transition: background 0.2s;
-    text-align: center;
+    display: inline-block;      /* Allow padding and sizing */
+    background-color: #002145;  /* Match button blue */
+    color: #fff;                /* White text */
+    padding: 0.5rem 1rem;       /* Inner spacing */
+    border-radius: 4px;         /* Rounded corners */
+    transition: background 0.2s;/* Smooth background transition */
+    text-align: center;         /* Center text */
 }
 .link-button:hover {
-    background-color: #003366;
+    background-color: #003366;  /* Hover effect */
 }
 
 /* Main layout container */
 .app-container {
-    display: flex;
-    min-height: 100vh;
-    height: 100vh;
+    display: flex;   /* Side-by-side layout */
+    min-height: 100vh;   /* Full viewport height */
+    height: 100vh;      
     overflow: hidden;
 }
 
 /* Sidebar container */
 .sidebar {
-    width: 240px;
+    width: 240px;                   /* Fixed width */
     height: 100vh;
-    background: #002145;
-    color: #fff;
-    display: flex;
-    flex-direction: column;
+    background: #002145;            /* Dark blue background */
+    color: #fff;                    /* White text */
+    display: flex;                  /* Flexible layout */
+    flex-direction: column;         /* Vertical stacking */
     gap: 1rem;
-    position: relative;
-    transition: width 0.3s;
+    position: relative;         /* For absolute children */
+    display: flex;              /* Flex layout */
+    flex-direction: column;     /* Vertical stack */
+    transition: width 0.3s;     /* Animate width change */
 }
 .sidebar .top-section {
-    padding-left: 1rem;
+    padding-left: 1rem;                /* Inner spacing */
 }
 .sidebar .logo {
-    text-align: center;
+    text-align: center;           /* Center content */
 }
 .sidebar .logo img {
-    width: 100px;
-    height: 110px;
+    width: 100px; /* Logo image width */
+    height: 110px; /* Logo image height */
 }
 .sidebar nav ul,
 .sidebar .bottom-section ul {
-    list-style: none;
+    list-style: none; /* Remove bullets */
 }
-.sidebar .bottom-section {
+.sidebar .bottom-section{
     padding-top: 0.5rem;
 }
 .sidebar nav li a,
 .sidebar .bottom-section li a {
-    display: flex;
-    align-items: center;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    transition: background 0.2s;
+    display: flex;             /* Align icon + text */
+    align-items: center;       /* Vertical center */
+    padding: 0.5rem 1rem;     /* Inner spacing */
+    border-radius: 4px;        /* Rounded corners */
+    transition: background 0.2s; /* Smooth hover */
 }
 .sidebar nav li a:hover,
 .sidebar .bottom-section li a:hover {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.1); /* Semi-transparent highlight */
 }
 .sidebar .icon {
-    width: 24px;
-    text-align: center;
-    margin-right: 0.75rem;
-    font-size: 1.1rem;
+    width: 24px;           /* Fixed icon width */
+    text-align: center;    /* Center icon */
+    margin-right: 0.75rem; /* Space to text */
+    font-size: 1.1rem;     /* Slightly larger icon */
 }
 
 /* Main content area with header/footer */
 .main-area {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+    flex: 1;                      /* Fill remaining space */
+    display: flex;                /* Vertical layout */
+    flex-direction: column;       /* Stack header, content, footer */    
     height: 100vh;
-    overflow: hidden;
+    overflow: hidden;   
 }
 .site-header,
 .site-footer {
-    background: #f5f5f5;
-    padding: 0.75rem 1.5rem;
-    border-bottom: 1px solid #e0e0e0;
-    text-align: center;
+    background: #f5f5f5;          /* Light gray background */
+    padding: 0.75rem 1.5rem;      /* Inner spacing */
+    border-bottom: 1px solid #e0e0e0; /* Bottom border */
+    text-align: center;           /* Centered text */
 }
 .site-footer {
-    border-top: 1px solid #e0e0e0;
-    border-bottom: none;
+    border-top: 1px solid #e0e0e0; /* Top border */
+    border-bottom: none;           /* Remove bottom border */
 }
 .content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    justify-content: flex-start;
+    flex: 1;                      /* Fill between header/footer */
+    display: flex;                /* Flexible layout */
+    flex-direction: column;       /* Vertical stacking */
+    overflow-y: auto;             /* Allow vertical scrolling */
+    justify-content: flex-start;  /* Align content to top */
     padding: 1rem;
 }
 
 /* Toggle button inside sidebar */
 .toggle-btn {
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 1.5rem;
-    padding: 0.5rem;
-    cursor: pointer;
-    width: 100%;
-    text-align: right;
+    background: none;     /* Transparent background */
+    border: none;         /* No border */
+    color: #fff;          /* White icon/text */
+    font-size: 1.5rem;    /* Larger icon */
+    padding: 0.5rem;      /* Inner spacing */
+    cursor: pointer;      /* Pointer on hover */
+    width: 100%;          /* Full width */
+    text-align: right;    /* Align icon right */
 }
 
 /* Collapsed sidebar width */
 .sidebar.collapsed {
-    width: 60px;
+    width: 60px; /* Narrow when collapsed */
 }
+
+/* Hide sections when collapsed */
 .sidebar.collapsed .top-section,
 .sidebar.collapsed .bottom-section {
-    display: none;
+    display: none; /* Hide content */
 }
+
+/* Always show logo container */
+.sidebar .logo {
+    display: block;       /* Ensure visible */
+    text-align: center;   /* Center content */
+    padding: 0;      /* Vertical spacing */
+}
+
+/* Shrink logo image when collapsed */
 .sidebar.collapsed .logo img {
-    width: 40px;
-    height: auto;
+    width: 40px;  /* Smaller logo */
+    height: auto; /* Keep aspect ratio */
 }
+
+/* Move logo to bottom when collapsed */
 .sidebar.collapsed .logo {
-    position: absolute;
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 0;
-    margin: 0;
-    z-index: 1;
+    position: absolute;     /* Position relative to sidebar */
+    bottom: 1rem;           /* Distance from bottom */
+    left: 50%;              /* Center horizontally */
+    transform: translateX(-50%); /* Center alignment */
+    padding: 0;             /* Remove padding */
+    margin: 0;              /* Remove margin */
+    z-index: 1;             /* Above other elements */
 }
+
+/* Sidebar toggle button spacing */
+.sidebar .toggle-btn {
+    background: none;      /* Transparent */
+    border: none;          /* No border */
+    color: #fff;           /* White text */
+    font-size: 1.5rem;     /* Icon size */
+    cursor: pointer;       /* Pointer cursor */
+    width: 100%;           /* Full width */
+    text-align: right;     /* Align right */
+}
+
+/* Center toggle icon when collapsed */
 .sidebar.collapsed .toggle-btn {
-    text-align: center;
+    text-align: center; /* Center icon */
 }
 
 /* Dashboard content container */
 .dashboard-container {
-    padding: 1rem;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+    padding: 1rem;                  /* Inner spacing */
+    flex: 1;                        /* Fill remaining space */
+    display: flex;                  /* Flexible layout */
+    flex-direction: column;         /* Vertical stacking */
 }
 
 /* Page title styling */
 .page-title {
-
     font-size: 1.75rem; /* Larger heading */
     font-weight: 500;   /* Medium weight */
     margin-bottom: 1rem; /* Spacing below */
@@ -256,60 +283,76 @@ textarea {
     border-radius: 8px;              /* Rounded corners */
     background-color: #fff;          /* White background */
     box-shadow: 0 2px 8px rgba(0,0,0,0.05); /* Subtle shadow */
-
     margin-bottom: 1rem;
 }
 
-/* Utility button container */
+.course-container.compact {
+    max-height: fit-content;
+}
+
+.no-scroll {
+    overflow: visible !important;
+}
+
+/* Individual course card */
+.course-card {
+    padding: 0.75rem 0; /* Vertical spacing */
+}
+
+/* Divider line between cards */
+.divider {
+    border-top: 1px solid #eee; /* Light divider */
+    margin: 0.75rem 0;          /* Vertical spacing */
+}
+
+/* Course card heading */
+.course-card h2 {
+    font-size: 1.25rem;   /* Subheading size */
+    margin-bottom: 0.5rem; /* Spacing below */
+}
+
+/* Course card text */
+.course-card p {
+    margin-bottom: 0.25rem; /* Spacing below */
+}
+
+/* Course card button */
+.course-card button {
+    margin-top: 0.5rem;        /* Space above */
+    padding: 0.5rem 1rem;      /* Inner spacing */
+    background-color: #0055a5; /* Accent blue */
+    color: white;              /* White text */
+    border: none;              /* No border */
+    border-radius: 4px;        /* Rounded corners */
+    cursor: pointer;           /* Pointer cursor */
+}
+
 .button-container {
     display: flex;
     justify-content: flex-end;
 }
 
-/* ==============================
-   BUILD PROFILE PAGE STYLES
-   ============================== */
-.profile-form {
-    max-width: 1200px;
-    width: 95%;
-    margin: 0 auto;
+
+.course-card button:disabled {
+    background-color: #aaa; /* Gray background when disabled */
+    cursor: not-allowed;    /* No interaction */
 }
-.subtitle {
-    color: #666;
-    margin-bottom: 2rem;
-    font-size: 1.1rem;
+
+.btn-course-card-like {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: #0055a5;
+    color: white !important;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
 }
-.profile-form .form-section {
-    background: #fff;
-    border-radius: 8px;
-    padding: 2rem 2.5rem;
-    margin-bottom: 2rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+/* Course table container */
+.course-container {
+    overflow-x: auto; /* Horizontal scroll if needed for wide tables */
 }
-.profile-form .section-title {
-    color: #002145;
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid #e0e0e0;
-    font-size: 1.2rem;
-}
-.profile-form .form-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-.profile-form .form-group {
-    margin-bottom: 1.5rem;
-}
-.profile-form .form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-    color: #333;
-}
-.profile-form .form-group input,
-.profile-form .form-group select,
-.profile-form .form-group textarea {
 .course-container table {
     width: 100%;            /* Fill container width */
     border-collapse: collapse; /* Merge borders */
@@ -474,7 +517,6 @@ button:hover {
 
 .data-table {
     width: 100%;
-
     border-collapse: collapse;
 }
 
@@ -486,8 +528,1175 @@ button:hover {
     padding: 0.75rem 0.75rem;
     border-bottom: 1px solid #eee;
     text-align: center;
+}
+
+.data-table th, .data-table .text-center {
+    text-align: center;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.data-table tbody tr:hover {
+    background-color: #f1f7ff;
+    cursor: pointer;
+}
+
+.data-table .clickable-link {
+    color: #0055a5;
+    font-weight: 500;
+    transition: color 0.2s, text-decoration 0.2s;
+    text-decoration: underline;
+}
+
+.term-date-table th,
+.term-date-table td {
+  text-align: center;
+}
+
+.clickable-link:hover {
+    color: #003e80;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.btn-primary {
+    padding: 0.4rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #0055a5;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    white-space: nowrap;
 
 }
+
+.btn-primary:hover {
+    background-color: #003e80;
+}
+
+.button-group{
+    display: flex; 
+    justify-content: center; 
+    gap: 1rem
+}
+
+.summary-box {
+    padding: 1rem 2rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    font-size: 1.1rem;
+
+}
+
+.assignment-form-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.form-section {
+    flex: 1;
+    background-color: #fafafa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+.field label {
+    display: block;
+    margin-bottom: .25rem;
+}
+
+/* TA Request Form Styles */
+.form-container {
+  padding: 1.5rem;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 1rem auto;
+  max-width: 1200px;
+}
+
+.form-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: #002145;
+  text-align: center;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #0055a5;
+  box-shadow: 0 0 0 2px rgba(0, 85, 165, 0.2);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-label {
+  font-weight: normal;
+}
+
+.roles-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.submit-button {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  background-color: #0055a5;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 1.5rem;
+  transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+  background-color: #003e80;
+}
+
+/* TA Profile Page Styles */
+.profile-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.profile-container_admin{
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-header h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.profile-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.profile-main {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 2rem;
+}
+
+.profile-image img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-right: 2rem;
+    border: 3px solid #f0f0f0;
+}
+
+.profile-info p {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.student-details,
+.ta-rating,
+.ta-comments {
+    margin-bottom: 1.5rem;
+}
+.student-details p{
+    margin-top: 1rem;
+}
+
+.student-details h2,
+.ta-rating h2,
+.ta-comments h2 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.star-rating-display .star {
+    font-size: 1.5rem;
+    color: #ccc;
+}
+
+.star-rating-display .star.filled {
+    color: #f5c518;
+}
+
+.comments-box {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    min-height: 100px;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+}
+
+.profile-actions {
+    text-align: right;
+    margin-top: 2rem;
+}
+
+.profile-actions .btn-primary{
+    margin-bottom: 1rem;
+}
+
+.review-form-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.review-form-container h1 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: 500;
+}
+
+.form-group.overall-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group.overall-rating > label {
+    margin-bottom: 0;
+}
+
+.overall-rating .stars {
+    display: inline-block;
+    direction: rtl;
+}
+
+.overall-rating .stars input[type="radio"] {
+    display: none;
+}
+
+.overall-rating .stars label {
+    font-size: 2rem;
+    color: #ddd;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.overall-rating .stars input[type="radio"]:checked ~ label,
+.overall-rating .stars label:hover,
+.overall-rating .stars label:hover ~ label {
+    color: #f5c518;
+}
+
+.review-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.review-table th, .review-table td {
+    border: 1px solid #ddd;
+    padding: .75rem;
+    text-align: center;
+}
+
+.review-table th {
+    background-color: #f9f9f9;
+}
+
+.review-table td:first-child {
+    font-weight: 500;
+}
+
+.review-table td:not(:first-child) {
+    text-align: center;
+}
+
+.review-table input[type="radio"] {
+    cursor: pointer;
+}
+
+textarea {
+    width: 100%;
+    padding: .5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: #002145;
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #e0e0e0;
+    color: #333;
+    border-color: #ccc;
+}
+
+
+/* TA Profile Page Styles */
+.profile-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-header h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.profile-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.profile-main {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 2rem;
+}
+
+.profile-image img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-right: 2rem;
+    border: 3px solid #f0f0f0;
+}
+
+.profile-info p {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.student-details,
+.ta-rating,
+.ta-comments {
+    margin-bottom: 1.5rem;
+}
+
+.student-details h2,
+.ta-rating h2,
+.ta-comments h2 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+.star-rating-display .star {
+    font-size: 1.5rem;
+    color: #ccc;
+}
+
+.star-rating-display .star.filled {
+    color: #f5c518;
+}
+
+.comments-box {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    min-height: 100px;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+}
+
+.profile-actions {
+    text-align: right;
+    margin-top: 2rem;
+}
+
+.review-form-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.review-form-container h1 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: 500;
+}
+
+.form-group.overall-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-group.overall-rating > label {
+    margin-bottom: 0;
+}
+
+.overall-rating .stars {
+    display: inline-block;
+    direction: rtl;
+}
+
+.overall-rating .stars input[type="radio"] {
+    display: none;
+}
+
+.overall-rating .stars label {
+    font-size: 2rem;
+    color: #ddd;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.overall-rating .stars input[type="radio"]:checked ~ label,
+.overall-rating .stars label:hover,
+.overall-rating .stars label:hover ~ label {
+    color: #f5c518;
+}
+
+.review-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.review-table th, .review-table td {
+    border: 1px solid #ddd;
+    padding: .75rem;
+    text-align: center;
+}
+
+.review-table th {
+    background-color: #f9f9f9;
+}
+
+.review-table td:first-child {
+    font-weight: 500;
+}
+
+.review-table td:not(:first-child) {
+    text-align: center;
+}
+
+.review-table input[type="radio"] {
+    cursor: pointer;
+}
+
+textarea {
+    width: 100%;
+    padding: .5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: #002145;
+    color: #fff;
+}
+
+.btn-secondary {
+    background-color: #e0e0e0;
+    color: #333;
+    border-color: #ccc;
+}
+
+.form-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: #002145;
+  text-align: center;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #0055a5;
+  box-shadow: 0 0 0 2px rgba(0, 85, 165, 0.2);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-label {
+  font-weight: normal;
+}
+
+.roles-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.submit-button {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  background-color: #0055a5;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 1.5rem;
+  transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+  background-color: #003e80;
+}
+
+/* Flash message styles */
+.flash-message {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    border: 1px solid;
+    font-size: 0.875rem;
+}
+
+.flash-success {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border-color: #c8e6c9;
+}
+
+.flash-error {
+    background: #fef3e2;
+    color: #f57c00;
+    border-color: #ffe0b2;
+}
+
+.flash-info {
+    background: #e3f2fd;
+    color: #1976d2;
+    border-color: #bbdefb;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.status-badge.active {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+
+/* ===== TERMS & COURSES MANAGEMENT STYLES ===== */
+
+/* Flash messages styling */
+.flash-message {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    text-align: center;
+}
+.flash-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.flash-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Section styling */
+.management-section {
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+/* Remove extra spacing between terms and courses sections */
+.management-section:last-of-type {
+    margin-top: 0;
+}
+
+.management-section + .management-section {
+    margin-top: 0;
+}
+
+/* Form container styling to match course offerings */
+.form-container {
+    max-width: 1200px;
+    margin: 0 auto 1rem auto;
+}
+
+/* Form actions styling */
+.form-actions {
+    margin-top: 1rem;
+}
+
+.button-center {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Table action buttons */
+.btn-small {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    margin: 0 0.25rem;
+    display: inline-block;
+}
+
+/* Ensure forms in table cells display inline */
+.data-table td form {
+    display: inline-block !important;
+    margin: 0;
+    vertical-align: top;
+}
+
+/* Force action buttons to display side by side */
+.data-table td.text-center {
+    white-space: nowrap;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.data-table td.text-center button {
+    display: inline-block !important;
+    vertical-align: top;
+    margin-right: 0.25rem;
+}
+
+.data-table td.text-center form {
+    display: inline-block !important;
+    margin: 0;
+    vertical-align: top;
+}
+
+/* Specific override for blue buttons in action columns */
+.data-table .blue-btn.btn-small {
+    display: inline-block !important;
+    vertical-align: middle;
+    margin: 0 0.1rem;
+}
+
+/* Status badges */
+.status-badge {
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.status-badge.active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-badge.inactive {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Modal styling */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h3 {
+    text-align: center;
+    color: #002145;
+    margin-bottom: 1.5rem;
+}
+
+.modal-actions {
+    margin-top: 1rem;
+}
+
+/* Table container styling */
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 0.5rem;
+}
+
+.table-title{
+    margin: 0.5rem 0;
+}
+
+/* Responsive design for terms & courses */
+@media (max-width: 768px) {
+    .button-center {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Keep table action buttons horizontal on mobile */
+@media (max-width: 480px) {
+    .btn-small {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.4rem;
+        margin: 0 0.1rem;
+    }
+}
+
+
+.status-badge.inactive {
+    background: #fef3e2;
+    color: #f57c00;
+    border: 1px solid #ffe0b2;
+}
+
+.status-badge.declined {
+    background: #fdecea;
+    color: #c62828;
+    border: 1px solid #f5c6cb;
+    text-align: center;
+}
+
+.status-badge.unassigned {
+    background-color: #e6e6e6;
+    color: #555;
+    border: 1px solid #ccc;
+}
+
+/*TA Coordinator page CSS*/
+
+/* Scheduler Layout */
+.scheduler-container {
+    display: flex; gap: 1rem;
+    height: calc(100vh - 100px);
+}
+
+/* Applicants sidebar */
+.applicant-list {
+    width: 200px;
+    background: #fafafa;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    overflow-y: auto;
+    padding: 1rem;
+}
+.applicant-list ul { list-style: none; }
+.applicant-list li {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.applicant-list li:hover { background-color: #e3f2fd; }
+
+/* Popup overlay */
+.popup-overlay {
+    position: fixed; top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    align-items: center; justify-content: center;
+    z-index:1000;
+}
+.popup-overlay.visible { display: flex; }
+.popup-window {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    max-width: 400px; width: 100%;
+}
+
+/* Schedule grid */
+.schedule-grid { flex:1; overflow:auto; }
+.grid-header, .grid-row {
+    display: grid;
+    grid-template-columns: 80px repeat(5, 1fr);
+}
+.grid-header div {
+    padding: .5rem; font-weight:500; text-align:center;
+    background:#f5f5f5; border:1px solid #e0e0e0;
+}
+.grid-row .time-label {
+    padding: .25rem .5rem; text-align:right;
+    background:#f9f9f9; border:1px solid #e0e0e0;
+}
+.schedule-cell {
+    height:40px; border:1px dashed #ccc;
+}
+.schedule-cell.scheduled {
+    border-style: solid; background:#c8e6c9;
+}
+
+/* Draggable clone */
+.scheduled {
+    padding:.25rem; background:#fff;
+    border:1px solid #999; border-radius:3px;
+    cursor:move;
+}
+
+/* Save button */
+.btn-primary { float: right; }
+
+/* Block out slots where the course meets */
+.schedule-cell.blocked {
+    background: rgba(200, 200, 200, 0.4);
+    cursor: not-allowed;
+}
+
+/* all cells default light gray */
+.schedule-cell {
+    background: #f0f0f0;
+    cursor: default;
+}
+
+/* only available cells baby-green and droppable */
+.schedule-cell.available {
+    background: #d0f0c0;    /* baby green */
+    cursor: pointer;
+}
+
+/* highlight on drag‐over */
+.schedule-cell.available.drag-over {
+    background: #b0e0a8;
+}
+
+/* Default: light gray all cells */
+.schedule-cell {
+    background: #f0f0f0;
+    cursor: default;
+}
+
+/* Only available cells are baby green */
+.schedule-cell.available {
+    background: #d0f0c0;
+    cursor: pointer;
+}
+
+/* Highlight on drag-over */
+.schedule-cell.available.drag-over {
+    background: #b0e0a8;
+}
+
+/* Ensure the schedule cells are positioned relative */
+.schedule-cell {
+    position: relative;
+    padding: 0;
+}
+
+/* Style for the dropped “scheduled” box */
+.schedule-cell .scheduled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;               /* remove any default margins */
+    list-style: none;        /* no bullet */
+    display: flex;
+    align-items: center;     /* vertically center the name */
+    justify-content: center; /* horizontally center */
+    background-color: #c8e6c9;
+    border-radius: 4px;
+    cursor: move;
+    font-weight: 500;
+}
+
+.schedule-cell {
+    position: relative;
+    padding: 0;
+}
+
+.schedule-cell .scheduled {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #c8e6c9;
+    border-radius: 4px;
+    cursor: move;
+    font-weight: 500;
+}
+
+.availability.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 1rem;
+}
+
+.availability-scroll {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.availability-grid {
+    display: grid;
+    grid-template-columns: 60px repeat(5, 1fr);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.availability-grid div {
+    padding: 6px;
+}
+
+.availability-grid input[type="checkbox"] {
+    transform: scale(0.9);
+}
+
+.button-center {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+/* ==============================
+   BUILD PROFILE PAGE STYLES
+   ============================== */
+
+.profile-form {
+    max-width: 1200px;
+    width: 95%;
+    margin: 0 auto;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+/* Profile form sections - extending existing form-section styles */
+.profile-form .form-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.profile-form .section-title {
+    color: #002145;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0e0e0;
+    font-size: 1.2rem;
+}
+
+/* Profile form grids - extending existing form-grid styles */
+.profile-form .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Profile form groups - extending existing form-group styles */
+.profile-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.profile-form .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.profile-form .form-group input,
+.profile-form .form-group select,
+.profile-form .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
 .profile-form .form-group input:focus,
 .profile-form .form-group select:focus,
 .profile-form .form-group textarea:focus {
@@ -495,12 +1704,15 @@ button:hover {
     border-color: #002145;
     box-shadow: 0 0 0 2px rgba(0, 33, 69, 0.1);
 }
+
+/* Checkbox and radio styling for profile form */
 .checkbox-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 1.5rem;
     margin-top: 1rem;
 }
+
 .checkbox-item,
 .radio-item {
     display: flex;
@@ -513,12 +1725,14 @@ button:hover {
     cursor: pointer;
     transition: all 0.2s ease;
 }
+
 .checkbox-item:hover,
 .radio-item:hover {
     background: #f0f7ff;
     border-color: #002145;
     box-shadow: 0 2px 4px rgba(0, 33, 69, 0.1);
 }
+
 .checkbox-item input,
 .radio-item input {
     width: 18px;
@@ -528,38 +1742,52 @@ button:hover {
     accent-color: #002145;
     cursor: pointer;
 }
+
 .checkbox-item span,
 .radio-item span {
-    flex: 1;
+    margin: 0;
     font-weight: 500;
     color: #333;
+    cursor: pointer;
     line-height: 1.4;
+    flex: 1;
 }
+
 .checkbox-item input:checked + span,
 .radio-item input:checked + span {
     color: #002145;
     font-weight: 600;
 }
+
 .radio-group {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
     margin-top: 1rem;
 }
+
+/* For horizontal radio groups */
 .radio-group.horizontal {
     flex-direction: row;
     gap: 2rem;
     flex-wrap: wrap;
+    justify-content: flex-start;
 }
+
 .form-hint {
     color: #666;
     font-size: 0.9rem;
     margin-top: 0.25rem;
+    display: block;
 }
+
+/* Profile form actions */
 .profile-form .form-actions {
     text-align: center;
     margin-top: 2rem;
 }
+
+/* Extend existing btn-primary for profile form */
 .profile-form .btn-primary {
     background-color: #002145;
     color: white;
@@ -570,27 +1798,51 @@ button:hover {
     cursor: pointer;
     transition: background-color 0.2s;
 }
+
 .profile-form .btn-primary:hover {
     background-color: #003366;
 }
+
 /* Full width layout when sidebar is hidden */
 .no-sidebar .main-area {
     margin-left: 0;
     width: 100%;
 }
+
 .no-sidebar .app-container {
     display: block;
 }
-/* Responsive design for build-profile */
+
+/* Responsive design for smaller screens */
 @media (max-width: 768px) {
-    .profile-form { width: 100%; max-width: none; }
-    .profile-form .form-section { padding: 1.5rem; margin-bottom: 1.5rem; }
-    .profile-form .form-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .checkbox-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .radio-group.horizontal { gap: 1rem; }
+    .profile-form {
+        width: 100%;
+        max-width: none;
+    }
+    
+    .profile-form .form-section {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .profile-form .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .radio-group.horizontal {
+        gap: 1rem;
+    }
 }
 
-/* Skills Selection Styling */
+
+
+/* Skills Selection Styling (Indeed-style) */
 .skills-container {
     border: 1px solid #ddd;
     border-radius: 4px;
@@ -598,12 +1850,14 @@ button:hover {
     background-color: #f9f9f9;
     position: relative;
 }
+
 .skills-input-area {
     display: flex;
     gap: 10px;
     margin-bottom: 15px;
     position: relative;
 }
+
 .skills-input {
     flex: 1;
     padding: 8px 12px;
@@ -611,11 +1865,14 @@ button:hover {
     border-radius: 4px;
     font-size: 14px;
 }
+
 .skills-input:focus {
     outline: none;
     border-color: #002145;
     box-shadow: 0 0 0 2px rgba(0, 33, 69, 0.1);
 }
+
+/* Skills Dropdown Styling */
 .skills-dropdown {
     position: absolute;
     top: 100%;
@@ -629,9 +1886,11 @@ button:hover {
     max-height: 200px;
     overflow-y: auto;
 }
+
 .skills-dropdown-content {
     padding: 0;
 }
+
 .skill-option {
     padding: 10px 15px;
     cursor: pointer;
@@ -639,12 +1898,15 @@ button:hover {
     transition: background-color 0.2s;
     font-size: 14px;
 }
+
 .skill-option:hover {
     background-color: #f5f5f5;
 }
+
 .skill-option:last-child {
     border-bottom: none;
 }
+
 .skills-list {
     min-height: 50px;
     border: 2px dashed #ccc;
@@ -652,6 +1914,7 @@ button:hover {
     padding: 10px;
     background-color: white;
 }
+
 .skill-item {
     display: inline-flex;
     align-items: center;
@@ -664,12 +1927,15 @@ button:hover {
     user-select: none;
     transition: background-color 0.2s;
 }
+
 .skill-item:hover {
     background-color: #003366;
 }
+
 .skill-text {
     margin-right: 8px;
 }
+
 .skill-remove {
     background: none;
     border: none;
@@ -684,8 +1950,328 @@ button:hover {
     justify-content: center;
     border-radius: 50%;
 }
+
 .skill-remove:hover {
     background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Availability Calendar Styling */
+.availability-calendar {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: 100px repeat(5, 1fr);
+    background-color: #002145;
+    color: white;
+}
+
+.time-header, .day-header {
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    border-right: 1px solid #003366;
+}
+
+.calendar-body {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.calendar-row {
+    display: grid;
+    grid-template-columns: 100px repeat(5, 1fr);
+    border-bottom: 1px solid #ddd;
+}
+
+.time-cell {
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-right: 1px solid #ddd;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.availability-cell {
+    padding: 10px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    background-color: #e8f5e8;
+    color: #2e7d32;
+    position: relative;
+}
+
+.availability-cell:hover {
+    background-color: #c8e6c9;
+    transform: scale(1.02);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.availability-cell.blocked {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* Add a subtle indicator for clickability */
+.availability-cell::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 90%;
+    border: 2px dashed transparent;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.availability-cell:hover::after {
+    border-color: #4caf50;
+}
+
+/* Calendar Legend Styling */
+.calendar-legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #666;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.legend-color.available {
+    background-color: #e8f5e8;
+    border-color: #4caf50;
+}
+
+.legend-color.unavailable {
+    background-color: #ffcdd2;
+    border-color: #f44336;
+}
+
+/* Course Reference Styling */
+.course-reference {
+    margin-top: 15px;
+}
+
+.course-reference-content {
+    margin-top: 15px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.course-list {
+    display: grid;
+    gap: 15px;
+}
+
+.course-item {
+    padding: 15px;
+    background-color: white;
+    border-radius: 4px;
+    border-left: 4px solid #002145;
+}
+
+.course-item h4 {
+    color: #002145;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.course-item p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Preference Ranking Styling */
+.preferences-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 15px;
+    align-items: start;
+}
+
+.preference-ranking {
+    display: grid;
+    gap: 15px;
+}
+
+.course-reference-sidebar {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.course-reference-sidebar h3 {
+    color: #002145;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 8px;
+}
+
+.section-description {
+    color: #666;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* File Upload Styling */
+.file-upload-container {
+    border: 2px dashed #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    background-color: #f9f9f9;
+    transition: border-color 0.2s;
+}
+
+.file-upload-container:hover {
+    border-color: #002145;
+}
+
+.file-upload-container input[type="file"] {
+    margin-bottom: 15px;
+}
+
+.file-upload-info {
+    color: #666;
+    font-size: 14px;
+}
+
+.file-upload-info p {
+    margin: 5px 0;
+}
+
+.current-file {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #e8f5e8;
+    border-radius: 4px;
+    border-left: 4px solid #4caf50;
+}
+
+.current-file p {
+    margin: 0;
+    color: #2e7d32;
+    font-size: 14px;
+}
+
+/* Responsive Design for Build Profile */
+@media (max-width: 768px) {
+    .calendar-header,
+    .calendar-row {
+        grid-template-columns: 80px repeat(5, 1fr);
+    }
+    
+    .time-header, .time-cell {
+        font-size: 12px;
+        padding: 8px 4px;
+    }
+    
+    .availability-cell {
+        padding: 8px 4px;
+        min-height: 40px;
+    }
+    
+    .skills-input-area {
+        flex-direction: column;
+    }
+    
+    .preferences-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .preference-ranking {
+        grid-template-columns: 1fr;
+    }
+    
+    .course-reference-sidebar {
+        max-height: 400px;
+    }
+}
+
+/* Schedule Conflict Instructions */
+.conflict-instructions {
+    margin: 15px 0;
+    padding: 12px;
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 4px;
+    border-left: 4px solid #f39c12;
+}
+
+.conflict-instructions p {
+    margin: 0;
+    color: #856404;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Final Exam Period Styling */
+.exam-period-info {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f0f7ff;
+    border-radius: 6px;
+    border-left: 4px solid #002145;
+}
+
+.exam-period-info h4 {
+    color: #002145;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.exam-period-info ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.exam-period-info li {
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.exam-period-info p {
+    margin: 10px 0 0 0;
+    color: #666;
+    font-style: italic;
+    font-size: 14px;
 }
 
 /* Exam Calendar Styling */
@@ -697,7 +2283,8 @@ button:hover {
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     overflow: hidden;
 }
-.exam-calendar-container .calendar-header {
+
+.calendar-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -705,7 +2292,8 @@ button:hover {
     background: #002145;
     color: white;
 }
-.exam-calendar-container .calendar-nav-btn {
+
+.calendar-nav-btn {
     background: none;
     border: none;
     color: white;
@@ -715,36 +2303,43 @@ button:hover {
     border-radius: 4px;
     transition: background-color 0.2s;
 }
-.exam-calendar-container .calendar-nav-btn:hover {
+
+.calendar-nav-btn:hover {
     background-color: rgba(255,255,255,0.1);
 }
-.exam-calendar-container #current-month {
+
+#current-month {
     margin: 0;
     font-size: 18px;
     font-weight: 500;
 }
-.exam-calendar-container .calendar-grid {
+
+.calendar-grid {
     padding: 20px;
 }
-.exam-calendar-container .calendar-weekdays {
+
+.calendar-weekdays {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 2px;
     margin-bottom: 10px;
 }
-.exam-calendar-container .calendar-weekdays > div {
+
+.calendar-weekdays > div {
     text-align: center;
     font-weight: 600;
     color: #666;
     padding: 10px 5px;
     font-size: 14px;
 }
-.exam-calendar-container .calendar-days {
+
+.calendar-days {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 2px;
 }
-.exam-calendar-container .calendar-day {
+
+.calendar-day {
     aspect-ratio: 1;
     display: flex;
     align-items: center;
@@ -756,30 +2351,36 @@ button:hover {
     transition: all 0.2s;
     border: 1px solid transparent;
 }
-.exam-calendar-container .calendar-day:hover:not(.available):not(.unavailable) {
+
+.calendar-day:hover:not(.available):not(.unavailable) {
     background-color: #f0f0f0;
 }
-.exam-calendar-container .calendar-day.other-month {
+
+.calendar-day.other-month {
     color: #ccc;
     cursor: default;
 }
-.exam-calendar-container .calendar-day.exam-period {
+
+.calendar-day.exam-period {
     background-color: #fff3cd;
     border-color: #ffeaa7;
     color: #856404;
     font-weight: 600;
 }
-.exam-calendar-container .calendar-day.exam-period.available {
+
+.calendar-day.exam-period.available {
     background-color: #d4edda !important;
     border-color: #c3e6cb !important;
     color: #155724 !important;
 }
-.exam-calendar-container .calendar-day.exam-period.unavailable {
+
+.calendar-day.exam-period.unavailable {
     background-color: #f8d7da !important;
     border-color: #f5c6cb !important;
     color: #721c24 !important;
 }
-.exam-calendar-container .calendar-legend {
+
+.calendar-legend {
     display: flex;
     justify-content: center;
     gap: 20px;
@@ -787,48 +2388,47 @@ button:hover {
     background: #f8f9fa;
     border-top: 1px solid #dee2e6;
 }
-.exam-calendar-container .legend-item {
+
+.legend-item {
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 14px;
 }
-.exam-calendar-container .legend-color {
+
+.legend-color {
     width: 16px;
     height: 16px;
     border-radius: 3px;
     border: 1px solid #ddd;
 }
-.exam-calendar-container .legend-color.available {
+
+.legend-color.available {
     background-color: #d4edda;
     border-color: #c3e6cb;
 }
-.exam-calendar-container .legend-color.unavailable {
+
+.legend-color.unavailable {
     background-color: #f8d7da;
     border-color: #f5c6cb;
 }
-.exam-calendar-container .legend-color.exam-period {
+
+.legend-color.exam-period {
     background-color: #fff3cd;
     border-color: #ffeaa7;
 }
 
-
-/* Table container styling */
-.table-container {
-    overflow-x: auto;
-    margin-bottom: 0.5rem;
-}
-
-.table-title{
-    margin: 0.5rem 0;
-}
-
-/* Responsive design for terms & courses */
-
+/* Responsive Design for Exam Calendar */
 @media (max-width: 768px) {
-    .exam-calendar-container { margin: 10px; }
-    .exam-calendar-container .calendar-day { font-size: 12px; }
-    .exam-calendar-container .calendar-legend {
+    .exam-calendar-container {
+        margin: 10px;
+    }
+    
+    .calendar-day {
+        font-size: 12px;
+    }
+    
+    .calendar-legend {
         flex-direction: column;
         gap: 10px;
         align-items: center;
