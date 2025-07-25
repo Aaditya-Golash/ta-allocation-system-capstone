@@ -744,13 +744,107 @@ This cycle was largely centered around the peer testing event, which provided va
 ### **Retrospective**  
 Clockify tracking remained consistent for active days. Peer testing and follow-up debugging were beneficial steps for improving app quality. Time could have been better allocated on Thursday for additional testing or minor feature enhancements.
 
-
 ## **Next Cycle Goals (Cycle 19: Friday 18/7 ~ Monday 21/7)**  
 - Enhance and add new features for the Student Portal. 
 - Merge the edge case testing PR after final corrections and successful verification.  
 - Assist teammates with testing, debugging, and PR reviews.  
 - Maintain consistent daily time tracking via Clockify.  
 - Start preparing for the final testing documentation and QA findings.
+
+# **Cycle 19: Friday (18/7) ~ Monday (21/7)**
+
+## **Friday (18/7)**  
+**Timesheet**  
+**Clockify Report:** 10:45:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Attended team meeting to discuss ongoing progress and updates.  
+- Reviewed 3 pull requests from teammates.[#456](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/456),[#453](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/453),[#455](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/455)
+- Started frontend work on the Student Portal (Build Profile page).  
+
+## **Saturday (19/7)**  
+**Timesheet**  
+**Clockify Report:** 02:25:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Continued working on the Student Portal frontend (Build Profile section).
+- Reviewed 1 pull request from a teammate.[#457](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/457)  
+
+
+## **Sunday (20/7)**  
+**Timesheet**  
+**Clockify Report:** 05:45:11 – Logged via Clockify  
+
+**Current Tasks**  
+- Continued Student Portal frontend development.  
+- Added personal log for Cycle 18.  
+- Fixed errors in the edge case testing PR.  
+- Worked on the calendar availability feature for the Student Portal.  
+
+
+## **Monday (21/7)**  
+**Timesheet**  
+**Clockify Report:** 00:00:00 – No activity  
+
+<img width="802" height="445" alt="Screenshot 2025-07-25 at 00 53 01" src="https://github.com/user-attachments/assets/22d4f990-c950-48d3-b969-efcdab7a00f2" />
+
+## **Cycle 19 – Goal Review**
+
+### **Reflection**  
+This cycle focused on progressing frontend development and PR review. Sunday was especially productive with multiple key items completed.  
+
+### **Retrospective**  
+Clockify tracking was consistent across all active days this cycle, reflecting steady progress. Significant work was done on the Student Portal frontend, particularly the Build Profile section, which is nearing completion. The edge case testing PR was successfully updated, and the initial logic for the calendar availability feature was implemented. While Monday was inactive, future cycles could use such time for minor cleanup or documentation tasks to maintain momentum.
+
+## **Next Cycle Goals (Cycle 20: Tuesday 22/7 ~ Thursday 24/7)**  
+- Finalize Student Portal UI (Build Profile + Calendar availability)  
+- Review peer PRs and support testing/QA  
+- Prepare for final sprint and documentation tasks  
+- Maintain consistent Clockify tracking
+
+# **Cycle 20: Tuesday (22/7) ~ Thursday (24/7)**
+
+### **Tuesday (22/7)**  
+**Timesheet**  
+**Clockify Report:** 06:42:46 – Logged via Clockify  
+
+**Current Tasks**  
+- Participated in a team meeting  
+- Made final fixes to my edge case testing PR  
+- Continued development on calendar availability and Build Profile features for the Student Portal  
+
+### **Wednesday (23/7)**  
+**Timesheet**  
+**Clockify Report:** 05:55:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Continued frontend development for the Student Portal  
+- Created pull requests for calendar availability features  
+- Started adding testing for these new features  
+
+### **Thursday (24/7)**  
+**Timesheet**  
+**Clockify Report:** 02:06:19 – Logged via Clockify  
+
+**Current Tasks**  
+- Completed and added testing coverage for calendar availability and Build Profile features
+
+<img width="795" height="432" alt="Screenshot 2025-07-25 at 01 08 38" src="https://github.com/user-attachments/assets/8cd477b4-7ee0-447e-aec1-41a7406572ed" />
+
+## **Cycle 20 – Goal Review**
+
+### **Reflection**  
+This cycle focused on finalizing frontend features and strengthening testing for the Student Portal. Calendar availability and Build Profile components progressed well, and testing coverage was completed to improve reliability.
+
+### **Retrospective**  
+Clockify tracking was consistent throughout the cycle. Frontend development and testing efforts aligned well with project goals. The team meeting helped maintain coordination. Future cycles will focus on bug fixes and continued feature improvements.
+
+## **Next Cycle Goals (Cycle 21: Friday 25/7 ~ Monday 28/7)**  
+- Address bug fixes and polish Student Portal features  
+- Merge finalized edge case testing PR  
+- Continue assisting teammates with PR reviews and testing  
+- Maintain consistent time tracking via Clockify  
+- Prepare documentation for final submission and QA findings  
 
 
 
