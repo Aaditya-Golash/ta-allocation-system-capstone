@@ -30,8 +30,8 @@ def create_app(test_config=None):
     # —— Flask setup —————————————————————————————————————————————
     app = Flask(
         __name__,
-        static_folder=os.path.join(base, 'static', 'css'),
-        static_url_path='/static/css',
+        static_folder=os.path.join(base, 'static'),
+        static_url_path='/static',
         template_folder='templates'
     )
 
