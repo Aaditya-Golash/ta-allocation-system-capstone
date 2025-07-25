@@ -196,7 +196,7 @@ class TARequest(db.Model):
     created_at = Column(TIMESTAMP, server_default=func.now())
     updated_at = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
     is_active = Column(Boolean, default=True)
-    application_deadline = Column(Date, nullable=True, index=True)
+    application_deadline = Column(SA_Date, nullable=True, index=True)
 
     instructor   = relationship("User", back_populates="ta_requests")
     course       = relationship("Course", back_populates="ta_requests")

@@ -61,7 +61,7 @@ def create_app(test_config=None):
     # —— Flask setup —————————————————————————————————————————————
     app = Flask(
         __name__,
-        static_folder=os.path.join(base, 'static'),
+        static_folder=os.path.join(basedir, 'static'),
         static_url_path='/static',
         template_folder='templates'
     )
@@ -81,12 +81,14 @@ def create_app(test_config=None):
     user     = os.environ.get('MYSQL_USER')
     password = os.environ.get('MYSQL_PASSWORD')
     db_name  = os.environ.get('MYSQL_DATABASE')
+    db_port = os.environ.get('MYSQL_PORT', '3306') 
     db_host  = os.environ.get('MYSQL_HOST')
 
     app.config['SQLALCHEMY_DATABASE_URI'] = (
-        f"mysql+pymysql://{mysql_user}:{mysql_pass}"
-        f"@{mysql_host}:{mysql_port}/{mysql_db}"
+        f"mysql+pymysql://{user}:{password}"
+        f"@{db_host}:{db_port}/{db_name}"
     )
+    
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     app.config['UPLOAD_FOLDER'] = os.path.join('app', 'static', 'uploads')
 
