@@ -4,7 +4,7 @@ from datetime import time, date, datetime, timezone
 import io
 from flask import url_for
 from app import create_app, db
-from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse
+from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, LabSchedule, DayOfWeek
 import secrets
 from flask_security import hash_password
 
@@ -253,3 +253,46 @@ def ta_request_for_course(app, db_session, fresh_course_id, instructor_user):
         db.session.add(req)
         db.session.commit()
         return req.id
+
+
+@pytest.fixture
+def sample_lab_schedule(app, sample_course):
+    course = sample_course['course']
+
+    slot1 = LabSchedule(
+        course_id=course.id,
+        section="001",
+        day_of_week=DayOfWeek.Monday,
+        start_time=time(10, 0),
+        end_time=time(12, 0)
+    )
+
+    slot2 = LabSchedule(
+        course_id=course.id,
+        section="002",
+        day_of_week=DayOfWeek.Wednesday,
+        start_time=time(14, 0),
+        end_time=time(16, 0)
+    )
+
+    db.session.add_all([slot1, slot2])
+    db.session.commit()
+
+    return [slot1, slot2]
+
+
+@pytest.fixture
+def sample_lab_schedules(app, sample_course):
+    from app.models import LabSchedule
+
+    course1 = sample_course['course']
+    course2 = sample_course['course_2']
+
+    schedules = [
+        LabSchedule(course_id=course1.id, section="001", day_of_week="Monday", start_time=time(9, 0), end_time=time(11, 0)),
+        LabSchedule(course_id=course1.id, section="002", day_of_week="Friday", start_time=time(13, 0), end_time=time(15, 0)),
+        LabSchedule(course_id=course2.id, section="001", day_of_week="Tuesday", start_time=time(10, 0), end_time=time(12, 0)),
+    ]
+    db.session.add_all(schedules)
+    db.session.commit()
+    return schedules
