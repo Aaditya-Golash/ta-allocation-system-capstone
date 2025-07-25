@@ -28,8 +28,8 @@ def seed():
         users = [
             User(email='superuser@gmail.com', firstname='Student', lastname='One', password=hash_password('password'), student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='instructor@gmail.com', firstname='Instructor', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='scheduler@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='admin@gmail.com', firstname='Admin', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='coordinatortas@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='adm.tas31@gmail.com', firstname='Admin', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='student@gmail.com', firstname='Student', lastname='Two', password=hash_password('password'), student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='Instructor2@gmail.com', firstname='Instructor', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='scheduler2@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
@@ -46,17 +46,17 @@ def seed():
 
         # Create UserRole entries
         user_roles = [
-            UserRole(user_id=users[0].id, role_id=role_map['student']),
-            UserRole(user_id=users[0].id, role_id=role_map['instructor']),
-            UserRole(user_id=users[0].id, role_id=role_map['scheduler']),
-            UserRole(user_id=users[0].id, role_id=role_map['admin']),
-            UserRole(user_id=users[1].id, role_id=role_map['instructor']),
-            UserRole(user_id=users[2].id, role_id=role_map['scheduler']),
-            UserRole(user_id=users[3].id, role_id=role_map['admin']),
-            UserRole(user_id=users[4].id, role_id=role_map['student']),
-            UserRole(user_id=users[5].id, role_id=role_map['instructor']),
-            UserRole(user_id=users[6].id, role_id=role_map['scheduler']),
-            UserRole(user_id=users[7].id, role_id=role_map['admin'])
+            UserRole(user_id=users[0].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[0].id, role_id=role_map['instructor'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[0].id, role_id=role_map['scheduler'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[0].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[1].id, role_id=role_map['instructor'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[2].id, role_id=role_map['scheduler'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[3].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[4].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[5].id, role_id=role_map['instructor'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[6].id, role_id=role_map['scheduler'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[7].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc))
         ]
         db.session.add_all(user_roles)
         db.session.commit()
@@ -72,14 +72,14 @@ def seed():
         # 4. Insert courses
         courses = [
             Course(course_code='COSC101', title='Intro to Programming', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC222', title='Data Structures', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
+            Course(course_code='COSC222', title='Data Structures', term='2025W2', section='001', instructor_id=users[0].id, category='Computer Science'),
             Course(course_code='COSC304', title='Intro to Databases', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
             Course(course_code='STAT121', title='Elementary Statistics', term='2025W2', section='001', instructor_id=users[5].id, category='Statistics'),
             Course(course_code='STAT203', title='Statistics for Life Sciences', term='2025W2', section='001', instructor_id=users[1].id, category='Statistics'),
-            Course(course_code='MATH100', title='Differential Calculus', term='2025W2', section='001', instructor_id=users[5].id, category='Mathematics'),
+            Course(course_code='MATH100', title='Differential Calculus', term='2025W2', section='001', instructor_id=users[0].id, category='Mathematics'),
             Course(course_code='MATH221', title='Matrix Algebra', term='2025W2', section='001', instructor_id=users[5].id, category='Mathematics'),
             Course(course_code='MATH317', title='Probability and Statistics', term='2025W2', section='001', instructor_id=users[1].id, category='Mathematics'),
-            Course(course_code='PHYS111', title='Introductory Physics I', term='2025W2', section='001', instructor_id=users[1].id, category='Physics'),
+            Course(course_code='PHYS111', title='Introductory Physics I', term='2025W2', section='001', instructor_id=users[0].id, category='Physics'),
             Course(course_code='PHYS117', title='Electricity, Magnetism, and Waves', term='2025W2', section='001', instructor_id=users[5].id, category='Physics'),
             Course(course_code='PHYS215', title='Thermodynamics and Modern Physics', term='2025W2', section='001', instructor_id=users[5].id, category='Physics'),
                     
@@ -140,37 +140,50 @@ def seed():
             TARequest(
                 instructor_id=2,
                 course_id=1,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
-                instructor_id=2,
+                instructor_id=1,
                 course_id=2,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Filled,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
                 instructor_id=2,
                 course_id=8,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
-                instructor_id=2,
+                instructor_id=1,
                 course_id=9,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
-                instructor_id=6,
+                instructor_id=1,
                 course_id=6,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
                 instructor_id=6,
                 course_id=7,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
                 instructor_id=6,
                 course_id=10,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
+            ),
+            TARequest(
+                instructor_id=6,
+                course_id=3,
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 7, 24)
             )
         ]
         db.session.add_all(ta_requests)
@@ -385,6 +398,20 @@ def seed():
                 expired_by_admin=False,
                 status=AssignmentStatus.Accepted
             ),
+            TAAssignment(
+                student_id=1,
+                course_id=1,
+                scheduler_id=3,
+                admin_id=4,
+                staff_email="student102@example.com",
+                assignment_start_date=date(2025, 9, 1),
+                assignment_end_date=date(2025, 12, 15),
+                lab_section="Lab2",
+                is_active=True,
+                auto_expire=False,
+                expired_by_admin=False,
+                status=AssignmentStatus.Accepted
+            ),
         ]
         db.session.add_all(ta_assignments)
         db.session.commit()
@@ -482,6 +509,9 @@ def seed():
         dates = [
             Date(
                 name="Winter T1 2025",
+                session="Winter",
+                term="T1",
+                year=2025,
                 academic_start=date(2025, 9, 1),
                 academic_end=date(2025, 12, 15),
                 application_start=date(2025, 7, 1),
@@ -490,6 +520,9 @@ def seed():
             ),
             Date(
                 name="Winter T2 2026",
+                session="Winter",
+                term="T2",
+                year=2026,
                 academic_start=date(2026, 1, 5),
                 academic_end=date(2026, 4, 20),
                 application_start=date(2025, 11, 1),
@@ -499,6 +532,22 @@ def seed():
         ]
         db.session.add_all(dates)
         db.session.commit()
+
+        from app.models import Notification  # make sure the model exists
+
+        messages = [
+            "Welcome to the UBC TA Portal! Your account was created successfully.",
+            "Check your dashboard for any new TA requests/applications.",
+            "Need help? Visit the Help page or contact an admin."
+        ]
+
+        all_users = db.session.query(User).all()
+        for u in all_users:
+            for msg in messages:
+                db.session.add(Notification(user_id=u.id, message=msg))
+
+        db.session.commit()
+        print(f"Created {len(messages)} notifications for {len(all_users)} users.")
 
         print("Seeding completed successfully.")
     except Exception as e:

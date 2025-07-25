@@ -47,6 +47,16 @@ class ExportType(enum.Enum):
     CSV = "CSV"
     PDF = "PDF"
 
+class ActionType(enum.Enum):
+    NEW_USER = "Account Created"
+    LOGIN = "Logged In"
+    ACTIVATE = "Account Activated"
+    DEACTIVATE = "Account Deactivated"
+    UPDATE_ACCOUNT = "Account Updated"  # TODO: both admin and user  
+    UPDATE_REQUEST = "TA Request Updated"
+    APPLICATION = "TA Application Submitted"
+    REQUEST = "TA Request Created"
+    ASSIGNMENT = "TA Allocated"
 
 class User(db.Model, UserMixin):
     __tablename__ = "users"
@@ -84,6 +94,14 @@ class User(db.Model, UserMixin):
     student_availability = relationship("StudentAvailability", back_populates="user")
 
     export_logs = relationship("ExportLog", back_populates="generated_by_user")
+    audit_logs = relationship("AuditLog", back_populates="generated_by_user")
+
+    notifications = relationship(
+        "Notification",
+        back_populates="user",
+        order_by="Notification.created_at.desc()",
+        cascade="all, delete-orphan"
+    )
 
 class Role(db.Model, RoleMixin):
     __tablename__ = "roles"
@@ -97,6 +115,7 @@ class UserRole(db.Model):
     __tablename__ = "user_roles"
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
     role_id = Column(Integer, ForeignKey("roles.id", ondelete="CASCADE"), primary_key=True)
+    created_at = Column(TIMESTAMP, server_default=func.now())
 
     Index('ix_user_roles_user_id', 'user_id')
     Index('ix_user_roles_role_id', 'role_id')
@@ -163,6 +182,7 @@ class TARequest(db.Model):
     created_at = Column(TIMESTAMP, server_default=func.now())
     updated_at = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
     is_active = Column(Boolean, default=True)
+    application_deadline = Column(Date, nullable=True, index=True)
 
     instructor = relationship("User", back_populates="ta_requests")
     course = relationship("Course", back_populates="ta_requests")
@@ -300,6 +320,8 @@ class Date(db.Model):
     academic_end = Column(Date)
     application_start = Column(Date)
     application_end = Column(Date)
+    ta_request_start = Column(Date)
+    ta_request_end = Column(Date)
     coordinator_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
     is_active = Column(Boolean, default=True)
 
@@ -341,6 +363,17 @@ class ExportLog(db.Model):
     generated_by = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
 
     generated_by_user = relationship("User", back_populates="export_logs")
+
+class AuditLog(db.Model):
+    __tablename__ = "audit_logs"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    timestamp = Column(TIMESTAMP, server_default=func.now())
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"))
+    action_type = Column(Enum(ActionType), nullable=False)
+    description = Column(String(255))
+
+    generated_by_user = relationship("User", back_populates="audit_logs", foreign_keys=[user_id])
     
 class Term(db.Model):
     __tablename__ = 'terms'
@@ -354,4 +387,15 @@ class Term(db.Model):
     # One-to-many relationship with Course
     courses = db.relationship("Course", back_populates="term_obj")
 
+class Notification(db.Model):
+    __tablename__ = "notifications"
+
+    id         = db.Column(Integer, primary_key=True, autoincrement=True)
+    user_id    = db.Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    message    = db.Column(String(255), nullable=False)
+    url        = db.Column(String(255))
+    created_at = db.Column(TIMESTAMP, server_default=func.now(), nullable=False)
+    is_read    = db.Column(Boolean, default=False, nullable=False)
+
+    user = relationship("User", back_populates="notifications")
 

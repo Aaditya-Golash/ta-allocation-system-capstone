@@ -16,15 +16,28 @@
     <div class="course-container">
         <h2>TA Requirements</h2>
         <p><strong>Number of Requested TAs:</strong> {{ request.num_tas }}</p>
-        <p><strong>Student must have taken course before:</strong> {{ request.must_have_taken }}</p>
+        <p><strong>Student must have taken course before:</strong>
+            {% if request.must_have_taken in [True, 'True', 'true', 'yes', 'Yes'] %}
+                Yes
+            {% else %}
+                No
+            {% endif %}
+            </p>
+
         <p><strong>Minimum Grade in Course:</strong> {{ request.min_grade }}</p>
         <p><strong>Recency (taken within):</strong> {{ request.how_recent }}</p>
         <p><strong>Academic Level:</strong> {{ request.academic_level }}</p>
-        <p><strong>TA Experience Preferred:</strong> {{ request.has_tad_before }}</p>
+        <p><strong>TA Experience Preferred:</strong>
+            {% if request.has_tad_before in [True, 'True', 'true', 'yes', 'Yes'] %}
+                Yes
+            {% else %}
+                No
+            {% endif %}
+            </p>
         <p><strong>Preferred Students:</strong> {{ request.preferred_students }}</p>
         <p><strong>Minimum TA Rating:</strong> {{ request.min_rating }}</p>
     </div>
-
+    {% if user_role == 'scheduler' %}
     <div class="button-group">
         <form method="POST" action="{{ url_for('ta_coordinator.delete_full_request', course_id=course.id) }}">
             <button type="submit" class="btn-primary">Delete Request</button>
@@ -33,6 +46,7 @@
         <a href="{{ url_for('ta_coordinator.edit_request', course_id=course.id) }}" class="btn-primary">Edit Request</a>
         <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">Assign TAs</a>
     </div>
+    {% endif %}
 </div>
 {% endblock %}
 

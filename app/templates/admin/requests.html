@@ -41,10 +41,23 @@
                 {% for request in active_ta_requests %}
                     {% if request.is_active %}
                         <tr>
-                            <td>{{ request.id }}</td><td>{{ request.instructor_name }}</td><td>{{ request.course_code }}: {{ request.title }}</td>
+                            <td class="link-page">
+                                <a href="{{ url_for('admin.request_details', course_id=request.course_id) }}">
+                                {{ request.id }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('admin.user_profile', user_id=request.instructor_id) }}">
+                                    {{ request.instructor_name }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('admin.request_details', course_id=request.course_id) }}">
+                                {{ request.course_code }}: {{ request.title }}
+                                </a>
+                            </td>
                             
                                 <td>
-                                    <button>Edit</button>
                                     <form method="POST" action="{{ url_for('admin.remove_requests', request_id=request.id) }}" style="display:inline;">
                                         <button type="submit" onclick="return confirm('Are you sure you want to delete Request ID: {{ request.id }}?')">Delete</button>
                                     </form>

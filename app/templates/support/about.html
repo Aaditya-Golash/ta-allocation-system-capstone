@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-content">
+    <div class="page-header">
+        <h1>About This Project</h1>
+        <hr>
+    </div>
+    <div class="card">
+        <p class="content">
+            This platform was developed as the final capstone project for our undergraduate Computer Science degrees at UBC Okanagan.
+            The system supports students, instructors, coordinators, and administrators in managing TA assignments efficiently.
+        </p>
+    </div>
+    
+    <div class="page-header" style="margin-top: 40px;">
+        <h2>Technology Stack</h2>
+        <hr>
+    </div>
+    <br><br>
+    <div class="card">
+        <p>
+            This application uses a monolithic architecture built with modular Flask blueprints. It manages teaching assistant allocation for students, instructors, coordinators, and admins.
+        </p>
+        <div class="tech-stack-grid">
+            <ul class="tech-list">
+                <li><strong>Frontend:</strong> HTML, CSS, JavaScript (with Jinja2 templating via Flask)</li>
+                <li><strong>Backend:</strong> Python (Flask framework)</li>
+                <li><strong>Database:</strong> MySQL</li>
+                <li><strong>Authentication:</strong> Flask-Security</li>
+                <li><strong>Email:</strong> Flask-Mail via Gmail SMTP</li>
+            </ul>
+            <ul class="tech-list">
+                <li><strong>Testing:</strong> pytest + Vitest</li>
+                <li><strong>Deployment:</strong> Docker + NGINX</li>
+                <li><strong>Version Control:</strong> Git + GitHub</li>
+                <li><strong>Architecture:</strong> Modular blueprints within a single deployable Flask app</li>
+            </ul>
+        </div>
+        <p>
+            The structure promotes separation of concerns while remaining easy to maintain and deploy as a cohesive system.
+        </p>
+    </div>
+
+    <div class="page-header" style="margin-top: 40px;">
+        <h2>Meet the Developers</h2>
+        <hr>
+    </div>
+    <br><br>
+    <div class="card">
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center;">
+            <div>
+                <img src="{{ url_for('static', filename='images/Gabe.png') }}" alt="Gabriel Matuoca" style="width: 100px; height: 125px; border-radius: 10%;">
+                <p><a href="https://github.com/gabe-matu" target="_blank" style="text-decoration: underline;">Gabriel Matuoca</a></p>
+            </div>
+            <div>
+                <img src="{{ url_for('static', filename='images/joy.png') }}" alt="Joy Umejiego" style="width: 100px; height: 125px; border-radius: 10%;">
+                <p><a href="https://github.com/joyfuluj" target="_blank" style="text-decoration: underline;">Joy Umejiego</a></p>
+            </div>
+            <div>
+                <img src="{{ url_for('static', filename='images/Sammie.jpg') }}" alt="Sammie Scully" style="width: 100px; height: 125px; border-radius: 10%;">
+                <p><a href="https://github.com/SammieScully" target="_blank" style="text-decoration: underline;">Sammie Scully</a></p>
+            </div>
+            <div>
+                <img src="{{ url_for('static', filename='images/aaditya.png') }}" alt="Aaditya Golash" style="width: 100px; height: 125px; border-radius: 10%;">
+                <p><a href="https://github.com/Aaditya-Golash" target="_blank" style="text-decoration: underline;">Aaditya Golash</a></p>
+            </div>
+            <div>
+                <img src="{{ url_for('static', filename='images/jessica.png') }}" alt="Jessica Goel" style="width: 100px; height: 125px; border-radius: 10%;">
+                <p><a href="https://github.com/jessica545" target="_blank" style="text-decoration: underline;">Jessica Goel</a></p>
+            </div>
+            <div>
+                <img src="{{ url_for('static', filename='images/joshua.png') }}" alt="Joshua Ward" style="width: 100px; height: 125px; border-radius: 10%;">
+                <p><a href="https://github.com/JoshuaWard9080" target="_blank" style="text-decoration: underline;">Joshua Ward</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

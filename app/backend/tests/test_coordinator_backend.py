@@ -1,6 +1,8 @@
 import pytest
+
 import base64
 from datetime import datetime, date, time
+from app.extensions import db
 
 from app import create_app
 from app.extensions import db
@@ -14,6 +16,7 @@ from app.models import (
     DayOfWeek,
     AssignmentStatus
 )
+
 
 
 @pytest.fixture(autouse=True)
@@ -170,6 +173,7 @@ def test_toggle_course(auth):
         follow_redirects=True
     )
     assert b"has been activated" in rv.data
+
 
 # Scheduler Tests
 # -------------------------------------------------------------------
@@ -529,3 +533,37 @@ def test_applicant_info_details_requires_scheduler(client, sample_users):
     )
     rv = client.get("/coordinator/applicant/details/1")
     assert rv.status_code == 403
+
+
+def test_dashboard_shows_lab_schedule(auth, sample_lab_schedule):
+    response = auth.get('/coordinator/')
+    html = response.get_data(as_text=True)
+    # print(html)
+
+    assert 'Monday 10:00–12:00' in html or 'Monday 10:00:00–12:00:00' in html
+    assert 'Wednesday 14:00–16:00' in html or 'Wednesday 14:00:00–16:00:00' in html
+
+
+def test_lab_schedules_created(auth, sample_lab_schedules):
+    assert len(sample_lab_schedules) == 3
+
+    days = {s.day_of_week for s in sample_lab_schedules}
+    sections = {s.section for s in sample_lab_schedules}
+
+    assert DayOfWeek.Monday in days
+    assert DayOfWeek.Friday in days
+    assert DayOfWeek.Tuesday in days
+
+    assert "001" in sections
+    assert "002" in sections
+    assert "001" in sections
+
+
+def test_dashboard_shows_lab_schedule(auth,client, sample_lab_schedules):
+    response = auth.get('/coordinator/')
+    html = response.get_data(as_text=True)
+
+    assert 'Monday 09:00–11:00' in html or 'Monday 09:00:00–11:00:00' in html
+    assert 'Friday 13:00–15:00' in html or 'Friday 13:00:00–15:00:00' in html
+    assert 'Tuesday 10:00–12:00' in html or 'Tuesday 10:00:00–12:00:00' in html
+

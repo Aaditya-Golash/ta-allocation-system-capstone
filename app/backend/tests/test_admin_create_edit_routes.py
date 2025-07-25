@@ -7,7 +7,7 @@ from app import db
 
 def test_create_user_page_get(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
@@ -17,7 +17,7 @@ def test_create_user_page_get(client):
 
 def test_create_user_success(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
@@ -28,7 +28,7 @@ def test_create_user_success(client):
         'confirm_email': 'john@example.com',
         'password': 'Password123!',
         'confirm_password': 'Password123!',
-        'role': '1',
+        'roles-0-role': '1',
         'student_number': '12345678',
         'student_program': 'Computer Science',
         'student_year': '2',
@@ -44,7 +44,7 @@ def test_create_user_success(client):
 
 def test_create_user_duplicate_email(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
@@ -73,7 +73,7 @@ def test_create_user_duplicate_email(client):
 
 def test_edit_user_get(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
@@ -99,7 +99,7 @@ def test_edit_user_get(client):
 
 def test_edit_user_post(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
@@ -123,10 +123,8 @@ def test_edit_user_post(client):
         'lastname': 'Abbott',
         'email': 'emilyabbott@example.com',
         'confirm_email': 'emilyabbott@example.com',
-        'password': 'NewPassword123!',
-        'confirm_password': 'NewPassword123!',
-        'role': '1',
-        'student_number': '99999999',
+        'roles-0-role': '1',
+        'student_number': '00000000',
         'student_program': 'Statistics',
         'student_year': '3',
         'submit': True
@@ -136,4 +134,59 @@ def test_edit_user_post(client):
     updated = db.session.get(User, user.id)
     assert updated.firstname == 'Emily'
     assert updated.student_program == 'Statistics'
-    assert verify_password('NewPassword123!', updated.password)
+
+
+def test_edit_user_role_change(client, sample_users):
+    admin = sample_users['admin']
+    user = sample_users['student']
+    client.post('/login', data={
+        'email': admin.email,
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
+    res = client.post(f'/admin/user/{user.id}/edit', data={
+        'firstname': 'Emily',
+        'lastname': 'Abbott',
+        'email': 'emilyabbott@example.com',
+        'confirm_email': 'emilyabbott@example.com',
+        'roles-0-role': '1',
+        'roles-1-role': '2',
+        'roles-2-role': '3',
+        'student_number': '00000000',
+        'student_program': 'Statistics',
+        'student_year': '3',
+        'submit': True
+    }, follow_redirects=True)
+
+    assert res.status_code == 200
+    roles = UserRole.query.filter_by(user_id=user.id).all()
+    assert len(roles) == 3
+
+
+def test_edit_user_student_role_with_data(client, sample_users):
+    admin = sample_users['admin']
+    user = sample_users['student']
+    client.post('/login', data={
+        'email': admin.email,
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
+    res = client.post(f'/admin/user/{user.id}/edit', data={
+        'firstname': 'StudentData',
+        'lastname': 'User',
+        'email': 'studentdata@example.com',
+        'confirm_email': 'studentdata@example.com',
+        'roles-0-role': '1',
+        'student_number': '12345678',
+        'student_program': 'Mathematics',
+        'student_year': '2',
+        'submit': True
+    }, follow_redirects=True)
+
+    assert res.status_code == 200
+    updated_user = User.query.get(user.id)
+    assert updated_user.firstname == 'StudentData'
+    assert updated_user.student_program == 'Mathematics'
+    assert updated_user.student_year == 2
+    roles = [ur.role_id for ur in UserRole.query.filter_by(user_id=user.id).all()]
+    assert 1 in roles
