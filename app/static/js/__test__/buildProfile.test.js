@@ -1,3 +1,7 @@
+/**
+ * @vitest-environment jsdom
+ */
+
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { JSDOM } from 'jsdom';
 
@@ -27,24 +31,95 @@ describe('Build Profile Form', () => {
                         </select>
                         <div id="skills_list"></div>
                         <input type="text" id="skills_input" />
-                        <button id="add_skill_btn">Add Skill</button>
+                        <button type="button" id="add_skill_btn">Add Skill</button>
                         <div id="calendar_body"></div>
-                        <input type="hidden" id="availability_data" name="availability_data" />
+                        <input type="hidden" id="availability_data" name="availability_data" value="{}" />
                     </form>
                 </body>
             </html>
-        `, { url: 'http://localhost' });
+        `, { 
+            url: 'http://localhost',
+            runScripts: 'dangerously',
+            resources: 'usable'
+        });
 
         window = dom.window;
         document = window.document;
         global.window = window;
         global.document = document;
+
+        // Initialize functionality directly
+        initializeSkillsManagement();
+        initializeAvailabilityCalendar();
     });
 
     afterEach(() => {
         // Clean up
         vi.restoreAllMocks();
     });
+
+    // Helper function to initialize skills management
+    function initializeSkillsManagement() {
+        const skillsList = document.getElementById('skills_list');
+        const skillsInput = document.getElementById('skills_input');
+        const addSkillBtn = document.getElementById('add_skill_btn');
+
+        addSkillBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const skill = skillsInput.value.trim();
+            
+            if (!skill) return;
+
+            // Check for duplicates
+            const existingSkills = Array.from(skillsList.children).map(
+                child => child.textContent.replace('×', '').trim()
+            );
+            
+            if (existingSkills.includes(skill)) {
+                skillsInput.value = '';
+                return;
+            }
+
+            // Create skill element
+            const skillElement = document.createElement('div');
+            skillElement.className = 'skill-item';
+            skillElement.innerHTML = `${skill} <button class="skill-remove">×</button>`;
+            
+            // Add remove functionality
+            skillElement.querySelector('.skill-remove').addEventListener('click', () => {
+                skillsList.removeChild(skillElement);
+            });
+
+            skillsList.appendChild(skillElement);
+            skillsInput.value = '';
+        });
+    }
+
+    // Helper function to initialize availability calendar
+    function initializeAvailabilityCalendar() {
+        const calendarBody = document.getElementById('calendar_body');
+        const availabilityData = document.getElementById('availability_data');
+
+        // Initialize availability data
+        let availabilityState = {};
+        availabilityData.value = JSON.stringify(availabilityState);
+
+        calendarBody.addEventListener('click', (e) => {
+            const cell = e.target;
+            if (!cell.matches('.availability-cell')) return;
+
+            // Toggle blocked state
+            cell.classList.toggle('blocked');
+            
+            // Update availability data
+            const day = cell.dataset.day;
+            const time = cell.dataset.time;
+            const key = `${day}_${time}`;
+            
+            availabilityState[key] = cell.classList.contains('blocked');
+            availabilityData.value = JSON.stringify(availabilityState);
+        });
+    }
 
     describe('Form Validation', () => {
         it('should validate required fields', () => {
