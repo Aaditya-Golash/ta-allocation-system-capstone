@@ -755,7 +755,7 @@ Clockify tracking remained consistent for active days. Peer testing and follow-u
 
 ## **Friday (18/7)**  
 **Timesheet**  
-**Clockify Report:** `10:45:00` – Logged via Clockify  
+**Clockify Report:** 10:45:00 – Logged via Clockify  
 
 **Current Tasks**  
 - Attended team meeting to discuss ongoing progress and updates.  
@@ -764,7 +764,7 @@ Clockify tracking remained consistent for active days. Peer testing and follow-u
 
 ## **Saturday (19/7)**  
 **Timesheet**  
-**Clockify Report:** `02:25:00` – Logged via Clockify  
+**Clockify Report:** 02:25:00 – Logged via Clockify  
 
 **Current Tasks**  
 - Continued working on the Student Portal frontend (Build Profile section).
@@ -773,7 +773,7 @@ Clockify tracking remained consistent for active days. Peer testing and follow-u
 
 ## **Sunday (20/7)**  
 **Timesheet**  
-**Clockify Report:** `05:45:11` – Logged via Clockify  
+**Clockify Report:** 05:45:11 – Logged via Clockify  
 
 **Current Tasks**  
 - Continued Student Portal frontend development.  
@@ -784,7 +784,7 @@ Clockify tracking remained consistent for active days. Peer testing and follow-u
 
 ## **Monday (21/7)**  
 **Timesheet**  
-**Clockify Report:** `00:00:00` – No activity  
+**Clockify Report:** 00:00:00 – No activity  
 
 <img width="802" height="445" alt="Screenshot 2025-07-25 at 00 53 01" src="https://github.com/user-attachments/assets/22d4f990-c950-48d3-b969-efcdab7a00f2" />
 
@@ -800,7 +800,52 @@ Clockify tracking was consistent across all active days this cycle, reflecting s
 - Finalize Student Portal UI (Build Profile + Calendar availability)  
 - Review peer PRs and support testing/QA  
 - Prepare for final sprint and documentation tasks  
-- Maintain consistent Clockify tracking  
+- Maintain consistent Clockify tracking
+
+# **Cycle 20: Tuesday (22/7) ~ Thursday (24/7)**
+
+### **Tuesday (22/7)**  
+**Timesheet**  
+**Clockify Report:** 06:42:46 – Logged via Clockify  
+
+**Current Tasks**  
+- Participated in a team meeting  
+- Made final fixes to my edge case testing PR  
+- Continued development on calendar availability and Build Profile features for the Student Portal  
+
+### **Wednesday (23/7)**  
+**Timesheet**  
+**Clockify Report:** 05:55:00 – Logged via Clockify  
+
+**Current Tasks**  
+- Continued frontend development for the Student Portal  
+- Created pull requests for calendar availability features  
+- Started adding testing for these new features  
+
+### **Thursday (24/7)**  
+**Timesheet**  
+**Clockify Report:** 02:06:19 – Logged via Clockify  
+
+**Current Tasks**  
+- Completed and added testing coverage for calendar availability and Build Profile features
+
+<img width="795" height="432" alt="Screenshot 2025-07-25 at 01 08 38" src="https://github.com/user-attachments/assets/8cd477b4-7ee0-447e-aec1-41a7406572ed" />
+
+## **Cycle 20 – Goal Review**
+
+### **Reflection**  
+This cycle focused on finalizing frontend features and strengthening testing for the Student Portal. Calendar availability and Build Profile components progressed well, and testing coverage was completed to improve reliability.
+
+### **Retrospective**  
+Clockify tracking was consistent throughout the cycle. Frontend development and testing efforts aligned well with project goals. The team meeting helped maintain coordination. Future cycles will focus on bug fixes and continued feature improvements.
+
+## **Next Cycle Goals (Cycle 21: Friday 25/7 ~ Monday 28/7)**  
+- Address bug fixes and polish Student Portal features  
+- Merge finalized edge case testing PR  
+- Continue assisting teammates with PR reviews and testing  
+- Maintain consistent time tracking via Clockify  
+- Prepare documentation for final submission and QA findings  
+
 
 
 
