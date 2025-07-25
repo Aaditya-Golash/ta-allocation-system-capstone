@@ -358,7 +358,8 @@ class StudentProfile(db.Model):
     # Final Exam Availability
     final_exam_avail     = Column(String(32))
     exam_details         = Column(Text)
-
+    # Weekly availability JSON (to back the “availability_data” field in the form)
+    availability         = Column(JSON, default={})
     # Transcript Upload
     transcript_filename  = Column(String(256))
 

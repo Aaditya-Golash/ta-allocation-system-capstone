@@ -4,7 +4,7 @@ from werkzeug.utils import secure_filename
 from app.models import StudentProfile, StudentAvailability
 from app.extensions import db
 from datetime import datetime, timedelta
-
+import json
 
 def _get_transcripts_dir():
     """
@@ -64,6 +64,8 @@ def save_student_profile(user_id, form_data, transcript_file=None):
         'other_positions':          form_data.get('other_positions'),
         'other_positions_description': form_data.get('other_positions_description')
     }
+    
+    profile.availability = json.loads(form_data.get('availability_data', '{}'))
 
     # Final Exam
     profile.final_exam_avail = form_data.get('final_exam_availability')

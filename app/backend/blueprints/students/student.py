@@ -292,10 +292,10 @@ def build_profile():
             'other_positions':        profile_obj.application_info.get('other_positions'),
             'other_positions_description':
                                        profile_obj.application_info.get('other_positions_description'),
-            'availability_data':      json.dumps(profile_obj.availability),
+            'availability_data': json.dumps(profile_obj.availability or {}),
             'final_exam_availability':profile_obj.final_exam_avail,
             'exam_period_details':    profile_obj.exam_details,
-            'transcript_filename':    profile_obj.application_info.get('transcript_filename')
+            'transcript_filename':    profile_obj.transcript_filename,
         }
         is_editing = True
     else:
