@@ -7,8 +7,9 @@ from sqlalchemy.orm import aliased
 from sqlalchemy import or_, and_, func
 from datetime import datetime
 from markupsafe import escape
+from zoneinfo import ZoneInfo
 
-# Simple object class to make dictionary data accessible as attributes for templates
+PACIFIC = ZoneInfo("America/Vancouver")
 
 
 # service that returns a list of the users in the database.
@@ -89,8 +90,20 @@ def set_term_date(data):
                 academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
                 application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
                 application_end=datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None,
+
                 is_active=False
             )
+            if date_type == "term":
+                new_term_kwargs["academic_start"] = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
+                new_term_kwargs["academic_end"] = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
+            elif date_type == "application":
+                new_term_kwargs["application_start"] = datetime.strptime(data.get("student-app-start-date"), "%Y-%m-%d") if data.get("student-app-start-date") else None
+                new_term_kwargs["application_end"] = datetime.strptime(data.get("student-app-end-date"), "%Y-%m-%d") if data.get("student-app-end-date") else None
+            else:
+                new_term_kwargs["ta_request_start"] = datetime.strptime(data.get("req-start-date"), "%Y-%m-%d") if data.get("req-start-date") else None
+                new_term_kwargs["ta_request_end"] = datetime.strptime(data.get("req-end-date"), "%Y-%m-%d") if data.get("req-end-date") else None
+
+            new_term = Date(**new_term_kwargs)
             db.session.add(new_term)
             db.session.commit()
             return True, f"Term {escape(session)} {escape(term)} {year} saved successfully!"
@@ -241,7 +254,7 @@ def create_new_user(firstname, lastname, email, password, selected_roles, studen
         roles = []
 
         for role_id in selected_roles:
-            new_user_role = UserRole(user_id=new_user.id, role_id=role_id, created_at=datetime.now())
+            new_user_role = UserRole(user_id=new_user.id, role_id=role_id, created_at=datetime.now(PACIFIC))
             db.session.add(new_user_role)
             role = Role.query.filter_by(id=role_id).first()
             if role:
@@ -279,7 +292,7 @@ def edit_user_profile(user_id, firstname, lastname, email, selected_roles, stude
         UserRole.query.filter_by(user_id=user_id).delete()
 
         for role_id in selected_roles:
-            new_user_role = UserRole(user_id=user_id, role_id=role_id, created_at=datetime.now())
+            new_user_role = UserRole(user_id=user_id, role_id=role_id, created_at=datetime.now(PACIFIC))
             db.session.add(new_user_role)
 
         if 1 in selected_roles:

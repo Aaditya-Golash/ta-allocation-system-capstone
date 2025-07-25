@@ -20,8 +20,10 @@ def test_create_term(client, sample_users):
         "term_name": "Winter T1 2029",
         "term-start-date": "2029-01-01",
         "term-end-date": "2029-04-30",
-        "app-start-date": "2028-11-01",
-        "app-end-date": "2028-12-15"
+        "student-app-start-date": "2028-11-01",
+        "student-app-end-date": "2028-12-15",
+        "req-start-date": "2028-11-01",
+        "req-end-date": "2028-12-15",
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
@@ -65,7 +67,9 @@ def test_update_term(client, sample_users):
         "term-start-date": "2026-9-01",
         "term-end-date": "2026-12-26",
         "app-start-date": "2025-11-01",
-        "app-end-date": "2025-12-15"
+        "app-end-date": "2025-12-15",
+        "req-start-date": "2025-11-01",
+        "req-end-date": "2025-12-15",
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200

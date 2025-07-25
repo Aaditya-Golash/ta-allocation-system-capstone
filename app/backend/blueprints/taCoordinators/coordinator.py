@@ -1,9 +1,11 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
-from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole
+from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
 from flask_login import current_user
 from flask_security import auth_required
 from datetime import date, datetime
+from app.backend.blueprints.admin.services import set_term_date, manage_term_dates
+from app.backend.blueprints.admin.admin import admin_bp
 # from markupsafe import escape
 import re
 from sqlalchemy import func, case
@@ -53,9 +55,10 @@ def dashboard():
 )
 
     applications = (
-        db.session.query(TAApplication, User, Course)
+        db.session.query(TAApplication, User, Course, TAAssignment)
         .join(User, TAApplication.student_id == User.id)
         .join(Course, TAApplication.course_id == Course.id)
+        .outerjoin(TAAssignment, (TAAssignment.course_id == Course.id) & (TAAssignment.student_id == User.id))
         .filter(TAApplication.status != ApplicationStatus.Withdrawn)
         .all()
     )
@@ -90,8 +93,51 @@ def dashboard():
         availability = availability
     )
 
+
+# ==============Dates==============
+
+@ta_coordinators_bp.route("/dates", methods=["GET", "POST"])
+def set_dates():
+    terms = db.session.query(Date).all()
+    has_admin_role = False
+    current_user_roles = UserRole.query.filter_by(user_id=current_user.id).all()
+    role_ids = [ur.role_id for ur in current_user_roles]
+    if 4 in role_ids:
+        has_admin_role = True
+
+    return render_template(
+        "/setting_dates.html",
+        current_year=datetime.now().year,
+        terms=terms,
+        has_admin_role=has_admin_role
+    )
+
+@ta_coordinators_bp.route("/term-dates", methods=["POST"])
+def coordinator_term_dates():
+    role_ids = [ur.role_id for ur in UserRole.query.filter_by(user_id=current_user.id).all()]
+    if not any(r in [4, 3] for r in role_ids):
+        abort(403)
+    success, message = set_term_date(request.form)
+    flash(message, "success" if success else "danger")
+    return redirect(request.referrer or url_for('ta_coordinator.set_dates'))
+
+
+@ta_coordinators_bp.route("/manage-term", methods=["POST"])
+def coordinator_manage_term():
+    role_ids = [ur.role_id for ur in UserRole.query.filter_by(user_id=current_user.id).all()]
+    if not any(r in [4, 3] for r in role_ids):
+        abort(403)
+    term_id = request.form.get("term_id")
+    term = manage_term_dates(term_id)
+    status = 'activated' if term.is_active else 'deactivated'    
+    flash(f"Term: {term.name} {status} successfully.", "success")
+    return redirect(request.referrer or url_for('ta_coordinator.set_dates'))
+
+
+
 # View assignment details for a specific course, including instructor request and candidates
 @ta_coordinators_bp.route('/assignments/<int:course_id>')
+@admin_bp.route('/assignments/<int:course_id>')
 def view_assignment(course_id):
     course = Course.query.get_or_404(course_id)
     instructor = User.query.get_or_404(course.instructor_id)
@@ -219,6 +265,7 @@ def assign_ta(course_id, lab_section):
 
 # View full student TA application details
 @ta_coordinators_bp.route('/request/<int:course_id>')
+@admin_bp.route('/request/<int:course_id>')
 def request_details(course_id):
     course = Course.query.get_or_404(course_id)
     instructor = User.query.get(course.instructor_id)
@@ -286,6 +333,7 @@ def edit_request(course_id):
 
 # Delete a student TA application
 @ta_coordinators_bp.route('/applications/<int:application_id>')
+@admin_bp.route('/applications/<int:application_id>')
 def view_application(application_id):
     result = (
         db.session.query(TAApplication, User, Course)
