@@ -17,8 +17,12 @@ def app():
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
         "SERVER_NAME": "localhost",
         "APPLICATION_ROOT": "/",
-        "PREFERRED_URL_SCHEME": "http"
+        "PREFERRED_URL_SCHEME": "http",
+        "SECURITY_RECOVERABLE": True,
+        "SECURITY_SEND_REGISTER_EMAIL": True,
+        "SECURITY_CONFIRMABLE": False,
     }
+
     app = create_app(config)
     with app.app_context():
         db.create_all()
@@ -86,7 +90,7 @@ def new_user(app, client):
         'email': 'john.doe@gmail.com',
         'password': 'Password123!',
         'password_confirm': 'Password123!',
-        'student_number': '12345678',
+        'student_number': '24680864',
         'student_program': 'Computer Science',
         'student_year': '4',
     }
@@ -233,6 +237,7 @@ def test_user(app, sample_roles):
 
     return user
 
+
 @pytest.fixture
 def init_database(app):
     """Initialize database for testing"""
@@ -241,3 +246,50 @@ def init_database(app):
         yield db
         db.session.remove()
         db.drop_all()
+
+
+@pytest.fixture
+def login_helper(client):
+    """POST /login using Flask-Security."""
+    def _login(email, password):
+        return client.post(
+            "/login",
+            data={"email": email, "password": password},
+            follow_redirects=True
+        )
+    return _login
+
+
+@pytest.fixture
+def fresh_course_id(app, db_session, instructor_user):
+    from app.models import Course
+    with app.app_context():
+        c = Course(
+            course_code='TEST101',
+            title='Test Course',
+            term='2025W2',
+            section='999',
+            instructor_id=instructor_user.id,
+            category='Testing',
+            is_active=True
+        )
+        db.session.add(c)
+        db.session.commit()
+        return c.id
+
+
+@pytest.fixture
+def ta_request_for_course(app, db_session, fresh_course_id, instructor_user):
+    from datetime import date, timedelta
+    from app.models import TARequest, TARequestStatus
+    with app.app_context():
+        req = TARequest(
+            instructor_id=instructor_user.id,
+            course_id=fresh_course_id,
+            status=TARequestStatus.Pending,
+            is_active=True,
+            application_deadline=date.today() + timedelta(days=2)
+        )
+        db.session.add(req)
+        db.session.commit()
+        return req.id

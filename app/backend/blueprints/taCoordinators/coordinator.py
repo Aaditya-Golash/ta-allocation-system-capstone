@@ -53,10 +53,9 @@ def dashboard():
 )
 
     applications = (
-        db.session.query(TAApplication, User, Course, TAAssignment)
+        db.session.query(TAApplication, User, Course)
         .join(User, TAApplication.student_id == User.id)
         .join(Course, TAApplication.course_id == Course.id)
-        .outerjoin(TAAssignment, (TAAssignment.course_id == Course.id) & (TAAssignment.student_id == User.id))
         .filter(TAApplication.status != ApplicationStatus.Withdrawn)
         .all()
     )
@@ -73,13 +72,22 @@ def dashboard():
         .filter(TAApplication.status == ApplicationStatus.Rejected)
         .count()
     )
+    # ——— #410: load lab-slot availability per course ———
+    availability = {}
+    for slot in LabSchedule.query.all():
+        availability.setdefault(slot.course_id, []).append({
+            'day':   slot.day_of_week.name,
+            'start': slot.start_time.strftime('%H:%M'),
+            'end':   slot.end_time.strftime('%H:%M')
+        })
 
     return render_template(
         'coordinator/ta_coordinator_dashboard.html',
         courses=courses,
         applications=applications,
         no_applications_count=no_applications_count,
-        declined_applications_count=declined_applications_count
+        declined_applications_count=declined_applications_count,
+        availability = availability
     )
 
 # View assignment details for a specific course, including instructor request and candidates
@@ -154,7 +162,34 @@ def view_assignment(course_id):
 @ta_coordinators_bp.route('/assignments/<int:course_id>/assign/<lab_section>', methods=['POST'])
 def assign_ta(course_id, lab_section):
     student_id = request.form.get('student_id')
-
+       # ——— #411: detect and block time-overlap ———
+    if student_id:
+        # look up this slot’s schedule
+        slot = LabSchedule.query.filter_by(
+            course_id=course_id, lab_section=lab_section
+        ).first()
+        if slot:
+            conflict = (
+                TAAssignment.query
+                  .join(LabSchedule, LabSchedule.course_id == TAAssignment.course_id)
+                  .filter(TAAssignment.student_id == int(student_id))
+                  .filter(LabSchedule.day_of_week == slot.day_of_week)
+                  .filter(LabSchedule.start_time < slot.end_time)
+                  .filter(LabSchedule.end_time   > slot.start_time)
+                  .first()
+            )
+            if conflict:
+                flash(
+                  f"⚠️ Overlap: already assigned to "
+                  f"{conflict.course.title} ({conflict.lab_section}) on "
+                  f"{conflict.lab_schedule.day_of_week.name} "
+                  f"{conflict.lab_schedule.start_time.strftime('%H:%M')}-"
+                  f"{conflict.lab_schedule.end_time.strftime('%H:%M')}",
+                  'warning'
+                )
+                return redirect(
+                  url_for('ta_coordinator.view_assignment', course_id=course_id)
+                )
     assignment = TAAssignment.query.filter_by(course_id=course_id, lab_section=lab_section).first()
 
     if student_id:
