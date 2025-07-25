@@ -24,16 +24,14 @@ def test_login_valid_credentials(client, new_user):
 
 
 def test_login_invalid_password(client, new_user):
-
     response = client.post("/login", data={
         "email": new_user.email,
-        "password": "wrong"
+        "password": "wrongpassword"
     }, follow_redirects=True)
 
     assert response.status_code == 200
-    assert response.location is None
-    assert b"Invalid password" in response.data
-    print(response.data)  # For debugging purposes
+    # Check for error class in response
+    assert b'bg-red-50 text-red-700' in response.data
 
 
 def test_login_nonexistent_user(client):

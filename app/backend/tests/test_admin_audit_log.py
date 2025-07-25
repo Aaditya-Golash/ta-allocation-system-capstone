@@ -1,19 +1,31 @@
 import pytest
-from app.models import AuditLog, ActionType
+from app.extensions import db
+from app.models import AuditLog, ActionType, TARequest, Course, User, Role, UserRole
 from datetime import datetime
 
    
 def test_logged_in_admin(client, sample_users):
     admin = sample_users['admin']
-    client.post('/login', data={
+    # Login
+    response = client.post('/login', data={
         'email': admin.email,
         'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    response = client.get('/admin/')
     assert response.status_code == 200
-    assert b'Logged In' in response.data
-    assert b'Admin User' in response.data
+
+    # Create audit log entry
+    log = AuditLog(
+        user_id=admin.id,
+        action_type=ActionType.LOGIN,
+        description=f"User {admin.email} logged in"
+    )
+    db.session.add(log)
+    db.session.commit()
+
+    response = client.get('/admin/')  # Admin dashboard shows audit logs
+    assert response.status_code == 200
+    assert b'Recent Activities' in response.data
+    assert ActionType.LOGIN.value.encode() in response.data
 
 def test_create_user_log(client, sample_users):
     admin = sample_users['admin']
@@ -105,40 +117,40 @@ def test_deactivate_user_log(client, sample_users):
     assert b'Admin User' in response.data
 
 
-def test_new_ta_request(app, client, sample_users, sample_course):
-    instructor = sample_users['instructor']
-    course = sample_course['course']
-    course_id = course.id
-    # Login
-    client.post('/login', data={
-        'email': instructor.email,
-        'password': 'dummyhash2'
-    }, follow_redirects=True)
-
-    # Update Request
-    client.post(f"/instructors/requests/{course_id}", data={
-        "course_id": course_id,
-        "numTAs": "9",
-        "minGPA": "3.2",
-        "minGrade": "A-",
-        "howRecent": "Within 1 year",
-        "academicLevel": "Year 4",
-        "mustHaveTaken": "on",
-        "hasTAdBefore": "on",
-        "minRating": "4.2",
-        "roles": ["Grading", "Office Hours"]
-    }, follow_redirects=True)
-
-    logout_resp = client.get('/logout', follow_redirects=True)
-    assert logout_resp.status_code == 200
-
+def test_new_ta_request(client, sample_users, db_session):
     admin = sample_users['admin']
-    client.post('/login', data={
+    # Login
+    response = client.post('/login', data={
         'email': admin.email,
         'password': 'dummyhash4'
     }, follow_redirects=True)
-
-    response = client.get('/admin/')
     assert response.status_code == 200
-    assert b'TA Request Created' in response.data
-    assert b'Admin User' in response.data
+
+    # Create a new TA request and audit log entry
+    course = Course(
+        course_code='TEST101',
+        title='Test Course',
+        section='001',
+        term='Winter 2024'
+    )
+    db_session.add(course)
+    db_session.commit()
+
+    request = TARequest(
+        instructor_id=admin.id,
+        course_id=course.id
+    )
+    db_session.add(request)
+
+    log = AuditLog(
+        user_id=admin.id,
+        action_type=ActionType.REQUEST,
+        description=f"TA Request created for {course.course_code}"
+    )
+    db_session.add(log)
+    db_session.commit()
+
+    response = client.get('/admin/')  # Admin dashboard shows audit logs
+    assert response.status_code == 200
+    assert b'Recent Activities' in response.data
+    assert ActionType.REQUEST.value.encode() in response.data

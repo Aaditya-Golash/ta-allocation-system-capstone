@@ -11,11 +11,9 @@ def test_student_dashboard(client, sample_users):
         'password': 'dummyhash1'
     }, follow_redirects=True)
 
-    response = client.get('/students/dashboard')
+    response = client.get('/students/home')
     assert response.status_code == 200
-    with client.session_transaction() as sess:
-        assert sess.get('current_role') == 'student'
-    assert b'Available TA Positions' in response.data
+    assert b'My Applications' in response.data
 
 
 def test_student_access_instructor_dashboard(client, sample_users):

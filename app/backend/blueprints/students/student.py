@@ -1,7 +1,6 @@
 from flask import Blueprint, redirect, render_template, request, url_for, abort, session, flash
-from flask_login import login_required, current_user
 from flask_security import auth_required, current_user
-from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion, ExamAssignment, ExamAssignmentType
+from app.models import ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule, StudentAvailability, TAApplication, TAAssignment, User, TARequest, InstructorRequestResponse, InstructorRequestQuestion, CourseSchedule
 from app.extensions import db
 from sqlalchemy.orm import aliased
 from datetime import datetime, timedelta
@@ -17,6 +16,31 @@ def before_students_request():
         abort(403)
     else:
         session['current_role'] = 'student'
+
+
+@students_bp.route('/dashboard')
+def student_dashboard():
+    session['current_role'] = 'student'
+
+    courses = (
+        db.session.query(Course, User)
+        .join(User, Course.instructor_id == User.id)
+        .join(TARequest, Course.id == TARequest.course_id)
+        .filter(Course.is_active == True, TARequest.is_active == True, TARequest.status != 'Filled')
+        .all()
+    )
+
+    course_data = []
+    for course, instructor in courses:
+        course_data.append({
+            'id': course.id,
+            'course_code': course.course_code,
+            'title': course.title,
+            'instructor': f"{instructor.firstname} {instructor.lastname}",
+            'eligible': True  # placeholder eligibility
+        })
+
+    return render_template('student/student_dashboard.html', courses=course_data)
 
 
 
@@ -39,7 +63,8 @@ def apply_to_course(course_id):
     db.session.add(new_application)
     db.session.commit()
 
-    return redirect(url_for('students.candidate_home'))
+    return redirect(url_for('students.student_dashboard'))
+
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
@@ -203,49 +228,52 @@ def candidate_home():
 
 @students_bp.route('/build-profile', methods=['GET', 'POST'])
 def build_profile():
-    """Handle build profile page - both display and form submission"""
+    """Display and handle build profile page"""
     
     if request.method == 'POST':
-        # Handle form submission
-        try:
-            # Get form data
-            form_data = {
-                'name': request.form.get('name'),
-                'email': request.form.get('email'),
-                'student_number': request.form.get('student_number'),
-                'employee_id': request.form.get('employee_id'),
-                'year_of_study': request.form.get('year_of_study'),
-                'program': request.form.get('program'),
-                'degree': request.form.get('degree'),
-                'faculty': request.form.get('faculty'),
-                'subject_preferences': request.form.getlist('subject_preferences'),
-                'previous_ta_experience': request.form.get('previous_ta_experience'),
-                'skills_qualifications': request.form.get('skills_qualifications'),
-                'position_type': request.form.get('position_type'),
-                'term_applying': request.form.get('term_applying'),
-                'hours_per_week': request.form.get('hours_per_week'),
-                'resides_in_kelowna': request.form.get('resides_in_kelowna'),
-                'residence_status': request.form.get('residence_status'),
-                'full_time_student': request.form.get('full_time_student'),
-                'other_positions': request.form.get('other_positions'),
-                'other_positions_description': request.form.get('other_positions_description')
-            }
-            
-            # Store profile data in user session or database
-            # For now, storing in session - you can modify to save to database
-            session['student_profile'] = form_data
-            
-            # Clear the new user signup flag since they've completed their profile
-            session.pop('new_user_signup', None)
-            
-            # Remove flash message to avoid clutter on login page
-            return redirect(url_for('students.candidate_home'))
-            
-        except Exception as e:
-            flash('Error saving profile. Please try again.', 'error')
-            return redirect(url_for('students.build_profile'))
+        # Get form data
+        profile_data = {
+            'name': request.form.get('name'),
+            'email': request.form.get('email'),
+            'student_number': request.form.get('student_number'),
+            'employee_id': request.form.get('employee_id'),
+            'year_of_study': request.form.get('year_of_study'),
+            'program': request.form.get('program'),
+            'degree': request.form.get('degree'),
+            'faculty': request.form.get('faculty'),
+            'first_preference': request.form.get('first_preference'),
+            'second_preference': request.form.get('second_preference'),
+            'third_preference': request.form.get('third_preference'),
+            'previous_ta_experience': request.form.get('previous_ta_experience'),
+            'skills_qualifications': request.form.get('skills_qualifications'),
+            'position_type': request.form.get('position_type'),
+            'term_applying': request.form.get('term_applying'),
+            'hours_per_week': request.form.get('hours_per_week'),
+            'availability_data': request.form.get('availability_data'),
+            'final_exam_availability': request.form.get('final_exam_availability'),
+            'exam_period_details': request.form.get('exam_period_details'),
+            'resides_in_kelowna': request.form.get('resides_in_kelowna'),
+            'residence_status': request.form.get('residence_status'),
+            'full_time_student': request.form.get('full_time_student'),
+            'other_positions': request.form.get('other_positions'),
+            'other_positions_description': request.form.get('other_positions_description')
+        }
+
+        # Handle file upload
+        if 'transcript_upload' in request.files:
+            file = request.files['transcript_upload']
+            if file and file.filename:
+                # Save file name for display
+                profile_data['transcript_filename'] = file.filename
+                # TODO: Implement actual file upload handling
+
+        # Store in session for now (you might want to save to database instead)
+        session['student_profile'] = profile_data
+        
+        flash('Profile updated successfully!', 'success')
+        return redirect(url_for('students.candidate_home'))
     
-    # GET request - display form
+    # GET request handling
     # Get existing profile data (from session or database)
     profile = session.get('student_profile', {})
     
@@ -257,8 +285,8 @@ def build_profile():
     # Determine if this is editing an existing profile
     is_editing = bool(profile and (profile.get('student_number') or profile.get('name')))
     
-    # Only hide sidebar for new users building profile, not for editing
-    hide_sidebar = not is_editing
+    # Always show sidebar for consistency with the rest of the app
+    hide_sidebar = False
     
     return render_template('student/build_profile.html', 
                          user=current_user, 
@@ -324,100 +352,87 @@ def availability():
     user_id = current_user.id
 
     if request.method == 'POST':
-        # Handle new calendar format
-        availability_data = request.form.get('availability_data')
-        if availability_data:
-            try:
-                selected_slots = json.loads(availability_data)
-                
-                # Clear existing availability
-                StudentAvailability.query.filter_by(user_id=user_id).delete()
-                
-                # Add new availability slots
-                for slot_key in selected_slots:
-                    day, time = slot_key.split('_', 1)
-                    # Convert time format from "8:00 AM" to "08:00"
-                    time_obj = datetime.strptime(time, "%I:%M %p")
-                    time_str = time_obj.strftime("%H:%M")
-                    
-                    new_slot = StudentAvailability(
-                        user_id=user_id,
-                        day_of_week=day.capitalize(), 
-                        start_time=time_str,
-                        end_time=(datetime.strptime(time_str, "%H:%M") + timedelta(hours=1)).time()
-                    )
-                    db.session.add(new_slot)
-                
-                db.session.commit()
-                flash('Availability updated successfully!', 'success')
-            except (json.JSONDecodeError, ValueError) as e:
-                flash('Error processing availability data. Please try again.', 'error')
-                print(f"Error processing availability data: {e}")
-        else:
-            # Fallback to old checkbox format
-            selected = request.form.getlist('availability')
-            StudentAvailability.query.filter_by(user_id=user_id).delete()
+        selected = request.form.getlist('availability')
 
-            for entry in selected:
-                day, time = entry.split('_')
+        # Delete existing slots
+        StudentAvailability.query.filter_by(user_id=user_id).delete()
+
+        for entry in selected:
+            day, time_str = entry.split('_')
+            try:
+                # Convert time string to datetime.time object
+                start_time = datetime.strptime(time_str, "%H:%M").time()
+                # Calculate end time (1 hour later)
+                end_time = datetime.strptime(time_str, "%H:%M").replace(hour=(int(time_str.split(':')[0]) + 1) % 24).time()
+                
                 new_slot = StudentAvailability(
                     user_id=user_id,
-                    day_of_week=day, 
-                    start_time=time,
-                    end_time=(datetime.strptime(time, "%H:%M") + timedelta(hours=1)).time()
+                    day_of_week=day,
+                    start_time=start_time,
+                    end_time=end_time
                 )
                 db.session.add(new_slot)
+            except ValueError:
+                flash('Invalid time format', 'error')
+                return redirect(url_for('students.availability'))
 
-            db.session.commit()
-        
+        db.session.commit()
         return redirect(url_for('students.availability'))
     
+    # Get existing availability
     existing = StudentAvailability.query.filter_by(user_id=user_id).all()
-    saved_slots = {f"{entry.day_of_week.name}_{entry.start_time.strftime('%H:%M')}" for entry in existing}
+    saved_slots = [f"{entry.day_of_week.name}_{entry.start_time.strftime('%H:%M')}" for entry in existing]
 
-    # Get exam assignments for the current student
-    exam_assignments = (
-        db.session.query(ExamAssignment, Course)
-        .join(Course, ExamAssignment.course_id == Course.id)
-        .filter(ExamAssignment.student_id == user_id)
-        .filter(ExamAssignment.is_active == True)
-        .all()
-    )
-
-    exam_data = []
-    for exam, course in exam_assignments:
-        # Format date and time for display
-        date_str = exam.date.strftime('%B %d, %Y') if exam.date else 'TBD'
-        start_time_str = exam.start_time.strftime('%I:%M %p') if exam.start_time else 'TBD'
-        end_time_str = exam.end_time.strftime('%I:%M %p') if exam.end_time else 'TBD'
+    # Check if user is a GTA
+    is_gta = any(role.name in ['GTA', 'Graduate'] for role in current_user.roles)
+    
+    # Get exam assignments for GTAs
+    exam_assignments = []
+    if is_gta:
+        assignments = TAAssignment.query.filter_by(
+            student_id=user_id,
+            is_active=True,
+            status=AssignmentStatus.Accepted
+        ).all()
         
-        # Get day of week from date
-        day_of_week = exam.date.strftime('%A') if exam.date else 'Unknown'
-        
-        # Convert time to 12-hour format for comparison
-        start_hour = exam.start_time.hour if exam.start_time else 0
-        start_minute = exam.start_time.minute if exam.start_time else 0
-        
-        exam_data.append({
-            'id': exam.id,
-            'title': exam.title,
-            'description': exam.description,
-            'type': exam.assignment_type.value,
-            'date': date_str,
-            'day_of_week': day_of_week,
-            'start_time': start_time_str,
-            'end_time': end_time_str,
-            'start_hour': start_hour,
-            'start_minute': start_minute,
-            'location': exam.location,
-            'course_code': course.course_code,
-            'course_title': course.title
-        })
+        for assignment in assignments:
+            # Get course schedule
+            course_schedules = CourseSchedule.query.filter_by(course_id=assignment.course_id).all()
+            for schedule in course_schedules:
+                exam_assignments.append({
+                    'title': f'TA Assignment for {assignment.course.course_code}',
+                    'course_code': assignment.course.course_code,
+                    'type': 'Lab' if assignment.lab_section else 'Marking',
+                    'day_of_week': schedule.day_of_week.name,
+                    'start_time': schedule.start_time.strftime('%H:%M'),
+                    'end_time': schedule.end_time.strftime('%H:%M'),
+                    'location': assignment.lab_section or 'TBD',
+                    'start_hour': schedule.start_time.hour
+                })
+            
+            # Get lab schedules if assigned to a lab section
+            if assignment.lab_section:
+                lab_schedules = LabSchedule.query.filter_by(
+                    course_id=assignment.course_id,
+                    section=assignment.lab_section
+                ).all()
+                
+                for schedule in lab_schedules:
+                    exam_assignments.append({
+                        'title': f'Lab Section {assignment.lab_section}',
+                        'course_code': assignment.course.course_code,
+                        'type': 'Lab',
+                        'day_of_week': schedule.day_of_week.name,
+                        'start_time': schedule.start_time.strftime('%H:%M'),
+                        'end_time': schedule.end_time.strftime('%H:%M'),
+                        'location': assignment.lab_section,
+                        'start_hour': schedule.start_time.hour
+                    })
 
-    # Convert saved_slots set to a dictionary for JSON serialization
-    saved_slots_dict = {slot: True for slot in saved_slots}
-
-    return render_template('student/timetable.html', saved_slots=saved_slots_dict, exam_assignments=exam_data)
+    return render_template('student/timetable.html', 
+                         saved_slots=saved_slots,
+                         exam_assignments=exam_assignments,
+                         is_gta=is_gta)
 
 
 
@@ -425,16 +440,16 @@ def availability():
 
 @students_bp.route('/name/<string:name>')
 def get_student_by_name(name):
-    return redirect(url_for('students.candidate_home'))
+    return render_template('student_dashboard.html', name=name)
 
 @students_bp.route('/id/<int:id>')
 def get_student_by_id(id):
-    return redirect(url_for('students.candidate_home'))
+    return render_template('student_dashboard.html', id=id)
 
 @students_bp.route('/name/<string:name>/id/<int:id>')
 def get_student_by_name_and_id(name, id):
-    return redirect(url_for('students.candidate_home'))
+    return render_template('student_dashboard.html', name=name, id=id)
 
 @students_bp.route('/')
 def index():
-    return redirect(url_for('students.candidate_home'))
+    return render_template('student_dashboard.html')

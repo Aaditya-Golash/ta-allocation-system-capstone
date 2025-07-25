@@ -2062,30 +2062,82 @@ textarea {
 .availability-cell {
     padding: 10px;
     border-right: 1px solid #ddd;
-    cursor: pointer;
-    transition: background-color 0.2s;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 50px;
-    background-color: #e8f5e8; /* Light green for available */
+    background-color: #fff;
     color: #2e7d32;
+    position: relative;
+    cursor: default;
 }
 
-.availability-cell:hover {
-    background-color: #c8e6c9;
-}
-
-.availability-cell.unavailable {
-    background-color: #ffcdd2; /* Light red for unavailable */
+.availability-cell.blocked {
+    background-color: #ffcdd2;
     color: #c62828;
 }
 
-.availability-cell.unavailable:hover {
-    background-color: #ef9a9a;
+/* Exam assignment styling in calendar cells */
+.availability-cell.has-exam.lab {
+    background-color: #43a047; /* Green */
+    color: #fff;
 }
 
-/* Calendar Legend Styling */
+.availability-cell.has-exam.marking {
+    background-color: #ffe0b2;
+    color: #e65100;
+}
+
+.availability-cell.has-exam.prep {
+    background-color: #bbdefb;
+    color: #1565c0;
+}
+
+.availability-cell.has-exam.coordination {
+    background-color: #e1bee7;
+    color: #7b1fa2;
+}
+
+.availability-cell.has-exam.final {
+    background-color: #ffd600;
+    color: #333;
+}
+
+.exam-tooltip {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: none;
+    max-width: 200px;
+    text-align: center;
+}
+
+.availability-cell.has-exam:hover .exam-tooltip {
+    display: block;
+}
+
+.exam-tooltip h4 {
+    margin: 0 0 4px 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: #002145;
+}
+
+.exam-tooltip p {
+    margin: 2px 0;
+    font-size: 11px;
+    color: #666;
+}
+
 .calendar-legend {
     display: flex;
     gap: 20px;
@@ -2109,14 +2161,70 @@ textarea {
     border: 1px solid #ddd;
 }
 
-.legend-color.available {
-    background-color: #e8f5e8;
-    border-color: #4caf50;
-}
-
-.legend-color.unavailable {
+.legend-color.blocked {
     background-color: #ffcdd2;
     border-color: #f44336;
+}
+
+.legend-color.lab {
+    background-color: #43a047; /* Green */
+    border-color: #2e7031;
+}
+
+.legend-color.marking {
+    background-color: #ffe0b2;
+    border-color: #ff9800;
+}
+
+.legend-color.prep {
+    background-color: #bbdefb;
+    border-color: #2196f3;
+}
+
+.legend-color.coordination {
+    background-color: #e1bee7;
+    border-color: #9c27b0;
+}
+
+.legend-color.final-exam {
+    background-color: #ffd600; /* Bright yellow for final exam */
+    border-color: #ffab00;
+}
+
+.availability-cell.has-exam.lab:hover {
+    background-color: #2e7031; /* Darker green on hover */
+}
+
+.availability-cell.has-exam.final:hover {
+    background-color: #ffab00;
+}
+
+.button-center {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .calendar-header,
+    .calendar-row {
+        grid-template-columns: 80px repeat(5, 1fr);
+    }
+    
+    .time-header, .time-cell {
+        font-size: 12px;
+        padding: 8px 4px;
+    }
+    
+    .availability-cell {
+        padding: 8px 4px;
+        min-height: 40px;
+    }
+    
+    .calendar-legend {
+        flex-direction: column;
+        align-items: center;
+    }
 }
 
 /* Course Reference Styling */

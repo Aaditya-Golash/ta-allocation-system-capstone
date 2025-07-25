@@ -15,6 +15,9 @@ def app():
         "TESTING": True,
         "WTF_CSRF_ENABLED": False,
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+        "SERVER_NAME": "localhost",
+        "APPLICATION_ROOT": "/",
+        "PREFERRED_URL_SCHEME": "http"
     }
     app = create_app(config)
     with app.app_context():
