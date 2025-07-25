@@ -20,6 +20,7 @@ from app.extensions import db, security, mail
 from app.seed import seed
 from app.models import User, Role
 from app.backend.forms.signup_form import ExtendedRegisterForm
+from app.backend.forms.reset_password_form import ExtendedResetForm
 from app.backend.notifications import notifications_bp
 from app.backend.notification_stream import stream_bp
 from app.backend.deadlines import remind_application_deadlines
@@ -82,8 +83,19 @@ def create_app(test_config=None):
     app.config['REMEMBER_COOKIE_SAMESITE'] = "strict"
     app.config['SESSION_COOKIE_SAMESITE'] = "strict"
     app.config['SECURITY_SEND_REGISTER_EMAIL'] = False
-    app.config['SECURITY_RECOVERABLE'] = False
     app.config['SECURITY_CHANGEABLE'] = False
+
+
+    app.config['SECURITY_RECOVERABLE'] = True
+    app.config['SECURITY_RESET_PASSWORD_TEMPLATE'] = 'security/custom_reset_password.html' 
+    app.config['SECURITY_FORGOT_PASSWORD_TEMPLATE'] = 'security/custom_password_recovery.html'
+    app.config['SECURITY_RESET_PASSWORD_FORM'] = ExtendedResetForm
+    app.config['SECURITY_RESET_PASSWORD_WITHIN'] = "1 days"
+    app.config['SECURITY_SEND_PASSWORD_RESET_EMAIL'] = True
+    app.config['SECURITY_SEND_PASSWORD_RESET_NOTICE_EMAIL'] = True
+    
+
+    # Specifying custom templates
     app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'security/custom_login.html'
     app.config['SECURITY_POST_LOGIN_VIEW'] = 'auth.post_login_router'
     app.config['SECURITY_REGISTERABLE'] = True
@@ -98,6 +110,13 @@ def create_app(test_config=None):
     app.config['MAIL_USERNAME'] = os.getenv('MAIL_USERNAME')
     app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')
     app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_DEFAULT_SENDER')
+
+    # mail config for Flask-Security
+    app.config['SECURITY_EMAIL_SENDER'] = 'no-reply@localhost'
+    # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
+    user_datastore = SQLAlchemyUserDatastore(db, User, Role)
+    # register user handler is being called in the init and not in the app config because the handler needs to interact with the user before it is saved
+    security.init_app(app, user_datastore)
 
     # Apply test config if provided
     if test_config is not None:
