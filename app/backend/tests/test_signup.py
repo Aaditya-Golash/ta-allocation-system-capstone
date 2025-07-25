@@ -21,7 +21,7 @@ def test_signup_password_mismatch(client):
     }
 
     response = client.post(
-        '/user_register',
+        '/signup',
         data=data,
         content_type='multipart/form-data',
         follow_redirects=True
@@ -54,7 +54,7 @@ def test_signup_post_success(client, app):
         'email': 'john.doe@gmail.com',
         'password': 'Password123!',
         'password_confirm': 'Password123!',
-        'student_number': '12345678',
+        'student_number': '12121212',
         'student_program': 'Computer Science',
         'student_year': '4',
     }
@@ -93,7 +93,7 @@ def test_signup_missing_email(client):
     }
 
     response = client.post(
-        "/user_register",
+        "/signup",
         data=data,
         content_type='multipart/form-data',
         follow_redirects=True
@@ -145,7 +145,7 @@ def test_signup_invalid_email_format(client):
     }
 
     response = client.post(
-        "/user_register",
+        "/signup",
         data=data,
         content_type='multipart/form-data',
         follow_redirects=True
@@ -197,7 +197,7 @@ def test_signup_password_complexity(client):
     }
 
     response = client.post(
-        "/user_register",
+        "/signup",
         data=data,
         content_type='multipart/form-data',
         follow_redirects=True
@@ -236,4 +236,31 @@ def test_signup_no_profile_picture(client, app):
         user = User.query.filter_by(email=data['email']).first()
         assert user is not None
         assert user.profile_picture_data is None
+
+
+def test_signup_post_existing_student_number(client, app, new_user):
+    with app.app_context():
+
+        data = {
+            'firstname': 'New',
+            'lastname': 'Student',
+            'email': 'newstudent@gmail.com',
+            'password': 'Password123!',
+            'password_confirm': 'Password123!',
+            'student_number': '12345678',  # duplicate
+            'student_program': 'Computer Science',
+            'student_year': '3',
+        }
+    
+        with app.test_request_context():
+            response = client.post(
+                url_for('auth.user_register'),
+                data={**data},
+                content_type='multipart/form-data'
+            )
+
+        assert response.status_code == 200
+        assert response.location is None
+        assert "This student number is already registered." in response.get_data(as_text=True)
+
 
