@@ -76,8 +76,10 @@ def set_term_date(data):
         if check_term:
             check_term.academic_start = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
             check_term.academic_end = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
-            check_term.application_start = datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None
-            check_term.application_end = datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None
+            check_term.application_start = datetime.strptime(data.get("student-app-start-date"), "%Y-%m-%d") if data.get("student-app-start-date") else None
+            check_term.application_end = datetime.strptime(data.get("student-app-end-date"), "%Y-%m-%d") if data.get("student-app-end-date") else None
+            check_term.ta_request_start = datetime.strptime(data.get("req-start-date"), "%Y-%m-%d") if data.get("req-start-date") else None
+            check_term.ta_request_end = datetime.strptime(data.get("req-end-date"), "%Y-%m-%d") if data.get("req-end-date") else None
             db.session.commit()
             return True, f"Term {escape(session)} {escape(term)} {year} updated successfully!"
         else:
@@ -88,22 +90,12 @@ def set_term_date(data):
                 term=term,
                 academic_start=datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None,
                 academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
-                application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
-                application_end=datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None,
-
+                application_start=datetime.strptime(data.get("student-app-start-date"), "%Y-%m-%d") if data.get("student-app-start-date") else None,
+                application_end=datetime.strptime(data.get("student-app-end-date"), "%Y-%m-%d") if data.get("student-app-end-date") else None,
+                ta_request_start=datetime.strptime(data.get("req-start-date"), "%Y-%m-%d") if data.get("req-start-date") else None,
+                ta_request_end=datetime.strptime(data.get("req-end-date"), "%Y-%m-%d") if data.get("req-end-date") else None,
                 is_active=False
             )
-            if date_type == "term":
-                new_term_kwargs["academic_start"] = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
-                new_term_kwargs["academic_end"] = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
-            elif date_type == "application":
-                new_term_kwargs["application_start"] = datetime.strptime(data.get("student-app-start-date"), "%Y-%m-%d") if data.get("student-app-start-date") else None
-                new_term_kwargs["application_end"] = datetime.strptime(data.get("student-app-end-date"), "%Y-%m-%d") if data.get("student-app-end-date") else None
-            else:
-                new_term_kwargs["ta_request_start"] = datetime.strptime(data.get("req-start-date"), "%Y-%m-%d") if data.get("req-start-date") else None
-                new_term_kwargs["ta_request_end"] = datetime.strptime(data.get("req-end-date"), "%Y-%m-%d") if data.get("req-end-date") else None
-
-            new_term = Date(**new_term_kwargs)
             db.session.add(new_term)
             db.session.commit()
             return True, f"Term {escape(session)} {escape(term)} {year} saved successfully!"

@@ -92,7 +92,19 @@ def term_dates():
         flash(message, "success" if success else "danger")
         return redirect(url_for('admin.admin_dates'))
 
-    return render_template("/setting_dates.html")
+    terms = get_dates()
+    has_admin_role = False
+    current_user_roles = UserRole.query.filter_by(user_id=current_user.id).all()
+    role_ids = [ur.role_id for ur in current_user_roles]
+    if 4 in role_ids:
+        has_admin_role = True
+
+    return render_template(
+        "/setting_dates.html",
+        current_year=datetime.now().year,
+        terms=terms,
+        has_admin_role=has_admin_role
+    )
 
 @admin_bp.route("/manage-term", methods=["GET", "POST"])
 def manage_term():

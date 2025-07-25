@@ -601,8 +601,10 @@ def test_create_term_special_characters(client, sample_users):
         "term_name": special_name,
         "term-start-date": "2025-01-01",
         "term-end-date": "2025-04-30",
-        "app-start-date": "2024-11-01",
-        "app-end-date": "2024-12-15"
+        "student-app-start-date": "2024-11-01",
+        "student-app-end-date": "2024-12-15",
+        "req-start-date": "2024-11-01",
+        "req-end-date": "2024-12-15"
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
@@ -617,12 +619,12 @@ def test_create_term_special_characters(client, sample_users):
         # Should show success message since term was created safely
         assert 'success' in response_data.lower() or 'saved' in response_data.lower()
         
-        # Verify the system handles special characters gracefully without XSS
-        dashboard_response = client.get("/admin/")
-        assert dashboard_response.status_code == 200
-        dashboard_data = dashboard_response.get_data(as_text=True)
+        # Verify the term appears on the dates page after redirection
+        dates_response = client.get("/admin/dates")
+        assert dates_response.status_code == 200
+        dates_data = dates_response.get_data(as_text=True)
         # Default name should display safely
-        assert "Winter T3 2025" in dashboard_data
+        assert "Winter T3 2025" in dates_data
     else:
         # If special chars caused rejection, should show validation error
         assert ('character' in response_data.lower() or 
