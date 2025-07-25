@@ -5,7 +5,7 @@ from app import db
 
 def test_create_term(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
@@ -31,7 +31,7 @@ def test_create_term(client):
 
 def test_update_term(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 
@@ -66,7 +66,7 @@ def test_update_term(client):
 
 def test_toggle_term_activation(client):
     client.post('/login', data={
-        'email': 'admin@gmail.com',
+        'email': 'adm.tas31@gmail.com',
         'password': 'password'
     }, follow_redirects=True)
 

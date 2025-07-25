@@ -23,7 +23,7 @@ def index():
 # SIGNUP
 # ==============================
 
-@auth_bp.route('/user_register', methods=['GET', 'POST'])
+@auth_bp.route('/signup', methods=['GET', 'POST'])
 def user_register():
     form = ExtendedRegisterForm()
 

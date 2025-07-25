@@ -502,9 +502,18 @@ button:hover {
     background-color: #003366; /* Lighter blue on hover */
 }
 
+/* Prevent internal scrolling on coordinator dashboard tables */
 .table-container {
-    height: 400px;
+    height: auto !important;      /* Let content grow */
+    max-height: none !important;  /* No height cap */
+    overflow: visible !important; /* No nested scrollbar */
 }
+
+/* If you still want horizontally scrollable tables elsewhere, do that in a more specific selector: */
+.course-container .table-container {
+    overflow-x: auto;  /* only horizontal scroll where needed */
+}
+
 
 .data-table {
     width: 100%;
@@ -1631,9 +1640,24 @@ textarea {
     margin-top: 1rem;
 }
 
+
+.tech-stack-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin: 1.5rem 0;
+}
+
+.tech-list {
+    list-style-type: disc;
+    padding-left: 1.25rem;
+    margin: 0;
+}
+
 .no-data-message {
     text-align: center;
     color: #888;
     padding: 1em;
     font-style: italic;
 }
+
