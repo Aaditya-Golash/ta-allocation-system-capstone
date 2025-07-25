@@ -56,12 +56,12 @@ def user_register():
             return redirect(url_for('students.build_profile'))
 
         except Exception as e:
-              # The handler already rolled back, but we catch the exception
-             # to prevent a server crash and show an error message.
+            # The handler already rolled back, but we catch the exception
+            # to prevent a server crash and show an error message.
             print(f"REGISTER VIEW: An exception was caught from the handler: {e}")
             print(f"\n--- FORM VALIDATION FAILED WITH ERRORS: {form.errors} ---\n")
             flash("An error occurred during registration. Please try again.", "error")
-              # Fall through to re-render the form
+            # Fall through to re-render the form
 
     elif request.method == 'POST':
         print(f"\nFORM VALIDATION FAILED WITH ERRORS: {form.errors}\n")
