@@ -4,7 +4,7 @@ from datetime import time, date, datetime, timezone
 import io
 from flask import url_for
 from app import create_app, db
-from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse
+from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, StudentProfile
 import secrets
 from flask_security import hash_password
 
@@ -15,6 +15,9 @@ def app():
         "TESTING": True,
         "WTF_CSRF_ENABLED": False,
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+        "SERVER_NAME": "localhost",
+        "APPLICATION_ROOT": "/",
+        "PREFERRED_URL_SCHEME": "http"
     }
     app = create_app(config)
     with app.app_context():
@@ -206,3 +209,35 @@ def sample_ta_review(app, sample_ta_assignment, sample_users, sample_course):
     db.session.add(review)
     db.session.commit()
     return review
+
+@pytest.fixture
+def test_user(app, sample_roles):
+    """Create a test user for student profile testing"""
+    user = User(
+        email="test.student@example.com",
+        firstname="Test",
+        lastname="Student",
+        password=hash_password("password123"),
+        student_number="12345678",
+        student_program="Computer Science",
+        student_year=3,
+        fs_uniquifier=secrets.token_hex(16)
+    )
+    db.session.add(user)
+    db.session.flush()
+
+    # Add student role
+    user_role = UserRole(user_id=user.id, role_id=sample_roles["student"].id)
+    db.session.add(user_role)
+    db.session.commit()
+
+    return user
+
+@pytest.fixture
+def init_database(app):
+    """Initialize database for testing"""
+    with app.app_context():
+        db.create_all()
+        yield db
+        db.session.remove()
+        db.drop_all()

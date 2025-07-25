@@ -335,25 +335,12 @@ class Date(db.Model):
 class StudentProfile(db.Model):
     __tablename__ = "student_profile"
 
-    id                   = Column(Integer, primary_key=True, autoincrement=True)
-    user_id              = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
-
-    # Personal & Academic Information
-    name                 = Column(String(128), nullable=False)
-    student_number       = Column(String(20), nullable=False)
-    employee_id          = Column(String(32))
-    year_of_study        = Column(String(16), nullable=False)
-    program              = Column(String(128), nullable=False)
-    degree               = Column(String(32), nullable=False)
-    faculty              = Column(String(64), nullable=False)
-
-    # Experience & Skills
-    ta_experience        = Column(JSON, default={})
-    skill                = Column(JSON, default=[])
-
-    # Ranked Preferences & Application Info
-    course_pref          = Column(JSON, default={})
-    application_info     = Column(JSON, default={})
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    ta_experience = Column(JSON)
+    skill = Column(JSON)
+    course_pref = Column(JSON)
+    application_info = Column(JSON)
 
     # Final Exam Availability
     final_exam_avail     = Column(String(32))
