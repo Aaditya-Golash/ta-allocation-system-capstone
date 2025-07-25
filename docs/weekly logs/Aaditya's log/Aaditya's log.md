@@ -1074,7 +1074,7 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
 * Continue contributing to team documentation and dev process cleanup
 
 ---
-# Cycle 18 Friday(18/7) - Monday(21/7)
+# Cycle 19 Friday(18/7) - Monday(21/7)
 
 ## Friday(18/7)
 
@@ -1143,5 +1143,70 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
 * Work on assigned tasks and test cases
 
 * Continue contributing to team documentation and dev process cleanup 
+
+---
+
+# Cycle 20 Tuesday (22/07) ~ Thursday (24/07)
+
+## Tuesday (22/07)
+
+### Timesheet  
+![Clockify](image-47.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: [Reviewed PR #468](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/468)
+* #2: Personal logs: Updated and reviewed daily time-tracking entries
+* #3: Team meeting
+* #4: [Reviewed PR #463](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/463)
+* #5: [Reviewed PR #469](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/469)
+* #6: [Reviewed PR #470](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/470)
+* #7: [Reviewed PR #471](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/471)
+
+---
+
+## Wednesday (23/07)
+
+### Timesheet  
+![alt text](image-48.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Student portal backend dev
+* #2: [Reviewed PR #472](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/472)
+* #3: [Reviewed PR #463](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/463)
+* #4: Resolving merge confilcts to merge branches 
+
+
+## Thursday (24/07)
+
+### Timesheet  
+![alt text](image-49.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1:  [Reviewed PR #474](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/474)
+* #2: Student portal backend dev
+* #3: PR clearing
+* #4: dev(instructor portal fixes)
+
+---
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- **What Was Done**  
+Clearing existing PRs, and fixing bugs in instructor portal and student portal.
+
+- **What Didn’t Go As Planned**  
+Lack of development from some team members and some mismanagement in time commitments.
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+
+* Fix all reviews and errors on PRs
+
+* Work on next set of features and dev
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Continue contributing to team documentation and dev process cleanup
 
 ---
