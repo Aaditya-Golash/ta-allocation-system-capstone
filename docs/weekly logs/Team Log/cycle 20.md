@@ -69,10 +69,8 @@ This cycle we worked on introducing new feature, resolving bugs and adding testi
 - Testing for Date Settings is up in [#463](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/463).
 - Testing for notifications is up in [#467](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/467).
 - Testing for Password Recovery in [#472](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/472).
-- Testing for Bugfix Authentification [#474](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/474).
+- Testing for Bugfix Authentification in [#474](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/474).
   
-<img width="1347" height="335" alt="Screenshot 2025-07-22 at 09 33 07" src="https://github.com/user-attachments/assets/ae15aa9e-9404-4adb-b344-9934081f8cb1" />
-
 ## Overview:
 
 This cycle focused on introducing new features in the Student Portal and fixing bugs and issues. While several tasks were successfully completed, the development pace needs to be improved to meet the upcoming Testing Event and final deadline.
