@@ -68,14 +68,31 @@ def log_action(user_id=None, timestamp=None,  action_type=None, description=None
 
 # ==============Dates==============
 
+@admin_bp.route("/dates", methods=["GET", "POST"])
+def admin_dates():
+    terms = get_dates()
+    has_admin_role = False
+    current_user_roles = UserRole.query.filter_by(user_id=current_user.id).all()
+    role_ids = [ur.role_id for ur in current_user_roles]
+    if 4 in role_ids:
+        has_admin_role = True
+
+    return render_template(
+        "/setting_dates.html",
+        current_year=datetime.now().year,
+        terms=terms,
+        has_admin_role=has_admin_role
+    )
+
+
 @admin_bp.route("/term-dates", methods=["GET", "POST"])
 def term_dates():
     if request.method == "POST":
         success, message = set_term_date(request.form)
         flash(message, "success" if success else "danger")
-        return redirect(url_for("admin.admin_dashboard"))
+        return redirect(url_for('admin.admin_dates'))
 
-    return render_template("admin/dashboard.html")
+    return render_template("/setting_dates.html")
 
 @admin_bp.route("/manage-term", methods=["GET", "POST"])
 def manage_term():
@@ -83,7 +100,7 @@ def manage_term():
     term = manage_term_dates(term_id)
     status = 'activated' if term.is_active else 'deactivated'    
     flash(f"Term: {term.name} {status} successfully.", "success")
-    return redirect(url_for('admin.admin_dashboard'))
+    return redirect(url_for('admin.admin_dates'))
 
 # ==============Users==============
 
