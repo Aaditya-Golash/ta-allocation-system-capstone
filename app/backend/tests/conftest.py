@@ -11,7 +11,7 @@ from flask_security import hash_password
 @pytest.fixture
 def app():
     """Create and configure a new app instance for each test."""
-     config = {
+    config = {
         "TESTING": True,
         "WTF_CSRF_ENABLED": False,
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
