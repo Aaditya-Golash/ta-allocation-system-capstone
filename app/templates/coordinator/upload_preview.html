@@ -21,12 +21,23 @@
             {% for row in data %}
             <tr>
                 {% for header in headers%}
-                    <td> {{ row[header] }} </td>
+                    <td> {{ row[header] | default('N/A') }} </td>
                 {% endfor %}
             </tr>
             {% endfor %}
         </tbody>
     </table>
+
+    <div class="form-container" style="margin-top: 2em; text-align: center">
+        <form action="{{url_for('ta_coordinator.commit_file')}}" method="post">
+            <div class="form-group" style="align-items: center;">
+                <input type="hidden" name="filename" value="{{ temp_filename }}">
+                <button type="submit" class="submit-button" style="max-width: 400px; ">Confirm Import</button>
+            </div>
+        </form>
+
+        <a href="{{url_for('ta_coordinator.coordinator_upload')}}">Cancel</a>
+    </div>
 </div>
 
 <script>

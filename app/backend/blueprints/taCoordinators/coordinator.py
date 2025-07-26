@@ -177,7 +177,7 @@ def upload_courses():
             
             headers = data.columns.tolist()
             preview_data = data.head(50).to_dict(orient='records')
-            return render_template('coordinator/upload_preview.html', header = headers, data = preview_data, temp_filename=unique_filename)
+            return render_template('coordinator/upload_preview.html', headers = headers, data = preview_data, temp_filename=unique_filename)
 
         except Exception as e:
             os.remove(filepath)
@@ -187,6 +187,9 @@ def upload_courses():
     flash('File type not allowed.', 'error')
     return redirect(url_for(coordinator_upload))
 
+@ta_coordinators_bp.route('/commit_file', methods=["POST"])
+def commit_file():
+    return redirect(url_for(dashboard))
 
 
 # View assignment details for a specific course, including instructor request and candidates
