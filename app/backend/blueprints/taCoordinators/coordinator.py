@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify, current_app
 from app.extensions import db
 from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
 from flask_login import current_user
@@ -11,6 +11,11 @@ from app.backend.blueprints.taCoordinators.services import allowed_file
 import re
 from sqlalchemy import func, case
 from flask import request as flask_request 
+
+from werkzeug.utils import secure_filename
+import os
+import pandas as pd
+import uuid
 
 # Map DayOfWeek enum members directly to 0–4
 DAY_TO_INDEX = {
@@ -140,7 +145,7 @@ def coordinator_manage_term():
 def coordinator_upload():
     return render_template("coordinator/upload.html")
 
-@ta_coordinators_bp.route('/upload_courses')
+@ta_coordinators_bp.route('/upload_courses', methods=["POST"])
 def upload_courses():
     if 'file' not in request.files:
         flash('No file found in request.', 'error')
@@ -154,7 +159,11 @@ def upload_courses():
     
     if file and allowed_file(file.filename):
         # this is a successful file upload: file was found in form and of the correct type
-        original_filename = 0
+        original_filename = secure_filename(file.filename)
+        unique_filename = f"{uuid.uuid4().hex}_{original_filename}"
+        filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], unique_filename)
+        file.save(filepath)
+
 
     return redirect(url_for('coordinator_upload'))
 
