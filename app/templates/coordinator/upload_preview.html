@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+
+<!-- Shows the data in the CSV before uploading -->
+<h2 class="section-title">Preview Data:</h2>
+<p>Please review the data below before import. The first 50 rows are shown. </p>
+<div class="table-container" style="max-height: 400px; overflow-y: auto;">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Course Code</th>
+                <th>Section</th>
+                <th>Instructor</th>
+                <th>Discipline</th>
+                <th>Status</th>
+                <th>Availability</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course, instructor, request in courses %}
+            <tr>
+                <td><!-- Course Name --></td>
+                <td>{{ course.course_code }}</td>
+                <td> <!-- Section --></td>
+                <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
+                <td>{{ course.category }}</td>
+                <td>
+                    {% if course.is_active %}
+                        <span class="status-badge active">Active</span>
+                    {% else %}
+                        <span class="status-badge inactive">Inactive</span>
+                    {% endif %}
+                </td>
+                <td>
+                  {% for slot in availability.get(course.id, []) %}
+                    <div class="small">
+                      {{ slot.day }} {{ slot.start }}–{{ slot.end }}
+                    </div>
+                  {% else %}
+                    <div class="small text-muted">No slots</div>
+                  {% endfor %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+  
+</script>
+
+{% endblock %}

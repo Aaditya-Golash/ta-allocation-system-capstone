@@ -134,6 +134,16 @@ def coordinator_manage_term():
     return redirect(request.referrer or url_for('ta_coordinator.set_dates'))
 
 
+# ==============CSV Uploads============== #
+@ta_coordinators_bp.route("/upload", methods=["GET, POST"])
+def coordinator_upload():
+    return render_template("coordinator/upload.html")
+
+@ta_coordinators_bp.route('/upload_courses')
+def upload_courses():
+    return redirect(url_for('coordinator_upload'))
+
+
 
 # View assignment details for a specific course, including instructor request and candidates
 @ta_coordinators_bp.route('/assignments/<int:course_id>')

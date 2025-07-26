@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Display Flashed Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message flash-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+<h2 class="section-title" id="upload-title">Upload Courses</h2>
+
+<!-- Uploading CSV for Courses Form -->
+<form method="POST" action="{{ url_for('coordinator.upload_courses') }}" class="form-box" enctype="multipart/form-data">
+
+</form>
+
+
+<script>
+  
+</script>
+
+{% endblock %}
