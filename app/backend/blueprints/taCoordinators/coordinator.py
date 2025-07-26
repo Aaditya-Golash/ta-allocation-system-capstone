@@ -164,8 +164,28 @@ def upload_courses():
         filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], unique_filename)
         file.save(filepath)
 
+        try:
+            data = pd.read_csv(filepath)
+            required_columns = [
+                'Semester', 'Discipline', 'Course Code', 'Section Code', 'Course Title'
+            ]
 
-    return redirect(url_for('coordinator_upload'))
+            if not all(col in data.columns for col in required_columns):
+                os.remove(filepath)
+                flash(f"CSV is missing one or more required columns: {', '.join(required_columns)}", 'error')
+                return redirect(url_for(coordinator_upload))
+            
+            headers = data.columns.tolist()
+            preview_data = data.head(50).to_dict(orient='records')
+            return render_template('coordinator/upload_preview.html', header = headers, data = preview_data, temp_filename=unique_filename)
+
+        except Exception as e:
+            os.remove(filepath)
+            flash(f'An error occurred during file read: {e}', 'error')
+            return redirect(url_for(coordinator_upload))
+        
+    flash('File type not allowed.', 'error')
+    return redirect(url_for(coordinator_upload))
 
 
 

@@ -1,0 +1,30 @@
+Semester,Discipline,Course Code,Section Code,Course Title,Instructor,Days,Times
+2025W1,COSC_O,111,1,Computer Programming I,Abdallah Mohamed,Tue Thu,5:00 p.m. - 6:30 p.m.
+2025W1,COSC_O,111,2,Computer Programming I,Patricia Lasserre,Tue Thu,12:30 p.m. - 2:00 p.m.
+2025W1,COSC_O,221,1,Discrete Structures in Computing,Yong Gao,Mon Wed Fri,4:00 p.m. - 5:00 p.m.
+2025W1,COSC_O,328,1,Introduction to Networks,,Mon Wed,6:30 p.m. - 8:00 p.m.
+2025W1,COSC_O,344,1,Image Processing and Applications,Shan Du,Wed Fri,5:00 p.m. - 6:40 p.m.
+2025W1,COSC_O,407,1,Introduction to Parallel Computing,,Wed Fri,12:30 p.m. - 2:00 p.m.
+2025W1,COSC_O,407,2,Introduction to Parallel Computing,,Wed ,2:00 p.m. - 4:00 p.m.
+2025W1,COSC_O,407,3,Introduction to Parallel Computing,,Tue ,10:00 a.m. - 12:00 p.m.
+2025W1,MATH_O,100,1,Differential Calculus with Applications to Physical Sciences and Engineering,Chad Davis,Tue Thu,2:00 p.m. - 3:30 p.m.
+2025W1,MATH_O,100,2,Differential Calculus with Applications to Physical Sciences and Engineering,Wayne Broughton,Tue Thu,3:30 p.m. - 5:00 p.m.
+2025W1,MATH_O,100,3,Differential Calculus with Applications to Physical Sciences and Engineering,Chad Davis,Mon Wed,6:30 p.m. - 8:00 p.m.
+2025W1,MATH_O,221,1,Matrix Algebra,Donovan Hare,Tue Thu,2:00 p.m. - 3:30 p.m.
+2025W1,MATH_O,319,1,Introduction to Partial Differential Equations,,Mon,8:00 a.m. - 9:00 a.m.
+2025W1,MATH-O,461,1,Continuous Optimization,Heinz Bauschke,Mon Wed,2:00 p.m. - 3:30 p.m.
+2025W1,STAT_O,121,1,Elementary Statistics,Yas Yamin,Mon Wed,11:00 a.m. - 12:30 p.m.
+2025W1,STAT_O,203,1,Introduction to Probability,Xioaping Shi,Tue Thu,3:30 p.m. - 5:00 p.m.
+2025W1,STAT_O,324,1,Mathematical Finance,Edward Butz,Mon Wed,2:00 p.m. - 3:30 p.m.
+2025W1,STAT_O,400,1,Statistical Communication and Consulting,Lengyi Han,Tue Thu,2:00 p.m. - 3:30 p.m.
+2025W1,PHYS_O,111,1,Introductory Physics for the Physical Sciences I,John Hopkinson,Tue Thu,8:00 a.m. - 9:30 a.m.
+2025W1,PHYS_O,111,L01,Introductory Physics for the Physical Sciences I,,Tue,12:30 p.m. - 3:30 p.m.
+2025W1,PHYS_O,111,L02,Introductory Physics for the Physical Sciences I,,Tue,6:30 p.m. - 9:30 p.m.
+2025W1,PHYS_O,111,L03,Introductory Physics for the Physical Sciences I,,Wed,9:30 a.m. - 12:30 p.m.
+2025W1,PHYS_O,111,T01,Introductory Physics for the Physical Sciences I,,Tue,4:00 p.m. - 5:00 p.m.
+2025W1,PHYS_O,111,T02,Introductory Physics for the Physical Sciences I,,Wed,11:00 a.m. - 12:00 p.m.
+2025W1,PHYS_O,111,X01,Introductory Physics for the Physical Sciences I,,,
+2025W1,PHYS_O,215,1,Thermodynamics,John Hopkinson,Mon Wed,3:30 p.m. - 5:00 p.m.
+2025W1,PHYS_O,301,1,Electricity and Magnetism,Daniel Vollick,Wed,4:00 p.m. - 5:00 p.m.
+2025W1,PHYS_O,304,1,Introduction to Quantum Mechanics,Jake Bobowski,Mon Wed,2:00 p.m. - 3:30 p.m.
+2025W1,PHYS_O,403,1,Statistical Mechanics,Daniel Vollick,Mon Wed,12:30 p.m. - 2:00 p.m.

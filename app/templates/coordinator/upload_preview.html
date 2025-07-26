@@ -12,39 +12,17 @@
     <table class="data-table">
         <thead>
             <tr>
-                <th>Course</th>
-                <th>Course Code</th>
-                <th>Section</th>
-                <th>Instructor</th>
-                <th>Discipline</th>
-                <th>Status</th>
-                <th>Availability</th>
+                {% for header in headers %}
+                    <th> {{ header }} </th>
+                {% endfor %}
             </tr>
         </thead>
         <tbody>
-            {% for course, instructor, request in courses %}
+            {% for row in data %}
             <tr>
-                <td><!-- Course Name --></td>
-                <td>{{ course.course_code }}</td>
-                <td> <!-- Section --></td>
-                <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
-                <td>{{ course.category }}</td>
-                <td>
-                    {% if course.is_active %}
-                        <span class="status-badge active">Active</span>
-                    {% else %}
-                        <span class="status-badge inactive">Inactive</span>
-                    {% endif %}
-                </td>
-                <td>
-                  {% for slot in availability.get(course.id, []) %}
-                    <div class="small">
-                      {{ slot.day }} {{ slot.start }}–{{ slot.end }}
-                    </div>
-                  {% else %}
-                    <div class="small text-muted">No slots</div>
-                  {% endfor %}
-                </td>
+                {% for header in headers%}
+                    <td> {{ row[header] }} </td>
+                {% endfor %}
             </tr>
             {% endfor %}
         </tbody>
