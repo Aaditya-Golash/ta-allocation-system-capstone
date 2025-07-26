@@ -6,7 +6,7 @@ from flask_security import auth_required
 from datetime import date, datetime
 from app.backend.blueprints.admin.services import set_term_date, manage_term_dates
 from app.backend.blueprints.admin.admin import admin_bp
-from app.backend.blueprints.taCoordinators.services import allowed_file
+from app.backend.blueprints.taCoordinators.services import allowed_file, cleanup_temp_file
 # from markupsafe import escape
 import re
 from sqlalchemy import func, case
@@ -149,43 +149,69 @@ def coordinator_upload():
 def upload_courses():
     if 'file' not in request.files:
         flash('No file found in request.', 'error')
-        return redirect(url_for('coordinator_upload'))
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
     
     file = request.files['file']
 
     if file.filename == '':
         flash('No file selected for uploading.', 'error')
-        return redirect(url_for('coordinator_upload'))
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
     
+    # this is a successful file upload: file was found in form and of the correct type
     if file and allowed_file(file.filename):
-        # this is a successful file upload: file was found in form and of the correct type
+        
+        cleanup_temp_file(session.get('temp_filename'))
+
         original_filename = secure_filename(file.filename)
         unique_filename = f"{uuid.uuid4().hex}_{original_filename}"
         filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], unique_filename)
         file.save(filepath)
 
-        try:
-            data = pd.read_csv(filepath)
-            required_columns = [
-                'Semester', 'Discipline', 'Course Code', 'Section Code', 'Course Title'
-            ]
+        session['temp_filename'] = unique_filename
 
-            if not all(col in data.columns for col in required_columns):
-                os.remove(filepath)
-                flash(f"CSV is missing one or more required columns: {', '.join(required_columns)}", 'error')
-                return redirect(url_for(coordinator_upload))
-            
-            headers = data.columns.tolist()
-            preview_data = data.head(50).to_dict(orient='records')
-            return render_template('coordinator/upload_preview.html', headers = headers, data = preview_data, temp_filename=unique_filename)
-
-        except Exception as e:
-            os.remove(filepath)
-            flash(f'An error occurred during file read: {e}', 'error')
-            return redirect(url_for(coordinator_upload))
+        return redirect(url_for('ta_coordinator.preview_upload'))
         
     flash('File type not allowed.', 'error')
-    return redirect(url_for(coordinator_upload))
+    return redirect(url_for('ta_coordinator.coordinator_upload'))
+
+@ta_coordinators_bp.route('/preview_upload')
+def preview_upload():
+    temp_filename = session.get('temp_filename')
+    if not temp_filename:
+        flash('No file is currently being processed. Please upload a new one.', 'info')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], temp_filename)
+    if not os.path.exists(filepath):
+        flash('The temporary file was not found. Please upload again.', 'error')
+        session.pop('temp_filename', None)
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    try:
+        data = pd.read_csv(filepath)
+        data.fillna('', inplace=True)
+
+        required_columns = [
+            'Semester', 'Discipline', 'Course Code', 'Section Code', 'Course Title'
+        ]
+
+        if not all(col in data.columns for col in required_columns):
+            flash(f"CSV is missing one or more required columns: {', '.join(required_columns)}", 'error')
+            cleanup_temp_file(temp_filename)
+            session.pop('temp_filename', None)
+            return redirect(url_for('ta_coordinator.coordinator_upload'))
+            
+        headers = data.columns.tolist()
+        preview_data = data.head(50).to_dict(orient='records')
+        return render_template('coordinator/upload_preview.html', headers = headers, data = preview_data)
+
+    except Exception as e:
+        flash(f'An error occurred during file read: {e}', 'error')
+        cleanup_temp_file(temp_filename)
+        session.pop('temp_filename', None)
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+
 
 @ta_coordinators_bp.route('/commit_file', methods=["POST"])
 def commit_file():
