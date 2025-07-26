@@ -33,7 +33,11 @@ def seed():
             User(email='student@gmail.com', firstname='Student', lastname='Two', password=hash_password('password'), student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='Instructor2@gmail.com', firstname='Instructor', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='scheduler2@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='admin2@gmail.com', firstname='Admin', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16))
+            User(email='admin2@gmail.com', firstname='Admin', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='student2@gmail.com', firstname='Betty', lastname='Salem', password=hash_password('password'), student_number='10000001', student_program='Computer Science', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='master@gmail.com', firstname='Inez', lastname='Bolter', password=hash_password('password'), student_number='10000002', student_program='Mathematics', student_year=3, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='phd@gmail.com', firstname='Taylor', lastname='Swift', password=hash_password('password'), student_number='10000003', student_program='Physics', student_year=4, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='student3@gmail.com', firstname='Cassandra', lastname='Robin', password=hash_password('password'), student_number='10000004', student_program='Data Science', student_year=5, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16))
         ]
         db.session.add_all(users)
         db.session.commit()
@@ -56,7 +60,11 @@ def seed():
             UserRole(user_id=users[4].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
             UserRole(user_id=users[5].id, role_id=role_map['instructor'], created_at=datetime.now(timezone.utc)),
             UserRole(user_id=users[6].id, role_id=role_map['scheduler'], created_at=datetime.now(timezone.utc)),
-            UserRole(user_id=users[7].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc))
+            UserRole(user_id=users[7].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[8].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[9].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[10].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[11].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc))
         ]
         db.session.add_all(user_roles)
         db.session.commit()
