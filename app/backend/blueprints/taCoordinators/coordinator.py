@@ -6,6 +6,7 @@ from flask_security import auth_required
 from datetime import date, datetime
 from app.backend.blueprints.admin.services import set_term_date, manage_term_dates
 from app.backend.blueprints.admin.admin import admin_bp
+from app.backend.blueprints.taCoordinators.services import allowed_file
 # from markupsafe import escape
 import re
 from sqlalchemy import func, case
@@ -135,7 +136,7 @@ def coordinator_manage_term():
 
 
 # ==============CSV Uploads============== #
-@ta_coordinators_bp.route("/upload", methods=["GET, POST"])
+@ta_coordinators_bp.route("/upload", methods=["GET", "POST"])
 def coordinator_upload():
     return render_template("coordinator/upload.html")
 
@@ -152,7 +153,8 @@ def upload_courses():
         return redirect(url_for('coordinator_upload'))
     
     if file and allowed_file(file.filename):
-
+        # this is a successful file upload: file was found in form and of the correct type
+        original_filename = 0
 
     return redirect(url_for('coordinator_upload'))
 
