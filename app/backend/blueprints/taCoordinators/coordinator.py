@@ -141,6 +141,19 @@ def coordinator_upload():
 
 @ta_coordinators_bp.route('/upload_courses')
 def upload_courses():
+    if 'file' not in request.files:
+        flash('No file found in request.', 'error')
+        return redirect(url_for('coordinator_upload'))
+    
+    file = request.files['file']
+
+    if file.filename == '':
+        flash('No file selected for uploading.', 'error')
+        return redirect(url_for('coordinator_upload'))
+    
+    if file and allowed_file(file.filename):
+
+
     return redirect(url_for('coordinator_upload'))
 
 
