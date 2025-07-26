@@ -6,7 +6,7 @@ from flask_security import auth_required
 from datetime import date, datetime
 from app.backend.blueprints.admin.services import set_term_date, manage_term_dates
 from app.backend.blueprints.admin.admin import admin_bp
-from app.backend.blueprints.taCoordinators.services import allowed_file, cleanup_temp_file
+from app.backend.blueprints.taCoordinators.services import allowed_file, cleanup_temp_file, parse_csv_and_insert
 # from markupsafe import escape
 import re
 from sqlalchemy import func, case
@@ -215,6 +215,23 @@ def preview_upload():
 
 @ta_coordinators_bp.route('/commit_file', methods=["POST"])
 def commit_file():
+    temp_filename = session.get('temp_filename')
+    if not temp_filename:
+        flash('Your session has expired. Please upload the file again.', 'error')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], temp_filename)
+
+    try:
+        parse_csv_and_insert(filepath)
+        flash('CSV file successfully imported', 'success')
+    except Exception as e:
+        db.session.rollback()
+        flash('An error occurred during import: {e}', 'error')
+    finally:
+        cleanup_temp_file(temp_filename)
+        session.pop('temp_filename', None)
+    
     return redirect(url_for(dashboard))
 
 
