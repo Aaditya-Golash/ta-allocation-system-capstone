@@ -1,5 +1,5 @@
 import secrets
-from app.models import db 
+from app.models import StudentDepartmentPreference, db 
 from datetime import time, date, datetime, timezone
 from app.models import (
     User, Role, UserRole, Course, CourseSchedule, LabSchedule, TARequest,
@@ -68,6 +68,32 @@ def seed():
         ]
         db.session.add_all(user_roles)
         db.session.commit()
+
+        department_preferences = [
+            StudentDepartmentPreference(student_id=users[0].id, department_code='COSC', rank=1),
+            StudentDepartmentPreference(student_id=users[0].id, department_code='STAT', rank=2),
+            StudentDepartmentPreference(student_id=users[0].id, department_code='MATH', rank=3),
+
+            StudentDepartmentPreference(student_id=users[8].id, department_code='COSC', rank=1),
+            StudentDepartmentPreference(student_id=users[8].id, department_code='MATH', rank=2),
+            StudentDepartmentPreference(student_id=users[8].id, department_code='PHYS', rank=3),
+
+            StudentDepartmentPreference(student_id=users[9].id, department_code='MATH', rank=1),
+            StudentDepartmentPreference(student_id=users[9].id, department_code='COSC', rank=2),
+            StudentDepartmentPreference(student_id=users[9].id, department_code='STAT', rank=3),
+
+            StudentDepartmentPreference(student_id=users[10].id, department_code='PHYS', rank=1),
+            StudentDepartmentPreference(student_id=users[10].id, department_code='COSC', rank=2),
+            StudentDepartmentPreference(student_id=users[10].id, department_code='MATH', rank=3),
+
+            StudentDepartmentPreference(student_id=users[11].id, department_code='DATA', rank=1),
+            StudentDepartmentPreference(student_id=users[11].id, department_code='COSC', rank=2),
+            StudentDepartmentPreference(student_id=users[11].id, department_code='STAT', rank=3),
+        ]
+
+        db.session.add_all(department_preferences)
+        db.session.commit()
+
         # 3. Insert terms
         terms = [
             Term(code='2025W2', name='Fall 2025', start_date=date(2025, 9, 1), end_date=date(2025, 12, 15)),
