@@ -113,6 +113,16 @@ class UserRole(db.Model):
     Index('ix_user_roles_user_id', 'user_id')
     Index('ix_user_roles_role_id', 'role_id')
 
+class StudentDepartmentPreference(db.Model):
+    __tablename__ = 'student_department_preferences'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    department_code = db.Column(db.String(10), nullable=False)
+    rank = db.Column(db.Integer, nullable=False)
+
+    student = db.relationship('User', backref='department_preferences')
+
 class Course(db.Model):
     __tablename__ = "courses"
     __table_args__ = (UniqueConstraint("course_code", "term", "section", name="uix_course_term_section"),)
