@@ -384,6 +384,56 @@ def seed():
                 course_id=3,
                 status=ApplicationStatus.Pending
             ),
+            TAApplication(
+                student_id=users[8].id, 
+                course_id=1, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[8].id, 
+                course_id=2, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[8].id, 
+                course_id=3, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[9].id, 
+                course_id=6, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[9].id, 
+                course_id=7, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[9].id, 
+                course_id=8, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[10].id, 
+                course_id=9, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[10].id, 
+                course_id=10, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[10].id, 
+                course_id=11, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[11].id, 
+                course_id=3, 
+                status=ApplicationStatus.Pending
+                ),
         ]
         db.session.add_all(ta_applications)
         db.session.commit()
