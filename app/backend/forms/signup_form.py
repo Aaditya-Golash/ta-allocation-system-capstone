@@ -3,6 +3,7 @@ from wtforms import StringField, SelectField, PasswordField
 from flask_wtf.file import FileField, FileAllowed
 from wtforms.validators import DataRequired, Length, Regexp, EqualTo
 from .validators.validators import FileSizeLimit
+from app.models import User
 
 # this form extends flask-security's built-in register form
 class ExtendedRegisterForm(RegisterFormV2):
@@ -67,5 +68,11 @@ class ExtendedRegisterForm(RegisterFormV2):
         if not rv:
             print(f"--- Validation Errors: {self.errors} ---")
         print("="*60 + "\n")
+
+        existing = User.query.filter_by(student_number=self.student_number.data).first()
+        if existing:
+            self.student_number.errors.append("This student number is already registered.")
+            print(f"Duplicate student number found: {self.student_number.data}")
+            return False
         
         return rv

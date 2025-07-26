@@ -1,18 +1,13 @@
 {% extends "base.html" %}
 
-{% block title %}{% if is_editing %}Edit Profile{% else %}Build Profile{% endif %}{% endblock %}
+{% block title %}Profile{% endblock %}
 
 {% block content %}
 <div class="dashboard-container">
-    {% if is_editing %}
-        <h1 class="page-title">Edit Your Profile</h1>
-        <p class="subtitle">Update your information and preferences</p>
-    {% else %}
-        <h1 class="page-title">Build Your Profile</h1>
-        <p class="subtitle">Complete your profile to start applying for TA positions</p>
-    {% endif %}
+    <h1 class="page-title" id="profile-title">Build Your Profile</h1>
+    <p class="subtitle" id="profile-subtitle">Complete your profile to start applying for TA positions</p>
 
-    <form method="POST" action="{{ url_for('students.build_profile') }}" class="profile-form" enctype="multipart/form-data">
+    <form method="POST" action="javascript:void(0);" class="profile-form" enctype="multipart/form-data" onsubmit="handleFormSubmit(event)">
         
         <!-- Personal Information Section -->
         <div class="form-section">
@@ -21,22 +16,22 @@
             <div class="form-grid">
                 <div class="form-group">
                     <label for="name">Name *</label>
-                    <input type="text" id="name" name="name" value="{{ profile.name or (user.firstname + ' ' + user.lastname if user.firstname and user.lastname else '') }}" required>
+                    <input type="text" id="name" name="name" value="{{ user.firstname + ' ' + user.lastname if user.firstname and user.lastname else '' }}" required>
                 </div>
                 
                 <div class="form-group">
                     <label for="email">Email *</label>
-                    <input type="email" id="email" name="email" value="{{ user.email or '' }}" required>
+                    <input type="email" id="email" name="email" value="{{ user.email }}" required>
                 </div>
                 
                 <div class="form-group">
                     <label for="student_number">Student Number *</label>
-                    <input type="text" id="student_number" name="student_number" value="{{ profile.student_number or user.student_number or '' }}" required>
+                    <input type="text" id="student_number" name="student_number" value="{{ user.student_number or '' }}" required>
                 </div>
                 
                 <div class="form-group">
                     <label for="employee_id">Employee ID (if previously worked at UBCO)</label>
-                    <input type="text" id="employee_id" name="employee_id" value="{{ profile.employee_id or '' }}">
+                    <input type="text" id="employee_id" name="employee_id" value="">
                 </div>
             </div>
         </div>
@@ -50,27 +45,27 @@
                     <label for="year_of_study">Year of Study *</label>
                     <select id="year_of_study" name="year_of_study" required>
                         <option value="">Select Year</option>
-                        <option value="1" {% if (profile.year_of_study == '1') or (not profile.year_of_study and user.student_year|string == '1') %}selected{% endif %}>1st Year</option>
-                        <option value="2" {% if (profile.year_of_study == '2') or (not profile.year_of_study and user.student_year|string == '2') %}selected{% endif %}>2nd Year</option>
-                        <option value="3" {% if (profile.year_of_study == '3') or (not profile.year_of_study and user.student_year|string == '3') %}selected{% endif %}>3rd Year</option>
-                        <option value="4" {% if (profile.year_of_study == '4') or (not profile.year_of_study and user.student_year|string == '4') %}selected{% endif %}>4th Year</option>
-                        <option value="5+" {% if (profile.year_of_study == '5+') or (not profile.year_of_study and user.student_year|string == '5') %}selected{% endif %}>5+ Year</option>
-                        <option value="Graduate" {% if (profile.year_of_study == 'Graduate') or (not profile.year_of_study and user.student_year == 'Graduate') %}selected{% endif %}>Graduate Student</option>
+                        <option value="1" {% if user.student_year|string == '1' %}selected{% endif %}>1st Year</option>
+                        <option value="2" {% if user.student_year|string == '2' %}selected{% endif %}>2nd Year</option>
+                        <option value="3" {% if user.student_year|string == '3' %}selected{% endif %}>3rd Year</option>
+                        <option value="4" {% if user.student_year|string == '4' %}selected{% endif %}>4th Year</option>
+                        <option value="5+" {% if user.student_year|string == '5' %}selected{% endif %}>5+ Year</option>
+                        <option value="Graduate" {% if user.student_year == 'Graduate' %}selected{% endif %}>Graduate Student</option>
                     </select>
                 </div>
                 
                 <div class="form-group">
                     <label for="program">Program *</label>
-                    <input type="text" id="program" name="program" value="{{ profile.program or user.student_program or '' }}" placeholder="e.g., Computer Science" required>
+                    <input type="text" id="program" name="program" value="{{ user.student_program or '' }}" placeholder="e.g., Computer Science" required>
                 </div>
                 
                 <div class="form-group">
                     <label for="degree">Degree *</label>
                     <select id="degree" name="degree" required>
                         <option value="">Select Degree</option>
-                        <option value="Bachelor" {% if profile.degree == 'Bachelor' %}selected{% endif %}>Bachelor's</option>
-                        <option value="Master" {% if profile.degree == 'Master' %}selected{% endif %}>Master's</option>
-                        <option value="PhD" {% if profile.degree == 'PhD' %}selected{% endif %}>PhD</option>
+                        <option value="Bachelor">Bachelor's</option>
+                        <option value="Master">Master's</option>
+                        <option value="PhD">PhD</option>
                     </select>
                 </div>
                 
@@ -78,12 +73,12 @@
                     <label for="faculty">Faculty *</label>
                     <select id="faculty" name="faculty" required>
                         <option value="">Select Faculty</option>
-                        <option value="Science" {% if profile.faculty == 'Science' %}selected{% endif %}>Faculty of Science</option>
-                        <option value="Arts" {% if profile.faculty == 'Arts' %}selected{% endif %}>Faculty of Arts</option>
-                        <option value="Engineering" {% if profile.faculty == 'Engineering' %}selected{% endif %}>Faculty of Engineering</option>
-                        <option value="Business" {% if profile.faculty == 'Business' %}selected{% endif %}>Faculty of Business</option>
-                        <option value="Education" {% if profile.faculty == 'Education' %}selected{% endif %}>Faculty of Education</option>
-                        <option value="Health" {% if profile.faculty == 'Health' %}selected{% endif %}>Faculty of Health and Social Development</option>
+                        <option value="Science">Faculty of Science</option>
+                        <option value="Arts">Faculty of Arts</option>
+                        <option value="Engineering">Faculty of Engineering</option>
+                        <option value="Business">Faculty of Business</option>
+                        <option value="Education">Faculty of Education</option>
+                        <option value="Health">Faculty of Health and Social Development</option>
                     </select>
                 </div>
             </div>
@@ -98,40 +93,40 @@
                 <div class="preference-ranking">
                     <div class="form-group">
                         <label for="first_preference">First Preference *</label>
-                        <select id="first_preference" name="first_preference" required>
+                        <select id="first_preference" name="subject_preferences" required>
                             <option value="">Select First Preference</option>
-                            <option value="ASTR" {% if profile.first_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
-                            <option value="COSC" {% if profile.first_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
-                            <option value="MATH" {% if profile.first_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
-                            <option value="STAT" {% if profile.first_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
-                            <option value="PHYS" {% if profile.first_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
-                            <option value="DATA" {% if profile.first_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
+                            <option value="ASTR">ASTR - Astronomy</option>
+                            <option value="COSC">COSC - Computer Science</option>
+                            <option value="MATH">MATH - Mathematics</option>
+                            <option value="STAT">STAT - Statistics</option>
+                            <option value="PHYS">PHYS - Physics</option>
+                            <option value="DATA">DATA - Data Science</option>
                         </select>
                     </div>
                     
                     <div class="form-group">
                         <label for="second_preference">Second Preference *</label>
-                        <select id="second_preference" name="second_preference" required>
+                        <select id="second_preference" name="subject_preferences" required>
                             <option value="">Select Second Preference</option>
-                            <option value="ASTR" {% if profile.second_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
-                            <option value="COSC" {% if profile.second_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
-                            <option value="MATH" {% if profile.second_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
-                            <option value="STAT" {% if profile.second_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
-                            <option value="PHYS" {% if profile.second_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
-                            <option value="DATA" {% if profile.second_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
+                            <option value="ASTR">ASTR - Astronomy</option>
+                            <option value="COSC">COSC - Computer Science</option>
+                            <option value="MATH">MATH - Mathematics</option>
+                            <option value="STAT">STAT - Statistics</option>
+                            <option value="PHYS">PHYS - Physics</option>
+                            <option value="DATA">DATA - Data Science</option>
                         </select>
                     </div>
                     
                     <div class="form-group">
                         <label for="third_preference">Third Preference *</label>
-                        <select id="third_preference" name="third_preference" required>
+                        <select id="third_preference" name="subject_preferences" required>
                             <option value="">Select Third Preference</option>
-                            <option value="ASTR" {% if profile.third_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
-                            <option value="COSC" {% if profile.third_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
-                            <option value="MATH" {% if profile.third_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
-                            <option value="STAT" {% if profile.third_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
-                            <option value="PHYS" {% if profile.third_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
-                            <option value="DATA" {% if profile.third_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
+                            <option value="ASTR">ASTR - Astronomy</option>
+                            <option value="COSC">COSC - Computer Science</option>
+                            <option value="MATH">MATH - Mathematics</option>
+                            <option value="STAT">STAT - Statistics</option>
+                            <option value="PHYS">PHYS - Physics</option>
+                            <option value="DATA">DATA - Data Science</option>
                         </select>
                     </div>
                 </div>
@@ -175,7 +170,7 @@
             <div class="form-group">
                 <label for="previous_ta_experience">Previous TA Experience</label>
                 <textarea id="previous_ta_experience" name="previous_ta_experience" rows="4" 
-                          placeholder="Describe any previous teaching assistant or tutoring experience...">{{ profile.previous_ta_experience or '' }}</textarea>
+                          placeholder="Describe any previous teaching assistant or tutoring experience..."></textarea>
             </div>
             
             <!-- Skills Selection Section -->
@@ -197,7 +192,7 @@
                     <div class="skills-list" id="skills_list">
                         <!-- Selected skills will be displayed here -->
                     </div>
-                    <input type="hidden" id="skills_qualifications" name="skills_qualifications" value="{{ profile.skills_qualifications or '' }}">
+                    <input type="hidden" id="skills_qualifications" name="skills_qualifications" value="">
                 </div>
                 <small class="form-hint">Search and select skills from the list. Drag skills to reorder them. Click the X to remove a skill.</small>
             </div>
@@ -208,9 +203,9 @@
             <h2 class="section-title">Unofficial Transcript</h2>
             
             <div class="form-group">
-                <label for="transcript_upload">Upload Unofficial Transcript *</label>
+                <label for="transcript_upload">Upload Unofficial Transcript (Optional)</label>
                 <div class="file-upload-container">
-                    <input type="file" id="transcript_upload" name="transcript_upload" accept=".pdf" required>
+                    <input type="file" id="transcript_upload" name="transcript_upload" accept=".pdf">
                     <div class="file-upload-info">
                         <p>Please upload your unofficial transcript in PDF format.</p>
                         <p>Maximum file size: 10MB</p>
@@ -233,9 +228,9 @@
                     <label for="position_type">Position Applying For *</label>
                     <select id="position_type" name="position_type" required>
                         <option value="">Select Position</option>
-                        <option value="UTA" {% if profile.position_type == 'UTA' %}selected{% endif %}>UTA - Undergraduate Teaching Assistant</option>
-                        <option value="GTA_Masters" {% if profile.position_type == 'GTA_Masters' %}selected{% endif %}>GTA (Masters) - Graduate Teaching Assistant</option>
-                        <option value="GTA_PhD" {% if profile.position_type == 'GTA_PhD' %}selected{% endif %}>GTA (PhD) - Graduate Teaching Assistant</option>
+                        <option value="UTA">UTA - Undergraduate Teaching Assistant</option>
+                        <option value="GTA_Masters">GTA (Masters) - Graduate Teaching Assistant</option>
+                        <option value="GTA_PhD">GTA (PhD) - Graduate Teaching Assistant</option>
                     </select>
                 </div>
                 
@@ -243,16 +238,16 @@
                     <label for="term_applying">Term Applying For *</label>
                     <select id="term_applying" name="term_applying" required>
                         <option value="">Select Term</option>
-                        <option value="Fall 2024" {% if profile.term_applying == 'Fall 2024' %}selected{% endif %}>Fall 2024</option>
-                        <option value="Winter 2025" {% if profile.term_applying == 'Winter 2025' %}selected{% endif %}>Winter 2025</option>
-                        <option value="Summer 2025" {% if profile.term_applying == 'Summer 2025' %}selected{% endif %}>Summer 2025</option>
+                        <option value="Fall 2024">Fall 2024</option>
+                        <option value="Winter 2025">Winter 2025</option>
+                        <option value="Summer 2025">Summer 2025</option>
                     </select>
                 </div>
                 
                 <div class="form-group">
                     <label for="hours_per_week">Number of Hours Available Per Week *</label>
                     <input type="number" id="hours_per_week" name="hours_per_week" min="1" max="12" 
-                           value="{{ profile.hours_per_week or '' }}" required>
+                           value="" required>
                     <small class="form-hint">Maximum 12 hours per week</small>
                 </div>
             </div>
@@ -289,30 +284,52 @@
                 </div>
             </div>
             
-            <input type="hidden" id="availability_data" name="availability_data" value="{{ profile.availability_data or '{}' }}">
+            <input type="hidden" id="availability_data" name="availability_data" value="{}">
         </div>
 
         <!-- Final Exam Period Availability (GTA Only) -->
-        <div class="form-section" id="final_exam_section" style="display: none;">
+        <div class="form-section" id="final_exam_section">
             <h2 class="section-title">Final Exam Period Availability</h2>
-            <p class="section-description">As a Graduate Teaching Assistant, you may be required to assist during final exam periods. Please indicate your availability during these critical periods.</p>
+            <p class="section-description">As a Graduate Teaching Assistant, you may be required to assist during final exam periods. Please select your availability on the calendar below.</p>
             
-            <div class="form-grid">
-                <div class="form-group">
-                    <label for="final_exam_availability">Availability During Final Exam Periods *</label>
-                    <select id="final_exam_availability" name="final_exam_availability" required>
-                        <option value="">Select Availability</option>
-                        <option value="fully_available" {% if profile.final_exam_availability == 'fully_available' %}selected{% endif %}>Fully Available - Can assist with all exam-related duties</option>
-                        <option value="partially_available" {% if profile.final_exam_availability == 'partially_available' %}selected{% endif %}>Partially Available - Limited availability during exam periods</option>
-                        <option value="not_available" {% if profile.final_exam_availability == 'not_available' %}selected{% endif %}>Not Available - Cannot assist during exam periods</option>
-                    </select>
+            <div class="exam-calendar-container">
+                <div class="calendar-header">
+                    <button type="button" id="prev-month" class="calendar-nav-btn">‹</button>
+                    <h3 id="current-month">December 2024</h3>
+                    <button type="button" id="next-month" class="calendar-nav-btn">›</button>
                 </div>
                 
-                <div class="form-group">
-                    <label for="exam_period_details">Additional Details (Optional)</label>
-                    <textarea id="exam_period_details" name="exam_period_details" rows="3" 
-                              placeholder="Please provide any specific details about your availability during final exam periods, including any constraints or preferences...">{{ profile.exam_period_details or '' }}</textarea>
+                <div class="calendar-grid">
+                    <div class="calendar-weekdays">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                    </div>
+                    <div class="calendar-days" id="calendar-days">
+                        <!-- Calendar days will be generated by JavaScript -->
+                    </div>
                 </div>
+                
+                <div class="calendar-legend">
+                    <div class="legend-item">
+                        <div class="legend-color available"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color unavailable"></div>
+                        <span>Not Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color exam-period"></div>
+                        <span>Exam Period</span>
+                    </div>
+                </div>
+                
+                <input type="hidden" id="exam_availability_data" name="exam_availability_data" value="">
             </div>
             
             <div class="exam-period-info">
@@ -334,13 +351,11 @@
                 <label>Do you reside in Kelowna? *</label>
                 <div class="radio-group horizontal">
                     <label class="radio-item">
-                        <input type="radio" id="kelowna_yes" name="resides_in_kelowna" value="yes" 
-                               {% if profile.resides_in_kelowna == 'yes' %}checked{% endif %} required>
+                                                <input type="radio" id="kelowna_yes" name="resides_in_kelowna" value="yes" required>
                         <span>Yes</span>
                     </label>
                     <label class="radio-item">
-                        <input type="radio" id="kelowna_no" name="resides_in_kelowna" value="no" 
-                               {% if profile.resides_in_kelowna == 'no' %}checked{% endif %} required>
+                                                <input type="radio" id="kelowna_no" name="resides_in_kelowna" value="no" required>
                         <span>No</span>
                     </label>
                 </div>
@@ -350,9 +365,9 @@
                 <label for="residence_status">Residence Status *</label>
                 <select id="residence_status" name="residence_status" required>
                     <option value="">Select Status</option>
-                    <option value="Canadian_Resident" {% if profile.residence_status == 'Canadian_Resident' %}selected{% endif %}>Canadian Resident</option>
-                    <option value="Study_Permit" {% if profile.residence_status == 'Study_Permit' %}selected{% endif %}>On Study Permit</option>
-                    <option value="Permanent_Resident" {% if profile.residence_status == 'Permanent_Resident' %}selected{% endif %}>Permanent Resident</option>
+                    <option value="Canadian_Resident">Canadian Resident</option>
+                    <option value="Study_Permit">On Study Permit</option>
+                    <option value="Permanent_Resident">Permanent Resident</option>
                 </select>
             </div>
             
@@ -360,13 +375,11 @@
                 <label>Will you be a full-time student in the terms you are applying for? *</label>
                 <div class="radio-group horizontal">
                     <label class="radio-item">
-                        <input type="radio" id="fulltime_yes" name="full_time_student" value="yes" 
-                               {% if profile.full_time_student == 'yes' %}checked{% endif %} required>
+                                                <input type="radio" id="fulltime_yes" name="full_time_student" value="yes" required>
                         <span>Yes</span>
                     </label>
                     <label class="radio-item">
-                        <input type="radio" id="fulltime_no" name="full_time_student" value="no" 
-                               {% if profile.full_time_student == 'no' %}checked{% endif %} required>
+                                                <input type="radio" id="fulltime_no" name="full_time_student" value="no" required>
                         <span>No</span>
                     </label>
                 </div>
@@ -381,13 +394,11 @@
                 <label>Have you accepted or applied for any other student positions? *</label>
                 <div class="radio-group horizontal">
                     <label class="radio-item">
-                        <input type="radio" id="other_positions_yes" name="other_positions" value="yes" 
-                               {% if profile.other_positions == 'yes' %}checked{% endif %} required>
+                                                <input type="radio" id="other_positions_yes" name="other_positions" value="yes" required>
                         <span>Yes</span>
                     </label>
                     <label class="radio-item">
-                        <input type="radio" id="other_positions_no" name="other_positions" value="no" 
-                               {% if profile.other_positions == 'no' %}checked{% endif %} required>
+                                                <input type="radio" id="other_positions_no" name="other_positions" value="no" required>
                         <span>No</span>
                     </label>
                 </div>
@@ -396,23 +407,64 @@
             <div class="form-group" id="other_positions_details" style="display: none;">
                 <label for="other_positions_description">Please provide details</label>
                 <textarea id="other_positions_description" name="other_positions_description" rows="3" 
-                          placeholder="Describe the other positions you have applied for or accepted...">{{ profile.other_positions_description or '' }}</textarea>
+                          placeholder="Describe the other positions you have applied for or accepted..."></textarea>
             </div>
         </div>
 
         <!-- Submit Button -->
         <div class="form-actions">
-            {% if is_editing %}
-                <button type="submit" class="btn-primary">Update Profile</button>
-            {% else %}
-                <button type="submit" class="btn-primary">Save Profile</button>
-            {% endif %}
+            <button type="submit" class="btn-primary" id="submit-button" onclick="return confirm('Are you sure you want to save your profile?')">Save Profile</button>
         </div>
     </form>
 </div>
 
 <script>
+// Profile status management
+function checkProfileStatus() {
+    const hasProfile = localStorage.getItem('hasProfile');
+    const profileTitle = document.getElementById('profile-title');
+    const profileSubtitle = document.getElementById('profile-subtitle');
+    const submitButton = document.getElementById('submit-button');
+    
+    console.log('Profile status check - hasProfile:', hasProfile);
+    
+    if (hasProfile === 'true') {
+        profileTitle.textContent = 'Edit Your Profile';
+        profileSubtitle.textContent = 'Update your information and preferences';
+        submitButton.textContent = 'Update Profile';
+        console.log('Profile exists - showing Edit Profile');
+    } else {
+        profileTitle.textContent = 'Build Your Profile';
+        profileSubtitle.textContent = 'Complete your profile to start applying for TA positions';
+        submitButton.textContent = 'Save Profile';
+        console.log('No profile found - showing Build Profile');
+    }
+}
+
+// Form submission handler - purely frontend
+function handleFormSubmit(event) {
+    event.preventDefault();
+    
+    // Mark that user has a profile
+    localStorage.setItem('hasProfile', 'true');
+    
+    // Clear profile data and log out the user
+    setTimeout(() => {
+        localStorage.removeItem('hasProfile');
+        window.location.href = "{{ url_for('students.student_dashboard') }}";
+    }, 100);
+}
+
+// Debug function to reset profile status (can be called from browser console)
+function resetProfileStatus() {
+    localStorage.removeItem('hasProfile');
+    location.reload();
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+    // Check if user has already built a profile
+    checkProfileStatus();
+    
     // Initialize skills drag and drop
     initializeSkillsDragDrop();
     
@@ -444,7 +496,14 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize final exam section visibility
     toggleFinalExamSection();
+
+    // Show/hide final exam section based on initial position type
+    const positionType = document.getElementById('position_type').value;
+    const finalExamSection = document.getElementById('final_exam_section');
+    finalExamSection.style.display = positionType.startsWith('GTA') ? 'block' : 'none';
 });
+
+
 
 // Skills Selection Functionality (Indeed-style)
 function initializeSkillsDragDrop() {
@@ -676,9 +735,6 @@ function initializeAvailabilityCalendar() {
                 updateAvailabilityData();
             });
             
-            // Add tooltip for better UX
-            cell.title = 'Click to mark as unavailable due to classes/commitments';
-            
             row.appendChild(cell);
         });
         
@@ -704,11 +760,16 @@ function initializePreferenceValidation() {
     
     preferences.forEach(prefId => {
         const select = document.getElementById(prefId);
-        select.addEventListener('change', validatePreferences);
+        if (select) {
+            select.addEventListener('change', validatePreferences);
+        }
     });
     
     function validatePreferences() {
-        const selectedValues = preferences.map(id => document.getElementById(id).value);
+        const selectedValues = preferences.map(id => {
+            const element = document.getElementById(id);
+            return element ? element.value : '';
+        });
         const uniqueValues = [...new Set(selectedValues.filter(v => v))];
         
         if (uniqueValues.length !== selectedValues.filter(v => v).length) {
@@ -747,286 +808,149 @@ function removeSkill(button) {
 
 // Final Exam Section Visibility
 function toggleFinalExamSection() {
-    const positionTypeSelect = document.getElementById('position_type');
+    const degreeSelect = document.getElementById('degree');
     const finalExamSection = document.getElementById('final_exam_section');
-    const finalExamAvailabilitySelect = document.getElementById('final_exam_availability');
     
     function updateFinalExamSection() {
-        const selectedPosition = positionTypeSelect.value;
-        const isGTA = selectedPosition === 'GTA_Masters' || selectedPosition === 'GTA_PhD';
+        const selectedDegree = degreeSelect.value;
+        const isGraduate = selectedDegree === 'Master' || selectedDegree === 'PhD';
         
-        if (isGTA) {
+        if (isGraduate) {
             finalExamSection.style.display = 'block';
-            finalExamAvailabilitySelect.required = true;
+            initializeExamCalendar();
         } else {
             finalExamSection.style.display = 'none';
-            finalExamAvailabilitySelect.required = false;
-            finalExamAvailabilitySelect.value = '';
         }
     }
     
-    // Add event listener for position type changes
-    positionTypeSelect.addEventListener('change', updateFinalExamSection);
+    // Add event listener for degree changes
+    degreeSelect.addEventListener('change', updateFinalExamSection);
     
     // Initialize on page load
     updateFinalExamSection();
 }
+
+// Exam Calendar Functionality
+function initializeExamCalendar() {
+    const calendarDays = document.getElementById('calendar-days');
+    const currentMonthElement = document.getElementById('current-month');
+    const prevBtn = document.getElementById('prev-month');
+    const nextBtn = document.getElementById('next-month');
+    const examAvailabilityDataInput = document.getElementById('exam_availability_data');
+    
+    let currentDate = new Date();
+    let currentMonth = currentDate.getMonth();
+    let currentYear = currentDate.getFullYear();
+    
+    // Load existing exam availability data
+    let examAvailabilityData = [];
+    try {
+        examAvailabilityData = JSON.parse(examAvailabilityDataInput.value || '[]');
+    } catch (e) {
+        examAvailabilityData = [];
+    }
+    
+    // Exam periods data
+    const examPeriods = [
+        { start: new Date(2024, 11, 9), end: new Date(2024, 11, 21), term: 'Fall' },
+        { start: new Date(2025, 3, 15), end: new Date(2025, 3, 27), term: 'Winter' },
+        { start: new Date(2025, 7, 11), end: new Date(2025, 7, 23), term: 'Summer' }
+    ];
+    
+    function renderCalendar() {
+        const firstDay = new Date(currentYear, currentMonth, 1);
+        const lastDay = new Date(currentYear, currentMonth + 1, 0);
+        const startDate = new Date(firstDay);
+        startDate.setDate(startDate.getDate() - firstDay.getDay());
+        
+        currentMonthElement.textContent = new Date(currentYear, currentMonth).toLocaleDateString('en-US', { 
+            month: 'long', 
+            year: 'numeric' 
+        });
+        
+        calendarDays.innerHTML = '';
+        
+        for (let i = 0; i < 42; i++) {
+            const date = new Date(startDate);
+            date.setDate(startDate.getDate() + i);
+            
+            const dayElement = document.createElement('div');
+            dayElement.className = 'calendar-day';
+            
+            if (date.getMonth() === currentMonth) {
+                dayElement.textContent = date.getDate();
+                dayElement.dataset.date = date.toISOString().split('T')[0];
+                
+                // Check if it's an exam period
+                const isExamPeriod = examPeriods.some(period => 
+                    date >= period.start && date <= period.end
+                );
+                
+                if (isExamPeriod) {
+                    dayElement.classList.add('exam-period');
+                    
+                    // Check if this date was previously marked as available or unavailable
+                    const dateString = date.toISOString().split('T')[0];
+                    if (examAvailabilityData.includes(dateString)) {
+                        dayElement.classList.add('available');
+                    }
+                }
+                
+                dayElement.addEventListener('click', function() {
+                    if (isExamPeriod) {
+                        // Toggle between available and unavailable states
+                        if (this.classList.contains('available')) {
+                            this.classList.remove('available');
+                            this.classList.add('unavailable');
+                        } else if (this.classList.contains('unavailable')) {
+                            this.classList.remove('unavailable');
+                            this.classList.add('available');
+                        } else {
+                            // Default state - mark as available
+                            this.classList.add('available');
+                        }
+                        
+                        updateAvailabilityData();
+                    }
+                });
+            } else {
+                dayElement.classList.add('other-month');
+            }
+            
+            calendarDays.appendChild(dayElement);
+        }
+    }
+    
+    function updateAvailabilityData() {
+        const availableDays = Array.from(document.querySelectorAll('.calendar-day.available'))
+            .map(day => day.dataset.date)
+            .filter(date => date);
+        
+        document.getElementById('exam_availability_data').value = JSON.stringify(availableDays);
+    }
+    
+    prevBtn.addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+        }
+        renderCalendar();
+    });
+    
+    nextBtn.addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+        }
+        renderCalendar();
+    });
+    
+    renderCalendar();
+}
 </script>
 
-<style>
-/* Skills Drag and Drop Styling */
-.skills-container {
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    padding: 15px;
-    background-color: #f9f9f9;
-}
 
-.skills-input-area {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-.skills-input {
-    flex: 1;
-    padding: 8px 12px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-size: 14px;
-}
-
-.skills-list {
-    min-height: 50px;
-    border: 2px dashed #ccc;
-    border-radius: 4px;
-    padding: 10px;
-    background-color: white;
-}
-
-.skill-item {
-    display: inline-flex;
-    align-items: center;
-    background-color: #002145;
-    color: white;
-    padding: 5px 10px;
-    margin: 5px;
-    border-radius: 20px;
-    cursor: move;
-    user-select: none;
-    transition: background-color 0.2s;
-}
-
-.skill-item:hover {
-    background-color: #003366;
-}
-
-.skill-text {
-    margin-right: 8px;
-}
-
-.skill-remove {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-    padding: 0;
-    width: 20px;
-    height: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-}
-
-.skill-remove:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-/* Availability Calendar Styling */
-.availability-calendar {
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    overflow: hidden;
-    margin-top: 15px;
-}
-
-.calendar-header {
-    display: grid;
-    grid-template-columns: 100px repeat(5, 1fr);
-    background-color: #002145;
-    color: white;
-}
-
-.time-header, .day-header {
-    padding: 12px;
-    text-align: center;
-    font-weight: bold;
-    border-right: 1px solid #003366;
-}
-
-.calendar-body {
-    max-height: 400px;
-    overflow-y: auto;
-}
-
-.calendar-row {
-    display: grid;
-    grid-template-columns: 100px repeat(5, 1fr);
-    border-bottom: 1px solid #ddd;
-}
-
-.time-cell {
-    padding: 10px;
-    background-color: #f5f5f5;
-    border-right: 1px solid #ddd;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.availability-cell {
-    padding: 10px;
-    border-right: 1px solid #ddd;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 50px;
-}
-
-.availability-cell:hover {
-    background-color: #e3f2fd;
-}
-
-.availability-cell.blocked {
-    background-color: #ffcdd2;
-    color: #c62828;
-}
-
-.availability-cell.blocked:hover {
-    background-color: #ef9a9a;
-}
-
-/* Course Reference Styling */
-.course-reference {
-    margin-top: 15px;
-}
-
-.course-reference-content {
-    margin-top: 15px;
-    padding: 20px;
-    background-color: #f9f9f9;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-}
-
-.course-list {
-    display: grid;
-    gap: 15px;
-}
-
-.course-item {
-    padding: 15px;
-    background-color: white;
-    border-radius: 4px;
-    border-left: 4px solid #002145;
-}
-
-.course-item h4 {
-    color: #002145;
-    margin-bottom: 8px;
-    font-size: 16px;
-}
-
-.course-item p {
-    color: #666;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-/* Preference Ranking Styling */
-.preference-ranking {
-    display: grid;
-    gap: 15px;
-    margin-top: 15px;
-}
-
-.section-description {
-    color: #666;
-    margin-bottom: 15px;
-    font-style: italic;
-}
-
-/* File Upload Styling */
-.file-upload-container {
-    border: 2px dashed #ddd;
-    border-radius: 4px;
-    padding: 20px;
-    text-align: center;
-    background-color: #f9f9f9;
-    transition: border-color 0.2s;
-}
-
-.file-upload-container:hover {
-    border-color: #002145;
-}
-
-.file-upload-container input[type="file"] {
-    margin-bottom: 15px;
-}
-
-.file-upload-info {
-    color: #666;
-    font-size: 14px;
-}
-
-.file-upload-info p {
-    margin: 5px 0;
-}
-
-.current-file {
-    margin-top: 10px;
-    padding: 10px;
-    background-color: #e8f5e8;
-    border-radius: 4px;
-    border-left: 4px solid #4caf50;
-}
-
-.current-file p {
-    margin: 0;
-    color: #2e7d32;
-    font-size: 14px;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .calendar-header,
-    .calendar-row {
-        grid-template-columns: 80px repeat(5, 1fr);
-    }
-    
-    .time-header, .time-cell {
-        font-size: 12px;
-        padding: 8px 4px;
-    }
-    
-    .availability-cell {
-        padding: 8px 4px;
-        min-height: 40px;
-    }
-    
-    .skills-input-area {
-        flex-direction: column;
-    }
-    
-    .preference-ranking {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
 
 {% endblock %} 

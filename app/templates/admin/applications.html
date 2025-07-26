@@ -41,8 +41,8 @@
                 {% for app in active_applications %}
                     {% if app.is_active %}
                         <tr>
-                            <td>
-                                <a href="{{ url_for('ta_coordinator.view_application', application_id=app.id) }}">
+                            <td class="link-page">
+                                <a href="{{ url_for('admin.view_application', application_id=app.id) }}">
                                 {{ app.id }}
                                 </a>
                             </td>
@@ -51,12 +51,11 @@
                                     {{ app.student_name }}
                                 </a>
                             </td><td>
-                                <a href="{{ url_for('ta_coordinator.request_details', course_id=app.course_id) }}">
+                                <a href="{{ url_for('admin.request_details', course_id=app.course_id) }}">
                                 {{ app.course_code }} : {{ app.title }}
                                 </a>
                             </td>
                                 <td>
-                                    <button>Edit</button>
                                     <form method="POST" action="{{ url_for('admin.remove_applications', app_id=app.id) }}" style="display:inline;">
                                         <button type="submit" onclick="return confirm('Are you sure you want to delete Application ID: {{ app.id }}?')">Delete</button>
                                     </form>

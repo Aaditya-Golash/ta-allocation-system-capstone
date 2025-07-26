@@ -28,10 +28,48 @@ def test_login_invalid_password(client, new_user):
         "email": new_user.email,
         "password": "wrongpassword"
     }, follow_redirects=True)
-
     assert response.status_code == 200
-    # Check for error class in response
-    assert b'bg-red-50 text-red-700' in response.data
+    assert response.location is None
+    assert b"Invalid email or password" in response.data  # Adjust to your actual error message
+
+
+def test_login_empty_credentials(client):
+    response = client.post("/login", data={}, follow_redirects=True)
+    assert response.status_code == 200
+    assert response.location is None
+    assert b"Email is required" in response.data or b"Invalid email or password" in response.data
+
+
+def test_login_whitespace_email_and_password(client):
+    response = client.post("/login", data={
+        "email": "   ",
+        "password": "   "
+    }, follow_redirects=True)
+    assert response.status_code == 200
+    assert response.location is None
+    assert b"Invalid email or password" in response.data
+
+
+
+def test_login_email_with_spaces(client, new_user):
+    response = client.post("/login", data={
+        "email": f"  {new_user.email}  ",
+        "password": "Password123!"
+    }, follow_redirects=True)
+    assert response.status_code in (200, 302)
+    assert response.location == None
+
+
+def test_login_password_with_spaces(client, new_user):
+    response = client.post("/login", data={
+        "email": new_user.email,
+        "password": "  Password123!  "
+    }, follow_redirects=True)
+    
+    assert response.status_code == 200
+    assert response.location is None  # Login failed, so no redirect
+    assert b'bg-red-50 text-red-700' in response.data  # Error message displayed
+
 
 
 def test_login_nonexistent_user(client):

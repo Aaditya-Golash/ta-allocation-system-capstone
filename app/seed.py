@@ -28,8 +28,8 @@ def seed():
         users = [
             User(email='superuser@gmail.com', firstname='Student', lastname='One', password=hash_password('password'), student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='instructor@gmail.com', firstname='Instructor', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='scheduler@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='admin@gmail.com', firstname='Admin', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='coordinatortas@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='adm.tas31@gmail.com', firstname='Admin', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='student@gmail.com', firstname='Student', lastname='Two', password=hash_password('password'), student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='Instructor2@gmail.com', firstname='Instructor', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='scheduler2@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
@@ -140,37 +140,50 @@ def seed():
             TARequest(
                 instructor_id=2,
                 course_id=1,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
                 instructor_id=1,
                 course_id=2,
-                status=TARequestStatus.Filled
+                status=TARequestStatus.Filled,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
                 instructor_id=2,
                 course_id=8,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
                 instructor_id=1,
                 course_id=9,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
                 instructor_id=1,
                 course_id=6,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
                 instructor_id=6,
                 course_id=7,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
             ),
             TARequest(
                 instructor_id=6,
                 course_id=10,
-                status=TARequestStatus.Pending
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 8, 10)
+            ),
+            TARequest(
+                instructor_id=6,
+                course_id=3,
+                status=TARequestStatus.Pending,
+                application_deadline=date(2025, 7, 24)
             )
         ]
         db.session.add_all(ta_requests)
@@ -519,6 +532,22 @@ def seed():
         ]
         db.session.add_all(dates)
         db.session.commit()
+
+        from app.models import Notification  # make sure the model exists
+
+        messages = [
+            "Welcome to the UBC TA Portal! Your account was created successfully.",
+            "Check your dashboard for any new TA requests/applications.",
+            "Need help? Visit the Help page or contact an admin."
+        ]
+
+        all_users = db.session.query(User).all()
+        for u in all_users:
+            for msg in messages:
+                db.session.add(Notification(user_id=u.id, message=msg))
+
+        db.session.commit()
+        print(f"Created {len(messages)} notifications for {len(all_users)} users.")
 
         print("Seeding completed successfully.")
     except Exception as e:

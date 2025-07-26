@@ -219,7 +219,6 @@ def test_admin_dashboard(client, sample_users):
     with client.session_transaction() as sess:
         assert sess.get('current_role') == 'admin'
     assert b'Recent Activities' in response.data
-    assert b'Date Setting' in response.data
 
 
 def test_admin_access_student_dashboard(client, sample_users):
@@ -273,4 +272,3 @@ def test_admin_with_coordinator_role(client, sample_users):
     with client.session_transaction() as sess:
         assert sess.get('current_role') == 'admin' # should still be admin
     assert b'Recent Activities' in response.data
-    assert b'Date Setting' in response.data

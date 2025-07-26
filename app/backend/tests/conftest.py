@@ -4,7 +4,7 @@ from datetime import time, date, datetime, timezone
 import io
 from flask import url_for
 from app import create_app, db
-from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse
+from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, LabSchedule, DayOfWeek,StudentProfile
 import secrets
 from flask_security import hash_password
 
@@ -17,8 +17,13 @@ def app():
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
         "SERVER_NAME": "localhost",
         "APPLICATION_ROOT": "/",
-        "PREFERRED_URL_SCHEME": "http"
+        "PREFERRED_URL_SCHEME": "http",
+        "SECURITY_PASSWORD_SALT": "test-salt-for-testing-only",
+        "SECURITY_RECOVERABLE": True,
+        "SECURITY_SEND_REGISTER_EMAIL": True,
+        "SECURITY_CONFIRMABLE": False
     }
+
     app = create_app(config)
     with app.app_context():
         db.create_all()
@@ -86,7 +91,7 @@ def new_user(app, client):
         'email': 'john.doe@gmail.com',
         'password': 'Password123!',
         'password_confirm': 'Password123!',
-        'student_number': '12345678',
+        'student_number': '24680864',
         'student_program': 'Computer Science',
         'student_year': '4',
     }
@@ -209,3 +214,126 @@ def sample_ta_review(app, sample_ta_assignment, sample_users, sample_course):
     db.session.add(review)
     db.session.commit()
     return review
+
+@pytest.fixture
+def test_user(app, sample_roles):
+    """Create a test user for student profile testing"""
+    user = User(
+        email="test.student@example.com",
+        firstname="Test",
+        lastname="Student",
+        password=hash_password("password123"),
+        student_number="12345678",
+        student_program="Computer Science",
+        student_year=3,
+        fs_uniquifier=secrets.token_hex(16)
+    )
+    db.session.add(user)
+    db.session.flush()
+
+    # Add student role
+    user_role = UserRole(user_id=user.id, role_id=sample_roles["student"].id)
+    db.session.add(user_role)
+    db.session.commit()
+
+    return user
+
+
+@pytest.fixture
+def init_database(app):
+    """Initialize database for testing"""
+    with app.app_context():
+        db.create_all()
+        yield db
+        db.session.remove()
+        db.drop_all()
+
+
+@pytest.fixture
+def login_helper(client):
+    """POST /login using Flask-Security."""
+    def _login(email, password):
+        return client.post(
+            "/login",
+            data={"email": email, "password": password},
+            follow_redirects=True
+        )
+    return _login
+
+
+@pytest.fixture
+def fresh_course_id(app, db_session, instructor_user):
+    from app.models import Course
+    with app.app_context():
+        c = Course(
+            course_code='TEST101',
+            title='Test Course',
+            term='2025W2',
+            section='999',
+            instructor_id=instructor_user.id,
+            category='Testing',
+            is_active=True
+        )
+        db.session.add(c)
+        db.session.commit()
+        return c.id
+
+
+@pytest.fixture
+def ta_request_for_course(app, db_session, fresh_course_id, instructor_user):
+    from datetime import date, timedelta
+    from app.models import TARequest, TARequestStatus
+    with app.app_context():
+        req = TARequest(
+            instructor_id=instructor_user.id,
+            course_id=fresh_course_id,
+            status=TARequestStatus.Pending,
+            is_active=True,
+            application_deadline=date.today() + timedelta(days=2)
+        )
+        db.session.add(req)
+        db.session.commit()
+        return req.id
+
+
+@pytest.fixture
+def sample_lab_schedule(app, sample_course):
+    course = sample_course['course']
+
+    slot1 = LabSchedule(
+        course_id=course.id,
+        section="001",
+        day_of_week=DayOfWeek.Monday,
+        start_time=time(10, 0),
+        end_time=time(12, 0)
+    )
+
+    slot2 = LabSchedule(
+        course_id=course.id,
+        section="002",
+        day_of_week=DayOfWeek.Wednesday,
+        start_time=time(14, 0),
+        end_time=time(16, 0)
+    )
+
+    db.session.add_all([slot1, slot2])
+    db.session.commit()
+
+    return [slot1, slot2]
+
+
+@pytest.fixture
+def sample_lab_schedules(app, sample_course):
+    from app.models import LabSchedule
+
+    course1 = sample_course['course']
+    course2 = sample_course['course_2']
+
+    schedules = [
+        LabSchedule(course_id=course1.id, section="001", day_of_week="Monday", start_time=time(9, 0), end_time=time(11, 0)),
+        LabSchedule(course_id=course1.id, section="002", day_of_week="Friday", start_time=time(13, 0), end_time=time(15, 0)),
+        LabSchedule(course_id=course2.id, section="001", day_of_week="Tuesday", start_time=time(10, 0), end_time=time(12, 0)),
+    ]
+    db.session.add_all(schedules)
+    db.session.commit()
+    return schedules

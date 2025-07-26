@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, flash, url_for, session, abort, request
 from app.models import User, UserRole, Role, AuditLog, ActionType
-from app.backend.blueprints.admin.services import ( set_term_date, get_dates, manage_term_dates,
+from app.backend.blueprints.admin.services import ( search_logs, set_term_date, get_dates, manage_term_dates,
                                                    get_users, deactivate_user_account, activate_user_account, edit_user_profile, 
                                                    get_courses, remove_courses_info,get_applications,
                                                    remove_applications_info, get_requests, remove_requests_info,
@@ -30,12 +30,27 @@ def before_admin_request():
 @admin_bp.route('/', methods=["GET", "POST"])
 def admin_dashboard():
     terms = get_dates()
-    audit_logs = AuditLog.query.all()
+    logs = AuditLog.query.order_by(AuditLog.timestamp.desc())
+
+    if request.method == "POST":
+        query = request.form.get("query", None).strip()
+        action_label = request.form.get("action_label", "All Actions")
+        date_from = request.form.get("date_from") or None
+        date_to = request.form.get("date_to") or None
+
+        if date_from:
+            date_from = datetime.strptime(date_from, "%Y-%m-%d")
+        if date_to:
+            date_to = datetime.strptime(date_to, "%Y-%m-%d")
+            date_to = date_to.replace(hour=23, minute=59, second=59)
+
+        logs = search_logs(query=query, date_from=date_from, date_to=date_to, action_label=action_label)
+
     return render_template(
         'admin/dashboard.html',
         current_year=datetime.now().year,
         terms=terms,
-        audit_logs=audit_logs
+        audit_logs=logs
     )
 
 # ==============Audit Log==============
@@ -53,23 +68,51 @@ def log_action(user_id=None, timestamp=None,  action_type=None, description=None
 
 # ==============Dates==============
 
+@admin_bp.route("/dates", methods=["GET", "POST"])
+def admin_dates():
+    terms = get_dates()
+    has_admin_role = False
+    current_user_roles = UserRole.query.filter_by(user_id=current_user.id).all()
+    role_ids = [ur.role_id for ur in current_user_roles]
+    if 4 in role_ids:
+        has_admin_role = True
+
+    return render_template(
+        "/setting_dates.html",
+        current_year=datetime.now().year,
+        terms=terms,
+        has_admin_role=has_admin_role
+    )
+
+
 @admin_bp.route("/term-dates", methods=["GET", "POST"])
 def term_dates():
     if request.method == "POST":
         success, message = set_term_date(request.form)
         flash(message, "success" if success else "danger")
-        return redirect(url_for("admin.admin_dashboard"))
+        return redirect(url_for('admin.admin_dates'))
 
-    return render_template("admin/dashboard.html")
+    terms = get_dates()
+    has_admin_role = False
+    current_user_roles = UserRole.query.filter_by(user_id=current_user.id).all()
+    role_ids = [ur.role_id for ur in current_user_roles]
+    if 4 in role_ids:
+        has_admin_role = True
+
+    return render_template(
+        "/setting_dates.html",
+        current_year=datetime.now().year,
+        terms=terms,
+        has_admin_role=has_admin_role
+    )
 
 @admin_bp.route("/manage-term", methods=["GET", "POST"])
 def manage_term():
     term_id = request.form.get("term_id")
     term = manage_term_dates(term_id)
-    terms=get_dates()
     status = 'activated' if term.is_active else 'deactivated'    
     flash(f"Term: {term.name} {status} successfully.", "success")
-    return redirect(url_for('admin.admin_dashboard'))
+    return redirect(url_for('admin.admin_dates'))
 
 # ==============Users==============
 
@@ -78,14 +121,17 @@ def admin_user_accounts():
     role = request.args.get("role")
     name = request.args.get("query")
 
-    users = get_users(role=role, name=name)
-    current_user_id = current_user.id if current_user.is_authenticated else None
+    try:
+        users = get_users(role=role, name=name)
+    except Exception as e:
+        flash(f"Error retrieving users: {str(e)}", "error")
+        users = []  # Return empty list as fallback
 
     return render_template(
         'admin/user-accounts.html',
         current_year=datetime.now().year,
         users=users,
-        current_user_id=current_user_id,
+        current_user_id=current_user.id,
     )
 
 
@@ -125,7 +171,7 @@ def create_user():
                 current_user.id,
                 datetime.now(),
                 ActionType.NEW_USER,
-                f"Admin created user {new_user.firstname} {new_user.lastname} with user type: {role}."
+                f"Admin created user \"ID{new_user.id}: {new_user.firstname} {new_user.lastname}\" with user type: {role}."
             )
             return redirect(url_for('admin.admin_user_accounts'))
         except UserCreationError as e:
@@ -198,7 +244,7 @@ def edit_user(user_id):
                     current_user.id,
                     datetime.now(),
                     ActionType.UPDATE_ACCOUNT,
-                    f"Admin updated user {updated_user.firstname} {updated_user.lastname}'s account information."
+                    f"Admin updated user \"ID{updated_user.id} {updated_user.firstname} {updated_user.lastname}\" 's account information."
                 )
                 return redirect(url_for('admin.admin_user_accounts'))
             except UserCreationError as e:
@@ -214,13 +260,9 @@ def deactivate_user(user_id):
         current_user.id,
         datetime.now(),
         ActionType.DEACTIVATE,
-        f"Admin deactivated user {firstname} {lastname}."
+        f"Admin deactivated user \"ID{user_id}: {firstname} {lastname}\"."
     )
-    return render_template(
-        'admin/user-accounts.html',
-        current_year=datetime.now().year,
-        users=users
-    )
+    return redirect(url_for('admin.admin_user_accounts'))
 
 
 @admin_bp.route('/activate/<int:user_id>', methods=['POST'])
@@ -231,13 +273,9 @@ def activate_user(user_id):
         current_user.id,
         datetime.now(),
         ActionType.ACTIVATE,
-        f"Admin activated user {firstname} {lastname}."
+        f"Admin activated user \"ID{user_id}: {firstname} {lastname}\"."
     )
-    return render_template(
-        'admin/user-accounts.html',
-        current_year=datetime.now().year,
-        users=users
-    )
+    return redirect(url_for('admin.admin_user_accounts'))
 
 @admin_bp.route('/user-account/<int:user_id>', methods=['GET'])
 def user_profile(user_id):
@@ -289,8 +327,13 @@ def admin_applications():
 
 @admin_bp.route('/remove-apps/<int:app_id>', methods=['POST'])
 def remove_applications(app_id):
-    applications = remove_applications_info(app_id)
-    flash(f"Application ID: {app_id} removed successfully.", "success")
+    try:
+        applications = remove_applications_info(app_id)
+        flash(f"Application ID: {app_id} removed successfully.", "success")
+    except Exception as e:
+        flash(f"Error removing application: {str(e)}", "error")
+        applications = get_applications()  # Get fresh list as fallback
+    
     return render_template(
         'admin/applications.html',
         current_year=datetime.now().year,
