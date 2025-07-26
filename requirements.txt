@@ -31,4 +31,6 @@ typing_extensions==4.14.0
 Werkzeug==3.0.0
 
 WTForms==3.2.1
+APScheduler==3.10.4
 Flask-Mail==0.9.1
+
