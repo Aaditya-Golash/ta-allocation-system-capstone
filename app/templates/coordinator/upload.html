@@ -13,13 +13,23 @@
         {% endfor %}
     {% endif %}
 {% endwith %}
-<h2 class="section-title" id="upload-title">Upload Courses</h2>
+<h2 class="section-title" id="upload-title">Upload Courses & Assignments</h2>
 
-<!-- Uploading CSV for Courses Form -->
-<form method="POST" action="{{ url_for('ta_coordinator.upload_courses') }}" class="form-box" enctype="multipart/form-data">
-
-</form>
-
+<div class="form-container" style="width:400px; margin:2rem auto;">
+    <h2 class="form-title">Upload Courses</h2>
+    <form method="POST" action="{{ url_for('ta_coordinator.upload_courses') }}" enctype="multipart/form-data">
+        <div class="form-group">
+            <label class="form-label">Courses csv</label>
+            <p>
+                <input type="file" name="file" accept=".csv">
+            </p>
+            <p>
+                <input type="hidden" name="filename" value="{{ temp_filename}}">
+                <button type="submit" class="submit-button">Preview Upload</button>
+            </p>
+        </div>
+    </form>
+</div>
 
 <script>
   
