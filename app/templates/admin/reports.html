@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Reports & Analytics{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>Reports & Analytics</h2>
+
+    <!-- Course Allocations -->
+    <div class="report-section">
+        <div class="report-header">
+            <h3>Course-wise Allocations</h3>
+            <div class="dropdown">
+                <button class="blue-btn dropdown-btn">Download ▼</button>
+                <div class="dropdown-content">
+                    <a href="{{ url_for('admin.download_report', report_type='courses') }}">CSV</a>
+                    <a href="#" onclick="downloadPDF('courses')">PDF</a>
+                </div>
+            </div>
+        </div>
+        <table id="courses-table">
+            <thead>
+                <tr><th>Course Code</th><th>Course Title</th><th>TA Name</th></tr>
+            </thead>
+            <tbody>
+                {% for row in course_allocations %}
+                    <tr>
+                        <td>{{ row.course_code }}</td>
+                        <td>{{ row.course_title }}</td>
+                        <td>{{ row.ta_firstname }} {{ row.ta_lastname }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="3">No data found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Student Assignments -->
+    <div class="report-section">
+        <div class="report-header">
+            <h3>Student Assignments</h3>
+            <div class="dropdown">
+                <button class="blue-btn dropdown-btn">Download ▼</button>
+                <div class="dropdown-content">
+                    <a href="{{ url_for('admin.download_report', report_type='students') }}">CSV</a>
+                    <a href="#" onclick="downloadPDF('students')">PDF</a>
+                </div>
+            </div>
+        </div>
+        <table id="students-table">
+            <thead>
+                <tr><th>Student</th><th>Email</th><th>Course</th></tr>
+            </thead>
+            <tbody>
+                {% for row in student_assignments %}
+                    <tr>
+                        <td>{{ row.firstname }} {{ row.lastname }}</td>
+                        <td>{{ row.email }}</td>
+                        <td>{{ row.course_code }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="3">No data found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Hours Summary -->
+    <div class="report-section">
+        <div class="report-header">
+            <h3>Hours Assigned per Course</h3>
+            <div class="dropdown">
+                <button class="blue-btn dropdown-btn">Download ▼</button>
+                <div class="dropdown-content">
+                    <a href="{{ url_for('admin.download_report', report_type='hours') }}">CSV</a>
+                    <a href="#" onclick="downloadPDF('hours')">PDF</a>
+                </div>
+            </div>
+        </div>
+        <table id="hours-table">
+            <thead>
+                <tr><th>Course</th><th>Assigned Hours (TA count)</th></tr>
+            </thead>
+            <tbody>
+                {% for row in hours_summary %}
+                    <tr>
+                        <td>{{ row.course_code }}</td>
+                        <td>{{ row.assigned_hours }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="2">No data found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- jsPDF + autoTable for PDF downloads -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+<script>
+function downloadPDF(type) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    let title = '';
+    let tableId = '';
+
+    if (type === 'courses') {
+        title = "Course Allocations Report";
+        tableId = '#courses-table';
+    } else if (type === 'students') {
+        title = "Student Assignments Report";
+        tableId = '#students-table';
+    } else if (type === 'hours') {
+        title = "Hours Summary Report";
+        tableId = '#hours-table';
+    }
+
+    doc.text(title, 14, 15);
+    doc.autoTable({
+        html: tableId,
+        startY: 25,
+        styles: { fontSize: 10, cellPadding: 2, halign: 'center' }
+    });
+
+    doc.save(`${type}_report.pdf`);
+}
+</script>
+{% endblock %}

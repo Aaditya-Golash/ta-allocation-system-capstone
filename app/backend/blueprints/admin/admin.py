@@ -6,7 +6,17 @@ from app.backend.blueprints.admin.services import ( search_logs, set_term_date, 
                                                    remove_applications_info, get_requests, remove_requests_info,
                                                    get_assignments, remove_assignments_info, get_reviews, remove_reviews_info)
 from .forms import CreateUserForm
-from .services import create_new_user, UserCreationError
+from .services import (
+    create_new_user,
+    UserCreationError,
+    get_course_allocations,
+    get_student_assignments,
+    get_hours_summary
+)
+from io import BytesIO
+from flask import Response
+from reportlab.lib.pagesizes import letter
+from reportlab.pdfgen import canvas
 from app.extensions import db
 from datetime import datetime, timezone
 from flask_security import auth_required, current_user
@@ -406,3 +416,84 @@ def remove_reviews(review_id):
         current_year=datetime.now().year,
         reviews = reviews
     )
+
+@admin_bp.route('/reports', methods=["GET"])
+def admin_reports():
+    # Get data for initial display
+    course_allocations = get_course_allocations()
+    student_assignments = get_student_assignments()
+    hours_summary = get_hours_summary()
+
+    return render_template(
+        'admin/reports.html',
+        course_allocations=course_allocations,
+        student_assignments=student_assignments,
+        hours_summary=hours_summary,
+        current_year=datetime.now().year
+    )
+
+@admin_bp.route('/reports/download/<report_type>', methods=["GET"])
+def download_report(report_type):
+    from io import StringIO
+    import csv
+
+    output = StringIO()
+    writer = csv.writer(output)
+
+    if report_type == "courses":
+        data = get_course_allocations()
+        writer.writerow(["Course Code", "Course Title", "TA Name"])
+        for row in data:
+            writer.writerow([row.course_code, row.course_title, f"{row.ta_firstname} {row.ta_lastname}"])
+
+    elif report_type == "students":
+        data = get_student_assignments()
+        writer.writerow(["Student Name", "Student Email", "Assigned Course"])
+        for row in data:
+            writer.writerow([f"{row.firstname} {row.lastname}", row.email, row.course_code])
+
+    elif report_type == "hours":
+        data = get_hours_summary()
+        writer.writerow(["Course Code", "Requested Hours", "Assigned Hours"])
+        for row in data:
+            writer.writerow([row.course_code, row.requested_hours, row.assigned_hours])
+
+    output.seek(0)
+    from flask import Response
+    return Response(output, mimetype="text/csv",
+                    headers={"Content-Disposition": f"attachment;filename={report_type}_report.csv"})
+    
+@admin_bp.route('/reports/download-pdf/<report_type>', methods=['GET'])
+def download_report_pdf(report_type):
+    buffer = BytesIO()
+    p = canvas.Canvas(buffer, pagesize=letter)
+    width, height = letter
+
+    if report_type == "courses":
+        data = get_course_allocations()
+        p.drawString(100, height - 50, "Course Allocations Report")
+        y = height - 80
+        for row in data:
+            p.drawString(100, y, f"{row.course_code} - {row.course_title} - {row.ta_firstname} {row.ta_lastname}")
+            y -= 20
+
+    elif report_type == "students":
+        data = get_student_assignments()
+        p.drawString(100, height - 50, "Student Assignments Report")
+        y = height - 80
+        for row in data:
+            p.drawString(100, y, f"{row.firstname} {row.lastname} ({row.email}) - {row.course_code}")
+            y -= 20
+
+    elif report_type == "hours":
+        data = get_hours_summary()
+        p.drawString(100, height - 50, "Hours Summary Report")
+        y = height - 80
+        for row in data:
+            p.drawString(100, y, f"{row.course_code} - Assigned: {row.assigned_hours}")
+            y -= 20
+
+    p.save()
+    buffer.seek(0)
+    return Response(buffer, mimetype='application/pdf',
+                    headers={"Content-Disposition": f"attachment;filename={report_type}_report.pdf"})
