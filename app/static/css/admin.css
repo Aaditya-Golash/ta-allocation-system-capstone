@@ -486,3 +486,9 @@
     align-items: center;
     margin-bottom: 0.5rem;
 }
+.sidebar {
+    position: relative;
+    height: auto;
+    overflow-y: auto;
+    max-height: 100vh;
+}
