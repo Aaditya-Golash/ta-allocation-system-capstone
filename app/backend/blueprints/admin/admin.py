@@ -459,9 +459,11 @@ def download_report(report_type):
 
     elif report_type == "hours":
         data = get_hours_summary()
-        writer.writerow(["Course Code", "Requested Hours", "Assigned Hours"])
+        writer.writerow(["Course Code", "Requested (TA count)", "Assigned (TA count)"])
         for row in data:
-            writer.writerow([row.course_code, row.requested_hours, row.assigned_hours])
+            writer.writerow([row.course_code, row.requested_count, row.assigned_count])
+
+
 
     output.seek(0)
     from flask import Response

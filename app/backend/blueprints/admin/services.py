@@ -702,20 +702,21 @@ def get_student_assignments():
         .all()
     )
 
+
 def get_hours_summary():
-    """
-    Generates a summary of course allocations by counting TAs assigned to each course.
-    Since TARequest.requested_hours does not exist, we'll return a placeholder (0).
-    """
     return (
         db.session.query(
             Course.course_code,
-            func.count(TAAssignment.id).label('assigned_hours')
+            func.count(TARequest.id).label('requested_count'),
+            func.count(TAAssignment.id).label('assigned_count')
         )
+        .outerjoin(TARequest, TARequest.course_id == Course.id)
         .outerjoin(TAAssignment, TAAssignment.course_id == Course.id)
         .group_by(Course.course_code)
         .all()
     )
+
+
 
 def get_unfilled_courses_count():
     """Return the number of courses without any TA assignments."""
