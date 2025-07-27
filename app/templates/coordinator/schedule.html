@@ -4,12 +4,50 @@
 {% block content %}
 <div class="scheduler-container">
     <aside id="applicantList" class="applicant-list">
-        <h3>Applicants</h3>
-        <ul id="applicantsUl">
-            {% for ta in applicants %}
-            <li class="draggable" data-id="{{ ta.id }}">{{ ta.firstname }} {{ ta.lastname }}</li>
+        <h3>Applicants</h3><br>
+        <div>
+            <h4>1st Choice</h4>
+            <ul id="firstChoices applicantsUl">
+            {% for app, student, pref in first_choices %}
+                <li class="draggable" draggable="true" data-id="{{ student.id }}">
+                {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+                </li>
             {% endfor %}
-        </ul>
+            </ul>
+        </div>
+
+        <div style="margin-top: 1rem;">
+            <h4>2nd Choice</h4>
+            <ul id="secondChoices applicantsUl">
+            {% for app, student, pref in second_choices %}
+                <li class="draggable" draggable="true" data-id="{{ student.id }}">
+                {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
+
+        <div style="margin-top: 1rem;">
+            <h4>3rd Choice</h4>
+            <ul id="thirdChoices applicantsUl">
+            {% for app, student, pref in third_choices %}
+                <li class="draggable" draggable="true" data-id="{{ student.id }}">
+                {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
+
+        <div style="margin-top: 1rem;">
+            <h4>No Preference</h4>
+            <ul id="noPref applicantsUl">
+                {% for app, student, pref in no_preference %}
+                <li class="draggable" draggable="true" data-id="{{ student.id }}">
+                    {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
     </aside>
 
     <section class="schedule-grid">
