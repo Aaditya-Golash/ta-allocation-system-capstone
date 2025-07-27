@@ -4,9 +4,7 @@ from datetime import time, date, datetime, timezone
 import io
 from flask import url_for
 from app import create_app, db
-from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, StudentProfile,  LabSchedule, DayOfWeek
-
-# from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, LabSchedule, DayOfWeek,StudentProfile
+from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, LabSchedule, DayOfWeek,StudentProfile
 import secrets
 from flask_security import hash_password
 
@@ -249,6 +247,7 @@ def init_database(app):
         yield db
         db.session.remove()
         db.drop_all()
+
 
 @pytest.fixture
 def login_helper(client):
