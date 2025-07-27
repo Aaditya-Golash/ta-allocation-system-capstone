@@ -350,9 +350,29 @@ def build_profile():
 
 
 @students_bp.route('/submit-profile', methods=['POST'])
+@login_required
 def submit_profile():
-    """Alternative endpoint for form submission if needed"""
+    """Handle profile submission (POST) for students"""
+    form_data = request.form.to_dict(flat=True)
+    files = request.files
+
+    user_id = current_user.id
+
+    # Save student profile
+    profile = save_student_profile(user_id, form_data, files)
+
+    # Save availability (if present)
+    availability_json = form_data.get('availability_data', '{}')
+    try:
+        availability_data = json.loads(availability_json)
+    except Exception:
+        availability_data = {}
+
+    save_student_availability(user_id, availability_data)
+
+    flash('Profile successfully saved!', 'success')
     return redirect(url_for('students.build_profile'))
+
 
 
 @students_bp.route('/withdraw/<int:application_id>', methods=['POST'])

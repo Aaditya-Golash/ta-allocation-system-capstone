@@ -34,8 +34,8 @@ def save_student_profile(user_id, form_data, transcript_file=None):
         db.session.add(profile)
 
     # Personal & Academic
-    profile.name             = form_data.get('name')
-    profile.student_number   = form_data.get('student_number')
+    profile.name             = form_data.get('name', f"User_{user_id}")
+    profile.student_number   = form_data.get('student_number', '')
     profile.employee_id      = form_data.get('employee_id')
     profile.year_of_study    = form_data.get('year_of_study')
     profile.program          = form_data.get('program')
@@ -43,36 +43,46 @@ def save_student_profile(user_id, form_data, transcript_file=None):
     profile.faculty          = form_data.get('faculty')
 
     # Experience & Skills
-    profile.ta_experience    = form_data.get('previous_ta_experience', '')
-    profile.skill            = form_data.get('skills_qualifications', '')
+    profile.ta_experience = {
+        "details": form_data.get('previous_ta_experience', '')
+    }
+
+    skills_raw = form_data.get('skills_qualifications', '')
+    skills_list = [s.strip() for s in skills_raw.split(",") if s.strip()]
+    profile.skill = {"programming": skills_list}
 
     # Ranked Preferences
-    profile.course_pref      = {
-        'first': form_data.get('first_preference'),
-        'second': form_data.get('second_preference'),
-        'third': form_data.get('third_preference')
+    profile.course_pref = {
+        'first': form_data.get('first_preference', ''),
+        'second': form_data.get('second_preference', ''),
+        'third': form_data.get('third_preference', '')
     }
 
     # Application Info
     profile.application_info = {
-        'position_type':            form_data.get('position_type'),
-        'term_applying':            form_data.get('term_applying'),
-        'hours_per_week':           form_data.get('hours_per_week'),
-        'resides_in_kelowna':       form_data.get('resides_in_kelowna'),
-        'residence_status':         form_data.get('residence_status'),
-        'full_time_student':        form_data.get('full_time_student'),
-        'other_positions':          form_data.get('other_positions'),
-        'other_positions_description': form_data.get('other_positions_description')
+        'position_type': form_data.get('position_type', ''),
+        'term_applying': form_data.get('term_applying', ''),
+        'hours_per_week': form_data.get('hours_per_week', ''),
+        'resides_in_kelowna': form_data.get('resides_in_kelowna', ''),
+        'residence_status': form_data.get('residence_status', ''),
+        'full_time_student': form_data.get('full_time_student', ''),
+        'other_positions': form_data.get('other_positions', ''),
+        'other_positions_description': form_data.get('other_positions_description', '')
     }
-    
-    profile.availability = json.loads(form_data.get('availability_data', '{}'))
 
-    # Final Exam
-    profile.final_exam_avail = form_data.get('final_exam_availability')
-    profile.exam_details     = form_data.get('exam_period_details')
+    # Availability Calendar
+    availability_str = form_data.get('availability_data', '{}')
+    try:
+        profile.availability = json.loads(availability_str)
+    except json.JSONDecodeError:
+        profile.availability = {}
+
+    # Final Exam (optional)
+    profile.final_exam_avail = form_data.get('final_exam_availability', '')
+    profile.exam_details = form_data.get('exam_period_details', '')
 
     # Handle Transcript Upload
-    if transcript_file:
+    if transcript_file and transcript_file.filename:
         transcripts_dir = _get_transcripts_dir()
         filename = secure_filename(transcript_file.filename)
         save_path = os.path.join(transcripts_dir, f"user_{user_id}_{filename}")
