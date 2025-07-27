@@ -1,15 +1,14 @@
 .container {
   width: 100%;
-  max-width: 960px;
-  max-height: 66vh;
-  overflow-y: auto;
-  margin: 80px auto;
-  padding: 48px 64px;
+  max-width: 100%;         /* Ensure it spans the main-area */
+  margin: 0;               /* Remove extra margin */
+  padding: 20px;           /* Reduce padding for consistency */
   background-color: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   border: 1px solid #e5e7eb;
 }
+
 
 .container h2 {
   font-size: 28px;
@@ -509,4 +508,20 @@
 .data-table td:nth-child(2) {
     white-space: normal;
     word-break: break-word;
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;          /* Full height */
+    width: 240px;           /* Sidebar width */
+    overflow-y: auto;       /* Scrollbar enabled */
+    background-color: #002145;
+    z-index: 100;           /* Stays above content */
+}
+.reports-main-area {
+    margin-left: 240px;        /* Same as sidebar width */
+    padding: 1.5rem;
+    width: calc(100% - 240px);
+    background: #f9f9f9;
 }

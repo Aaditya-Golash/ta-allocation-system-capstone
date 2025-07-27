@@ -2,6 +2,7 @@
 {% block title %}Reports & Analytics{% endblock %}
 
 {% block content %}
+<div class="reports-main-area">
 <div class="dashboard-container">
     <h2>Reports & Analytics</h2>
 
@@ -138,4 +139,5 @@ function downloadPDF(type) {
     doc.save(`${type}_report.pdf`);
 }
 </script>
+</div>
 {% endblock %}
