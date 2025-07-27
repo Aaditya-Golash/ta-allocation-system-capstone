@@ -7,7 +7,12 @@
 
 <!-- Shows the data in the CSV before uploading -->
 <h2 class="section-title">Preview Data:</h2>
-<p>Please review the data below before import. The first 50 rows are shown. </p>
+<p style="text-align: center">Please review the data below before import. The first 50 rows are shown. </p>
+
+<div class="form-container" style="margin-top: 2em; text-align: center">
+    <strong>Importing courses for term: {{ selected_term }}</strong>
+</div>
+
 <div class="table-container" style="max-height: 400px; overflow-y: auto;">
     <table class="data-table">
         <thead>

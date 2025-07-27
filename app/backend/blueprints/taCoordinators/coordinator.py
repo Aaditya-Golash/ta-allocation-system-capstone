@@ -143,10 +143,12 @@ def coordinator_manage_term():
 # ==============CSV Uploads============== #
 @ta_coordinators_bp.route("/upload", methods=["GET", "POST"])
 def coordinator_upload():
-    return render_template("coordinator/upload.html")
+    active_terms = Term.query.order_by(Term.code).all()
+    return render_template("coordinator/upload.html", terms = active_terms)
 
 @ta_coordinators_bp.route('/upload_courses', methods=["POST"])
 def upload_courses():
+
     if 'file' not in request.files:
         flash('No file found in request.', 'error')
         return redirect(url_for('ta_coordinator.coordinator_upload'))
@@ -155,6 +157,12 @@ def upload_courses():
 
     if file.filename == '':
         flash('No file selected for uploading.', 'error')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    term_id = request.form.get('term_id')
+    print("TERM ID AT /UPLOAD_COURSES: " + term_id, flush=True)
+    if not term_id:
+        flash('You must select a term.', 'error')
         return redirect(url_for('ta_coordinator.coordinator_upload'))
     
     # this is a successful file upload: file was found in form and of the correct type
@@ -168,11 +176,13 @@ def upload_courses():
         file.save(filepath)
 
         session['temp_filename'] = unique_filename
+        session['term_id'] = term_id
 
         return redirect(url_for('ta_coordinator.preview_upload'))
         
     flash('File type not allowed.', 'error')
     return redirect(url_for('ta_coordinator.coordinator_upload'))
+
 
 @ta_coordinators_bp.route('/preview_upload')
 def preview_upload():
@@ -187,12 +197,21 @@ def preview_upload():
         session.pop('temp_filename', None)
         return redirect(url_for('ta_coordinator.coordinator_upload'))
     
+    term_id = session.get('term_id')
+    print("TERM ID AT /PREVIEW_UPLOAD BY GETTING FROM SESSION: " + term_id, flush=True)
+    selected_term = Term.query.get(term_id)
+    print("TERM ID AT /PREVIEW_UPLOAD BY QUERYING DB: " + term_id, flush=True)
+    
+    if not selected_term:
+        flash("selected term not found.", "error")
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
     try:
         data = pd.read_csv(filepath)
         data.fillna('', inplace=True)
 
         required_columns = [
-            'Semester', 'Discipline', 'Course Code', 'Section Code', 'Course Title'
+            'Discipline', 'Course Code', 'Section Code', 'Course Title'
         ]
 
         if not all(col in data.columns for col in required_columns):
@@ -203,7 +222,7 @@ def preview_upload():
             
         headers = data.columns.tolist()
         preview_data = data.head(50).to_dict(orient='records')
-        return render_template('coordinator/upload_preview.html', headers = headers, data = preview_data)
+        return render_template('coordinator/upload_preview.html', headers = headers, data = preview_data, selected_term = selected_term.code)
 
     except Exception as e:
         flash(f'An error occurred during file read: {e}', 'error')

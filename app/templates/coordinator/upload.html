@@ -23,6 +23,12 @@
             <p>
                 <input type="file" name="file" accept=".csv">
             </p>
+            <select name="term_id" id="term_select" required>
+                <option value=""> -- Please select a term --</option>
+                {% for term in terms %}
+                    <option value="{{ term.code }}"> {{ term.code }} </option>
+                {% endfor %}
+            </select>
             <p>
                 <input type="hidden" name="filename" value="{{ temp_filename}}">
                 <button type="submit" class="submit-button">Preview Upload</button>
