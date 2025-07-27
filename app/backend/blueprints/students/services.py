@@ -96,8 +96,7 @@ def save_student_profile(user_id, form_data, transcript_file=None):
 def save_student_availability(user_id, availability_data):
     """
     Persist calendar availability slots to StudentAvailability rows.
-    availability_data: dict of slotKey->True
-    e.g. {'monday_8:00 AM': True, ...}
+    Handles both '8:00 AM' and '08:00' (24-hour) formats.
     """
     # Clear existing slots
     StudentAvailability.query.filter_by(user_id=user_id).delete()
@@ -106,9 +105,16 @@ def save_student_availability(user_id, availability_data):
         if not val:
             continue
         day, time = slot.split('_', 1)
-        # parse time like '8:00 AM'
-        t = datetime.strptime(time, '%I:%M %p').time()
-        # one-hour block
+        # Try parsing time in both formats
+        try:
+            t = datetime.strptime(time, '%I:%M %p').time()  # 12-hour with AM/PM
+        except ValueError:
+            try:
+                t = datetime.strptime(time, '%H:%M').time()  # 24-hour fallback
+            except ValueError:
+                raise ValueError(f"Invalid time format: {time}")
+
+        # One-hour block
         end_dt = (datetime.combine(datetime.now().date(), t) + timedelta(hours=1)).time()
         entry = StudentAvailability(
             user_id=user_id,
@@ -120,3 +126,4 @@ def save_student_availability(user_id, availability_data):
 
     db.session.commit()
     return True
+
