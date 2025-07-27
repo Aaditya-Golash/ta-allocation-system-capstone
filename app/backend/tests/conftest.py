@@ -20,9 +20,10 @@ def app():
         "SERVER_NAME": "localhost",
         "APPLICATION_ROOT": "/",
         "PREFERRED_URL_SCHEME": "http",
+        "SECURITY_PASSWORD_SALT": "test-salt-for-testing-only",
         "SECURITY_RECOVERABLE": True,
         "SECURITY_SEND_REGISTER_EMAIL": True,
-        "SECURITY_CONFIRMABLE": False,
+        "SECURITY_CONFIRMABLE": False
     }
 
     app = create_app(config)
