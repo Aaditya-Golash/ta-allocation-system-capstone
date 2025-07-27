@@ -419,536 +419,205 @@
 </div>
 
 <script>
-// Profile status management
+console.log('build_profile.js script started loading');
+
+// Global error logging
+window.onerror = (msg, src, line, col, error) => {
+    console.error('Global Error:', msg, 'at', line, col, 'from', src, error);
+};
+
+// === Profile Status Management ===
 function checkProfileStatus() {
+    console.log("checkProfileStatus() called");
     const hasProfile = localStorage.getItem('hasProfile');
     const profileTitle = document.getElementById('profile-title');
     const profileSubtitle = document.getElementById('profile-subtitle');
     const submitButton = document.getElementById('submit-button');
-    
-    console.log('Profile status check - hasProfile:', hasProfile);
-    
+
     if (hasProfile === 'true') {
         profileTitle.textContent = 'Edit Your Profile';
         profileSubtitle.textContent = 'Update your information and preferences';
         submitButton.textContent = 'Update Profile';
-        console.log('Profile exists - showing Edit Profile');
+        console.log('Profile detected: Edit mode');
     } else {
         profileTitle.textContent = 'Build Your Profile';
         profileSubtitle.textContent = 'Complete your profile to start applying for TA positions';
         submitButton.textContent = 'Save Profile';
-        console.log('No profile found - showing Build Profile');
+        console.log('No profile found: Build mode');
     }
 }
 
-// Form submission handler - purely frontend
 function handleFormSubmit(event) {
+    console.log("handleFormSubmit() called");
     event.preventDefault();
-    
-    // Mark that user has a profile
     localStorage.setItem('hasProfile', 'true');
-    
-    // Clear profile data and log out the user
-    setTimeout(() => {
-        localStorage.removeItem('hasProfile');
-        window.location.href = "{{ url_for('students.student_dashboard') }}";
-    }, 100);
+    console.log("Profile saved, redirecting...");
+    window.location.href = "/students/dashboard"; // temporary for debug
 }
 
-// Debug function to reset profile status (can be called from browser console)
-function resetProfileStatus() {
-    localStorage.removeItem('hasProfile');
-    location.reload();
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    // Check if user has already built a profile
-    checkProfileStatus();
-    
-    // Initialize skills drag and drop
-    initializeSkillsDragDrop();
-    
-    // Initialize availability calendar
-    initializeAvailabilityCalendar();
-    
-    // Initialize preference validation
-    initializePreferenceValidation();
-    
-    // Show/hide other positions details based on radio selection
-    const otherPositionsRadios = document.querySelectorAll('input[name="other_positions"]');
-    const detailsDiv = document.getElementById('other_positions_details');
-    
-    function toggleOtherPositionsDetails() {
-        const selectedValue = document.querySelector('input[name="other_positions"]:checked')?.value;
-        if (selectedValue === 'yes') {
-            detailsDiv.style.display = 'block';
-        } else {
-            detailsDiv.style.display = 'none';
-        }
+// === Preference Validation ===
+function validatePreferences() {
+    console.log("validatePreferences() called");
+    const prefs = ['first_preference', 'second_preference', 'third_preference'];
+    const values = prefs.map(id => document.getElementById(id).value).filter(v => v);
+    if (new Set(values).size !== values.length) {
+        console.warn('Duplicate preferences detected');
+        alert('Please select 3 unique preferences.');
+        return false;
     }
-    
-    otherPositionsRadios.forEach(radio => {
-        radio.addEventListener('change', toggleOtherPositionsDetails);
-    });
-    
-    // Initialize on page load
-    toggleOtherPositionsDetails();
-    
-    // Initialize final exam section visibility
-    toggleFinalExamSection();
+    return true;
+}
 
-    // Show/hide final exam section based on initial position type
-    const positionType = document.getElementById('position_type').value;
-    const finalExamSection = document.getElementById('final_exam_section');
-    finalExamSection.style.display = positionType.startsWith('GTA') ? 'block' : 'none';
-});
+// === Other Positions Toggle ===
+function toggleOtherPositionsDetails() {
+    console.log("toggleOtherPositionsDetails() called");
+    const selected = document.querySelector('input[name="other_positions"]:checked')?.value;
+    document.getElementById('other_positions_details').style.display = (selected === 'yes') ? 'block' : 'none';
+}
 
-
-
-// Skills Selection Functionality (Indeed-style)
+// === Skills Selection ===
 function initializeSkillsDragDrop() {
+    console.log("initializeSkillsDragDrop() called");
     const skillsInput = document.getElementById('skills_input');
     const addSkillBtn = document.getElementById('add_skill_btn');
     const skillsList = document.getElementById('skills_list');
     const skillsHiddenInput = document.getElementById('skills_qualifications');
     const skillsDropdown = document.getElementById('skills_dropdown');
-    const skillsDropdownContent = skillsDropdown.querySelector('.skills-dropdown-content');
-    
-    // Predefined list of skills (like Indeed)
-    const availableSkills = [
-        'Python', 'JavaScript', 'Java', 'C++', 'C#', 'PHP', 'Ruby', 'Swift', 'Kotlin', 'Go',
-        'HTML', 'CSS', 'React', 'Angular', 'Vue.js', 'Node.js', 'Express.js', 'Django', 'Flask', 'Spring',
-        'SQL', 'MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Oracle', 'SQLite',
-        'Git', 'GitHub', 'GitLab', 'Bitbucket', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'Google Cloud',
-        'Machine Learning', 'Deep Learning', 'TensorFlow', 'PyTorch', 'Scikit-learn', 'Pandas', 'NumPy',
-        'Data Analysis', 'Data Visualization', 'Tableau', 'Power BI', 'Excel', 'R', 'MATLAB',
-        'Agile', 'Scrum', 'Kanban', 'JIRA', 'Confluence', 'Trello', 'Asana',
-        'REST APIs', 'GraphQL', 'Microservices', 'CI/CD', 'Jenkins', 'Travis CI', 'CircleCI',
-        'Linux', 'Unix', 'Windows', 'macOS', 'Shell Scripting', 'Bash', 'PowerShell',
-        'Computer Networks', 'Cybersecurity', 'Cryptography', 'Penetration Testing', 'Ethical Hacking',
-        'Database Design', 'System Design', 'Architecture', 'Design Patterns', 'Object-Oriented Programming',
-        'Functional Programming', 'Test-Driven Development', 'Unit Testing', 'Integration Testing',
-        'Technical Writing', 'Documentation', 'Teaching', 'Mentoring', 'Public Speaking',
-        'Problem Solving', 'Critical Thinking', 'Analytical Skills', 'Communication', 'Teamwork',
-        'Leadership', 'Project Management', 'Time Management', 'Research', 'Statistics',
-        'Calculus', 'Linear Algebra', 'Discrete Mathematics', 'Algorithms', 'Data Structures',
-        'Computer Architecture', 'Operating Systems', 'Compiler Design', 'Software Engineering',
-        'Web Development', 'Mobile Development', 'Game Development', 'DevOps', 'Site Reliability Engineering'
-    ];
-    
-    // Load existing skills from hidden input
-    const existingSkills = skillsHiddenInput.value ? skillsHiddenInput.value.split(',').map(s => s.trim()).filter(s => s) : [];
-    existingSkills.forEach(skill => addSkillToList(skill));
-    
+    if (!skillsInput) {
+        console.warn("No skills_input element found");
+        return;
+    }
+
+    const availableSkills = ['Python','JavaScript','Java','C++','SQL','Git','Docker','AWS','Data Analysis','Machine Learning'];
+
+    function updateSkillsHiddenInput() {
+        console.log("updateSkillsHiddenInput() called");
+        skillsHiddenInput.value = Array.from(skillsList.querySelectorAll('.skill-text'))
+            .map(span => span.textContent)
+            .join(', ');
+    }
+
     function addSkillToList(skillText) {
+        console.log("addSkillToList() called with:", skillText);
         if (!skillText.trim()) return;
-        
-        // Check if skill already exists
-        const existingSkillItems = Array.from(skillsList.querySelectorAll('.skill-text'));
-        if (existingSkillItems.some(item => item.textContent.toLowerCase() === skillText.toLowerCase())) {
-            return; // Skill already exists
-        }
-        
+        if ([...skillsList.querySelectorAll('.skill-text')]
+            .some(item => item.textContent.toLowerCase() === skillText.toLowerCase())) return;
+
         const skillItem = document.createElement('div');
         skillItem.className = 'skill-item';
         skillItem.draggable = true;
-        skillItem.innerHTML = `
-            <span class="skill-text">${skillText.trim()}</span>
-            <button type="button" class="skill-remove" onclick="removeSkill(this)">×</button>
-        `;
-        
-        skillItem.addEventListener('dragstart', handleDragStart);
-        skillItem.addEventListener('dragover', handleDragOver);
-        skillItem.addEventListener('drop', handleDrop);
-        skillItem.addEventListener('dragend', handleDragEnd);
-        
+        skillItem.innerHTML = `<span class="skill-text">${skillText.trim()}</span>
+                               <button type="button" class="skill-remove" onclick="this.parentElement.remove();">${'×'}</button>`;
         skillsList.appendChild(skillItem);
         updateSkillsHiddenInput();
     }
-    
-    function removeSkill(button) {
-        button.parentElement.remove();
-        updateSkillsHiddenInput();
-    }
-    
-    function updateSkillsHiddenInput() {
-        const skills = Array.from(skillsList.querySelectorAll('.skill-text')).map(span => span.textContent);
-        skillsHiddenInput.value = skills.join(', ');
-    }
-    
-    // Search and filter skills
-    function filterSkills(searchTerm) {
-        const filteredSkills = availableSkills.filter(skill => 
-            skill.toLowerCase().includes(searchTerm.toLowerCase()) &&
-            !Array.from(skillsList.querySelectorAll('.skill-text')).some(item => 
-                item.textContent.toLowerCase() === skill.toLowerCase()
-            )
-        );
-        
-        return filteredSkills.slice(0, 10); // Limit to 10 results
-    }
-    
-    // Show dropdown with filtered skills
-    function showSkillsDropdown(searchTerm) {
-        if (!searchTerm.trim()) {
-            skillsDropdown.style.display = 'none';
-            return;
-        }
-        
-        const filteredSkills = filterSkills(searchTerm);
-        
-        if (filteredSkills.length === 0) {
-            skillsDropdown.style.display = 'none';
-            return;
-        }
-        
-        skillsDropdownContent.innerHTML = '';
-        
-        filteredSkills.forEach(skill => {
-            const skillOption = document.createElement('div');
-            skillOption.className = 'skill-option';
-            skillOption.textContent = skill;
-            skillOption.addEventListener('click', () => {
-                addSkillToList(skill);
-                skillsInput.value = '';
-                skillsDropdown.style.display = 'none';
-            });
-            skillsDropdownContent.appendChild(skillOption);
-        });
-        
-        skillsDropdown.style.display = 'block';
-    }
-    
-    // Input event handlers
-    skillsInput.addEventListener('input', (e) => {
-        showSkillsDropdown(e.target.value);
-    });
-    
-    skillsInput.addEventListener('focus', () => {
-        if (skillsInput.value.trim()) {
-            showSkillsDropdown(skillsInput.value);
-        }
-    });
-    
-    // Hide dropdown when clicking outside
-    document.addEventListener('click', (e) => {
-        if (!skillsInput.contains(e.target) && !skillsDropdown.contains(e.target)) {
-            skillsDropdown.style.display = 'none';
-        }
-    });
-    
-    // Add skill button click (for custom skills)
+
     addSkillBtn.addEventListener('click', () => {
-        const skillText = skillsInput.value.trim();
-        if (skillText) {
-            addSkillToList(skillText);
+        console.log("Add skill button clicked");
+        if (skillsInput.value.trim()) {
+            addSkillToList(skillsInput.value);
             skillsInput.value = '';
             skillsDropdown.style.display = 'none';
         }
     });
-    
-    // Add skill on Enter key
-    skillsInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            addSkillBtn.click();
-        }
+
+    skillsInput.addEventListener('input', (e) => {
+        console.log("skillsInput input event:", e.target.value);
+        const term = e.target.value.toLowerCase();
+        const matches = availableSkills.filter(skill => skill.toLowerCase().includes(term));
+        skillsDropdown.innerHTML = matches.map(skill => `<div class="skill-option">${skill}</div>`).join('');
+        skillsDropdown.style.display = matches.length ? 'block' : 'none';
+        document.querySelectorAll('.skill-option').forEach(opt => {
+            opt.addEventListener('click', () => {
+                console.log("Skill option selected:", opt.textContent);
+                addSkillToList(opt.textContent);
+                skillsInput.value = '';
+                skillsDropdown.style.display = 'none';
+            });
+        });
     });
-    
-    // Drag and drop functionality
-    let draggedElement = null;
-    
-    function handleDragStart(e) {
-        draggedElement = this;
-        this.style.opacity = '0.5';
-    }
-    
-    function handleDragOver(e) {
-        e.preventDefault();
-    }
-    
-    function handleDrop(e) {
-        e.preventDefault();
-        if (draggedElement !== this) {
-            const allSkills = [...skillsList.children];
-            const draggedIndex = allSkills.indexOf(draggedElement);
-            const droppedIndex = allSkills.indexOf(this);
-            
-            if (draggedIndex < droppedIndex) {
-                skillsList.insertBefore(draggedElement, this.nextSibling);
-            } else {
-                skillsList.insertBefore(draggedElement, this);
-            }
-            updateSkillsHiddenInput();
-        }
-    }
-    
-    function handleDragEnd(e) {
-        this.style.opacity = '1';
-    }
 }
 
-// Availability Calendar Functionality
+// === Availability Calendar ===
 function initializeAvailabilityCalendar() {
+    console.log("initializeAvailabilityCalendar() called");
     const calendarBody = document.getElementById('calendar_body');
     const availabilityDataInput = document.getElementById('availability_data');
-    
-    // Load existing availability data
-    let availabilityData = {};
-    try {
-        availabilityData = JSON.parse(availabilityDataInput.value || '{}');
-    } catch (e) {
-        availabilityData = {};
+    if (!calendarBody) {
+        console.warn("No calendar_body element found");
+        return;
     }
-    
-    const timeSlots = [
-        '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
-        '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM',
-        '7:00 PM', '8:00 PM', '9:00 PM'
-    ];
-    
-    const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
-    
+
+    const timeSlots = ['8:00 AM','9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
+    const days = ['monday','tuesday','wednesday','thursday','friday'];
+    let availabilityData = {};
+
+    try { availabilityData = JSON.parse(availabilityDataInput.value || '{}'); } catch (e) { availabilityData = {}; }
+
+    function updateAvailabilityData() {
+        console.log("updateAvailabilityData() called");
+        const blocked = {};
+        document.querySelectorAll('.availability-cell.blocked').forEach(cell => {
+            blocked[`${cell.dataset.day}_${cell.dataset.time}`] = true;
+        });
+        availabilityDataInput.value = JSON.stringify(blocked);
+    }
+
     timeSlots.forEach(time => {
         const row = document.createElement('div');
         row.className = 'calendar-row';
-        
         const timeCell = document.createElement('div');
         timeCell.className = 'time-cell';
         timeCell.textContent = time;
         row.appendChild(timeCell);
-        
         days.forEach(day => {
             const cell = document.createElement('div');
             cell.className = 'availability-cell';
             cell.dataset.day = day;
             cell.dataset.time = time;
-            
-            // Check if this slot is blocked
-            const slotKey = `${day}_${time}`;
-            if (availabilityData[slotKey]) {
-                cell.classList.add('blocked');
-            }
-            
-            cell.addEventListener('click', () => {
-                cell.classList.toggle('blocked');
-                updateAvailabilityData();
+            if (availabilityData[`${day}_${time}`]) cell.classList.add('blocked');
+            cell.addEventListener('click', () => { 
+                console.log(`Clicked cell: ${day} ${time}`);
+                cell.classList.toggle('blocked'); 
+                updateAvailabilityData(); 
             });
-            
             row.appendChild(cell);
         });
-        
         calendarBody.appendChild(row);
     });
-    
-    function updateAvailabilityData() {
-        const blockedCells = document.querySelectorAll('.availability-cell.blocked');
-        const newAvailabilityData = {};
-        
-        blockedCells.forEach(cell => {
-            const slotKey = `${cell.dataset.day}_${cell.dataset.time}`;
-            newAvailabilityData[slotKey] = true;
-        });
-        
-        availabilityDataInput.value = JSON.stringify(newAvailabilityData);
-    }
 }
 
-// Preference Validation
-function initializePreferenceValidation() {
-    const preferences = ['first_preference', 'second_preference', 'third_preference'];
-    
-    preferences.forEach(prefId => {
-        const select = document.getElementById(prefId);
-        if (select) {
-            select.addEventListener('change', validatePreferences);
-        }
-    });
-    
-    function validatePreferences() {
-        const selectedValues = preferences.map(id => {
-            const element = document.getElementById(id);
-            return element ? element.value : '';
-        });
-        const uniqueValues = [...new Set(selectedValues.filter(v => v))];
-        
-        if (uniqueValues.length !== selectedValues.filter(v => v).length) {
-            alert('Please select different preferences for each ranking.');
-            return false;
-        }
-        return true;
-    }
-}
-
-// Course Reference Toggle
-function toggleCourseReference() {
-    const content = document.getElementById('course-reference-content');
-    const toggleText = document.getElementById('reference-toggle-text');
-    const toggleIcon = document.getElementById('reference-toggle-icon');
-    
-    if (content.style.display === 'none') {
-        content.style.display = 'block';
-        toggleText.textContent = 'Hide Course Descriptions';
-        toggleIcon.textContent = '▲';
-    } else {
-        content.style.display = 'none';
-        toggleText.textContent = 'Show Course Descriptions';
-        toggleIcon.textContent = '▼';
-    }
-}
-
-// Global function for removing skills
-function removeSkill(button) {
-    button.parentElement.remove();
-    const skillsList = document.getElementById('skills_list');
-    const skillsHiddenInput = document.getElementById('skills_qualifications');
-    const skills = Array.from(skillsList.querySelectorAll('.skill-text')).map(span => span.textContent);
-    skillsHiddenInput.value = skills.join(', ');
-}
-
-// Final Exam Section Visibility
+// === Final Exam Section ===
 function toggleFinalExamSection() {
-    const degreeSelect = document.getElementById('degree');
+    console.log("toggleFinalExamSection() called");
+    const positionSelect = document.getElementById('position_type');
     const finalExamSection = document.getElementById('final_exam_section');
-    
-    function updateFinalExamSection() {
-        const selectedDegree = degreeSelect.value;
-        const isGraduate = selectedDegree === 'Master' || selectedDegree === 'PhD';
-        
-        if (isGraduate) {
-            finalExamSection.style.display = 'block';
-            initializeExamCalendar();
-        } else {
-            finalExamSection.style.display = 'none';
-        }
+    if (!positionSelect || !finalExamSection) {
+        console.warn("Final exam elements not found");
+        return;
     }
-    
-    // Add event listener for degree changes
-    degreeSelect.addEventListener('change', updateFinalExamSection);
-    
-    // Initialize on page load
-    updateFinalExamSection();
+
+    function updateVisibility() {
+        console.log("updateVisibility() called with position:", positionSelect.value);
+        finalExamSection.style.display = positionSelect.value.startsWith('GTA') ? 'block' : 'none';
+    }
+    positionSelect.addEventListener('change', updateVisibility);
+    updateVisibility();
 }
 
-// Exam Calendar Functionality
-function initializeExamCalendar() {
-    const calendarDays = document.getElementById('calendar-days');
-    const currentMonthElement = document.getElementById('current-month');
-    const prevBtn = document.getElementById('prev-month');
-    const nextBtn = document.getElementById('next-month');
-    const examAvailabilityDataInput = document.getElementById('exam_availability_data');
-    
-    let currentDate = new Date();
-    let currentMonth = currentDate.getMonth();
-    let currentYear = currentDate.getFullYear();
-    
-    // Load existing exam availability data
-    let examAvailabilityData = [];
-    try {
-        examAvailabilityData = JSON.parse(examAvailabilityDataInput.value || '[]');
-    } catch (e) {
-        examAvailabilityData = [];
-    }
-    
-    // Exam periods data
-    const examPeriods = [
-        { start: new Date(2024, 11, 9), end: new Date(2024, 11, 21), term: 'Fall' },
-        { start: new Date(2025, 3, 15), end: new Date(2025, 3, 27), term: 'Winter' },
-        { start: new Date(2025, 7, 11), end: new Date(2025, 7, 23), term: 'Summer' }
-    ];
-    
-    function renderCalendar() {
-        const firstDay = new Date(currentYear, currentMonth, 1);
-        const lastDay = new Date(currentYear, currentMonth + 1, 0);
-        const startDate = new Date(firstDay);
-        startDate.setDate(startDate.getDate() - firstDay.getDay());
-        
-        currentMonthElement.textContent = new Date(currentYear, currentMonth).toLocaleDateString('en-US', { 
-            month: 'long', 
-            year: 'numeric' 
-        });
-        
-        calendarDays.innerHTML = '';
-        
-        for (let i = 0; i < 42; i++) {
-            const date = new Date(startDate);
-            date.setDate(startDate.getDate() + i);
-            
-            const dayElement = document.createElement('div');
-            dayElement.className = 'calendar-day';
-            
-            if (date.getMonth() === currentMonth) {
-                dayElement.textContent = date.getDate();
-                dayElement.dataset.date = date.toISOString().split('T')[0];
-                
-                // Check if it's an exam period
-                const isExamPeriod = examPeriods.some(period => 
-                    date >= period.start && date <= period.end
-                );
-                
-                if (isExamPeriod) {
-                    dayElement.classList.add('exam-period');
-                    
-                    // Check if this date was previously marked as available or unavailable
-                    const dateString = date.toISOString().split('T')[0];
-                    if (examAvailabilityData.includes(dateString)) {
-                        dayElement.classList.add('available');
-                    }
-                }
-                
-                dayElement.addEventListener('click', function() {
-                    if (isExamPeriod) {
-                        // Toggle between available and unavailable states
-                        if (this.classList.contains('available')) {
-                            this.classList.remove('available');
-                            this.classList.add('unavailable');
-                        } else if (this.classList.contains('unavailable')) {
-                            this.classList.remove('unavailable');
-                            this.classList.add('available');
-                        } else {
-                            // Default state - mark as available
-                            this.classList.add('available');
-                        }
-                        
-                        updateAvailabilityData();
-                    }
-                });
-            } else {
-                dayElement.classList.add('other-month');
-            }
-            
-            calendarDays.appendChild(dayElement);
-        }
-    }
-    
-    function updateAvailabilityData() {
-        const availableDays = Array.from(document.querySelectorAll('.calendar-day.available'))
-            .map(day => day.dataset.date)
-            .filter(date => date);
-        
-        document.getElementById('exam_availability_data').value = JSON.stringify(availableDays);
-    }
-    
-    prevBtn.addEventListener('click', () => {
-        currentMonth--;
-        if (currentMonth < 0) {
-            currentMonth = 11;
-            currentYear--;
-        }
-        renderCalendar();
+// === DOM Ready ===
+document.addEventListener('DOMContentLoaded', () => {
+    console.log("DOM fully loaded, initializing...");
+    checkProfileStatus();
+    if (document.getElementById('skills_input')) initializeSkillsDragDrop();
+    if (document.getElementById('calendar_body')) initializeAvailabilityCalendar();
+    toggleFinalExamSection();
+    document.querySelectorAll('input[name="other_positions"]').forEach(radio => {
+        radio.addEventListener('change', toggleOtherPositionsDetails);
     });
-    
-    nextBtn.addEventListener('click', () => {
-        currentMonth++;
-        if (currentMonth > 11) {
-            currentMonth = 0;
-            currentYear++;
-        }
-        renderCalendar();
-    });
-    
-    renderCalendar();
-}
+    toggleOtherPositionsDetails();
+});
+
 </script>
 
 

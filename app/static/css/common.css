@@ -1960,3 +1960,45 @@ textarea {
 #role-error.show {
   display: block;
 }
+/* === Availability Calendar Styles === */
+.availability-calendar {
+    margin-top: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.calendar-header,
+.calendar-row {
+    display: grid;
+    grid-template-columns: 80px repeat(5, 1fr); /* Time + 5 days */
+}
+
+.time-header,
+.day-header,
+.time-cell,
+.availability-cell {
+    text-align: center;
+    padding: 10px;
+    border: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.availability-cell {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.availability-cell:hover {
+    background-color: #f0f0f0;
+}
+
+.availability-cell.blocked {
+    background-color: #f8d7da; /* light red */
+}
+
+.time-cell {
+    font-weight: 500;
+    background: #f9f9f9;
+}
