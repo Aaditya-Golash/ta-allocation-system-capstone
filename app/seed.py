@@ -434,6 +434,11 @@ def seed():
                 course_id=3, 
                 status=ApplicationStatus.Pending
                 ),
+            TAApplication(
+                student_id=users[11].id, 
+                course_id=6, 
+                status=ApplicationStatus.Pending
+                ),
         ]
         db.session.add_all(ta_applications)
         db.session.commit()
