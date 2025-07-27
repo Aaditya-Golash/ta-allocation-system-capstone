@@ -717,3 +717,22 @@ def get_hours_summary():
         .all()
     )
 
+def get_unfilled_courses_count():
+    """Return the number of courses without any TA assignments."""
+    subquery = db.session.query(TAAssignment.course_id).distinct()
+    count = db.session.query(Course).filter(~Course.id.in_(subquery)).count()
+    return count
+
+
+def get_overbooked_students_count():
+    """
+    Return the number of students assigned to more than 1 course (or > some threshold).
+    For now, threshold = 1 (students with multiple courses).
+    """
+    return (
+        db.session.query(User.id)
+        .join(TAAssignment, User.id == TAAssignment.student_id)
+        .group_by(User.id)
+        .having(func.count(TAAssignment.course_id) > 1)
+        .count()
+    )

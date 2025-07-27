@@ -11,7 +11,9 @@ from .services import (
     UserCreationError,
     get_course_allocations,
     get_student_assignments,
-    get_hours_summary
+    get_hours_summary,
+    get_unfilled_courses_count,    
+    get_overbooked_students_count  
 )
 from io import BytesIO
 from flask import Response
@@ -417,18 +419,23 @@ def remove_reviews(review_id):
 
 @admin_bp.route('/reports', methods=["GET"])
 def admin_reports():
-    # Get data for initial display
     course_allocations = get_course_allocations()
     student_assignments = get_student_assignments()
     hours_summary = get_hours_summary()
+
+    unfilled_courses = get_unfilled_courses_count()
+    overbooked_students = get_overbooked_students_count()
 
     return render_template(
         'admin/reports.html',
         course_allocations=course_allocations,
         student_assignments=student_assignments,
         hours_summary=hours_summary,
+        unfilled_courses=unfilled_courses,
+        overbooked_students=overbooked_students,
         current_year=datetime.now().year
     )
+
 
 @admin_bp.route('/reports/download/<report_type>', methods=["GET"])
 def download_report(report_type):
@@ -460,6 +467,7 @@ def download_report(report_type):
     from flask import Response
     return Response(output, mimetype="text/csv",
                     headers={"Content-Disposition": f"attachment;filename={report_type}_report.csv"})
+
     
 # @admin_bp.route('/reports/download-pdf/<report_type>', methods=['GET'])
 # def download_report_pdf(report_type):

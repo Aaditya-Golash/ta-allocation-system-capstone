@@ -5,6 +5,19 @@
 {% block content %}
 <div class="dashboard-container">
     <h2>Reports & Analytics</h2>
+        <div class="summary-cards">
+    <div class="summary-cards">
+        <div class="summary-card">
+            <h4>Unfilled Courses</h4>
+            <p>{{ unfilled_courses }}</p>
+        </div>
+        <div class="summary-card">
+            <h4>Overbooked Students</h4>
+            <p>{{ overbooked_students }}</p>
+        </div>
+    </div>
+
+
 
     <!-- Course Allocations -->
     <div class="report-section">
