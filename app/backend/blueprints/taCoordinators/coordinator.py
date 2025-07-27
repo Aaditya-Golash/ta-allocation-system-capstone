@@ -1,8 +1,9 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
-from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole
+from app.models import DayOfWeek, StudentDepartmentPreference, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole
 from flask_login import current_user
 from flask_security import auth_required
+from sqlalchemy.orm import joinedload
 from datetime import date, datetime
 # from markupsafe import escape
 import re
@@ -357,50 +358,94 @@ def select_course():
         return redirect(url_for('ta_coordinator.schedule', course_id=course_id))
     return render_template('coordinator/select_course.html', courses=courses)
 
+def display_year(year):
+    if year == 6:
+        return "Master's"
+    elif year == 7:
+        return "PhD"
+    suffix = {1: "st", 2: "nd", 3: "rd"}.get(year if year < 20 else year % 10, "th")
+    return f"{year}{suffix}"
+
 
 @ta_coordinators_bp.route('/schedule/<int:course_id>')
 def schedule(course_id):
     course = Course.query.get_or_404(course_id)
+    department = course.course_code[:4]
+    try:
+        course_level = int(course.course_code[-3])
+    except:
+        course_level = 1
+    min_year = course_level + 1
 
-    # load applicants
     applications = (
-        db.session.query(TAApplication, User)
-          .join(User, TAApplication.student_id == User.id)
-          .filter(TAApplication.course_id == course_id)
-          .all()
+        db.session.query(TAApplication, User, StudentDepartmentPreference)
+        .join(User, TAApplication.student_id == User.id)
+        .outerjoin(StudentDepartmentPreference, StudentDepartmentPreference.student_id == User.id)
+        .filter(TAApplication.course_id == course.id)
+        .filter(User.student_year >= min_year)
+        .all()
     )
-    ta_list = [u for _, u in applications]
 
-    # load schedule rows
-    schedules = LabSchedule.query.filter_by(course_id=course_id).all()
-    print(f">>> found {len(schedules)} schedule rows for course {course_id}")
-    for s in schedules:
-        print("   ", s.id, s.day_of_week, s.start_time, s.end_time)
+   # Avoid duplicates by grouping each (app, student) only once
+    seen = set()
+    grouped = {}
 
-    # build available_slots
+    for app, student, pref in applications:
+        key = (app.id, student.id)
+        if key not in grouped:
+            grouped[key] = {
+                "app": app,
+                "student": student,
+                "prefs": []
+            }
+        if pref:
+            grouped[key]["prefs"].append(pref)
+
+    first_choices = []
+    second_choices = []
+    third_choices = []
+    no_preference = []
+
+    for entry in grouped.values():
+        app = entry["app"]
+        student = entry["student"]
+        prefs = entry["prefs"]
+
+        matching_pref = next((p for p in prefs if p.department_code == department), None)
+
+        if matching_pref:
+            if matching_pref.rank == 1:
+                first_choices.append((app, student, matching_pref))
+            elif matching_pref.rank == 2:
+                second_choices.append((app, student, matching_pref))
+            elif matching_pref.rank == 3:
+                third_choices.append((app, student, matching_pref))
+            else:
+                no_preference.append((app, student, matching_pref))
+        else:
+            no_preference.append((app, student, None))
+
+
+    schedules = LabSchedule.query.filter_by(course_id=course.id).all()
     available_slots = set()
     for slot in schedules:
         di = DAY_TO_INDEX.get(slot.day_of_week)
         if di is None:
-            print(f"  ! unknown day_of_week enum: {slot.day_of_week}")
             continue
-
-        # slot.start_time and end_time are time objects already
         st = slot.start_time
         et = slot.end_time
-        start_hour = st.hour
-        end_hour   = et.hour + (1 if et.minute > 0 else 0)
-
-        for h in range(start_hour, end_hour):
+        for h in range(st.hour, et.hour + (1 if et.minute > 0 else 0)):
             available_slots.add((di, h))
-
-    print(">>> available_slots:", available_slots)
 
     return render_template(
         'coordinator/schedule.html',
         course=course,
-        applicants=ta_list,
-        available_slots=available_slots
+        available_slots=available_slots,
+        first_choices=first_choices,
+        second_choices=second_choices,
+        third_choices=third_choices,
+        no_preference=no_preference,
+        display_year=display_year
     )
 
 @ta_coordinators_bp.route('/applicant/<int:user_id>')
