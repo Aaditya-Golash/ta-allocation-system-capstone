@@ -1,12 +1,18 @@
 from flask_security.forms import RegisterFormV2
 from wtforms import StringField, SelectField, PasswordField
 from flask_wtf.file import FileField, FileAllowed
-from wtforms.validators import DataRequired, Length, Regexp, EqualTo
+from wtforms.validators import DataRequired, Length, Regexp, EqualTo, Email, ValidationError
 from .validators.validators import FileSizeLimit
 from app.models import User
 
 # this form extends flask-security's built-in register form
 class ExtendedRegisterForm(RegisterFormV2):
+    # Override the email field with less strict validation
+    email = StringField('Email', [
+        DataRequired(message="Email is required"),
+        Email(message="Invalid email format")
+    ])
+
     firstname = StringField('First Name', [DataRequired()])
     lastname = StringField('Last Name', [DataRequired()])
 
@@ -50,6 +56,14 @@ class ExtendedRegisterForm(RegisterFormV2):
         FileSizeLimit(max_size_in_mb=5)
     ], render_kw={'required': False})
 
+    def validate_email(self, field):
+        # Strip whitespace from email
+        if field.data:
+            field.data = field.data.strip()
+        
+        if not field.data:
+            raise ValidationError("Email is required")
+
     # printing to see if the form validates properly
     def validate(self, **kwargs):
         print("\n" + "="*20 + " FORM VALIDATE METHOD CALLED " + "="*20)
@@ -62,17 +76,20 @@ class ExtendedRegisterForm(RegisterFormV2):
         # Add prints for any other fields you want to inspect
         print("--- End Form Data ---")
         
-        rv = super().validate(**kwargs)
-        
-        print(f"--- Built-in Validation Result: {rv} ---")
-        if not rv:
+        # First validate all fields
+        if not super().validate(**kwargs):
+            print(f"--- Built-in Validation Result: False ---")
             print(f"--- Validation Errors: {self.errors} ---")
-        print("="*60 + "\n")
+            print("="*60 + "\n")
+            return False
 
+        # Then check for duplicate student number
         existing = User.query.filter_by(student_number=self.student_number.data).first()
         if existing:
             self.student_number.errors.append("This student number is already registered.")
             print(f"Duplicate student number found: {self.student_number.data}")
             return False
         
-        return rv
+        print("--- Built-in Validation Result: True ---")
+        print("="*60 + "\n")
+        return True

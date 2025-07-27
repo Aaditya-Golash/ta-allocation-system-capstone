@@ -479,22 +479,20 @@ def availability():
 
         for entry in selected:
             try:
-     
-            day_str, time_str = entry.split('_')
-            start_t = datetime.strptime(time_str, "%H:%M").time()                     # proper Python time
-            end_t   = (datetime.combine(date.today(), start_t) + timedelta(hours=1)).time()
+                day_str, time_str = entry.split('_')
+                start_t = datetime.strptime(time_str, "%H:%M").time()                     # proper Python time
+                end_t   = (datetime.combine(date.today(), start_t) + timedelta(hours=1)).time()
 
-            new_slot = StudentAvailability(
-                user_id=user_id,
-                day_of_week=DayOfWeek[day_str],   # enum member, not raw string
-                start_time=start_t,
-                end_time=end_t
-            )
-            db.session.add(new_slot)
-          except ValueError:
+                new_slot = StudentAvailability(
+                    user_id=user_id,
+                    day_of_week=DayOfWeek[day_str],   # enum member, not raw string
+                    start_time=start_t,
+                    end_time=end_t
+                )
+                db.session.add(new_slot)
+            except ValueError:
                 flash('Invalid time format', 'error')
                 return redirect(url_for('students.availability'))
-
 
         db.session.commit()
 
@@ -502,9 +500,8 @@ def availability():
                     url_for('students.availability'))
         return redirect(url_for('students.availability'))
 
-    
+    # For GET requests, we don't need the selected variable
     # Get existing availability
-
     existing = StudentAvailability.query.filter_by(user_id=user_id).all()
     saved_slots = [f"{entry.day_of_week.name}_{entry.start_time.strftime('%H:%M')}" for entry in existing]
 

@@ -21,6 +21,7 @@ from app.seed import seed
 from app.models import User, Role
 from app.backend.forms.signup_form import ExtendedRegisterForm
 from app.backend.forms.reset_password_form import ExtendedResetForm
+from app.backend.forms.login_form import ExtendedLoginForm
 from app.backend.notifications import notifications_bp
 from app.backend.notification_stream import stream_bp
 from app.backend.deadlines import remind_application_deadlines
@@ -87,22 +88,23 @@ def create_app(test_config=None):
 
 
     app.config['SECURITY_RECOVERABLE'] = True
-    app.config['SECURITY_RESET_PASSWORD_TEMPLATE'] = 'security/custom_reset_password.html' 
+    app.config['SECURITY_RESET_PASSWORD_TEMPLATE'] = 'security/custom_reset_password.html'
     app.config['SECURITY_FORGOT_PASSWORD_TEMPLATE'] = 'security/custom_password_recovery.html'
     app.config['SECURITY_RESET_PASSWORD_FORM'] = ExtendedResetForm
     app.config['SECURITY_RESET_PASSWORD_WITHIN'] = "1 days"
     app.config['SECURITY_SEND_PASSWORD_RESET_EMAIL'] = True
     app.config['SECURITY_SEND_PASSWORD_RESET_NOTICE_EMAIL'] = True
-    
+
 
     # Specifying custom templates
     app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'security/custom_login.html'
+    app.config['SECURITY_LOGIN_FORM'] = ExtendedLoginForm
     app.config['SECURITY_POST_LOGIN_VIEW'] = 'auth.post_login_router'
     app.config['SECURITY_REGISTERABLE'] = True
     app.config['SECURITY_REGISTER_USER_TEMPLATE'] = 'security/custom_signup.html'
     app.config['SECURITY_REGISTER_FORM'] = ExtendedRegisterForm
     app.config['SECURITY_POST_REGISTER_HANDLER'] = 'app.backend.blueprints.auth.services.post_register_handler'
-
+    
     # ─── MAIL CONFIG ───────────────────────────────────────────────────────
     app.config['MAIL_SERVER'] = 'smtp.gmail.com'
     app.config['MAIL_PORT'] = 587

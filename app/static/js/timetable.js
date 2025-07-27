@@ -1,6 +1,6 @@
 // Helper function to find exam assignments
-function findExamAssignment(day, time, examAssignments) {
-    // Convert day to proper format for comparison
+export function findExamAssignment(day, time, examAssignments) {
+    // Convert day to proper format for comparison (case-insensitive)
     const dayMap = {
         'monday': 'Monday',
         'tuesday': 'Tuesday', 
@@ -9,7 +9,8 @@ function findExamAssignment(day, time, examAssignments) {
         'friday': 'Friday'
     };
     
-    const dayName = dayMap[day];
+    const dayName = dayMap[day.toLowerCase()];
+    if (!dayName) return null;
     
     // Convert time string to hour for comparison (e.g., "2:00 PM" -> 14)
     const timeMatch = time.match(/(\d+):(\d+)\s*(AM|PM)/);
@@ -26,25 +27,33 @@ function findExamAssignment(day, time, examAssignments) {
     }
     
     // Find exam assignments that match this day and time
-    return examAssignments.find(exam => {
+    const result = examAssignments.find(exam => {
         // Check if day matches
         if (exam.day_of_week !== dayName) return false;
         // Check if time slot matches (within the hour)
         if (exam.start_hour === hour) return true;
         return false;
     });
+    
+    return result || null; // Return null instead of undefined
 }
 
 // Main calendar initialization function
-function initializeCalendarView(isGTA) {
+export function initializeCalendarView(isGTA) {
     const calendarBody = document.getElementById('calendar_body');
     const examAssignmentsInput = document.getElementById('exam_assignments_data');
     const unavailableInput = document.getElementById('unavailable_data');
     
+    // Check if required DOM elements exist
+    if (!calendarBody) {
+        console.error('Calendar body element not found');
+        return;
+    }
+    
     // Load exam assignments data
     let examAssignments = [];
     try {
-        examAssignments = JSON.parse(examAssignmentsInput.value || '[]');
+        examAssignments = JSON.parse(examAssignmentsInput?.value || '[]');
         if (!isGTA) {
             examAssignments = examAssignments.filter(exam => exam.type !== 'Final');
         }
@@ -55,7 +64,7 @@ function initializeCalendarView(isGTA) {
     // Load unavailable slots data
     let unavailableSlots = {};
     try {
-        unavailableSlots = JSON.parse(unavailableInput.value || '{}');
+        unavailableSlots = JSON.parse(unavailableInput?.value || '{}');
     } catch (e) {
         console.error('Error parsing unavailable slots:', e);
     }
@@ -101,9 +110,25 @@ function initializeCalendarView(isGTA) {
                 cell.appendChild(tooltip);
             } else {
                 // Check if this slot is unavailable
-                const slotKey = `${day.charAt(0).toUpperCase() + day.slice(1)}_${time.replace(/:|\s/g, '')}`;
-                if (unavailableSlots[slotKey]) {
-                    cell.classList.add('blocked');
+                const timeMatch = time.match(/(\d+):(\d+)\s*(AM|PM)/);
+                if (timeMatch) {
+                    let hour = parseInt(timeMatch[1]);
+                    const period = timeMatch[3];
+                    
+                    // Convert to 24-hour format
+                    if (period === 'PM' && hour !== 12) {
+                        hour += 12;
+                    } else if (period === 'AM' && hour === 12) {
+                        hour = 0;
+                    }
+                    
+                    // Format with leading zero
+                    const formattedHour = hour.toString().padStart(2, '0');
+                    const slotKey = `${day.charAt(0).toUpperCase() + day.slice(1)}_${formattedHour}00`;
+                    
+                    if (unavailableSlots[slotKey]) {
+                        cell.classList.add('blocked');
+                    }
                 }
             }
             row.appendChild(cell);

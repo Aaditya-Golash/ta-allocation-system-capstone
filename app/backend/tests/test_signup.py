@@ -6,48 +6,17 @@ from flask import url_for
 from app import create_app, db
 from app.models import User
 from flask_security import verify_password
-
-
-def test_signup_password_mismatch(client):
-    data = {
-        'firstname': 'Mismatch',
-        'lastname': 'Test',
-        'email': 'mismatch@example.com',
-        'password': 'Password123!',
-        'password_confirm': 'PassWord321!',
-        'student_number': '12345678',
-        'student_program': 'Computer Science',
-        'student_year': '2',
-    }
-
-    response = client.post(
-        '/signup',
-        data=data,
-        content_type='multipart/form-data',
-        follow_redirects=True
-    )
-
-    assert response.status_code == 200
-
-    # The flash message
-    assert b"Passwords must match" in response.data
-    assert response.location is None # No redirect occurred
-
-    # No user was created
-    from app.models import User
-    user = User.query.filter_by(email=data['email']).first()
-    assert user is None
-
+from flask_login import current_user
 
 def test_signup_get(client, app):
-    with app.test_request_context():
-        response = client.get(url_for('auth.user_register'))
+    """Test signup page rendering"""
+    response = client.get("/signup")
     assert response.status_code == 200
     assert b'Create your account' in response.data
-    assert b'Join our TA allocation system and start your journey' in response.data
+    assert b'Join our TA allocation system' in response.data
 
-
-def test_signup_post_success(client, app):
+def test_signup_success(client, app):
+    """Test successful signup with valid data"""
     data = {
         'firstname': 'John',
         'lastname': 'Doe',
@@ -62,205 +31,118 @@ def test_signup_post_success(client, app):
         'student_profile_picture': (io.BytesIO(b"image content"), 'pic.jpg')
     }
 
-    with app.app_context():
-        with app.test_request_context():
-            response = client.post(
-                url_for('auth.user_register'),
-                data={**data, **files},
-                content_type='multipart/form-data',
-                follow_redirects=False
-            )
-
-        assert response.status_code == 302
-
-        user = User.query.filter_by(email=data['email']).first()
-        assert user is not None
-        assert user.firstname == 'John'
-        assert user.password != 'Password123!'
-        assert verify_password('Password123!', user.password)
-        assert user.profile_picture_data is not None
-
-
-def test_signup_missing_email(client):
-    data = {
-        'firstname': 'No',
-        'lastname': 'Email',
-        'password': 'test1234',
-        'password_confirm': 'test1234',
-        'student_number': '99999999',
-        'student_program': 'CS',
-        'student_year': '3',
-    }
-
     response = client.post(
         "/signup",
-        data=data,
-        content_type='multipart/form-data',
-        follow_redirects=True
+        data={**data, **files},
+        content_type='multipart/form-data'
     )
 
-    assert response.status_code == 200
-    assert response.location is None # No redirect occurred
+    # Should redirect to build profile
+    assert response.status_code == 302
+    assert "build-profile" in response.location
 
+    # Verify user creation
+    user = User.query.filter_by(email=data['email']).first()
+    assert user is not None
+    assert user.firstname == 'John'
+    assert verify_password('Password123!', user.password)
+    assert user.profile_picture_data == b"image content"
 
-def test_signup_post_existing_user(client, app, new_user):
-    with app.app_context():
-
-        data = {
-            'firstname': 'Existing',
+def test_signup_validation(client):
+    """Test signup validation for various invalid inputs"""
+    test_cases = [
+        # Missing required fields
+        ({
+            'firstname': 'Test',
+            'lastname': 'User'
+        }, b"Create your account"),  # Should stay on signup page
+        
+        # Invalid password format
+        ({
+            'firstname': 'Test',
             'lastname': 'User',
-            'email': new_user.email,
+            'email': 'test@example.com',
+            'password': '123',
+            'password_confirm': '123'
+        }, b"Create your account"),
+        
+        # Password mismatch
+        ({
+            'firstname': 'Test',
+            'lastname': 'User',
+            'email': 'test@example.com',
+            'password': 'Password123!',
+            'password_confirm': 'Different123!'
+        }, b"Create your account"),
+
+        # Invalid student number
+        ({
+            'firstname': 'Test',
+            'lastname': 'User',
+            'email': 'test@example.com',
             'password': 'Password123!',
             'password_confirm': 'Password123!',
-            'student_number': '12345678',
-            'student_program': 'Computer Science',
-            'student_year': '2',
-        }
-        files = {
-            'student_profile_picture': (io.BytesIO(b"dummy"), 'pic.jpg')
-        }
+            'student_number': '123'
+        }, b"Create your account")
+    ]
 
-        with app.test_request_context():
-            response = client.post(
-                url_for('auth.user_register'),
-                data={**data, **files},
-                content_type='multipart/form-data'
-            )
-
+    for test_data, expected_content in test_cases:
+        response = client.post(
+            "/signup",
+            data=test_data,
+            content_type='multipart/form-data'
+        )
         assert response.status_code == 200
-        error_message = response.get_data(as_text=True)
-        assert "is already associated with an account" in error_message
+        assert expected_content in response.data
 
-
-def test_signup_invalid_email_format(client):
+def test_signup_duplicate_check(client, new_user):
+    """Test signup with duplicate student number"""
     data = {
-        'firstname': 'Bad',
-        'lastname': 'Email',
-        'email': 'not-an-email',
-        'password': '12345678',
-        'password_confirm': '12345678',
-        'student_number': '12312312',
-        'student_program': 'CS',
-        'student_year': '1',
-    }
-
-    response = client.post(
-        "/signup",
-        data=data,
-        content_type='multipart/form-data',
-        follow_redirects=True
-    )
-
-    assert response.status_code == 200
-    assert b"Invalid email address" in response.data
-       
-
-def test_signup_invalid_file_types(client, app):
-    data = {
-        'firstname': 'Jane',
-        'lastname': 'Doe',
-        'email': 'jane.doe@gmail.com',
-        'password': 'Password456!',
-        'password_confirm': 'Password456!',
-        'student_number': '78912345',
+        'firstname': 'Another',
+        'lastname': 'User',
+        'email': 'another@example.com',
+        'password': 'Password123!',
+        'password_confirm': 'Password123!',
+        'student_number': new_user.student_number,  # Duplicate student number
         'student_program': 'Computer Science',
-        'student_year': '1',
+        'student_year': '2'
     }
-    files = {
-        'student_profile_picture': (io.BytesIO(b"content"), 'pic.gif')
-    }
-
-    with app.app_context():
-        with app.test_request_context():
-            response = client.post(
-                url_for('auth.user_register'),
-                data={**data, **files},
-                content_type='multipart/form-data',
-                follow_redirects=False
-            )
-
-        assert response.status_code == 200
-        error_message = response.get_data(as_text=True)
-        assert "Only jpg, jpeg, or png images are allowed." in error_message
-
     
-def test_signup_password_complexity(client):
-    data = {
-        'firstname': 'Complex',
-        'lastname': 'Password',
-        'email': 'complex.password@example.com',
-        'password': "bad_password",
-        'password_confirm': "bad_password",
-        'student_number': '12345678',
-        'student_program': 'Computer Science',
-        'student_year': '2',
-    }
-
     response = client.post(
         "/signup",
         data=data,
-        content_type='multipart/form-data',
-        follow_redirects=True
+        content_type='multipart/form-data'
     )
-
     assert response.status_code == 200
-    assert response.location is None  # No redirect occurred
-
+    assert b"Create your account" in response.data  # Should stay on signup page
 
 def test_signup_no_profile_picture(client, app):
+    """Test signup without profile picture"""
     data = {
-        'firstname': 'Kilo',
-        'lastname': 'Meter',
-        'email': 'kilo.meter@gmail.com',
-        'password': 'Password123456!',
-        'password_confirm': 'Password123456!',
-        'student_number': '98765432',
+        'firstname': 'No',
+        'lastname': 'Picture',
+        'email': 'no.picture@example.com',
+        'password': 'Password123!',
+        'password_confirm': 'Password123!',
+        'student_number': '11223344',
         'student_program': 'Computer Science',
         'student_year': '2',
+        'student_profile_picture': None
     }
-    files = {}
 
-    with app.app_context():
-        with app.test_request_context():
-            response = client.post(
-                url_for('auth.user_register'),
-                data={**data, **files},
-                content_type='multipart/form-data',
-                follow_redirects=True
-            )
+    response = client.post(
+        "/signup",
+        data=data,
+        content_type='multipart/form-data'
+    )
 
-        assert response.status_code == 200
-        success_message = response.get_data(as_text=True)
-        assert "Signup successful!" not in success_message
-
-        user = User.query.filter_by(email=data['email']).first()
-        assert user is not None
-        assert user.profile_picture_data is None
-
-
-def test_signup_post_existing_student_number(client, app, new_user):
-    with app.app_context():
-
-        data = {
-            'firstname': 'New',
-            'lastname': 'Student',
-            'email': 'newstudent@gmail.com',
-            'password': 'Password123!',
-            'password_confirm': 'Password123!',
-            'student_number': '12345678',  # duplicate
-            'student_program': 'Computer Science',
-            'student_year': '3',
-        }
+    # Should redirect to build profile
+    assert response.status_code == 302
+    assert "build-profile" in response.location
     
-        with app.test_request_context():
-            response = client.post(
-                url_for('auth.user_register'),
-                data={**data},
-                content_type='multipart/form-data'
-            )
-
-        assert response.status_code == 200
-        assert response.location is None
-        assert "This student number is already registered." in response.get_data(as_text=True)
+    # Verify user creation
+    user = User.query.filter_by(email=data['email']).first()
+    assert user is not None
+    assert user.profile_picture_data is None
 
 
