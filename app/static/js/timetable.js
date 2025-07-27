@@ -1,5 +1,5 @@
 // Helper function to find exam assignments
-export function findExamAssignment(day, time, examAssignments) {
+function findExamAssignment(day, time, examAssignments) {
     // Convert day to proper format for comparison (case-insensitive)
     const dayMap = {
         'monday': 'Monday',
@@ -39,7 +39,7 @@ export function findExamAssignment(day, time, examAssignments) {
 }
 
 // Main calendar initialization function
-export function initializeCalendarView(isGTA) {
+function initializeCalendarView(isGTA) {
     const calendarBody = document.getElementById('calendar_body');
     const examAssignmentsInput = document.getElementById('exam_assignments_data');
     const unavailableInput = document.getElementById('unavailable_data');
@@ -135,4 +135,13 @@ export function initializeCalendarView(isGTA) {
         });
         calendarBody.appendChild(row);
     });
+}
+
+// Export for tests (ES6 modules)
+export { findExamAssignment, initializeCalendarView };
+
+// Make available globally for browser usage
+if (typeof window !== 'undefined') {
+    window.findExamAssignment = findExamAssignment;
+    window.initializeCalendarView = initializeCalendarView;
 } 

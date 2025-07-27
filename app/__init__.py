@@ -73,7 +73,11 @@ def create_app(test_config=None):
     db_name  = os.environ.get('MYSQL_DATABASE')
     db_host  = os.environ.get('MYSQL_HOST')
 
-    app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
+    # Use SQLite for local development if MySQL environment variables are not set
+    if user and password and db_name and db_host:
+        app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
+    else:
+        app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///app.db'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     app.config['UPLOAD_FOLDER'] = 'app/static/uploads'

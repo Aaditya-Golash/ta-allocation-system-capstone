@@ -63,9 +63,9 @@
 <!-- Hidden input to store GTA status -->
 <input type="hidden" id="is_gta" value="{{ is_gta | tojson | safe }}">
 
-<!-- Load external JavaScript file -->
-<script src="{{ url_for('static', filename='js/timetable.js') }}"></script>
-<script>
+<!-- Load external JavaScript file as module -->
+<script type="module">
+import { initializeCalendarView } from "{{ url_for('static', filename='js/timetable.js') }}";
 document.addEventListener('DOMContentLoaded', function() {
     var isGTA = document.getElementById('is_gta').value === 'true';
     initializeCalendarView(isGTA);
