@@ -1,53 +1,52 @@
-import os
-import time
-import atexit
-import mysql.connector
-from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
-from pprint import pformat
-
 from flask import Flask, jsonify, send_from_directory, url_for, request, render_template
 from flask_sqlalchemy import SQLAlchemy
 from flask_security import SQLAlchemyUserDatastore, current_user
+import os
+import mysql.connector
+import time
+from pprint import pformat
+from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
-from apscheduler.schedulers.background import BackgroundScheduler
-import flask.json
-import json as _json
-from dotenv import load_dotenv
 
+import json as _json
+import flask.json
+flask.json.JSONEncoder = _json.JSONEncoder
+
+from dotenv import load_dotenv
+from app.backend.blueprints.routes import register_blueprints
 from app.extensions import db, security, mail
-from app.models import User, Role
 from app.seed import seed
+from app.models import User, Role
 from app.backend.forms.signup_form import ExtendedRegisterForm
 from app.backend.forms.reset_password_form import ExtendedResetForm
-from app.backend.blueprints.routes import register_blueprints
 from app.backend.notifications import notifications_bp
 from app.backend.notification_stream import stream_bp
 from app.backend.deadlines import remind_application_deadlines
 
-# Ensure Flask’s JSON encoder is the standard one
-flask.json.JSONEncoder = _json.JSONEncoder
+from apscheduler.schedulers.background import BackgroundScheduler
+import atexit
 
 # ---------------------------------------------------------------------
-# Load environment variables
+# Load env
 # ---------------------------------------------------------------------
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', 'backend', '.env'))
 
-basedir = os.path.abspath(os.path.dirname(__file__))
-css_path = os.path.join(basedir, 'static', 'css')
-js_path = os.path.join(basedir, 'static', 'js')
-img_path = os.path.join(basedir, 'static', 'images')
+basedir      = os.path.abspath(os.path.dirname(__file__))
+css_path     = os.path.join(basedir, 'static', 'css')
+js_path      = os.path.join(basedir, 'static', 'js')
+img_path     = os.path.join(basedir, 'static', 'images')
 project_root = os.path.dirname(basedir)
 
 PACIFIC = ZoneInfo("America/Vancouver")
 
 
 def create_app(test_config=None):
-    """Application factory."""
+
     app = Flask(
         __name__,
-        static_folder=os.path.join(basedir, 'static'),
+        static_folder=css_path,
         static_url_path='/static',
         template_folder='templates'
     )
@@ -65,70 +64,84 @@ def create_app(test_config=None):
     def img_static(filename):
         return send_from_directory(img_path, filename)
 
-    # ---------------- Base Config ----------------
+    # ---------------- Base config ----------------
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'fallback_secret')
 
-    mysql_user = os.getenv('MYSQL_USER')
-    mysql_pass = os.getenv('MYSQL_PASSWORD')
-    mysql_db = os.getenv('MYSQL_DATABASE')
-    mysql_host = os.getenv('MYSQL_HOST', 'localhost')
-    mysql_port = os.getenv('MYSQL_PORT', '3306')
+    user     = os.environ.get('MYSQL_USER')
+    password = os.environ.get('MYSQL_PASSWORD')
+    db_name  = os.environ.get('MYSQL_DATABASE')
+    db_host  = os.environ.get('MYSQL_HOST')
 
-    app.config['SQLALCHEMY_DATABASE_URI'] = f"mysql+pymysql://{mysql_user}:{mysql_pass}@{mysql_host}:{mysql_port}/{mysql_db}"
+    app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-    app.config['UPLOAD_FOLDER'] = os.path.join('app', 'static', 'uploads')
 
-    # ---------------- Flask-Security ----------------
-    app.config.update(
-        SECURITY_PASSWORD_SALT=os.getenv('SECURITY_PASSWORD_SALT'),
-        SECURITY_PASSWORD_HASH='pbkdf2_sha256',
-        SECURITY_SEND_REGISTER_EMAIL=False,
-        SECURITY_REGISTERABLE=True,
-        SECURITY_CHANGEABLE=False,
-        SECURITY_RECOVERABLE=True,
-        SECURITY_LOGIN_USER_TEMPLATE='security/custom_login.html',
-        SECURITY_POST_LOGIN_VIEW='auth.post_login_router',
-        SECURITY_REGISTER_USER_TEMPLATE='security/custom_signup.html',
-        SECURITY_REGISTER_FORM=ExtendedRegisterForm,
-        SECURITY_POST_REGISTER_HANDLER='app.backend.blueprints.auth.services.post_register_handler',
-        SECURITY_RESET_PASSWORD_TEMPLATE='security/custom_reset_password.html',
-        SECURITY_FORGOT_PASSWORD_TEMPLATE='security/custom_password_recovery.html',
-        SECURITY_RESET_PASSWORD_FORM=ExtendedResetForm,
-        SECURITY_RESET_PASSWORD_WITHIN="1 days",
-        SECURITY_SEND_PASSWORD_RESET_EMAIL=True,
-        SECURITY_SEND_PASSWORD_RESET_NOTICE_EMAIL=True,
-        REMEMBER_COOKIE_SAMESITE="strict",
-        SESSION_COOKIE_SAMESITE="strict",
-        SECURITY_EMAIL_SENDER='no-reply@localhost'
-    )
+    app.config['UPLOAD_FOLDER'] = 'app/static/uploads'
 
-    # ---------------- Mail Config ----------------
-    app.config.update(
-        MAIL_SERVER='smtp.gmail.com',
-        MAIL_PORT=587,
-        MAIL_USE_TLS=True,
-        MAIL_USERNAME=os.getenv('MAIL_USERNAME'),
-        MAIL_PASSWORD=os.getenv('MAIL_PASSWORD'),
-        MAIL_DEFAULT_SENDER=os.getenv('MAIL_DEFAULT_SENDER')
-    )
+    # Flask-Security
+    app.config['SECURITY_PASSWORD_SALT'] = os.environ.get('SECURITY_PASSWORD_SALT')
+    app.config['SECURITY_PASSWORD_HASH'] = 'pbkdf2_sha256'
+    app.config['REMEMBER_COOKIE_SAMESITE'] = "strict"
+    app.config['SESSION_COOKIE_SAMESITE'] = "strict"
+    app.config['SECURITY_SEND_REGISTER_EMAIL'] = False
+    app.config['SECURITY_CHANGEABLE'] = False
 
-    # ---------------- Initialize Extensions ----------------
+
+    app.config['SECURITY_RECOVERABLE'] = True
+    app.config['SECURITY_RESET_PASSWORD_TEMPLATE'] = 'security/custom_reset_password.html' 
+    app.config['SECURITY_FORGOT_PASSWORD_TEMPLATE'] = 'security/custom_password_recovery.html'
+    app.config['SECURITY_RESET_PASSWORD_FORM'] = ExtendedResetForm
+    app.config['SECURITY_RESET_PASSWORD_WITHIN'] = "1 days"
+    app.config['SECURITY_SEND_PASSWORD_RESET_EMAIL'] = True
+    app.config['SECURITY_SEND_PASSWORD_RESET_NOTICE_EMAIL'] = True
+    
+
+    # Specifying custom templates
+    app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'security/custom_login.html'
+    app.config['SECURITY_POST_LOGIN_VIEW'] = 'auth.post_login_router'
+    app.config['SECURITY_REGISTERABLE'] = True
+    app.config['SECURITY_REGISTER_USER_TEMPLATE'] = 'security/custom_signup.html'
+    app.config['SECURITY_REGISTER_FORM'] = ExtendedRegisterForm
+    app.config['SECURITY_POST_REGISTER_HANDLER'] = 'app.backend.blueprints.auth.services.post_register_handler'
+
+    # ─── MAIL CONFIG ───────────────────────────────────────────────────────
+    app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+    app.config['MAIL_PORT'] = 587
+    app.config['MAIL_USE_TLS'] = True
+    app.config['MAIL_USERNAME'] = os.getenv('MAIL_USERNAME')
+    app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')
+    app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_DEFAULT_SENDER')
+
+    # mail config for Flask-Security
+    app.config['SECURITY_EMAIL_SENDER'] = 'no-reply@localhost'
+    # user_datastore is an object that Flask-Security uses to do its magic. It keeps track of the User and Role tables.
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)
+    # register user handler is being called in the init and not in the app config because the handler needs to interact with the user before it is saved
     security.init_app(app, user_datastore)
-    db.init_app(app)
-    mail.init_app(app)
 
     # Apply test config if provided
-    if test_config:
+    if test_config is not None:
         app.config.update(test_config)
     app.testing = app.config.get("TESTING", False)
 
-    # ---------------- Blueprints ----------------
+    # Init extensions
+    db.init_app(app)
+    mail.init_app(app)
+
+    # ----- Flask-Security init (guard against double registration) -----
+    user_datastore = SQLAlchemyUserDatastore(db, User, Role)
+    if 'security' not in app.blueprints:
+        security.init_app(app, user_datastore)
+    else:
+        # blueprint already registered elsewhere; just ensure datastore is set
+        security.datastore = user_datastore
+    # -------------------------------------------------------------------
+
+    # Register project blueprints
     register_blueprints(app)
     app.register_blueprint(notifications_bp)
     app.register_blueprint(stream_bp)
 
-    # ---------------- Wait for DB ----------------
+    # -------- Wait until DB responds --------
     def _wait_for_db(timeout=60, interval=1):
         start = time.time()
         while time.time() - start < timeout:
@@ -141,9 +154,11 @@ def create_app(test_config=None):
         raise RuntimeError("Database never became available")
 
     _wait_for_db()
+
+    # -------- Create / seed DB --------
     create_database(app)
 
-    # ---------------- APScheduler ----------------
+    # -------- APScheduler (skip in tests) --------
     start_jobs = (
         not app.testing and
         not app.config.get("DISABLE_SCHEDULER") and
@@ -160,7 +175,9 @@ def create_app(test_config=None):
             except OperationalError:
                 app.logger.warning("Deadline job skipped; DB not ready yet.")
 
+        # Delay first run 6s so seed + initial polling finish
         first_run = datetime.now(PACIFIC) + timedelta(seconds=6)
+
         scheduler.add_job(
             _deadline_job,
             trigger='interval',
@@ -175,37 +192,44 @@ def create_app(test_config=None):
         app.extensions['scheduler'] = scheduler
         atexit.register(lambda: scheduler.shutdown(wait=False))
 
-    # ---------------- Error Handlers ----------------
+    # ---------------- Error handlers ----------------
     @app.errorhandler(404)
     def page_not_found(err):
         from flask import session
         role_map = {
-            'scheduler': ('ta_coordinator.dashboard', 'Coordinator'),
-            'instructor': ('instructors.dashboard', 'Instructor'),
-            'student': ('students.build_profile', 'Student'),
-            'admin': ('admin.admin_dashboard', 'Admin'),
+            'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
+            'instructor': ('instructors.dashboard',     'Instructor'),
+            'student':    ('students.student_dashboard',   'Student'),
+            'admin':      ('admin.admin_dashboard',     'Admin'),
         }
         role = session.get('current_role')
-        endpoint, label = role_map.get(role, ('security.login', 'Login'))
-        return render_template('error_pages/404.html', back_url=url_for(endpoint), role_label=label), 404
+        if role in role_map:
+            endpoint, label = role_map[role]
+            back_url   = url_for(endpoint)
+            role_label = label
+        else:
+            back_url   = url_for('security.login')
+            role_label = 'Login'
+        return render_template('error_pages/404.html', back_url=back_url, role_label=role_label), 404
 
     @app.errorhandler(403)
     def forbidden(error):
         from flask_security import current_user as fs_user
         role_map = {
-            'scheduler': ('ta_coordinator.dashboard', 'Coordinator'),
-            'instructor': ('instructors.dashboard', 'Instructor'),
-            'student': ('students.candidate_home', 'Student'),
-            'admin': ('admin.admin_dashboard', 'Admin'),
+            'scheduler':  ('ta_coordinator.dashboard', 'Coordinator'),
+            'instructor': ('instructors.dashboard',     'Instructor'),
+            'student':    ('students.student_dashboard',   'Student'),
+            'admin':      ('admin.admin_dashboard',     'Admin'),
         }
         for role, (endpoint, label) in role_map.items():
             if fs_user.is_authenticated and fs_user.has_role(role):
                 return render_template('error_pages/403.html', back_url=url_for(endpoint), role_label=label), 403
         return render_template('error_pages/403.html', back_url=url_for('security.login'), role_label='Login'), 403
 
+    # ---------------- Cache headers ----------------
     @app.after_request
     def add_nocache_header(response):
-        if current_user.is_authenticated or request.endpoint == 'security.login':
+        if current_user and current_user.is_authenticated or request.endpoint == 'security.login':
             response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
             response.headers["Pragma"] = 'no-cache'
             response.headers["Expires"] = '0'
@@ -215,11 +239,11 @@ def create_app(test_config=None):
     @app.route("/tas")
     def get_tas():
         conn = mysql.connector.connect(
-            host=mysql_host,
-            user=mysql_user,
-            password=mysql_pass,
-            database=mysql_db,
-            port=int(mysql_port)
+            host=os.environ.get("DB_HOST", "localhost"),
+            user=os.environ.get("DB_USER", "root"),
+            password=os.environ.get("DB_PASSWORD", ""),
+            database=os.environ.get("DB_NAME", "ta_allocation"),
+            port=int(os.environ.get("DB_PORT", 3306))
         )
         cursor = conn.cursor(dictionary=True)
         cursor.execute("SELECT * FROM tas")
@@ -232,10 +256,20 @@ def create_app(test_config=None):
 
 
 def create_database(app):
-    """Drop and create all tables, then seed."""
     with app.app_context():
+        # # First, disable foreign key checks
+        # db.session.execute('SET FOREIGN_KEY_CHECKS=0;')
+        # db.session.commit()
+
+        # Drop all tables
         db.drop_all()
         print("Database dropped!")
+
+        # # Re-enable foreign key checks
+        # db.session.execute('SET FOREIGN_KEY_CHECKS=1;')
+        # db.session.commit()
+
+        # Create all tables
         db.create_all()
         seed()
     print("Database created!")
