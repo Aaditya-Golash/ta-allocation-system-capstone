@@ -15,8 +15,6 @@ from .services import (
 )
 from io import BytesIO
 from flask import Response
-from reportlab.lib.pagesizes import letter
-from reportlab.pdfgen import canvas
 from app.extensions import db
 from datetime import datetime, timezone
 from flask_security import auth_required, current_user
@@ -463,37 +461,37 @@ def download_report(report_type):
     return Response(output, mimetype="text/csv",
                     headers={"Content-Disposition": f"attachment;filename={report_type}_report.csv"})
     
-@admin_bp.route('/reports/download-pdf/<report_type>', methods=['GET'])
-def download_report_pdf(report_type):
-    buffer = BytesIO()
-    p = canvas.Canvas(buffer, pagesize=letter)
-    width, height = letter
+# @admin_bp.route('/reports/download-pdf/<report_type>', methods=['GET'])
+# def download_report_pdf(report_type):
+#     buffer = BytesIO()
+#     p = canvas.Canvas(buffer, pagesize=letter)
+#     width, height = letter
 
-    if report_type == "courses":
-        data = get_course_allocations()
-        p.drawString(100, height - 50, "Course Allocations Report")
-        y = height - 80
-        for row in data:
-            p.drawString(100, y, f"{row.course_code} - {row.course_title} - {row.ta_firstname} {row.ta_lastname}")
-            y -= 20
+#     if report_type == "courses":
+#         data = get_course_allocations()
+#         p.drawString(100, height - 50, "Course Allocations Report")
+#         y = height - 80
+#         for row in data:
+#             p.drawString(100, y, f"{row.course_code} - {row.course_title} - {row.ta_firstname} {row.ta_lastname}")
+#             y -= 20
 
-    elif report_type == "students":
-        data = get_student_assignments()
-        p.drawString(100, height - 50, "Student Assignments Report")
-        y = height - 80
-        for row in data:
-            p.drawString(100, y, f"{row.firstname} {row.lastname} ({row.email}) - {row.course_code}")
-            y -= 20
+#     elif report_type == "students":
+#         data = get_student_assignments()
+#         p.drawString(100, height - 50, "Student Assignments Report")
+#         y = height - 80
+#         for row in data:
+#             p.drawString(100, y, f"{row.firstname} {row.lastname} ({row.email}) - {row.course_code}")
+#             y -= 20
 
-    elif report_type == "hours":
-        data = get_hours_summary()
-        p.drawString(100, height - 50, "Hours Summary Report")
-        y = height - 80
-        for row in data:
-            p.drawString(100, y, f"{row.course_code} - Assigned: {row.assigned_hours}")
-            y -= 20
+#     elif report_type == "hours":
+#         data = get_hours_summary()
+#         p.drawString(100, height - 50, "Hours Summary Report")
+#         y = height - 80
+#         for row in data:
+#             p.drawString(100, y, f"{row.course_code} - Assigned: {row.assigned_hours}")
+#             y -= 20
 
-    p.save()
-    buffer.seek(0)
-    return Response(buffer, mimetype='application/pdf',
-                    headers={"Content-Disposition": f"attachment;filename={report_type}_report.pdf"})
+#     p.save()
+#     buffer.seek(0)
+#     return Response(buffer, mimetype='application/pdf',
+#                     headers={"Content-Disposition": f"attachment;filename={report_type}_report.pdf"})
