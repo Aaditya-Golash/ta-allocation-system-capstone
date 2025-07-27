@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% block title %}Reports & Analytics{% endblock %}
 
-
 {% block content %}
 <div class="dashboard-container">
     <h2>Reports & Analytics</h2>
-        <div class="summary-cards">
+
+    <!-- Summary Cards -->
     <div class="summary-cards">
         <div class="summary-card">
             <h4>Unfilled Courses</h4>
@@ -17,10 +17,8 @@
         </div>
     </div>
 
-
-
     <!-- Course Allocations -->
-    <div class="report-section">
+    <div class="report-box">
         <div class="report-header">
             <h3>Course-wise Allocations</h3>
             <div class="dropdown">
@@ -31,7 +29,7 @@
                 </div>
             </div>
         </div>
-        <table id="courses-table">
+        <table id="courses-table" class="data-table">
             <thead>
                 <tr><th>Course Code</th><th>Course Title</th><th>TA Name</th></tr>
             </thead>
@@ -50,7 +48,7 @@
     </div>
 
     <!-- Student Assignments -->
-    <div class="report-section">
+    <div class="report-box">
         <div class="report-header">
             <h3>Student Assignments</h3>
             <div class="dropdown">
@@ -61,7 +59,7 @@
                 </div>
             </div>
         </div>
-        <table id="students-table">
+        <table id="students-table" class="data-table">
             <thead>
                 <tr><th>Student</th><th>Email</th><th>Course</th></tr>
             </thead>
@@ -80,7 +78,7 @@
     </div>
 
     <!-- Hours Summary -->
-    <div class="report-section">
+    <div class="report-box">
         <div class="report-header">
             <h3>Hours Assigned per Course</h3>
             <div class="dropdown">
@@ -91,7 +89,7 @@
                 </div>
             </div>
         </div>
-        <table id="hours-table">
+        <table id="hours-table" class="data-table">
             <thead>
                 <tr><th>Course</th><th>Assigned Hours (TA count)</th></tr>
             </thead>
