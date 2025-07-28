@@ -175,6 +175,34 @@
     });
 
 
+function saveSchedule() {
+    const assignments = [];
+    document.querySelectorAll('.scheduled').forEach(el => {
+        const cell = el.parentNode;
+        assignments.push({
+            student_id: el.dataset.id,
+            day:        cell.dataset.day,
+            hour:       cell.dataset.hour
+        });
+    });
+
+    fetch(`/coordinator/save-assignments/{{ course.id }}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(assignments)
+    })
+    .then(response => {
+        if (response.ok) {
+            alert("Schedule saved successfully!");
+            location.reload();
+        } else {
+            alert("Error saving schedule.");
+        }
+    });
+}
+
     document.querySelectorAll('.draggable').forEach(item => {
         item.addEventListener('click', () => {
             const studentId = item.dataset.id;
