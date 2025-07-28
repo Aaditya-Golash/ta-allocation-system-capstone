@@ -7,8 +7,11 @@ from app.extensions import db
 from flask import send_file, abort
 from io import BytesIO
 from app.models import User
+import re
 
 settings_bp = Blueprint('settings', __name__)
+
+PASSWORD_REGEX = re.compile(r'(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\W)')
 
 @settings_bp.route('/settings', methods=['GET', 'POST'])
 @login_required
@@ -17,7 +20,7 @@ def settings():
         form_type = request.form.get('form_type')
 
         if form_type == 'profile_form':
-            # Update profile and preferences
+            # Update profile
             first = request.form.get('firstname', '').strip()
             last = request.form.get('lastname', '').strip()
             email = request.form.get('email', '').strip()
@@ -43,6 +46,10 @@ def settings():
             new = request.form.get('new_password')
             confirm = request.form.get('confirm_password')
 
+            if old == new:
+                flash('New password cannot be the same as the old password.', 'error')
+                return redirect(url_for('settings.settings'))
+
             if not current_user.password:
                 flash('Stored password is missing or invalid.', 'error')
                 return redirect(url_for('settings.settings'))
@@ -53,6 +60,10 @@ def settings():
 
             if new != confirm:
                 flash('New passwords do not match.', 'error')
+                return redirect(url_for('settings.settings'))
+            
+            if not PASSWORD_REGEX.match(new):
+                flash("Password must contain at least one digit, one lowercase letter, one uppercase letter, and one special character.", 'error')
                 return redirect(url_for('settings.settings'))
 
             current_user.password = hash_password(new)
