@@ -175,6 +175,14 @@ class LabSchedule(db.Model):
 
     course = relationship("Course", back_populates="lab_schedules")
 
+class StudentSchedule(db.Model):
+    __tablename__ = 'student_schedule'
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    day_of_week = db.Column(db.String(15), nullable=False)
+    start_time = db.Column(db.Time, nullable=False)
+    end_time = db.Column(db.Time, nullable=False)
+
 class TARequest(db.Model):
     __tablename__ = "ta_requests"
 
