@@ -377,13 +377,15 @@ class StudentProfile(db.Model):
     user_id              = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
 
     # Personal & Academic Information
-    name                 = Column(String(128), nullable=False)
-    student_number       = Column(String(20), nullable=False)
+
+    name             = Column(String(128), nullable=False, default='')
+    student_number   = Column(String(20),  nullable=False, default='')
     employee_id          = Column(String(32))
-    year_of_study        = Column(String(16), nullable=False)
-    program              = Column(String(128), nullable=False)
-    degree               = Column(String(32), nullable=False)
-    faculty              = Column(String(64), nullable=False)
+    year_of_study    = Column(String(16),  nullable=False, default='')
+    program          = Column(String(128), nullable=False, default='')
+    degree           = Column(String(32),  nullable=False, default='')
+    faculty          = Column(String(64),  nullable=False, default='')
+
 
     # Experience & Skills
     ta_experience        = Column(JSON, default={})
