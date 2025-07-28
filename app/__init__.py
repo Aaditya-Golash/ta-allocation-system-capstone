@@ -16,7 +16,7 @@ flask.json.JSONEncoder = _json.JSONEncoder
 
 from dotenv import load_dotenv
 from app.backend.blueprints.routes import register_blueprints
-from app.extensions import db, security, mail
+from app.extensions import db, security, login_manager, mail
 from app.seed import seed
 from app.models import User, Role
 from app.backend.forms.signup_form import ExtendedRegisterForm
@@ -132,6 +132,15 @@ def create_app(test_config=None):
     # Init extensions
     db.init_app(app)
     mail.init_app(app)
+    
+    # Initialize Flask-Login
+    login_manager.init_app(app)
+    login_manager.login_view = 'auth.login'
+    login_manager.login_message = 'Please log in to access this page.'
+    
+    @login_manager.user_loader
+    def load_user(user_id):
+        return User.query.get(int(user_id))
 
     # ----- Flask-Security init (guard against double registration) -----
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)

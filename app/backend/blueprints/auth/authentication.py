@@ -1,7 +1,8 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
-from flask_security import current_user, login_required, login_user
+from flask_security import current_user, login_required
 from flask_security.utils import hash_password, verify_password
-from flask_security.decorators import anonymous_user_required
+from flask_login import login_user, logout_user, login_required as flask_login_required
+from functools import wraps
 
 from app.backend.forms.signup_form import ExtendedRegisterForm
 from app.backend.forms.login_form import ExtendedLoginForm
@@ -15,6 +16,14 @@ from zoneinfo import ZoneInfo
 PACIFIC = ZoneInfo("America/Vancouver")
 
 auth_bp = Blueprint('auth', __name__)
+
+def anonymous_user_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if current_user.is_authenticated:
+            return redirect(url_for('auth.post_login_router'))
+        return f(*args, **kwargs)
+    return decorated_function
 
 # Home Page
 @auth_bp.route('/')
@@ -68,8 +77,8 @@ def login():
                                 login_user_form=form,
                                 error_cls="bg-red-50 text-red-700"), 200
 
-        # Login successful
-        login_user(user)
+        # Login successful using Flask-Login
+        login_user(user, remember=form.remember.data)
         log_action(
             user.id,
             datetime.now(PACIFIC),
@@ -151,3 +160,14 @@ def post_login_router():
     if current_user.has_role('student'):
         return redirect(url_for('students.student_dashboard'))
     return redirect('/')
+
+# ==============================
+# LOGOUT
+# ==============================
+
+@auth_bp.route('/logout')
+@flask_login_required
+def logout():
+    logout_user()
+    flash('You have been logged out.', 'info')
+    return redirect(url_for('auth.index'))

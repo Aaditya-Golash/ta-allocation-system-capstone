@@ -7,7 +7,8 @@ from sqlalchemy.dialects.mysql import MEDIUMBLOB
 import enum
 from sqlalchemy.sql import func
 from app.extensions import db
-from flask_security import UserMixin, RoleMixin
+from flask_security import UserMixin as SecurityUserMixin, RoleMixin
+from flask_login import UserMixin as LoginUserMixin
 
 
 # Enum definitions
@@ -58,7 +59,7 @@ class ActionType(enum.Enum):
     REQUEST = "TA Request Created"
     ASSIGNMENT = "TA Allocated"
 
-class User(db.Model, UserMixin):
+class User(db.Model, SecurityUserMixin, LoginUserMixin):
     __tablename__ = "users"
 
     id = db.Column(Integer, primary_key=True, autoincrement=True)
