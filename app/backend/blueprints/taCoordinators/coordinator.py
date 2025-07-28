@@ -1,4 +1,6 @@
+from sqlalchemy.sql import exists
 from glob import escape
+from operator import not_
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
 from app.models import AssignmentStatus, DayOfWeek, StudentDepartmentPreference, StudentSchedule, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
@@ -464,12 +466,20 @@ def schedule(course_id):
         course_level = 1
     min_year = course_level + 1
 
+    declined_subquery = (
+        db.session.query(TAAssignment.id)
+        .filter(TAAssignment.course_id == course.id)
+        .filter(TAAssignment.status == 'Declined')
+        .filter(TAAssignment.student_id == User.id)
+    )
+
     applications = (
         db.session.query(TAApplication, User, StudentDepartmentPreference)
         .join(User, TAApplication.student_id == User.id)
         .outerjoin(StudentDepartmentPreference, StudentDepartmentPreference.student_id == User.id)
         .filter(TAApplication.course_id == course.id)
         .filter(User.student_year >= min_year)
+        .filter(~exists(declined_subquery.statement))
         .all()
     )
 
