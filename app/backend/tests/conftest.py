@@ -364,3 +364,29 @@ def sample_lab_schedules(app, sample_course):
     db.session.add_all(schedules)
     db.session.commit()
     return schedules
+
+@pytest.fixture
+def sample_lab_schedule(sample_course):
+    from app.models import Term
+
+    course = sample_course["course"]
+    term = Term(
+        code="2024W1",
+        name="Winter 2024",
+        start_date=date(2024, 1, 1),
+        end_date=date(2024, 4, 30),
+        is_active=True
+    )
+    db.session.add(term)
+
+    lab = LabSchedule(
+        course_id=course.id,
+        section='LabA',
+        day_of_week=DayOfWeek.Tuesday,
+        start_time=time(10, 0),
+        end_time=time(11, 30),
+        term_code="2024W1"
+    )
+    db.session.add(lab)
+    db.session.commit()
+    return lab
