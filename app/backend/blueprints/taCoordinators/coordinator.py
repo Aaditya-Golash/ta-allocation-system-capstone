@@ -190,25 +190,27 @@ def request_details(course_id):
     course = Course.query.get_or_404(course_id)
     instructor = User.query.get(course.instructor_id)
 
-    request_record = TARequest.query.filter_by(course_id=course_id).first()
-    response = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
-
     request_data = {}
+    request_record = TARequest.query.filter_by(course_id=course_id).first()
 
-    if response:
-        response_dict = response.r_responses_details 
+    if request_record:
+        response = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
 
-        request_data = {
-            "num_tas": response_dict.get("num_tas"),
-            "must_have_taken": response_dict.get("must_have_taken"),
-            "min_grade": response_dict.get("min_grade"),
-            "how_recent": response_dict.get("how_recent"),
-            "academic_level": response_dict.get("academic_level"),
-            "has_tad_before": response_dict.get("has_tad_before"),
-            "preferred_roles": response_dict.get("preferred_roles"),
-            "preferred_students": response_dict.get("preferred_students"),
-            "min_rating": response_dict.get("min_rating")
-        }
+        if response:
+            response_dict = response.r_responses_details or {}
+
+            request_data = {
+                "num_tas": response_dict.get("num_tas"),
+                "must_have_taken": response_dict.get("must_have_taken"),
+                "min_grade": response_dict.get("min_grade"),
+                "how_recent": response_dict.get("how_recent"),
+                "academic_level": response_dict.get("academic_level"),
+                "has_tad_before": response_dict.get("has_tad_before"),
+                "preferred_roles": response_dict.get("preferred_roles"),
+                "preferred_students": response_dict.get("preferred_students"),
+                "min_rating": response_dict.get("min_rating")
+            }
+
     user_role=UserRole.query.filter_by(user_id=current_user.id).first()
     role=Role.query.filter_by(id=user_role.role_id).first()
     role_name = role.name if role else None
