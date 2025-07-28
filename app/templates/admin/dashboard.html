@@ -99,106 +99,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
 <script>
-    document.querySelector("form[action='{{ url_for('admin.term_dates') }}']").addEventListener("submit", function(event) {
-        let error = "";
-
-        function parseDateInput(value) {
-            const [year, month, day] = value.split("-").map(Number);
-            return new Date(year, month - 1, day); // no time zone shift
-        }
-
-        const termStart = parseDateInput(document.querySelector("[name='term-start-date']").value);
-        const termEnd = parseDateInput(document.querySelector("[name='term-end-date']").value);
-        const appStart = parseDateInput(document.querySelector("[name='app-start-date']").value);
-        const appEnd = parseDateInput(document.querySelector("[name='app-end-date']").value);
-        yearInput = document.querySelector("[name='year']");
-        const session = document.querySelector("#session-picker").value;
-        const term = document.querySelector("#term-picker").value;
-        const yearValue = yearInput.value;
-        const parts = yearValue.split('/');
-
-        if (parts.length !== 2) {
-            error += "Year format must be YYYY/YY, e.g. 2025/26.\n";
-        } else {
-            const leftYear = parseInt(parts[0], 10);
-            const rightYear = parts[1];
-
-            if (isNaN(leftYear)) {
-                error += "Invalid left part of year; must be a 4-digit number.\n";
-            } else {
-                let correctRightYear = (leftYear + 1) % 100;
-                correctRightYear = correctRightYear < 10 ? '0' + correctRightYear : correctRightYear.toString();
-
-                if (rightYear !== correctRightYear) {
-                    error += `Right side of year must be last two digits of (${leftYear} + 1), i.e. ${correctRightYear}.\n`;
-                }
-
-                // Determine selectedYear
-                var selectedYear;
-                if (session === "Winter" && term === "T1") {
-                    selectedYear = leftYear;
-                } else if (session === "Winter" && term === "T2") {
-                    selectedYear = leftYear + 1;
-                } else if (session === "Summer") {
-                    selectedYear = leftYear;
-                } else {
-                    error += "Invalid session or term selection.\n";
-                }
-            }
-        }
-
-        function stripTime(date) {
-            return (
-                date.getFullYear() + "-" +
-                ("0" + (date.getMonth() + 1)).slice(-2) + "-" +
-                ("0" + date.getDate()).slice(-2)
-            );
-        }
-
-        // term end dates should be after term start dates
-        if (stripTime(termStart) && stripTime(termEnd) && stripTime(termEnd) <= stripTime(termStart)) {
-            error += "Academic term end date must be after start date.\n";
-        }
-        // application end dates should be after application start dates
-        if (stripTime(appStart) && stripTime(appEnd) && stripTime(appEnd) <= stripTime(appStart)) {
-            error += "Application end date must be after start date.\n";
-        }
-        // term dates should be within the selected year
-        if (
-            termStart.getFullYear() !== selectedYear ||
-            termEnd.getFullYear() !== selectedYear
-        ) {
-            error += `Academic term dates must be within the selected year (${selectedYear}).\n`;
-        }
-        // application dates should be in the selected year or the previous year
-        const appStartYear = appStart.getFullYear();
-        const appEndYear = appEnd.getFullYear();
-        // term/application year should align with the year selected with dropdown
-        if (
-            (appStartYear !== selectedYear && appStartYear !== selectedYear - 1) ||
-            (appEndYear !== selectedYear && appEndYear !== selectedYear - 1)
-        ) {
-            error += `Application years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
-        }
-        // application end dates should be before term start dates
-        if (
-            (stripTime(appEnd) >= stripTime(termStart))
-        )  {
-            error += `Application end dates must be before ${stripTime(termStart)}.\n`;
-        }
-        if (error) {
-            alert(error);
-            event.preventDefault();
-        }
-    });
-
     const modal = document.getElementById("log-modal");
     const overlay = document.getElementById("modal-overlay");
 
     document.querySelectorAll(".log-row").forEach(row => {
         row.addEventListener("click", () => {
             const logAction = row.dataset.action;
-            const badgeClass = "action-badge " + logAction.toLowerCase().replace(/\s+/g, "-");
+            const badgeClass = "status-badge " + logAction.toLowerCase().replace(/\s+/g, "-");
 
             const actionElem = document.getElementById("log-action");
             actionElem.innerText = logAction;
