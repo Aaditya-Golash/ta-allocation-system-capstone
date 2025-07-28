@@ -52,7 +52,8 @@ def save_student_profile(user_id, form_data, transcript_file=None):
 
     skills_raw = form_data.get('skills_qualifications', '')
     skills_list = [s.strip() for s in skills_raw.split(",") if s.strip()]
-    profile.skill = skills_list
+    # tests expect a dict with key "programming"
+    profile.skill = {"programming": skills_list}
 
     # Ranked Preferences
     profile.course_pref = {

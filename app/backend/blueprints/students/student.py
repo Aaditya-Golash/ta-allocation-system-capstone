@@ -165,8 +165,8 @@ def view_position(course_id):
         'has_applied':        has_applied is not None,
         'assigned_status':    assignment.status.name if assignment else None,
         'application_status': application.status.name if application else None,
-        **request_data
-        **request_data
+        **request_data,
+        
     }
     return render_template('student/view_position.html', course=course_data)
 
