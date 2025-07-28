@@ -11,7 +11,7 @@ def test_student_dashboard(client, sample_users):
         'password': 'dummyhash1'
     }, follow_redirects=True)
 
-   response = client.get('/students/dashboard')
+response = client.get('/students/dashboard')
     assert response.status_code == 200
     with client.session_transaction() as sess:
         assert sess.get('current_role') == 'student'
