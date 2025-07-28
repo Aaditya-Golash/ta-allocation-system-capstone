@@ -58,6 +58,22 @@ def parse_time_range(time_str):
     except Exception as e:
         raise ValueError(f"Could not parse time range '{time_str}'. Please check format. Original error: {e}")
 
+# helper function that gets a user. If that user does not exist, it will create that user and then return that new user
+# expects either a name (if it is an instructor) or an id (if it is a student)
+# returns the User object
+def get_or_create_user(name_or_id, by_student_number=False, role_obj=None, cache=None):
+    if not name_or_id:
+        return None
+    
+    if name_or_id in cache:
+        return cache[name_or_id]
+    
+    if by_student_number: # if the user is a student. Does not join to Roles because student ID is unique
+        user = User.query.filter_by(student_number=str(name_or_id)).first()
+    else: # if the user is an instructor. Joins Role on the off chance a student has the same name as a professor. Currently does not have safeguards if two professors have the same name
+        first_name, *last_name_parts = name_or_id.split()
+        last_name = " ".join(last_name_parts) if last_name_parts else ''
+        user = session.query(User).join(User.roles).filter(User.firstname==first_name, User.lastname==last_name, Role.name=='instructor').first()
 
 # This function is responsible for sanitizing and uploading the data from the csv into the database. 
 # Calls on other functions to sanitize and getting the proper formatting
