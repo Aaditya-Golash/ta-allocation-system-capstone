@@ -44,15 +44,15 @@ def settings():
             confirm = request.form.get('confirm_password')
 
             if not current_user.password:
-                flash('Stored password is missing or invalid.', 'danger')
+                flash('Stored password is missing or invalid.', 'error')
                 return redirect(url_for('settings.settings'))
 
             if not verify_password(old, current_user.password):
-                flash('Old password incorrect.', 'danger')
+                flash('Old password incorrect.', 'error')
                 return redirect(url_for('settings.settings'))
 
             if new != confirm:
-                flash('New passwords do not match.', 'warning')
+                flash('New passwords do not match.', 'error')
                 return redirect(url_for('settings.settings'))
 
             current_user.password = hash_password(new)
@@ -67,12 +67,11 @@ def settings():
 @login_required
 def user_profile_pic(user_id):
     user = User.query.get(user_id)
-    if user:
-        print(f"User found: {user.email}")
-    else:
-        print("User not found")
+    # if user:
+    #     print(f"User found: {user.email}")
+    # else:
+    #     print("User not found")
     if user and user.profile_picture_data:
-        print(f"Sending image, mimetype={user.profile_picture_data}")
         return send_file(
             BytesIO(user.profile_picture_data),
             mimetype='image/png'
