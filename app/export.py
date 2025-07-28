@@ -9,7 +9,7 @@ from app.models import (
     StudentProfile, StudentAvailability, ExportLog
 )
 
-engine = create_engine("sqlite:///:memory:")
+engine = create_engine("mysql+pymysql://test_user:test_password@localhost/ta_allocation_test")
 metadata = db.metadata
 metadata.bind = engine
 
