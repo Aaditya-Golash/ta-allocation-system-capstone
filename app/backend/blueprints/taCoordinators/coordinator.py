@@ -73,8 +73,9 @@ def dashboard():
     )
 
     declined_applications_count = (
-        db.session.query(TAApplication)
-        .filter(TAApplication.status == ApplicationStatus.Rejected)
+        db.session.query(TAAssignment)
+        .filter(TAAssignment.status == 'Declined')
+        .filter(TAAssignment.is_active == True)
         .count()
     )
     # ——— #410: load lab-slot availability per course ———
