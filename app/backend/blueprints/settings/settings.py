@@ -2,7 +2,7 @@
 
 from flask import Blueprint, render_template, request, flash, redirect, url_for
 from flask_login import login_required, current_user
-from werkzeug.security import check_password_hash, generate_password_hash
+from flask_security.utils import hash_password, verify_password
 from app.extensions import db
 
 
@@ -41,14 +41,21 @@ def settings():
             new = request.form.get('new_password')
             confirm = request.form.get('confirm_password')
 
-            if not check_password_hash(current_user.password, old):
+            if not current_user.password:
+                flash('Stored password is missing or invalid.', 'danger')
+                return redirect(url_for('settings.settings'))
+
+            if not verify_password(old, current_user.password):
                 flash('Old password incorrect.', 'danger')
-            elif new != confirm:
+                return redirect(url_for('settings.settings'))
+
+            if new != confirm:
                 flash('New passwords do not match.', 'warning')
-            else:
-                current_user.password = generate_password_hash(new)
-                db.session.commit()
-                flash('Password changed successfully.', 'success')
+                return redirect(url_for('settings.settings'))
+
+            current_user.password = hash_password(new)
+            db.session.commit()
+            flash('Password changed successfully.', 'success')
             return redirect(url_for('settings.settings'))
 
     return render_template('settings.html', user=current_user)
