@@ -81,6 +81,7 @@
 
 <script>
     const availableSlots = {{ available_slots|list|tojson }};
+    const existingAssignments = {{ existing_assignments|tojson }};
     const studentSchedules = {{ student_schedules | tojson }};
 
     function makeDraggable(el) {
@@ -158,31 +159,20 @@
         });
     });
 
-    function saveSchedule() {
-        const assignments = [];
-        document.querySelectorAll('.scheduled').forEach(el => {
-            const cell = el.parentNode;
-            assignments.push({
-                student_id: el.dataset.id,
-                day:        cell.dataset.day,
-                hour:       cell.dataset.hour
-            });
-        });
-        fetch('/coordinator/save-assignments', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(assignments)
-        })
-        .then(response => {
-            if (response.ok) {
-                alert('Schedule saved!');
-            } else {
-                alert('Failed to save schedule.');
-            }
-        });
-    }
+    existingAssignments.forEach(({ student_id, student_name, day_index, assigned_hour }) => {
+        const firstCell = document.querySelector(
+            `.schedule-cell[data-day="${day_index}"][data-hour="${assigned_hour}"]`
+        );
+        const orig = document.querySelector(`.draggable[data-id="${student_id}"]`);
+        if (!firstCell || !orig) return;
+
+        const box = document.createElement('div');
+        box.classList.add('scheduled');
+        box.dataset.id = student_id;
+        box.textContent = student_name;
+        makeDraggable(box);
+        firstCell.appendChild(box);
+    });
 
 
     document.querySelectorAll('.draggable').forEach(item => {
