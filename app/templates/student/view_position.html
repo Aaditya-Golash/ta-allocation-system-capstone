@@ -16,6 +16,7 @@
         <p><strong>Recent Course Completion:</strong> {{ course.course_taken_within }}</p>
         <p><strong>Minimum TA Rating:</strong> {{ course.minimum_ta_rating }}</p>
         <p><strong>Preferred Students:</strong> {{ course.preferred_students }}</p><br>
+        <p><strong>Application Deadline:</strong> {{ course.application_deadline or 'TBD' }}</p>
 
         {% if course.assignments %}
             <h2>Lab Offers</h2>

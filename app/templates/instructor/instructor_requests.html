@@ -50,8 +50,21 @@
                  min="0" max="4.33" step="0.01"
                  class="form-input"
                  required
-                 value="{{ existing.min_gpa or '' }}" />
+                 value="{{ existing.min_gpa or '' }}"/>
         </div>
+        <div class="form-group">
+          <label class="form-label">Minimum Previous TA Rating</label>
+          <input type="number"
+                 name="minRating"
+                 min="1" max="5" step="0.1"
+                 class="form-input"
+                 placeholder="1 to 5"
+                 value="{{ existing.min_rating or '' }}"/>
+          <small class="hint-text">
+            Previous TA rating (1 = poor … 5 = excellent). Leave blank to ignore.
+          </small>
+        </div>
+      </div>
 
         <div class="form-grid" style="margin-bottom: 1.5rem; align-items: center;">
           <div class="checkbox-group">
@@ -109,18 +122,10 @@
       </div>
 
       <div class="form-grid">
-        <div class="form-group">
-          <label class="form-label">Minimum Previous TA Rating</label>
-          <input type="number"
-                 name="minRating"
-                 min="1" max="5" step="0.1"
-                 class="form-input"
-                 required
-                 value="{{ existing.min_rating or '' }}" />
-        </div>
-
-        <div class="form-group">
-          <h4 class="form-label">Preferred TA Roles <small>(pick at least one)</small></h4>
+        <div class="form-group" style="width:100%;">
+          <h4 class="form-label">Preferred TA Roles
+            <small>(pick at least one)</small>
+          </h4>
           <div class="roles-container">
             {% set roles = existing.preferred_roles if existing.preferred_roles else [] %}
             {% for role in ["Grading", "Lab Support", "Office Hours", "Leading Tutorials"] %}
@@ -133,10 +138,26 @@
               <label for="role_{{ role }}" class="checkbox-label">{{ role }}</label>
             </div>
             {% endfor %}
-            <div id="role-error" class="error-message">
-              You should select at least one role.
-            </div>
           </div>
+          <div id="role-error" class="error-message">
+            You should select at least one role.
+          </div>
+        </div>
+      </div>
+
+      {# — Requested Skills — #}
+      <div class="form-grid">
+        <div class="form-group" style="width:100%;">
+          <label class="form-label" for="requestedSkills">Requested Skills</label>
+          <input type="text"
+                 id="requestedSkills"
+                 name="requestedSkills"
+                 class="form-input"
+                 placeholder="e.g. Python, grading, lab setup"
+                 value="{{ existing.requested_skills or '' }}"/>
+          <small class="hint-text">
+            List any specific skills you’d like in your TA.
+          </small>
         </div>
       </div>
 
@@ -150,56 +171,80 @@
 </div>
 
 <script>
-  document.getElementById('select-course-btn')?.addEventListener('click', function() {
-    const select = document.getElementById('course-select');
-    if (!select.value) {
-      alert('Please select a course before proceeding.');
-      return;
-    }
-    // Redirect to the form URL for the selected course
-    const urlTemplate = "{{ url_for('instructors.instructor_requests', course_id=0) }}";
-    const selectedOption = select.options[select.selectedIndex];
-    const courseCode = encodeURIComponent(selectedOption.dataset.code);
-    const courseTitle = encodeURIComponent(selectedOption.dataset.title);
-    const targetUrl = urlTemplate.replace('0', select.value) + `?course_code=${courseCode}&course_title=${courseTitle}`;
-    window.location.href = targetUrl;
-  });
-
-  window.addEventListener('pageshow', function(event) {
-    if (event.persisted) {
-      const courseSelect = document.getElementById('course-select');
-      if (courseSelect) {
-        courseSelect.selectedIndex = 0;  // reset to "Select a course"
+document.addEventListener('DOMContentLoaded', () => {
+  // Step 1: Course selector
+  const selectBtn    = document.getElementById('select-course-btn');
+  const courseSelect = document.getElementById('course-select');
+  if (selectBtn) {
+    selectBtn.addEventListener('click', () => {
+      if (!courseSelect.value) {
+        alert('Please select a course first.');
+        return;
       }
-    }
-  });
-  
-function validateForm(evt) {
-  if (!evt.target.checkValidity()) {
-    return false;
+      const baseUrl = "{{ url_for('instructors.instructor_requests', course_id=0) }}";
+      const target  = baseUrl.replace('0', courseSelect.value);
+      const code    = encodeURIComponent(courseSelect.selectedOptions[0].dataset.code);
+      const title   = encodeURIComponent(courseSelect.selectedOptions[0].dataset.title);
+      window.location.href = `${target}?course_code=${code}&course_title=${title}`;
+    });
   }
 
-  const checkboxes = Array.from(document.querySelectorAll('input[name="roles"]'));
-  const errorDiv = document.getElementById('role-error');
-  if (!checkboxes.some(cb => cb.checked)) {
+  // Step 2: Toggle recency field
+  const mustHave  = document.getElementById('mustHaveTaken');
+  const recGroup  = document.getElementById('recently-taken-group');
+  const howRec    = document.getElementById('howRecent');
+  function toggleRecency() {
+    if (mustHave.checked) {
+      recGroup.style.display = '';
+      howRec.disabled = false;
+      howRec.required = true;
+    } else {
+      recGroup.style.display = 'none';
+      howRec.disabled = true;
+      howRec.required = false;
+      howRec.selectedIndex = 0;
+    }
+  }
+  if (mustHave) {
+    mustHave.addEventListener('change', toggleRecency);
+    toggleRecency();
+  }
+
+  // Hide role-error immediately when any role is selected
+  const roleError = document.getElementById('role-error');
+  const roleCheckboxes = document.querySelectorAll('input[name="roles"]');
+  roleCheckboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      if (document.querySelector('input[name="roles"]:checked')) {
+        roleError.classList.remove('show');
+      }
+    });
+  });
+});
+
+// Final: Form validation + confirm
+function validateForm(evt) {
+  // Let HTML5 validation run first
+  if (!evt.target.checkValidity()) return false;
+
+  // Roles check
+  const roles = Array.from(document.querySelectorAll('input[name="roles"]'));
+  if (!roles.some(cb => cb.checked)) {
+    document.getElementById('role-error').classList.add('show');
+    roles[0].focus();
     evt.preventDefault();
     errorDiv.classList.add('show');
     checkboxes[0].focus();
     return false;
-  } else {
-    errorDiv.classList.remove('show');
   }
+  document.getElementById('role-error').classList.remove('show');
 
-  const courseSelect = document.querySelector('select[name="selected_course_id"]');
-  let request_course_name;
-  if (courseSelect) {
-    request_course_name = courseSelect.options[courseSelect.selectedIndex].text;
-  } else {
-    request_course_name = "{{ course_code }} - {{ course_title }}";
-  }
-
-  const confirmMsg = "Are you sure you want to submit/update TA request for " + request_course_name + "?";
-  if (!confirm(confirmMsg)) {
+  // Confirmation dialog
+  const sel = document.getElementById('course-select');
+  const name = sel
+    ? sel.selectedOptions[0].text
+    : "{{ course_code }} – {{ course_title }}";
+  if (!confirm(`Submit TA request for ${name}?`)) {
     evt.preventDefault();
     return false;
   }
