@@ -4,7 +4,9 @@ from flask import Blueprint, render_template, request, flash, redirect, url_for
 from flask_login import login_required, current_user
 from flask_security.utils import hash_password, verify_password
 from app.extensions import db
-
+from flask import send_file, abort
+from io import BytesIO
+from app.models import User
 
 settings_bp = Blueprint('settings', __name__)
 
@@ -59,3 +61,22 @@ def settings():
             return redirect(url_for('settings.settings'))
 
     return render_template('settings.html', user=current_user)
+
+
+@settings_bp.route('/user_profile_pic/<int:user_id>')
+@login_required
+def user_profile_pic(user_id):
+    user = User.query.get(user_id)
+    if user:
+        print(f"User found: {user.email}")
+    else:
+        print("User not found")
+    if user and user.profile_picture_data:
+        print(f"Sending image, mimetype={user.profile_picture_data}")
+        return send_file(
+            BytesIO(user.profile_picture_data),
+            mimetype='image/png'
+        )
+    else:
+        print("No picture found, aborting")
+        abort(404)

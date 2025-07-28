@@ -68,11 +68,6 @@
     color: #555;
     font-size: 0.9rem;
 }
-.button-container{
-    width: 100%;
-    display: flex;
-    justify-content: center;
-}
 
 /* Checkbox tweaks */
 .checkbox-group input[type=checkbox] {
@@ -133,4 +128,18 @@
     transform: translateX(-50%);
     margin: 0;
     color: #333;
+}
+
+.profile-picture {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  margin-left: 8rem;
+}
+
+.profile-picture.placeholder {
+  background-color: #e0e0e0;
+  display: inline-block;
 }
