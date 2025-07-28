@@ -174,41 +174,81 @@
         firstCell.appendChild(box);
     });
 
-
-function saveSchedule() {
-    const assignments = [];
-    document.querySelectorAll('.scheduled').forEach(el => {
-        const cell = el.parentNode;
-        assignments.push({
-            student_id: el.dataset.id,
-            day:        cell.dataset.day,
-            hour:       cell.dataset.hour
-        });
-    });
-
-    fetch(`/coordinator/save-assignments/{{ course.id }}`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(assignments)
-    })
-    .then(response => {
-        if (response.ok) {
-            alert("Schedule saved successfully!");
-            location.reload();
-        } else {
-            alert("Error saving schedule.");
-        }
-    });
-}
-
     document.querySelectorAll('.draggable').forEach(item => {
+        const studentId = item.dataset.id;
+
         item.addEventListener('click', () => {
-            const studentId = item.dataset.id;
+            highlightStudentSchedule(studentId);
+        });
+
+        item.addEventListener('dragstart', () => {
             highlightStudentSchedule(studentId);
         });
     });
+
+
+    function saveSchedule() {
+        const assignments = [];
+        let hasConflict = false;
+        let conflicts = [];
+
+        // Clear previous errors
+        document.querySelectorAll('.conflict-error').forEach(cell => {
+            cell.classList.remove('conflict-error');
+        });
+
+        document.querySelectorAll('.scheduled').forEach(el => {
+            const cell = el.closest('.schedule-cell');
+            if (!cell) return;
+
+            const studentId = el.dataset.id;
+            const studentName = el.textContent.trim();
+            const day = parseInt(cell.dataset.day);
+            const hour = parseInt(cell.dataset.hour);
+            const isConflict = cell.classList.contains('conflict-slot');
+
+            if (isConflict) {
+                conflicts.push(`${studentName} @ ${["Mon", "Tue", "Wed", "Thu", "Fri"][day]} ${hour}:00`);
+                cell.classList.add('conflict-error');
+                hasConflict = true;
+            }
+
+            assignments.push({
+                student_id: studentId,
+                day: day,
+                hour: hour
+            });
+        });
+
+    if (hasConflict) {
+        alert("❌ Cannot save. Conflicts detected for:\n\n" + conflicts.join('\n'));
+
+        document.querySelectorAll('.scheduled').forEach(el => {
+            const cell = el.closest('.schedule-cell');
+            if (!cell) return;
+
+            if (cell.classList.contains('conflict-slot')) {
+                el.remove();
+            }
+        });
+
+        return;
+    }
+
+        fetch(`/coordinator/save-assignments/{{ course.id }}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(assignments)
+        })
+        .then(response => {
+            if (response.ok) {
+                alert("✅ Schedule saved successfully!");
+                location.reload();
+            } else {
+                alert("⚠️ Error saving schedule.");
+            }
+        });
+    }
 
     function highlightStudentSchedule(studentId) {
         document.querySelectorAll('.schedule-cell').forEach(cell => {
