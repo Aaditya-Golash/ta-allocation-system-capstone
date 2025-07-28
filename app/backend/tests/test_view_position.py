@@ -66,4 +66,30 @@ def test_offer_visible_in_candidate_home(student_auth, sample_ta_assignment):
     assert rv.status_code == 200
     assert b"Pending" in rv.data or b"TA Offer" in rv.data
 
+def test_assign_student_to_lab(auth, sample_users, sample_course, sample_lab_schedule):
+    from app.models import TAAssignment
+
+    student = sample_users['student']
+    course = sample_course['course']
+    lab = sample_lab_schedule
+
+    day_index = {
+        "Monday": 0, "Tuesday": 1, "Wednesday": 2,
+        "Thursday": 3, "Friday": 4
+    }[lab.day_of_week.name]
+
+    response = auth.post(
+        f"/coordinator/save-assignments/{course.id}",
+        json=[{
+            "student_id": student.id,
+            "day": day_index,
+            "hour": lab.start_time.hour
+        }],
+        follow_redirects=True
+    )
+
+    assert response.status_code == 200
+    assignment = TAAssignment.query.filter_by(student_id=student.id, course_id=course.id).first()
+    assert assignment is not None
+
 
