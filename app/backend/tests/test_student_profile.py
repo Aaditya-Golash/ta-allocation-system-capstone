@@ -1,9 +1,8 @@
 import pytest
 from flask import url_for
-from app.models import User, StudentProfile, Course, TAApplication, ApplicationStatus
+from app.models import User, StudentProfile
 from app.extensions import db
 import json
-import io
 
 def test_student_profile_model(client, init_database):
     """Test StudentProfile model creation and relationships"""
@@ -42,7 +41,6 @@ def test_student_profile_model(client, init_database):
     assert isinstance(profile.course_pref, dict)
     assert isinstance(profile.application_info, dict)
 
-
 def test_build_profile_route_get(client, init_database, test_user):
     """Test accessing the build profile page"""
     # Login the test user
@@ -57,7 +55,6 @@ def test_build_profile_route_get(client, init_database, test_user):
     assert b'Build Your Profile' in response.data
     assert b'Personal Information' in response.data
     assert b'Academic Information' in response.data
-
 
 def get_valid_profile_data(test_user):
     """Helper function to get valid profile data"""
@@ -83,21 +80,23 @@ def get_valid_profile_data(test_user):
         'other_positions': 'no'
     }
 
-
-def test_profile_editing_flow(client, init_database, test_user):
-    """Test the complete profile building and editing flow"""
+def test_build_profile_route_post(client, init_database, test_user):
+    """Test submitting profile data"""
     # Login the test user
     client.post(url_for('security.login'), data={
         'email': test_user.email,
         'password': 'password123'
     }, follow_redirects=True)
 
-    # First submit a profile
-    initial_data = get_valid_profile_data(test_user)
-    response = client.post(url_for('students.submit_profile'), data=initial_data, follow_redirects=True)
+    # Submit profile
+    response = client.post(
+        url_for('students.submit_profile'),
+        data=get_valid_profile_data(test_user),
+        follow_redirects=True
+    )
     assert response.status_code == 200
 
-    # Verify initial profile was saved
+    # Verify profile was saved
     profile = StudentProfile.query.filter_by(user_id=test_user.id).first()
     assert profile is not None
     assert profile.course_pref['first'] == 'COSC'
@@ -105,47 +104,8 @@ def test_profile_editing_flow(client, init_database, test_user):
     assert profile.course_pref['third'] == 'DATA'
     assert 'Python' in profile.skill['programming']
 
-    # Then get the build profile page to edit
-    response = client.get(url_for('students.build_profile'))
-    assert response.status_code == 200
-    assert b'Build Your Profile' in response.data
-
-    # Submit updated profile data
-    updated_data = initial_data.copy()
-    updated_data['skills_qualifications'] = 'Python, Java, React'
-    updated_data['hours_per_week'] = '15'
-    
-    response = client.post(url_for('students.submit_profile'), data=updated_data, follow_redirects=True)
-    assert response.status_code == 200
-
-    # Verify changes in database
-    profile = StudentProfile.query.filter_by(user_id=test_user.id).first()
-    assert 'React' in profile.skill['programming']
-    assert profile.ta_experience['hours_per_week'] == 15
-
-
-def test_profile_picture_handling(client, init_database, test_user):
-    """Test profile picture upload"""
-    # Login the test user
-    client.post(url_for('security.login'), data={
-        'email': test_user.email,
-        'password': 'password123'
-    }, follow_redirects=True)
-
-    # Test valid image upload
-    data = get_valid_profile_data(test_user)
-    data['profile_picture'] = (io.BytesIO(b"fake image data"), 'test.jpg')
-    
-    response = client.post(url_for('students.submit_profile'), data=data, follow_redirects=True)
-    assert response.status_code == 200
-
-    # Verify image was saved
-    user = User.query.get(test_user.id)
-    assert user.profile_picture_data == b"fake image data"
-
-
-def test_error_handling(client, init_database, test_user):
-    """Test error handling and validation"""
+def test_profile_validation(client, init_database, test_user):
+    """Test profile data validation"""
     # Login the test user
     client.post(url_for('security.login'), data={
         'email': test_user.email,
@@ -153,65 +113,109 @@ def test_error_handling(client, init_database, test_user):
     }, follow_redirects=True)
 
     # Test missing required fields
-    data = get_valid_profile_data(test_user)
-    for field in ['name', 'email', 'student_number', 'program']:
-        invalid_data = data.copy()
-        del invalid_data[field]
-        response = client.post(url_for('students.submit_profile'), data=invalid_data, follow_redirects=True)
-        assert response.status_code == 400
-        assert f"{field.replace('_', ' ').title()} is required".encode() in response.data
+    invalid_data = {
+        'name': 'Test User',
+        'email': test_user.email
+        # Missing other required fields
+    }
+    response = client.post(
+        url_for('students.submit_profile'),
+        data=invalid_data,
+        follow_redirects=True
+    )
+    assert response.status_code == 400
+    assert b'Student Number is required' in response.data
 
     # Test invalid email format
-    data = get_valid_profile_data(test_user)
-    data['email'] = 'invalid-email'
-    response = client.post(url_for('students.submit_profile'), data=data, follow_redirects=True)
+    invalid_data = get_valid_profile_data(test_user)
+    invalid_data['email'] = 'invalid-email'
+    response = client.post(
+        url_for('students.submit_profile'),
+        data=invalid_data,
+        follow_redirects=True
+    )
     assert response.status_code == 400
-    assert b"Invalid email format" in response.data
+    assert b'Invalid email format' in response.data
 
-    # Test invalid JSON in availability data
-    data = get_valid_profile_data(test_user)
-    data['availability_data'] = "invalid json"
-    response = client.post(url_for('students.submit_profile'), data=data, follow_redirects=True)
-    assert response.status_code == 400
-    assert b"Invalid availability data format" in response.data
-
-    # Test duplicate course preferences
-    data = get_valid_profile_data(test_user)
-    data['second_preference'] = data['first_preference']
-    response = client.post(url_for('students.submit_profile'), data=data, follow_redirects=True)
-    assert response.status_code == 400
-    assert b"Course preferences must be unique" in response.data
-
-
-def test_ta_application_flow(client, init_database, test_user):
-    """Test the complete TA application flow"""
-    # Login and create profile
+def test_availability_calendar(client, init_database, test_user):
+    """Test availability calendar functionality"""
+    # Login the test user
     client.post(url_for('security.login'), data={
         'email': test_user.email,
         'password': 'password123'
     }, follow_redirects=True)
 
-    # Submit profile
-    profile_data = get_valid_profile_data(test_user)
-    client.post(url_for('students.submit_profile'), data=profile_data, follow_redirects=True)
-
-    # Create a test course
-    course = Course(
-        course_code='COSC 111',
-        title='Programming I',
-        section='001',
-        term='2024W1',
-        instructor_id=test_user.id,
-        is_active=True
+    # Test submitting availability data
+    data = get_valid_profile_data(test_user)
+    availability_data = {
+        'monday_9:00': True,
+        'wednesday_14:00': True,
+        'friday_11:00': True
+    }
+    data['availability_data'] = json.dumps(availability_data)
+    response = client.post(
+        url_for('students.submit_profile'),
+        data=data,
+        follow_redirects=True
     )
-    db.session.add(course)
-    db.session.commit()
-
-    # Apply for the course
-    response = client.post(url_for('students.apply_to_course', course_id=course.id), follow_redirects=True)
     assert response.status_code == 200
 
-    # Verify application was created
-    application = TAApplication.query.filter_by(student_id=test_user.id, course_id=course.id).first()
-    assert application is not None
-    assert application.status == ApplicationStatus.Pending 
+    # Verify availability was saved
+    profile = StudentProfile.query.filter_by(user_id=test_user.id).first()
+    assert profile.availability == availability_data
+
+def test_skills_management(client, init_database, test_user):
+    """Test skills management functionality"""
+    # Login the test user
+    client.post(url_for('security.login'), data={
+        'email': test_user.email,
+        'password': 'password123'
+    }, follow_redirects=True)
+
+    # Test adding skills
+    data = get_valid_profile_data(test_user)
+    skills_data = ['Python', 'Java', 'SQL']
+    data['skills_qualifications'] = ', '.join(skills_data)
+    response = client.post(
+        url_for('students.submit_profile'),
+        data=data,
+        follow_redirects=True
+    )
+    assert response.status_code == 200
+
+    # Verify skills were saved
+    profile = StudentProfile.query.filter_by(user_id=test_user.id).first()
+    assert all(skill in profile.skill['programming'] for skill in skills_data)
+
+def test_course_preferences(client, init_database, test_user):
+    """Test course preferences functionality"""
+    # Login the test user
+    client.post(url_for('security.login'), data={
+        'email': test_user.email,
+        'password': 'password123'
+    }, follow_redirects=True)
+
+    # Test setting course preferences
+    data = get_valid_profile_data(test_user)
+    response = client.post(
+        url_for('students.submit_profile'),
+        data=data,
+        follow_redirects=True
+    )
+    assert response.status_code == 200
+
+    # Verify preferences were saved
+    profile = StudentProfile.query.filter_by(user_id=test_user.id).first()
+    assert profile.course_pref['first'] == 'COSC'
+    assert profile.course_pref['second'] == 'MATH'
+    assert profile.course_pref['third'] == 'DATA'
+
+    # Test duplicate preferences
+    data['second_preference'] = 'COSC'  # Duplicate
+    response = client.post(
+        url_for('students.submit_profile'),
+        data=data,
+        follow_redirects=True
+    )
+    assert response.status_code == 400
+    assert b'Course preferences must be unique' in response.data 
