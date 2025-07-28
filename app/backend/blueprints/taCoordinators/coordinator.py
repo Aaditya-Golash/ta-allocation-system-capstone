@@ -540,7 +540,12 @@ def schedule(course_id):
         .all()
     )
 
-    existing_assignments = TAAssignment.query.filter_by(course_id=course.id).all()
+    existing_assignments = (
+        TAAssignment.query
+        .filter_by(course_id=course.id)
+        .filter(TAAssignment.status == AssignmentStatus.Accepted or TAAssignment.status == AssignmentStatus.Pending)
+        .all()
+    )
 
     assignments_data = []
     for a in existing_assignments:
