@@ -456,6 +456,30 @@ def schedule(course_id):
 
     existing_assignments = TAAssignment.query.filter_by(course_id=course.id).all()
 
+    assignments_data = []
+    for a in existing_assignments:
+        student = User.query.get(a.student_id)
+
+        if a.assigned_day is not None and a.assigned_hour is not None:
+            assignments_data.append({
+                'student_id': a.student_id,
+                'student_name': f"{student.firstname} {student.lastname}",
+                'day_index': a.assigned_day,
+                'assigned_hour': a.assigned_hour,
+            })
+        else:
+            lab = LabSchedule.query.filter_by(course_id=a.course_id, section=a.lab_section).first()
+            if not lab:
+                continue
+            assignments_data.append({
+                'student_id': a.student_id,
+                'student_name': f"{student.firstname} {student.lastname}",
+                'day_index': DAY_TO_INDEX.get(lab.day_of_week),
+                'assigned_hour': lab.start_time.hour,
+            })
+
+
+
     return render_template(
         'coordinator/schedule.html',
         course=course,
@@ -466,7 +490,7 @@ def schedule(course_id):
         no_preference=no_preference,
         display_year=display_year,
         student_schedules=student_schedule_map,
-        existing_assignments=existing_assignments,
+        existing_assignments=assignments_data,
         assignments=assignments
 
     )
