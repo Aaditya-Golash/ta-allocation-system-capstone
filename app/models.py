@@ -123,6 +123,16 @@ class StudentDepartmentPreference(db.Model):
 
     student = db.relationship('User', backref='department_preferences')
 
+class Semester(db.Model):
+    __tablename__ = "semesters"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    name = Column(String(50), nullable=False, unique=True)
+    start_date = Column(Date, nullable=False)
+    end_date = Column(Date, nullable=False)
+
+    lab_schedules = relationship("LabSchedule", back_populates="semester")
+
 class Course(db.Model):
     __tablename__ = "courses"
     __table_args__ = (UniqueConstraint("course_code", "term", "section", name="uix_course_term_section"),)
