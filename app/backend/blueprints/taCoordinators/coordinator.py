@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
-from app.models import DayOfWeek, StudentDepartmentPreference, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole
+from app.models import DayOfWeek, StudentDepartmentPreference, StudentSchedule, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole
 from flask_login import current_user
 from flask_security import auth_required
 from sqlalchemy.orm import joinedload
@@ -386,7 +386,6 @@ def schedule(course_id):
         .all()
     )
 
-   # Avoid duplicates by grouping each (app, student) only once
     seen = set()
     grouped = {}
 
@@ -437,6 +436,17 @@ def schedule(course_id):
         for h in range(st.hour, et.hour + (1 if et.minute > 0 else 0)):
             available_slots.add((di, h))
 
+    all_schedules = StudentSchedule.query.all()
+    student_schedule_map = {}
+
+    for sched in all_schedules:
+        student_schedule_map.setdefault(sched.student_id, []).append({
+            'day': sched.day_of_week,
+            'start': sched.start_time.strftime('%H:%M'),
+            'end': sched.end_time.strftime('%H:%M')
+        })
+
+
     return render_template(
         'coordinator/schedule.html',
         course=course,
@@ -445,7 +455,8 @@ def schedule(course_id):
         second_choices=second_choices,
         third_choices=third_choices,
         no_preference=no_preference,
-        display_year=display_year
+        display_year=display_year,
+        student_schedules=student_schedule_map
     )
 
 @ta_coordinators_bp.route('/applicant/<int:user_id>')
