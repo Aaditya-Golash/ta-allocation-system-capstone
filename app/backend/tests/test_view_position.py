@@ -1,5 +1,6 @@
 import pytest
-from app.models import AssignmentStatus, TAAssignment, db
+from app.models import AssignmentStatus, DayOfWeek, TAAssignment, db
+from datetime import time, date
 
 @pytest.fixture
 def student_auth(client):
@@ -92,4 +93,50 @@ def test_assign_student_to_lab(auth, sample_users, sample_course, sample_lab_sch
     assignment = TAAssignment.query.filter_by(student_id=student.id, course_id=course.id).first()
     assert assignment is not None
 
+def test_assign_multiple_labs(auth, sample_users, sample_course):
+    from app.models import LabSchedule, TAAssignment
 
+    course = sample_course['course']
+    student = sample_users['student']
+
+    lab1 = LabSchedule(
+        course_id=course.id,
+        section="LabA",
+        day_of_week=DayOfWeek.Tuesday,
+        start_time=time(9, 0),
+        end_time=time(10, 0),
+        term_code="2025W2"
+    )
+
+    lab2 = LabSchedule(
+        course_id=course.id,
+        section="LabB",
+        day_of_week=DayOfWeek.Wednesday,
+        start_time=time(11, 0),
+        end_time=time(12, 0),
+        term_code="2025W2"
+    )
+
+    db.session.add_all([lab1, lab2])
+    db.session.commit()
+
+    for lab in (lab1, lab2):
+        day_index = {
+            "Monday": 0, "Tuesday": 1, "Wednesday": 2,
+            "Thursday": 3, "Friday": 4
+        }[lab.day_of_week.name]
+
+        response = auth.post(
+            f"/coordinator/save-assignments/{course.id}",
+            json=[{
+                "student_id": student.id,
+                "day": day_index,
+                "hour": lab.start_time.hour
+            }],
+            follow_redirects=True
+        )
+
+        assert response.status_code == 200
+
+    assignments = TAAssignment.query.filter_by(student_id=student.id, course_id=course.id).all()
+    assert len(assignments) == 2
