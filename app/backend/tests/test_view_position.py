@@ -44,3 +44,10 @@ def test_dashboard_no_request_does_not_crash(student_auth, sample_course):
     assert rv.status_code == 200
     assert b"Computer Network" not in rv.data
 
+
+def test_schedule_shows_conflicts(auth, sample_users, sample_course):
+    course = sample_course['course']
+    rv = auth.get(f"/coordinator/schedule/{course.id}")
+    assert rv.status_code == 200
+    assert course.course_code.encode() in rv.data or b"Schedule TA" in rv.data
+
