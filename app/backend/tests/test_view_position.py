@@ -11,6 +11,17 @@ def student_auth(client):
     assert rv.status_code == 200
     return client
 
+@pytest.fixture
+def auth(client, sample_users):
+    scheduler = sample_users['coordinator']
+    response = client.post(
+        "/login",
+        data={"email": "coordinatortas@gmail.com", "password": "password"},
+        follow_redirects=True
+    )
+    assert response.status_code == 200
+    return client
+
 def test_view_assigned_lab_slots(student_auth, sample_ta_assignment):
     rv = student_auth.get(f"/students/position/{sample_ta_assignment.course_id}")
     assert rv.status_code == 200
@@ -26,3 +37,10 @@ def test_accept_assigned_lab_slot(student_auth, sample_ta_assignment):
     assert response.status_code == 200
     updated = TAAssignment.query.get(sample_ta_assignment.id)
     assert updated.status == AssignmentStatus.Accepted
+
+def test_dashboard_no_request_does_not_crash(student_auth, sample_course):
+    course_2 = sample_course["course_2"]
+    rv = student_auth.get("/students/dashboard")
+    assert rv.status_code == 200
+    assert b"Computer Network" not in rv.data
+
