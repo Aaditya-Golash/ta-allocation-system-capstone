@@ -1,5 +1,5 @@
 import secrets
-from app.models import StudentDepartmentPreference, db 
+from app.models import StudentDepartmentPreference, StudentSchedule, db 
 from datetime import time, date, datetime, timezone
 from app.models import (
     User, Role, UserRole, Course, CourseSchedule, LabSchedule, TARequest,
@@ -93,6 +93,32 @@ def seed():
 
         db.session.add_all(department_preferences)
         db.session.commit()
+
+        student_schedules = [
+            StudentSchedule(student_id=users[0].id, day_of_week='Monday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[0].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[0].id, day_of_week='Friday', start_time=time(14, 0), end_time=time(15, 30)),
+
+            StudentSchedule(student_id=users[8].id, day_of_week='Tuesday', start_time=time(11, 0), end_time=time(12, 30)),
+            StudentSchedule(student_id=users[8].id, day_of_week='Thursday', start_time=time(13, 0), end_time=time(14, 30)),
+            StudentSchedule(student_id=users[8].id, day_of_week='Friday', start_time=time(10, 0), end_time=time(11, 30)),
+
+            StudentSchedule(student_id=users[9].id, day_of_week='Monday', start_time=time(15, 0), end_time=time(16, 30)),
+            StudentSchedule(student_id=users[9].id, day_of_week='Wednesday', start_time=time(13, 0), end_time=time(14, 30)),
+            StudentSchedule(student_id=users[9].id, day_of_week='Thursday', start_time=time(8, 0), end_time=time(9, 30)),
+
+            StudentSchedule(student_id=users[10].id, day_of_week='Monday', start_time=time(10, 0), end_time=time(12, 0)),
+            StudentSchedule(student_id=users[10].id, day_of_week='Tuesday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[10].id, day_of_week='Thursday', start_time=time(15, 0), end_time=time(17, 0)),
+
+            StudentSchedule(student_id=users[11].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[11].id, day_of_week='Friday', start_time=time(11, 0), end_time=time(12, 30)),
+            StudentSchedule(student_id=users[11].id, day_of_week='Tuesday', start_time=time(14, 0), end_time=time(15, 30)),
+        ]
+
+        db.session.add_all(student_schedules)
+        db.session.commit()
+
 
         # 3. Insert terms
         terms = [
