@@ -50,25 +50,23 @@ def settings():
             old = request.form.get('old_password')
             new = request.form.get('new_password')
             confirm = request.form.get('confirm_password')
-
-            if old == new:
-                flash('New password cannot be the same as the old password.', 'error')
-                return redirect(url_for('settings.settings'))
-
+            errors = []
             if not current_user.password:
-                flash('Stored password is missing or invalid.', 'error')
-                return redirect(url_for('settings.settings'))
+                errors.append("Stored password is missing or invalid.")
+            elif not verify_password(old, current_user.password):
+                errors.append("Old password incorrect.")
+            elif old == new:
+                errors.append("New password cannot be the same as the old password.")
+            elif new != confirm:
+                errors.append("New passwords do not match.")
+            elif len(new) < 8:
+                errors.append("Password must be at least 8 characters long.")
+            elif not PASSWORD_REGEX.match(new):
+                errors.append("Password must contain at least one digit, one lowercase letter, one uppercase letter, and one special character.")
 
-            if not verify_password(old, current_user.password):
-                flash('Old password incorrect.', 'error')
-                return redirect(url_for('settings.settings'))
-
-            if new != confirm:
-                flash('New passwords do not match.', 'error')
-                return redirect(url_for('settings.settings'))
-            
-            if not PASSWORD_REGEX.match(new):
-                flash("Password must contain at least one digit, one lowercase letter, one uppercase letter, and one special character.", 'error')
+            if errors:
+                for e in errors:
+                    flash(e, 'error')
                 return redirect(url_for('settings.settings'))
 
             current_user.password = hash_password(new)
