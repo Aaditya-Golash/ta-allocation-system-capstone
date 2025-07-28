@@ -856,21 +856,35 @@ def manage_course():
 def save_schedule_assignments(course_id):
     data = request.get_json()
 
-    TAAssignment.query.filter_by(course_id=course_id, lab_section="AutoSchedule").delete()
+    schedules = LabSchedule.query.filter_by(course_id=course_id).all()
+    slot_to_section = {}
+    for lab in schedules:
+        di = DAY_TO_INDEX.get(lab.day_of_week)
+        if di is None:
+            continue
+        st = lab.start_time.hour
+        et = lab.end_time.hour + (1 if lab.end_time.minute > 0 else 0)
+        for h in range(st, et):
+            slot_to_section[(di, h)] = lab.section
 
     for entry in data:
         student_id = int(entry['student_id'])
         hour = int(entry['hour'])
         day = int(entry['day'])
+        lab_section = slot_to_section.get((day, hour))
+
+        lab = LabSchedule.query.filter_by(course_id=course_id, section=lab_section).first()
+        assignment_start_date = lab.term.start_date
+        assignment_end_date = lab.term.end_date
 
         assignment = TAAssignment(
             student_id=student_id,
             course_id=course_id,
-            lab_section="AutoSchedule",  # Still marks these as scheduler-made
+            lab_section=lab_section,
             scheduler_id=current_user.id,
             staff_email=current_user.email,
-            assignment_start_date=date.today(),
-            assignment_end_date=date(2025, 12, 31),
+            assignment_start_date=assignment_start_date,
+            assignment_end_date=assignment_end_date,
             is_active=True,
             auto_expire=False,
             expired_by_admin=False,
