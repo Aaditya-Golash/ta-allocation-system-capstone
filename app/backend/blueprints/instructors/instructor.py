@@ -107,7 +107,7 @@ def instructor_requests(course_id):
         course = Course.query.get(course_id)
 
         try:
-            course_id = int(cid)
+            course_id = int(course_id_str)
         except (TypeError, ValueError):
             try:
                 course_id = int(request.form.get('selected_course_id', 0))
@@ -284,7 +284,7 @@ def ta_reviews(ta_id, course_id):
             rating=int(overall) if overall else None,
             review_details=review_details,
             is_active=True
-        ).first()
+        )
         if assignment:
             review = TAReview(
                 student_id       = ta.id,

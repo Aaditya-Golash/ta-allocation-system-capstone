@@ -357,9 +357,9 @@ def sample_lab_schedules(app, sample_course):
     course2 = sample_course['course_2']
 
     schedules = [
-        LabSchedule(course_id=course1.id, section="001", day_of_week="Monday", start_time=time(9, 0), end_time=time(11, 0)),
-        LabSchedule(course_id=course1.id, section="002", day_of_week="Friday", start_time=time(13, 0), end_time=time(15, 0)),
-        LabSchedule(course_id=course2.id, section="001", day_of_week="Tuesday", start_time=time(10, 0), end_time=time(12, 0)),
+        LabSchedule(course_id=course1.id, section="001", day_of_week="Monday", start_time=time(9, 0), end_time=time(11, 0), term_code="2025W2"),
+        LabSchedule(course_id=course1.id, section="002", day_of_week="Friday", start_time=time(13, 0), end_time=time(15, 0), term_code="2025W2"),
+        LabSchedule(course_id=course2.id, section="001", day_of_week="Tuesday", start_time=time(10, 0), end_time=time(12, 0), term_code="2025W2"),
     ]
     db.session.add_all(schedules)
     db.session.commit()
