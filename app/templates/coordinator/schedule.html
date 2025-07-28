@@ -124,25 +124,34 @@
             const day    = parseInt(cell.dataset.day, 10);
             const hour0  = parseInt(cell.dataset.hour, 10);
 
-            // remove any previous placement
-            document.querySelectorAll(`.scheduled[data-id="${userId}"]`)
-                .forEach(old => old.remove());
+            // Check if this student is already in this exact slot
+            if (cell.querySelector(`.scheduled[data-id="${userId}"]`)) {
+                return;  // Already here, do nothing
+            }
 
             // determine span length
             let span = 0;
             while (
                 availableSlots.some(([d,h]) => d === day && h === hour0 + span)
-                ) {
+            ) {
                 span++;
             }
 
-            // clear out any old boxes in the span, but leave the "available" class intact
+            // clear out any old boxes in the span (but not other student assignments)
             for (let i = 0; i < span; i++) {
-                const h      = hour0 + i;
+                const h = hour0 + i;
                 const target = document.querySelector(
                     `.schedule-cell[data-day="${day}"][data-hour="${h}"]`
                 );
-                if (target) target.innerHTML = '';
+                if (target && target.dataset.day === String(day) && target.dataset.hour === String(h)) {
+                    if (
+                        target.children.length === 1 &&
+                        target.querySelector(`.scheduled[data-id="${userId}"]`)
+                    ) {
+                        // only clear if it's the same student — prevents clearing others
+                        target.innerHTML = '';
+                    }
+                }
             }
 
             // only append the box in the first cell
