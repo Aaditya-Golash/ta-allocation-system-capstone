@@ -74,6 +74,10 @@ def seed():
             StudentDepartmentPreference(student_id=users[0].id, department_code='STAT', rank=2),
             StudentDepartmentPreference(student_id=users[0].id, department_code='MATH', rank=3),
 
+            StudentDepartmentPreference(student_id=users[4].id, department_code='COSC', rank=1),
+            StudentDepartmentPreference(student_id=users[4].id, department_code='STAT', rank=2),
+            StudentDepartmentPreference(student_id=users[4].id, department_code='MATH', rank=3),
+
             StudentDepartmentPreference(student_id=users[8].id, department_code='COSC', rank=1),
             StudentDepartmentPreference(student_id=users[8].id, department_code='MATH', rank=2),
             StudentDepartmentPreference(student_id=users[8].id, department_code='PHYS', rank=3),
