@@ -28,6 +28,9 @@ def save_student_profile(user_id, form_data, transcript_file=None):
     form_data: dict from build_profile form
     transcript_file: optional FileStorage for 'transcript_upload'
     """
+    
+    current_app.logger.info(f"Form data received for user {user_id}: {form_data}")
+
     profile = get_student_profile(user_id)
     if not profile:
         profile = StudentProfile(user_id=user_id)
@@ -74,8 +77,10 @@ def save_student_profile(user_id, form_data, transcript_file=None):
     availability_str = form_data.get('availability_data', '{}')
     try:
         profile.availability = json.loads(availability_str)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, TypeError):
+        current_app.logger.warning(f"Invalid availability_data for user {user_id}: {availability_str}")
         profile.availability = {}
+
 
     # Final Exam (optional)
     profile.final_exam_avail = form_data.get('final_exam_availability', '')

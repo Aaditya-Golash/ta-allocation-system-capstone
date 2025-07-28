@@ -321,7 +321,7 @@ def build_profile():
             'second_preference': profile_obj.course_pref.get('second') if profile_obj.course_pref else "",
             'third_preference': profile_obj.course_pref.get('third') if profile_obj.course_pref else "",
             'previous_ta_experience': profile_obj.ta_experience.get("details", "") if profile_obj.ta_experience else "",
-            'skills_qualifications': ", ".join(profile_obj.skill.get("programming", [])) if profile_obj.skill else "",
+            'skills_qualifications': ", ".join(profile_obj.skill) if profile_obj.skill else "",
             'position_type': profile_obj.application_info.get('position_type') if profile_obj.application_info else "",
             'term_applying': profile_obj.application_info.get('term_applying') if profile_obj.application_info else "",
             'hours_per_week': profile_obj.application_info.get('hours_per_week') if profile_obj.application_info else "",
@@ -366,7 +366,9 @@ def submit_profile():
     user_id = current_user.id
 
     # Save student profile
-    profile = save_student_profile(user_id, form_data, files)
+    transcript = request.files.get('transcript_upload')
+    profile = save_student_profile(user_id, form_data, transcript)
+
 
     # Save availability (if present)
     availability_json = form_data.get('availability_data', '{}')
