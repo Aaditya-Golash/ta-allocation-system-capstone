@@ -1,7 +1,7 @@
 import os
 from flask import current_app
 from werkzeug.utils import secure_filename
-from app.models import StudentProfile, StudentAvailability
+from app.models import StudentProfile, StudentAvailability, Course
 from app.extensions import db
 from datetime import datetime, timedelta
 import json
@@ -49,7 +49,7 @@ def save_student_profile(user_id, form_data, transcript_file=None):
 
     skills_raw = form_data.get('skills_qualifications', '')
     skills_list = [s.strip() for s in skills_raw.split(",") if s.strip()]
-    profile.skill = {"programming": skills_list}
+    profile.skill = skills_list
 
     # Ranked Preferences
     profile.course_pref = {
@@ -127,3 +127,9 @@ def save_student_availability(user_id, availability_data):
     db.session.commit()
     return True
 
+def get_all_terms():
+    """
+    Retrieve a list of distinct academic terms from the Course table.
+    """
+    terms = db.session.query(Course.term).distinct().order_by(Course.term.desc()).all()
+    return [t[0] for t in terms if t[0]]

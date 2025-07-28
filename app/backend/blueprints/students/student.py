@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, date
 from app.backend.notifications_service import notify_user
 import json
 from app.backend.blueprints.students.services import (
-    get_student_profile, save_student_profile, save_student_availability
+    get_student_profile, save_student_profile, save_student_availability, get_all_terms
 )
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
@@ -289,11 +289,11 @@ def build_profile():
     """Handle build/edit profile page."""
     if request.method == 'POST':
         try:
-            form       = request.form.to_dict()
+            form = request.form.to_dict()
             transcript = request.files.get('transcript_upload')
 
+            # Save student profile and availability
             save_student_profile(current_user.id, form, transcript)
-
             availability = json.loads(form.get('availability_data', '{}'))
             save_student_availability(current_user.id, availability)
 
@@ -305,39 +305,45 @@ def build_profile():
             flash("Error saving profile. Please try again.", "error")
             return redirect(url_for('students.build_profile'))
 
+    # Fetch current student profile
     profile_obj = get_student_profile(current_user.id)
     if profile_obj:
         profile = {
-            'name':                      profile_obj.name,
-            'email':                     current_user.email,
-            'student_number':            profile_obj.student_number,
-            'employee_id':               profile_obj.employee_id,
-            'year_of_study':             profile_obj.year_of_study,
-            'program':                   profile_obj.program,
-            'degree':                    profile_obj.degree,
-            'faculty':                   profile_obj.faculty,
-            'first_preference':          profile_obj.course_pref.get('first'),
-            'second_preference':         profile_obj.course_pref.get('second'),
-            'third_preference':          profile_obj.course_pref.get('third'),
-            'previous_ta_experience':    profile_obj.ta_experience,
-            'skills_qualifications':     profile_obj.skill,
-            'position_type':             profile_obj.application_info.get('position_type'),
-            'term_applying':             profile_obj.application_info.get('term_applying'),
-            'hours_per_week':            profile_obj.application_info.get('hours_per_week'),
-            'resides_in_kelowna':        profile_obj.application_info.get('resides_in_kelowna'),
-            'residence_status':          profile_obj.application_info.get('residence_status'),
-            'full_time_student':         profile_obj.application_info.get('full_time_student'),
-            'other_positions':           profile_obj.application_info.get('other_positions'),
-            'other_positions_description': profile_obj.application_info.get('other_positions_description'),
-            'availability_data':         json.dumps(profile_obj.availability or {}),
-            'final_exam_availability':   profile_obj.final_exam_avail,
-            'exam_period_details':       profile_obj.exam_details,
-            'transcript_filename':       profile_obj.transcript_filename,
+            'name': profile_obj.name,
+            'email': current_user.email,
+            'student_number': profile_obj.student_number,
+            'employee_id': profile_obj.employee_id,
+            'year_of_study': profile_obj.year_of_study,
+            'program': profile_obj.program,
+            'degree': profile_obj.degree,
+            'faculty': profile_obj.faculty,
+            'first_preference': profile_obj.course_pref.get('first') if profile_obj.course_pref else "",
+            'second_preference': profile_obj.course_pref.get('second') if profile_obj.course_pref else "",
+            'third_preference': profile_obj.course_pref.get('third') if profile_obj.course_pref else "",
+            'previous_ta_experience': profile_obj.ta_experience.get("details", "") if profile_obj.ta_experience else "",
+            'skills_qualifications': ", ".join(profile_obj.skill.get("programming", [])) if profile_obj.skill else "",
+            'position_type': profile_obj.application_info.get('position_type') if profile_obj.application_info else "",
+            'term_applying': profile_obj.application_info.get('term_applying') if profile_obj.application_info else "",
+            'hours_per_week': profile_obj.application_info.get('hours_per_week') if profile_obj.application_info else "",
+            'resides_in_kelowna': profile_obj.application_info.get('resides_in_kelowna') if profile_obj.application_info else "",
+            'residence_status': profile_obj.application_info.get('residence_status') if profile_obj.application_info else "",
+            'full_time_student': profile_obj.application_info.get('full_time_student') if profile_obj.application_info else "",
+            'other_positions': profile_obj.application_info.get('other_positions') if profile_obj.application_info else "",
+            'other_positions_description': profile_obj.application_info.get('other_positions_description') if profile_obj.application_info else "",
+            'availability_data': json.dumps(profile_obj.availability or {}),
+            'final_exam_availability': profile_obj.final_exam_avail,
+            'exam_period_details': profile_obj.exam_details,
+            'transcript_filename': profile_obj.transcript_filename,
         }
         is_editing = True
     else:
-        profile    = {}
+        profile = {}
         is_editing = False
+
+    # Get distinct terms from the Course table for dropdown
+    # terms = db.session.query(Course.term).distinct().order_by(Course.term.desc()).all()
+    # terms_list = [t[0] for t in terms if t[0]]
+    terms_list = get_all_terms()
 
     hide_sidebar = False
     return render_template(
@@ -345,7 +351,8 @@ def build_profile():
         user=current_user,
         profile=profile,
         is_editing=is_editing,
-        hide_sidebar=hide_sidebar
+        hide_sidebar=hide_sidebar,
+        terms=terms_list
     )
 
 

@@ -237,13 +237,13 @@
                 <div class="form-group">
                     <label for="term_applying">Term Applying For *</label>
                     <select id="term_applying" name="term_applying" required>
-                        <option value="">Select Term</option>
-                        <option value="Fall 2024">Fall 2024</option>
-                        <option value="Winter 2025">Winter 2025</option>
-                        <option value="Summer 2025">Summer 2025</option>
+                        <option value="">-- Select Term --</option>
+                        {% for term in terms %}
+                            <option value="{{ term }}" {% if profile.term_applying == term %}selected{% endif %}>{{ term }}</option>
+                        {% endfor %}
                     </select>
                 </div>
-                
+
                 <div class="form-group">
                     <label for="hours_per_week">Number of Hours Available Per Week *</label>
                     <input type="number" id="hours_per_week" name="hours_per_week" min="1" max="12" 
