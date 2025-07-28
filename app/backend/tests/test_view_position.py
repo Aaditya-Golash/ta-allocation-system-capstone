@@ -1,4 +1,5 @@
 import pytest
+from app.models import AssignmentStatus, TAAssignment
 
 @pytest.fixture
 def student_auth(client):
@@ -13,3 +14,15 @@ def student_auth(client):
 def test_view_assigned_lab_slots(student_auth, sample_ta_assignment):
     rv = student_auth.get(f"/students/position/{sample_ta_assignment.course_id}")
     assert rv.status_code == 200
+
+def test_accept_assigned_lab_slot(student_auth, sample_ta_assignment):
+    assert sample_ta_assignment.status == AssignmentStatus.Pending
+
+    response = student_auth.post(
+        f"/students/accept-offer/{sample_ta_assignment.id}",
+        follow_redirects=True
+    )
+
+    assert response.status_code == 200
+    updated = TAAssignment.query.get(sample_ta_assignment.id)
+    assert updated.status == AssignmentStatus.Accepted
