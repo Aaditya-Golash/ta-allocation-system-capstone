@@ -36,10 +36,14 @@
                         <td>{{ a.lab_time }}</td>
                         <td>
                             {% if a.status == 'Pending' %}
-                                <form method="POST" action="{{ url_for('students.accept_lab_offer', assignment_id=a.assignment_id) }}" style="display:inline;">
+                                <form method="POST"
+                                    action="{{ url_for('students.accept_lab_offer', assignment_id=a.assignment_id) }}"
+                                    onsubmit="return confirm('Are you sure you want to accept this lab offer?');">
                                     <button type="submit" class="btn-primary btn-small">Accept</button>
                                 </form>
-                                <form method="POST" action="{{ url_for('students.decline_lab_offer', assignment_id=a.assignment_id) }}" style="display:inline;">
+                                <form method="POST"
+                                    action="{{ url_for('students.decline_lab_offer', assignment_id=a.assignment_id) }}"
+                                    onsubmit="return confirm('Are you sure you want to decline this lab offer?');">
                                     <button type="submit" class="btn-secondary btn-small">Decline</button>
                                 </form>
                             {% elif a.status == 'Accepted' %}
