@@ -446,6 +446,14 @@ def schedule(course_id):
             'end': sched.end_time.strftime('%H:%M')
         })
 
+    assignments = (
+        db.session.query(TAAssignment, User)
+        .join(User, TAAssignment.student_id == User.id)
+        .filter(TAAssignment.course_id == course.id)
+        .all()
+    )
+
+    existing_assignments = TAAssignment.query.filter_by(course_id=course.id).all()
 
     return render_template(
         'coordinator/schedule.html',
@@ -456,7 +464,10 @@ def schedule(course_id):
         third_choices=third_choices,
         no_preference=no_preference,
         display_year=display_year,
-        student_schedules=student_schedule_map
+        student_schedules=student_schedule_map,
+        existing_assignments=existing_assignments,
+        assignments=assignments
+
     )
 
 @ta_coordinators_bp.route('/applicant/<int:user_id>')
