@@ -123,15 +123,6 @@ class StudentDepartmentPreference(db.Model):
 
     student = db.relationship('User', backref='department_preferences')
 
-class Semester(db.Model):
-    __tablename__ = "semesters"
-
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    name = Column(String(50), nullable=False, unique=True)
-    start_date = Column(Date, nullable=False)
-    end_date = Column(Date, nullable=False)
-
-    lab_schedules = relationship("LabSchedule", back_populates="semester")
 
 class Course(db.Model):
     __tablename__ = "courses"
@@ -184,9 +175,10 @@ class LabSchedule(db.Model):
     day_of_week = Column(Enum(DayOfWeek), nullable=False)
     start_time = Column(Time, nullable=False)
     end_time = Column(Time, nullable=False)
+    term_code = db.Column(db.String(10), db.ForeignKey("terms.code"), nullable=False)
+    term = db.relationship("Term", backref="lab_schedules")
 
     course = relationship("Course", back_populates="lab_schedules")
-    semester = relationship("Semester", back_populates="lab_schedules")
 
 class StudentSchedule(db.Model):
     __tablename__ = 'student_schedule'
