@@ -1,7 +1,6 @@
 import pytest
 from datetime import time
-from app.backend.blueprints.taCoordinators.services import parse_time_range
-
+from app.backend.blueprints.taCoordinators.services import parse_time_range, allowed_file
 # --- fixtures and test setup ---#
 
 @pytest.fixture(autouse=True)
@@ -25,6 +24,23 @@ def auth(client, sample_users):
     assert rv.status_code == 200
     return client
 
+#===== ALLOWED_FILE TESTS =====#
+
+# Tests allowed filenames
+
+
+# parameters for test
+@pytest.mark.parametrize("filename, expected_result", [
+    ("2025W-UBCO.csv", True),
+    ("CSV_of_courses.csv", True),
+    ("NotACSV.pdf", False),
+    ("DisguisedFile.csv.exe", False),
+    ("Not Even a File", False)
+])
+def test_allowed_file(filename, expected_result):
+    assert allowed_file(filename) == expected_result
+
+
 
 #===== PARSE_TIME_RANGE TESTS =====#
 
@@ -47,7 +63,6 @@ def test_parse_time_range_valid(input_str, expected_start, expected_end):
 
 # parameters for test
 @pytest.mark.parametrize("invalid_input", [
-    "5:00 - 6:00 p.m.", # missing am/pm
     "5:00 p.m. 6:00 p.m.", # missing hyphen
     "invalid string", # improper format
     "", # empty string
@@ -56,6 +71,7 @@ def test_parse_time_range_invalid(invalid_input):
     with pytest.raises(ValueError, match="Invalid input"):
         parse_time_range(invalid_input)
 
+# specific test for missig am/pm marker
 def test_parse_time_missing_ampm():
     with pytest.raises(ValueError, match="Both start and end times must have an 'a.m.' or 'p.m.'"):
-        parse_time_range()
+        parse_time_range("5:00 - 6:00 p.m.")
