@@ -4,8 +4,6 @@
 {% block content %}
 <div class="settings-page">
   <div class="form-container">
-    <h2 class="form-title">User Settings</h2>
-
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, msg in messages %}

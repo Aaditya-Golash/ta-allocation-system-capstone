@@ -1,7 +1,7 @@
 /* Settings page: full-width, no scroll inside the form container */
 .settings-page {
     width: 100%;
-    padding: 2rem;
+    padding: 1rem;
     overflow: visible;     /* ensure no inner scrollbars */
 }
 
