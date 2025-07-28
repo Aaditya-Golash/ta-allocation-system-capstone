@@ -1,6 +1,8 @@
 import pytest
+import os
+from flask import current_app
 from datetime import time
-from app.backend.blueprints.taCoordinators.services import parse_time_range, allowed_file
+from app.backend.blueprints.taCoordinators.services import parse_time_range, allowed_file, cleanup_temp_file
 # --- fixtures and test setup ---#
 
 @pytest.fixture(autouse=True)
@@ -24,10 +26,10 @@ def auth(client, sample_users):
     assert rv.status_code == 200
     return client
 
+
 #===== ALLOWED_FILE TESTS =====#
 
 # Tests allowed filenames
-
 
 # parameters for test
 @pytest.mark.parametrize("filename, expected_result", [
@@ -40,6 +42,25 @@ def auth(client, sample_users):
 def test_allowed_file(filename, expected_result):
     assert allowed_file(filename) == expected_result
 
+
+#===== CLEANUP_TEMP_FILE TESTS =====#
+
+# Tests if the method removes the file
+
+def test_cleanup_temp_file(app):
+    with app.app_context():
+        target_directory = current_app.config['UPLOAD_FOLDER']
+        file_name = "new_file.csv"
+
+        full_path = os.path.join(target_directory, file_name)
+
+        open(full_path, 'x')
+
+        assert os.path.exists(full_path)
+
+        cleanup_temp_file(file_name)
+
+        assert not os.path.exists(full_path)
 
 
 #===== PARSE_TIME_RANGE TESTS =====#
