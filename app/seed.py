@@ -140,14 +140,14 @@ def seed():
         # 4. Insert courses
         courses = [
             Course(course_code='COSC101', title='Intro to Programming', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC222', title='Data Structures', term='2025W2', section='001', instructor_id=users[0].id, category='Computer Science'),
+            Course(course_code='COSC222', title='Data Structures', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
             Course(course_code='COSC304', title='Intro to Databases', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
             Course(course_code='STAT121', title='Elementary Statistics', term='2025W2', section='001', instructor_id=users[5].id, category='Statistics'),
             Course(course_code='STAT203', title='Statistics for Life Sciences', term='2025W2', section='001', instructor_id=users[1].id, category='Statistics'),
-            Course(course_code='MATH100', title='Differential Calculus', term='2025W2', section='001', instructor_id=users[0].id, category='Mathematics'),
+            Course(course_code='MATH100', title='Differential Calculus', term='2025W2', section='001', instructor_id=users[1].id, category='Mathematics'),
             Course(course_code='MATH221', title='Matrix Algebra', term='2025W2', section='001', instructor_id=users[5].id, category='Mathematics'),
             Course(course_code='MATH317', title='Probability and Statistics', term='2025W2', section='001', instructor_id=users[1].id, category='Mathematics'),
-            Course(course_code='PHYS111', title='Introductory Physics I', term='2025W2', section='001', instructor_id=users[0].id, category='Physics'),
+            Course(course_code='PHYS111', title='Introductory Physics I', term='2025W2', section='001', instructor_id=users[1].id, category='Physics'),
             Course(course_code='PHYS117', title='Electricity, Magnetism, and Waves', term='2025W2', section='001', instructor_id=users[5].id, category='Physics'),
             Course(course_code='PHYS215', title='Thermodynamics and Modern Physics', term='2025W2', section='001', instructor_id=users[5].id, category='Physics'),
                     
