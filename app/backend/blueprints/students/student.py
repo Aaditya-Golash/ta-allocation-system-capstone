@@ -488,5 +488,7 @@ def accept_lab_offer(assignment_id):
 def decline_lab_offer(assignment_id):
     assignment = TAAssignment.query.get_or_404(assignment_id)
     assignment.status = AssignmentStatus.Declined
+    assignment.assigned_day = None
+    assignment.assigned_hour = None
     db.session.commit()
     return redirect(url_for('students.view_position', course_id=assignment.course_id))
