@@ -103,6 +103,10 @@ def seed():
             StudentSchedule(student_id=users[0].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
             StudentSchedule(student_id=users[0].id, day_of_week='Friday', start_time=time(14, 0), end_time=time(15, 30)),
 
+            StudentSchedule(student_id=users[4].id, day_of_week='Monday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[4].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[4].id, day_of_week='Friday', start_time=time(14, 0), end_time=time(15, 30)),
+
             StudentSchedule(student_id=users[8].id, day_of_week='Tuesday', start_time=time(11, 0), end_time=time(12, 30)),
             StudentSchedule(student_id=users[8].id, day_of_week='Thursday', start_time=time(13, 0), end_time=time(14, 30)),
             StudentSchedule(student_id=users[8].id, day_of_week='Friday', start_time=time(10, 0), end_time=time(11, 30)),
