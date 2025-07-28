@@ -180,14 +180,16 @@ def seed():
                     section='Lab1',
                     day_of_week=DayOfWeek.Monday,
                     start_time=time(14, 0),
-                    end_time=time(15, 30)
+                    end_time=time(15, 30),
+                    term_code='2025W2'
                 ),
                 LabSchedule(
                     course_id=course.id,
                     section='Lab2',
                     day_of_week=DayOfWeek.Wednesday,
                     start_time=time(16, 0),
-                    end_time=time(17, 30)
+                    end_time=time(17, 30),
+                    term_code='2025W2'
                 )
             ])
 
