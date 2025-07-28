@@ -12,15 +12,8 @@
       {% endif %}
     {% endwith %}
 
-    <div class="card mb-4 p-4 bg-gray-100 dark:bg-gray-800 shadow-sm rounded">
-      {% if user.profile_picture_url %}
-        <li><strong>Profile Picture:</strong><br>
-          <img src="{{ user.profile_picture_url }}" alt="Profile Picture" class="w-24 h-24 mt-2 rounded-full">
-        </li>
-      {% endif %}
-    </div>
-
-    <form method="POST" enctype="multipart/form-data">
+    <form method="POST" enctype="multipart/form-data" action="{{ url_for('settings.settings') }}">
+    <input type="hidden" name="form_type" value="profile_form">
       <!-- Profile Information -->
       <div class="settings-section">
         <h3 class="section-title">Profile Information</h3>
@@ -38,10 +31,6 @@
             <input id="email" name="email" type="email" class="form-input" value="{{ user.email }}" required>
           </div>
           <div class="form-group">
-            <label for="dob" class="form-label">Date of Birth</label>
-            <input id="dob" name="dob" type="date" class="form-input" value="{{ user.dob|default('') }}">
-          </div>
-          <div class="form-group">
             <label for="theme" class="form-label block">Theme</label>
             <input type="hidden" id="theme" name="theme" value="{{ user.theme }}">
             <button type="button" id="themeToggle" class="p-2 px-4 bg-blue-900 text-white rounded">
@@ -56,9 +45,21 @@
               <span class="file-name">No file chosen</span>
             </div>
           </div>
+          <div class="form-group">
+              {% if user.profile_picture_url %}
+                <li><strong>Profile Picture:</strong><br>
+                  <img src="{{ user.profile_picture_url }}" alt="Profile Picture" class="w-24 h-24 mt-2 rounded-full">
+                </li>
+              {% endif %}
+          </div>
         </div>
       </div>
-
+      <div class="button-container">
+        <button type="submit" class="submit-button">Update Profile</button>
+      </div>
+    </form>
+    <form method="POST" action="{{ url_for('settings.settings') }}">
+    <input type="hidden" name="form_type" value="password_form">
       <!-- Security -->
       <div class="settings-section">
         <h3 class="section-title">Change Password</h3>
@@ -77,37 +78,11 @@
           </div>
         </div>
       </div>
-
-      <!-- Preferences -->
-      <div class="settings-section">
-        <h3 class="section-title">Preferences</h3>
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="schedule_pref" class="form-label">Adjust Schedule</label>
-            <select id="schedule_pref" name="schedule_pref" class="form-select">
-              <option value="flexible" {% if user.schedule_pref == 'flexible' %}selected{% endif %}>Flexible</option>
-              <option value="morning" {% if user.schedule_pref == 'morning' %}selected{% endif %}>Morning only</option>
-              <option value="evening" {% if user.schedule_pref == 'evening' %}selected{% endif %}>Evening only</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Notifications</label>
-            <div class="checkbox-group">
-              <input type="checkbox" id="notify_email" name="notify_email" {% if user.notify_email %}checked{% endif %}>
-              <label for="notify_email" class="checkbox-label">Email Alerts</label>
-            </div>
-            <div class="checkbox-group">
-              <input type="checkbox" id="notify_sms" name="notify_sms" {% if user.notify_sms %}checked{% endif %}>
-              <label for="notify_sms" class="checkbox-label">SMS Alerts</label>
-            </div>
-          </div>
-        </div>
+      <div class="button-container">
+        <button type="submit" class="submit-button">Update Password</button>
       </div>
-
-      <button type="submit" class="submit-button">Update Settings</button>
     </form>
   </div>
-</div>
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {

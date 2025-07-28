@@ -33,6 +33,7 @@
 
 /* Settings page */
 .settings-section {
+    margin-top: 2rem;
     margin-bottom: 2rem;
 }
 .section-title {
@@ -66,6 +67,11 @@
     background: #fafafa;
     color: #555;
     font-size: 0.9rem;
+}
+.button-container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
 /* Checkbox tweaks */
