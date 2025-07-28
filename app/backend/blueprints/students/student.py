@@ -134,6 +134,7 @@ def view_position(course_id):
         'has_applied': has_applied is not None,
         'assigned_status': 'Pending' if has_pending_offer else None,
         'application_status': application.status.name if application else None,
+        'application_id': application.id if application else None,
         'assignments': assignments,
         **request_data
     }
