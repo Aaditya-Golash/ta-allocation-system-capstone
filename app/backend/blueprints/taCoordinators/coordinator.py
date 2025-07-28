@@ -1,3 +1,4 @@
+from glob import escape
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
 from app.models import AssignmentStatus, DayOfWeek, StudentDepartmentPreference, StudentSchedule, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole
@@ -827,45 +828,33 @@ def manage_course():
     db.session.commit()
     return redirect(url_for('ta_coordinator.terms_courses'))
 
-
-@ta_coordinators_bp.route('/save-assignments', methods=['POST'])
-def save_assignments():
+@ta_coordinators_bp.route('/save-assignments/<int:course_id>', methods=['POST'])
+def save_schedule_assignments(course_id):
     data = request.get_json()
 
-    for item in data:
-        student_id = int(item['student_id'])
-        day_index = int(item['day'])
-        hour = int(item['hour'])
+    TAAssignment.query.filter_by(course_id=course_id, lab_section="AutoSchedule").delete()
 
-        lab = LabSchedule.query.filter_by(
-            day_of_week=DAY_TO_INDEX.get(day_index),
-            start_time=time(hour, 0)
-        ).first()
-        if not lab:
-            continue
+    for entry in data:
+        student_id = int(entry['student_id'])
+        hour = int(entry['hour'])
+        day = int(entry['day'])
 
-        existing = TAAssignment.query.filter_by(
+        assignment = TAAssignment(
             student_id=student_id,
-            course_id=lab.course_id,
-            lab_section=lab.section
-        ).first()
-
-        if not existing:
-            assignment = TAAssignment(
-                student_id=student_id,
-                course_id=lab.course_id,
-                scheduler_id=current_user.id,
-                admin_id=current_user.id,
-                staff_email="adm.tas31@gmail.com",
-                assignment_start_date=date(2025, 9, 1),
-                assignment_end_date=date(2025, 12, 15),
-                lab_section=lab.section,
-                is_active=True,
-                auto_expire=False,
-                expired_by_admin=False,
-                status=AssignmentStatus.Pending
-            )
-            db.session.add(assignment)
+            course_id=course_id,
+            lab_section="AutoSchedule",  # Still marks these as scheduler-made
+            scheduler_id=current_user.id,
+            staff_email=current_user.email,
+            assignment_start_date=date.today(),
+            assignment_end_date=date(2025, 12, 31),
+            is_active=True,
+            auto_expire=False,
+            expired_by_admin=False,
+            status='Pending',
+            assigned_day=day,
+            assigned_hour=hour
+        )
+        db.session.add(assignment)
 
     db.session.commit()
     return jsonify({"message": "Assignments saved"}), 200
