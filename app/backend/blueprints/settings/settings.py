@@ -26,6 +26,11 @@ def settings():
             email = request.form.get('email', '').strip()
             theme = request.form.get('theme', 'Light')
 
+            user = User.query.filter_by(email=email).first()
+            if user and user.id != current_user.id:
+                flash('Email is already in use. Please use a different one.', 'error')
+                return redirect(url_for('settings.settings'))
+
             profile_photo = request.files.get('profile_photo')
             if profile_photo and profile_photo.filename:
                 current_user.profile_picture_data = profile_photo.read()
