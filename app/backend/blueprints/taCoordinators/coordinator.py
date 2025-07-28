@@ -1,10 +1,10 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
-from app.models import DayOfWeek, StudentDepartmentPreference, StudentSchedule, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole
+from app.models import AssignmentStatus, DayOfWeek, StudentDepartmentPreference, StudentSchedule, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole
 from flask_login import current_user
 from flask_security import auth_required
 from sqlalchemy.orm import joinedload
-from datetime import date, datetime
+from datetime import date, datetime, time
 # from markupsafe import escape
 import re
 from sqlalchemy import func, case
@@ -815,3 +815,46 @@ def manage_course():
 
     db.session.commit()
     return redirect(url_for('ta_coordinator.terms_courses'))
+
+
+@ta_coordinators_bp.route('/save-assignments', methods=['POST'])
+def save_assignments():
+    data = request.get_json()
+
+    for item in data:
+        student_id = int(item['student_id'])
+        day_index = int(item['day'])
+        hour = int(item['hour'])
+
+        lab = LabSchedule.query.filter_by(
+            day_of_week=DAY_TO_INDEX.get(day_index),
+            start_time=time(hour, 0)
+        ).first()
+        if not lab:
+            continue
+
+        existing = TAAssignment.query.filter_by(
+            student_id=student_id,
+            course_id=lab.course_id,
+            lab_section=lab.section
+        ).first()
+
+        if not existing:
+            assignment = TAAssignment(
+                student_id=student_id,
+                course_id=lab.course_id,
+                scheduler_id=current_user.id,
+                admin_id=current_user.id,
+                staff_email="adm.tas31@gmail.com",
+                assignment_start_date=date(2025, 9, 1),
+                assignment_end_date=date(2025, 12, 15),
+                lab_section=lab.section,
+                is_active=True,
+                auto_expire=False,
+                expired_by_admin=False,
+                status=AssignmentStatus.Pending
+            )
+            db.session.add(assignment)
+
+    db.session.commit()
+    return jsonify({"message": "Assignments saved"}), 200
