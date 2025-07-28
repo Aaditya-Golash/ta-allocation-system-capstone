@@ -1733,3 +1733,9 @@ textarea {
 .conflict-slot {
   background-color: #ffcccc !important;
 }
+
+.data-table th,
+.data-table td {
+    text-align: center;
+    vertical-align: middle;
+}
