@@ -178,12 +178,15 @@ class LabSchedule(db.Model):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+    semester_id = Column(Integer, ForeignKey("semesters.id", ondelete="CASCADE"), nullable=False)
+
     section = Column(String(10), nullable=False)
     day_of_week = Column(Enum(DayOfWeek), nullable=False)
     start_time = Column(Time, nullable=False)
     end_time = Column(Time, nullable=False)
 
     course = relationship("Course", back_populates="lab_schedules")
+    semester = relationship("Semester", back_populates="lab_schedules")
 
 class StudentSchedule(db.Model):
     __tablename__ = 'student_schedule'
