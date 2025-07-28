@@ -5,6 +5,7 @@
 <div class="scheduler-container">
     <aside id="applicantList" class="applicant-list">
         <h3>Applicants</h3><br>
+        <p>Click a student to see their schedule. Drag to assign them.</p><br>
         <div>
             <h4>1st Choice</h4>
             <ul id="firstChoices applicantsUl">
@@ -80,6 +81,7 @@
 
 <script>
     const availableSlots = {{ available_slots|list|tojson }};
+    const studentSchedules = {{ student_schedules | tojson }};
 
     function makeDraggable(el) {
         el.draggable = true;
@@ -169,5 +171,46 @@
         console.log('Assignments to save:', assignments);
         alert('See console for assignments.');
     }
+
+
+    document.querySelectorAll('.draggable').forEach(item => {
+        item.addEventListener('click', () => {
+            const studentId = item.dataset.id;
+            highlightStudentSchedule(studentId);
+        });
+    });
+
+    function highlightStudentSchedule(studentId) {
+        document.querySelectorAll('.schedule-cell').forEach(cell => {
+            cell.classList.remove('available-slot', 'conflict-slot');
+        });
+
+        const slots = studentSchedules[studentId];
+        if (!slots) return;
+
+        slots.forEach(slot => {
+            const day = dayToIndex(slot.day);
+            const startHour = parseInt(slot.start.split(':')[0]);
+            const endHour = parseInt(slot.end.split(':')[0]);
+
+            for (let hour = startHour; hour < endHour; hour++) {
+                const cell = document.querySelector(
+                    `.schedule-cell[data-day="${day}"][data-hour="${hour}"]`
+                );
+                const isAvailable = availableSlots.some(([d, h]) => d === day && h === hour);
+                if (isAvailable) {
+                    cell.classList.add('conflict-slot');
+                } else {
+                    cell.classList.add('available-slot');
+                }
+            }
+        });
+    }
+
+    function dayToIndex(day) {
+        const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+        return days.indexOf(day);
+    }
+
 </script>
 {% endblock %}
