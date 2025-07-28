@@ -254,6 +254,8 @@ class TAAssignment(db.Model):
     expired_by_admin = Column(Boolean, default=False)
     status = Column(Enum(AssignmentStatus), default=AssignmentStatus.Pending)
     assigned_date = Column(TIMESTAMP, server_default=func.now())
+    assigned_day = Column(db.Integer)
+    assigned_hour = Column(db.Integer)
 
     student = relationship("User", back_populates="ta_assignments", foreign_keys=[student_id])
     course = relationship("Course", back_populates="ta_assignments")
