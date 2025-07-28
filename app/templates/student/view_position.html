@@ -15,27 +15,65 @@
         <p><strong>Academic Level Required:</strong> {{ course.academic_level }}</p>
         <p><strong>Recent Course Completion:</strong> {{ course.course_taken_within }}</p>
         <p><strong>Minimum TA Rating:</strong> {{ course.minimum_ta_rating }}</p>
-        <p><strong>Preferred Students:</strong> {{ course.preferred_students }}</p>
+        <p><strong>Preferred Students:</strong> {{ course.preferred_students }}</p><br>
 
+        {% if course.assignments %}
+            <h2>Lab Offers</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Lab Section</th>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Status / Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in course.assignments %}
+                    <tr>
+                        <td>{{ a.lab_section }}</td>
+                        <td>{{ a.lab_day }}</td>
+                        <td>{{ a.lab_time }}</td>
+                        <td>
+                            {% if a.status == 'Pending' %}
+                                <form method="POST" action="{{ url_for('students.accept_lab_offer', assignment_id=a.assignment_id) }}" style="display:inline;">
+                                    <button type="submit" class="btn-primary btn-small">Accept</button>
+                                </form>
+                                <form method="POST" action="{{ url_for('students.decline_lab_offer', assignment_id=a.assignment_id) }}" style="display:inline;">
+                                    <button type="submit" class="btn-secondary btn-small">Decline</button>
+                                </form>
+                            {% elif a.status == 'Accepted' %}
+                                <span class="status-badge active">Accepted</span>
+                            {% elif a.status == 'Confirmed' %}
+                                <span class="status-badge active">Confirmed</span>
+                            {% elif a.status == 'Declined' %}
+                                <span class="status-badge declined">Declined</span>
+                            {% else %}
+                                <span class="status-badge">{{ a.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
         <div class="button-group">
-            <div class="button-group">
-                {% if course.assigned_status == 'Pending' %}
-                    <form method="POST" action="{{ url_for('students.accept_offer', course_id=course.id) }}">
-                        <button type="submit" class="btn-primary">Accept Offer</button>
-                    </form>
-                    <form method="POST" action="{{ url_for('students.decline_offer', course_id=course.id) }}">
-                        <button type="submit" class="btn-primary">Decline Offer</button>
-                    </form>
-                {% elif course.has_applied %}
-                    <form method="POST" action="{{ url_for('students.withdraw_application', application_id=course.id) }}" onsubmit="return confirm('Are you sure you want to withdraw this application?');">
-                        <button type="submit" class="btn-primary">Withdraw Application</button>
-                    </form>
-                {% else %}
-                    <form method="POST" action="{{ url_for('students.apply_to_course', course_id=course.id) }}">
-                        <button type="submit" class="btn-primary">Apply to this Position</button>
-                    </form>
-                {% endif %}
-            </div>
+            {% if course.assignments | selectattr("status", "equalto", "Pending") | list | length > 0 %}
+                <form method="POST" action="{{ url_for('students.accept_offer', course_id=course.id) }}">
+                    <button type="submit" class="btn-primary">Accept Offer</button>
+                </form>
+                <form method="POST" action="{{ url_for('students.decline_offer', course_id=course.id) }}">
+                    <button type="submit" class="btn-primary">Decline Offer</button>
+                </form>
+            {% elif course.has_applied %}
+                <form method="POST" action="{{ url_for('students.withdraw_application', application_id=course.id) }}" onsubmit="return confirm('Are you sure you want to withdraw this application?');">
+                    <button type="submit" class="btn-primary">Withdraw Application</button>
+                </form>
+            {% else %}
+                <form method="POST" action="{{ url_for('students.apply_to_course', course_id=course.id) }}">
+                    <button type="submit" class="btn-primary">Apply to this Position</button>
+                </form>
+            {% endif %}
         </div>
     </div>
 </div>
