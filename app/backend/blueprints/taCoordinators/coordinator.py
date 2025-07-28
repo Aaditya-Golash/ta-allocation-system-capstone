@@ -1,10 +1,13 @@
-from flask import Blueprint, render_template, request, redirect, url_for, abort, session
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
-from app.models import DayOfWeek, InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment
+from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
 from flask_login import current_user
 from flask_security import auth_required
-from datetime import date
-from datetime import datetime
+from datetime import date, datetime
+from app.backend.blueprints.admin.services import set_term_date, manage_term_dates
+from app.backend.blueprints.admin.admin import admin_bp
+# from markupsafe import escape
+import re
 from sqlalchemy import func, case
 from flask import request as flask_request 
 
@@ -52,10 +55,11 @@ def dashboard():
 )
 
     applications = (
-        db.session.query(TAApplication, User, Course)
+        db.session.query(TAApplication, User, Course, TAAssignment)
         .join(User, TAApplication.student_id == User.id)
         .join(Course, TAApplication.course_id == Course.id)
-        .filter(TAApplication.is_active == True)
+        .outerjoin(TAAssignment, (TAAssignment.course_id == Course.id) & (TAAssignment.student_id == User.id))
+        .filter(TAApplication.status != ApplicationStatus.Withdrawn)
         .all()
     )
 
@@ -71,17 +75,69 @@ def dashboard():
         .filter(TAApplication.status == ApplicationStatus.Rejected)
         .count()
     )
+    # ——— #410: load lab-slot availability per course ———
+    availability = {}
+    for slot in LabSchedule.query.all():
+        availability.setdefault(slot.course_id, []).append({
+            'day':   slot.day_of_week.name,
+            'start': slot.start_time.strftime('%H:%M'),
+            'end':   slot.end_time.strftime('%H:%M')
+        })
 
     return render_template(
-        'ta_coordinator_dashboard.html',
+        'coordinator/ta_coordinator_dashboard.html',
         courses=courses,
         applications=applications,
         no_applications_count=no_applications_count,
-        declined_applications_count=declined_applications_count
+        declined_applications_count=declined_applications_count,
+        availability = availability
     )
+
+
+# ==============Dates==============
+
+@ta_coordinators_bp.route("/dates", methods=["GET", "POST"])
+def set_dates():
+    terms = db.session.query(Date).all()
+    has_admin_role = False
+    current_user_roles = UserRole.query.filter_by(user_id=current_user.id).all()
+    role_ids = [ur.role_id for ur in current_user_roles]
+    if 4 in role_ids:
+        has_admin_role = True
+
+    return render_template(
+        "/setting_dates.html",
+        current_year=datetime.now().year,
+        terms=terms,
+        has_admin_role=has_admin_role
+    )
+
+@ta_coordinators_bp.route("/term-dates", methods=["POST"])
+def coordinator_term_dates():
+    role_ids = [ur.role_id for ur in UserRole.query.filter_by(user_id=current_user.id).all()]
+    if not any(r in [4, 3] for r in role_ids):
+        abort(403)
+    success, message = set_term_date(request.form)
+    flash(message, "success" if success else "danger")
+    return redirect(request.referrer or url_for('ta_coordinator.set_dates'))
+
+
+@ta_coordinators_bp.route("/manage-term", methods=["POST"])
+def coordinator_manage_term():
+    role_ids = [ur.role_id for ur in UserRole.query.filter_by(user_id=current_user.id).all()]
+    if not any(r in [4, 3] for r in role_ids):
+        abort(403)
+    term_id = request.form.get("term_id")
+    term = manage_term_dates(term_id)
+    status = 'activated' if term.is_active else 'deactivated'    
+    flash(f"Term: {term.name} {status} successfully.", "success")
+    return redirect(request.referrer or url_for('ta_coordinator.set_dates'))
+
+
 
 # View assignment details for a specific course, including instructor request and candidates
 @ta_coordinators_bp.route('/assignments/<int:course_id>')
+@admin_bp.route('/assignments/<int:course_id>')
 def view_assignment(course_id):
     course = Course.query.get_or_404(course_id)
     instructor = User.query.get_or_404(course.instructor_id)
@@ -152,7 +208,34 @@ def view_assignment(course_id):
 @ta_coordinators_bp.route('/assignments/<int:course_id>/assign/<lab_section>', methods=['POST'])
 def assign_ta(course_id, lab_section):
     student_id = request.form.get('student_id')
-
+       # ——— #411: detect and block time-overlap ———
+    if student_id:
+        # look up this slot’s schedule
+        slot = LabSchedule.query.filter_by(
+            course_id=course_id, lab_section=lab_section
+        ).first()
+        if slot:
+            conflict = (
+                TAAssignment.query
+                  .join(LabSchedule, LabSchedule.course_id == TAAssignment.course_id)
+                  .filter(TAAssignment.student_id == int(student_id))
+                  .filter(LabSchedule.day_of_week == slot.day_of_week)
+                  .filter(LabSchedule.start_time < slot.end_time)
+                  .filter(LabSchedule.end_time   > slot.start_time)
+                  .first()
+            )
+            if conflict:
+                flash(
+                  f"⚠️ Overlap: already assigned to "
+                  f"{conflict.course.title} ({conflict.lab_section}) on "
+                  f"{conflict.lab_schedule.day_of_week.name} "
+                  f"{conflict.lab_schedule.start_time.strftime('%H:%M')}-"
+                  f"{conflict.lab_schedule.end_time.strftime('%H:%M')}",
+                  'warning'
+                )
+                return redirect(
+                  url_for('ta_coordinator.view_assignment', course_id=course_id)
+                )
     assignment = TAAssignment.query.filter_by(course_id=course_id, lab_section=lab_section).first()
 
     if student_id:
@@ -182,6 +265,7 @@ def assign_ta(course_id, lab_section):
 
 # View full student TA application details
 @ta_coordinators_bp.route('/request/<int:course_id>')
+@admin_bp.route('/request/<int:course_id>')
 def request_details(course_id):
     course = Course.query.get_or_404(course_id)
     instructor = User.query.get(course.instructor_id)
@@ -205,12 +289,16 @@ def request_details(course_id):
             "preferred_students": response_dict.get("preferred_students"),
             "min_rating": response_dict.get("min_rating")
         }
+    user_role=UserRole.query.filter_by(user_id=current_user.id).first()
+    role=Role.query.filter_by(id=user_role.role_id).first()
+    role_name = role.name if role else None
 
     return render_template(
         'coordinator/request_details.html',
         course=course,
         instructor=instructor,
-        request=request_data
+        request=request_data,
+        user_role=role_name
     )
 
 # Editting a request from coordinator pov
@@ -245,6 +333,7 @@ def edit_request(course_id):
 
 # Delete a student TA application
 @ta_coordinators_bp.route('/applications/<int:application_id>')
+@admin_bp.route('/applications/<int:application_id>')
 def view_application(application_id):
     result = (
         db.session.query(TAApplication, User, Course)
@@ -430,9 +519,6 @@ def activate_application(application_id):
     for assign in assignments:
         assign.is_active = True
 
-    db.session.commit()
-    return redirect(flask_request.referrer or url_for('ta_coordinator.dashboard'))
-
 
 @ta_coordinators_bp.route('/request/course/<int:course_id>/deactivate', methods=['POST'])
 def deactivate_request(course_id):
@@ -471,3 +557,288 @@ def activate_request(course_id):
 
     db.session.commit()
     return redirect(flask_request.referrer or url_for('ta_coordinator.dashboard'))
+
+
+@ta_coordinators_bp.route('/manage-term', methods=['POST'])
+def manage_term():
+    action     = request.form.get('action')
+    term_code  = request.form.get('term_code', '').strip()
+    term_name  = request.form.get('term_name', '').strip()
+    start_str  = request.form.get('start_date')
+    end_str    = request.form.get('end_date')
+
+    # 1) Parse dates
+    try:
+        start_date = datetime.strptime(start_str, "%Y-%m-%d").date()
+        end_date   = datetime.strptime(end_str,   "%Y-%m-%d").date()
+    except (ValueError, TypeError):
+        flash("Invalid date format.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    # 2) Basic format checks on code/name
+    if not term_code or not term_name:
+        flash("Term code and name cannot be blank.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    if len(term_code) != 6:
+        flash("Term code must be 6 characters (e.g. 2025W1).", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    match = re.match(r"^(\d{4})(W1|W2|S1|S2)$", term_code)
+    if not match:
+        flash("Invalid term code format. Use e.g. '2025W1', '2026S2'.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    code_year = int(match.group(1))
+    suffix    = match.group(2)
+
+    # 3) Year consistency
+    if start_date.year != code_year or end_date.year != code_year:
+        flash("Dates must fall in the same year as the term code.", "danger")
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    # 4) UBCO term‐window enforcement
+    windows = {
+        'W1': ((9,1),  (12,31)),  # Sep 1–Dec 31
+        'W2': ((1,1),  (4,30)),   # Jan 1–Apr 30
+        'S1': ((5,1),  (6,30)),   # May 1–Jun 30
+        'S2': ((7,1),  (8,31)),   # Jul 1–Aug 31
+    }
+    (min_m,min_d),(max_m,max_d) = windows[suffix]
+    if (start_date.month, start_date.day) < (min_m,min_d) or \
+       (end_date.month,   end_date.day)   > (max_m,max_d):
+        flash(
+          f"For {suffix}, start must be ≥ {min_m:02d}/{min_d:02d} and end ≤ {max_m:02d}/{max_d:02d}.",
+          "danger"
+        )
+        return redirect(url_for('ta_coordinator.terms_courses'))
+
+    # 5) Now do the requested action
+    if action == 'add_term':
+        if Term.query.get(term_code):
+            flash("This term already exists.", "danger")
+        else:
+            db.session.add(Term(
+                code       = escape(term_code),
+                name       = escape(term_name),
+                start_date = start_date,
+                end_date   = end_date,
+                is_active  = True
+            ))
+            flash(f"Term {term_code} added.", "success")
+
+    elif action == 'edit_term':
+        orig = request.form.get('original_code')
+        term = Term.query.get(orig)
+        if not term:
+            flash("Term not found.", "danger")
+        else:
+            term.code       = escape(term_code)
+            term.name       = escape(term_name)
+            term.start_date = start_date
+            term.end_date   = end_date
+            flash(f"Term {term_code} updated.", "success")
+
+    elif action == 'toggle_term':
+        term = Term.query.get(term_code)
+        if term:
+            term.is_active = not term.is_active
+            state = "activated" if term.is_active else "deactivated"
+            flash(f"Term {term.code} {state}.", "info")
+        else:
+            flash("Term not found.", "danger")
+
+    else:
+        flash("Unknown action.", "warning")
+
+    db.session.commit()
+    return redirect(url_for('ta_coordinator.terms_courses'))
+
+@ta_coordinators_bp.route('/terms-courses')
+def terms_courses():
+    # 1. fetch persisted terms matching UBCO pattern
+    VALID = r'^\d{4}(W1|W2|S1|S2)$'
+    stored = { t.code: t for t in Term.query
+               .filter(Term.code.op('regexp')(VALID))
+               .all() }
+
+    # 2. build a 3-year rolling window of all term codes (existing or placeholders)
+    windows = {
+      'W1': ((9,1),(12,31)), 'W2': ((1,1),(4,30)),
+      'S1': ((5,1),(6,30)), 'S2': ((7,1),(8,31)),
+    }
+    this_year = date.today().year
+    all_terms = []
+    for y in range(this_year, this_year + 3):
+        for suffix in ('W1','W2','S1','S2'):
+            code = f"{y}{suffix}"
+            if code in stored:
+                all_terms.append(stored[code])
+            else:
+                mn, mx = windows[suffix]
+                # placeholder (non-persisted)
+                all_terms.append(Term(
+                    code       = code,
+                    name       = {
+                        'W1':'Winter 1 (Fall)','W2':'Winter 2 (Jan–Apr)',
+                        'S1':'Summer 1 (May–Jun)','S2':'Summer 2 (Jul–Aug)'
+                    }[suffix] + f" {y}",
+                    start_date = date(y, mn[0], mn[1]),
+                    end_date   = date(y, mx[0], mx[1]),
+                    is_active  = False,
+                ))
+
+    # 3. pull all instructors (role-filtered)
+    instructors = (
+        db.session.query(User)
+        .join(User.roles)
+        .filter(Role.name == 'Instructor')
+        .order_by(User.lastname)
+        .all()
+    )
+
+    # 4. courses + categories for dropdowns
+    courses    = Course.query.order_by(Course.course_code).all()
+    categories = sorted(
+      {c.category for c in courses if c.category} |
+      {"Computer Science","Mathematics","Physics","Statistics","Data"}
+    )
+
+    return render_template(
+        'coordinator/terms_courses.html',
+        terms       = all_terms,
+        courses     = courses,
+        instructors = instructors,
+        categories  = categories
+    )
+
+@ta_coordinators_bp.route('/manage-course', methods=['POST'])
+def manage_course():
+    action         = request.form.get('action')
+    raw_code       = request.form.get('course_code','').strip().upper()
+    raw_title      = request.form.get('course_title','').strip()
+    raw_section    = request.form.get('course_section','').strip()
+    raw_term       = request.form.get('course_term','').strip()
+    raw_category   = request.form.get('course_category','').strip()
+    raw_instructor = request.form.get('instructor_id','').strip()
+
+    if action in ('add_course', 'edit_course'):
+            if not re.match(r'^[A-Z]{4}\d{3}$', raw_code):
+                flash("Course code must be 4 letters followed by 3 digits (e.g. COSC101).", "danger")
+                return redirect(url_for('ta_coordinator.terms_courses'))
+
+            if not re.match(r'^\d{3}$', raw_section):
+                flash("Section must be exactly 3 digits (e.g. 001).", "danger")
+                return redirect(url_for('ta_coordinator.terms_courses'))
+
+    ALLOWED = ("COSC","DATA","MATH","PHYS","STAT")
+    prefix_to_category = {
+        'COSC': 'Computer Science',
+        'DATA': 'Data Science',
+        'MATH': 'Mathematics',
+        'PHYS': 'Physics',
+        'STAT': 'Statistics'
+    }
+
+    if action == 'add_course':
+        # 1) non-empty
+        if not (raw_code and raw_title and raw_section):
+            flash("Course code, title, and section cannot be blank.", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 2) prefix check
+        if not raw_code.startswith(ALLOWED):
+            flash("Only COSC, DATA, MATH, PHYS or STAT courses are supported.", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 3) category coherence
+        prefix = raw_code[:4]
+        expect = prefix_to_category.get(prefix)
+        if expect and raw_category != expect:
+            flash(f"{prefix} courses must be categorized as “{expect}.”", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 4) duplicate
+        if Course.query.filter_by(
+            course_code=raw_code,
+            section=raw_section,
+            term=raw_term
+        ).first():
+            flash("This course/section already exists for that term.", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 5) create
+        new_course = Course(
+            course_code   = raw_code,
+            title         = raw_title,
+            term          = raw_term,
+            section       = raw_section,
+            category      = raw_category,
+            instructor_id = int(raw_instructor) if raw_instructor.isdigit() else None
+        )
+        db.session.add(new_course)
+        flash(f"Course {raw_code} added successfully.", "success")
+
+    elif action == 'edit_course':
+        # 1) non-empty
+        if not (raw_code and raw_title and raw_section):
+            flash("Course code, title, and section cannot be blank.", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 2) prefix check
+        if not raw_code.startswith(ALLOWED):
+            flash("Only COSC, DATA, MATH, PHYS or STAT courses are supported.", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 3) category coherence
+        prefix = raw_code[:4]
+        expect = prefix_to_category.get(prefix)
+        if expect and raw_category != expect:
+            flash(f"{prefix} courses must be categorized as “{expect}.”", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 4) load the course we’re editing
+        course = Course.query.get(request.form.get('course_id'))
+        if not course:
+            flash("Course not found.", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 5) DUPLICATE-CHECK: is there another course with same code/term/section?
+        existing = (
+            Course.query
+                .filter_by(
+                    course_code=raw_code,
+                    term       =raw_term,
+                    section    =raw_section
+                )
+                .filter(Course.id != course.id)   # ignore the record we’re editing
+                .first()
+        )
+        if existing:
+            flash("This course/section already exists for that term.", "danger")
+            return redirect(url_for('ta_coordinator.terms_courses'))
+
+        # 6) now safe to update
+        course.course_code   = raw_code
+        course.title         = raw_title
+        course.term          = raw_term
+        course.section       = raw_section
+        course.category      = raw_category
+        course.instructor_id = int(raw_instructor) if raw_instructor.isdigit() else None
+        flash(f"Course {raw_code} updated successfully.", "success")
+
+
+    elif action == 'toggle_course':
+        course = Course.query.get(request.form.get('course_id'))
+        if not course:
+            flash("Course not found.", "danger")
+        else:
+            course.is_active = not course.is_active
+            state = "activated" if course.is_active else "deactivated"
+            flash(f"Course {course.course_code} has been {state}.", "info")
+
+    else:
+        flash("Unknown action.", "warning")
+
+    db.session.commit()
+    return redirect(url_for('ta_coordinator.terms_courses'))

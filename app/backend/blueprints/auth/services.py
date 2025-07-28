@@ -82,6 +82,8 @@ def post_register_handler(form, user):
         db.session.commit()
         print("HANDLER: Final commit successful.")
 
+        return user.id
+
     except Exception as e:
         # If anything goes wrong, log it and roll back THIS transaction.
         print(f"HANDLER: An exception occurred: {e}")

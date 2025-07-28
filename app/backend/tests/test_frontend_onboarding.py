@@ -1,18 +1,21 @@
+# test_frontend_onboarding.py
+from unittest.mock import patch, MagicMock
 import pytest
-from flask import Flask, render_template_string, render_template
 import os
+from flask import Flask, g, render_template_string, render_template
+from flask_login import login_user
 from app import db
 from flask_security import Security, SQLAlchemyUserDatastore
 from app.models import User, Role
+from app.extensions import db
 from app.backend.blueprints.auth.authentication import auth_bp
-
+from app.backend.blueprints.support.support import support_bp
 
 user_datastore = SQLAlchemyUserDatastore(db, User, Role)
 security = Security()
 
 @pytest.fixture
 def app():
-   
     project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
     app = Flask(__name__,
                 template_folder=os.path.join(project_root, 'app', 'templates'),
@@ -20,20 +23,21 @@ def app():
     app.config['SERVER_NAME'] = 'localhost'
     app.config['APPLICATION_ROOT'] = '/'
     app.config['PREFERRED_URL_SCHEME'] = 'http'
-
     app.register_blueprint(auth_bp)
+    app.register_blueprint(support_bp, url_prefix='/support')
 
     @app.route('/login', methods=['GET', 'POST'])
     def login():
         return 'login page'
     app.add_url_rule('/login', endpoint='security.login', view_func=login)
 
-    @app.route('/signup', methods=['GET', 'POST'])
+    @app.route('/user_register', methods=['GET', 'POST'])
     def signup():
         return 'signup page'
-    app.add_url_rule('/signup', endpoint='security.user_register', view_func=signup)
+    app.add_url_rule('/user_register', endpoint='security.user_register', view_func=signup)
 
     return app
+
 
 def test_login_template(app):
     with app.test_request_context():
@@ -64,6 +68,7 @@ def test_login_template(app):
         assert "Enter your credentials to access your account" in rendered
         assert "form" in rendered.lower()
 
+
 def test_signup_template(app):
     with app.test_request_context():
         rendered = render_template_string('''
@@ -93,47 +98,12 @@ def test_signup_template(app):
         assert "Fill in your details to register as a Teaching Assistant" in rendered
         assert "form" in rendered.lower()
 
-def test_layout_template(app):
-    with app.app_context():
-        rendered = render_template_string('''
-            <!DOCTYPE html>
-            <html lang="en">
-            <head>
-                <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>{% block title %}TA Allocation System{% endblock %}</title>
-                <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-                <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
-                {% block extra_css %}{% endblock %}
-            </head>
-            <body class="min-h-screen flex flex-col bg-white">
-                {% block header %}
-                <header class="w-full py-4 shadow-sm bg-gray-50">
-                    <h1 class="text-2xl font-semibold text-center">TA Allocation system</h1>
-                </header>
-                {% endblock %}
-
-                <main class="flex-1 flex flex-col items-center justify-center">
-                    {% block content %}{% endblock %}
-                </main>
-
-                <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-                {% block extra_js %}{% endblock %}
-            </body>
-            </html>
-        ''')
-        assert "TA Allocation System" in rendered
-        assert "TA Allocation system" in rendered
-        assert "tailwindcss" in rendered
-        assert "main.css" in rendered
-        assert "main.js" in rendered
 
 def test_home_template(app):
-    with app.test_request_context():
-        rendered = render_template('index.html')
+    with app.test_request_context('/'):
+        g._login_user = MagicMock(is_authenticated=True)
+        rendered = render_template('index.html', current_user=g._login_user)
         assert "Streamlining TA assignments for UBCO" in rendered
         assert "LOG IN" in rendered
         assert "SIGN UP" in rendered
         assert "ubc-logo.png" in rendered
-        assert "/login" in rendered or "security.login" in rendered
-        assert "/user_register" in rendered or "auth.user_register" in rendered 

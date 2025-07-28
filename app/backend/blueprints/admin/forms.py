@@ -1,25 +1,22 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField
+from wtforms import StringField, PasswordField, SubmitField, SelectField, EmailField, FieldList, FormField
+from flask_wtf.file import FileField, FileRequired, FileAllowed
 from wtforms.validators import DataRequired, Email, EqualTo, ValidationError, Length, Regexp
-from app.models import User
+from app.models import User, UserRole, Role
 import re
+from flask import request
+
 
 
 class CreateUserForm(FlaskForm):
-    def __init__(self, submit_label='Create User', *args, **kwargs):
+    def __init__(self, user_id=None, submit_label='Create User', role_name=None, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.user_id = user_id
         self.submit.label.text = submit_label
-
-    role = role = SelectField(
-        'User Type',
-        choices=[
-            ('', 'Select your role'),
-            ('1', 'Student'),
-            ('2', 'Instructor'),
-            ('3', 'TA Coordinator'),
-        ],
-        validators=[]
-    )
+        self.original_role = role_name
+        if self.user_id is not None:
+            self.password.validators = []
+            self.confirm_password.validators = []
         
     firstname = StringField('First Name', validators=[DataRequired()])
     lastname = StringField('Last Name', validators=[DataRequired()])
@@ -49,8 +46,8 @@ class CreateUserForm(FlaskForm):
         choices=[
             ('', 'Select your program'),
             ('Computer Science', 'Computer Science'),
-            ('Software Engineering', 'Software Engineering'),
-            ('Computer Engineering', 'Computer Engineering'),
+            ('Data Science', 'Data Science'),
+            ('Environmental Analytics', 'Environmental Analytics'),
             ('Mathematics', 'Mathematics'),
             ('Physics', 'Physics'),
             ('Statistics', 'Statistics'),
@@ -73,16 +70,22 @@ class CreateUserForm(FlaskForm):
     submit = SubmitField('Create User')
 
     def validate_email(self, email):
+        # when update with same email don't check this
         user = User.query.filter_by(email=email.data).first()
-        if user:
+        if user and user.id != self.user_id:
             raise ValidationError('That email is already in use. Please choose a different one.')
         
     def validate(self, extra_validators=None):
         if not super().validate():
             return False
 
-        if self.role.data == '1':  # If Student
-            # Validate student_number presence and pattern
+        selected_roles = [
+            int(value) for key, value in request.form.items()
+            if key.startswith("roles-") and key.endswith("-role") and value.isdigit()
+        ]
+
+        if 1 in selected_roles:  # Student role selected
+            # if self.user_id is None:
             if not self.student_number.data:
                 self.student_number.errors.append('Student number is required for students.')
                 return False

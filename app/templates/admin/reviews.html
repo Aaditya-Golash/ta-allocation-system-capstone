@@ -41,9 +41,26 @@
                 {% for review in active_ta_reviews %}
                     {% if review.is_active %}
                         <tr>
-                            <td>{{ review.id }}</td><td>{{ review.student_name }}</td><td>{{ review.instructor_name }}</td><td>{{ review.course_code }}: {{ review.title }}</td>
+                            <td class="link-page">
+                                <a href="{{ url_for('admin.ta_profile', ta_id=review.student_id, course_id=review.course_id) }}">
+                                {{ review.id }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('admin.user_profile', user_id=review.student_id) }}">
+                                    {{ review.student_name }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('admin.user_profile', user_id=review.reviewer_id) }}">
+                                    {{ review.instructor_name }}
+                            </a>
+                            </td><td>
+                                <a href="{{ url_for('admin.request_details', course_id=review.course_id) }}">
+                                {{ review.course_code }}: {{ review.title }}
+                                </a>
+                            </td>
                                 <td>
-                                    <button>Edit</button>
                                     <form method="POST" action="{{ url_for('admin.remove_reviews', review_id=review.id) }}" style="display:inline;">
                                         <button type="submit" onclick="return confirm('Are you sure you want to delete Review ID: {{ review.id }}?')">Delete</button>
                                     </form>

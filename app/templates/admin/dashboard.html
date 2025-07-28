@@ -3,158 +3,164 @@
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
-<div class="dashboard-container">
+<div class="dashboard-container" id="log">
     <div class="flex items-center gap-4">
-    <h2 class="section-title">Recent Activities</h2>
-        <!-- Display Flashed Messages -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="flash-message flash-{{ category }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
+        <div class="top">
+            <h2>Recent Activities</h2>
+            <div id="download-btn">
+                <button class="blue-btn">Download</button>
+            </div>
+        </div>
+            <!-- Display Flashed Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
     </div>
-    <div class="search-bar">
-        <select>
-            <option>All Actions</option>
-            <option>Application Submitted</option>
-            <option>TA Request Submitted</option>
-            <option>TA Allocated</option>
+    <form method="POST" action="{{ url_for('admin.admin_dashboard') }}">
+        <div class="search-bar">
+            <select name="action_label">
+            <option {% if request.form.get('action_label') == 'All Actions' %}selected{% endif %}>All Actions</option>
+            <option {% if request.form.get('action_label') == 'Account Creation' %}selected{% endif %}>Account Creation</option>
+            <option {% if request.form.get('action_label') == 'Login' %}selected{% endif %}>Login</option>
+            <option {% if request.form.get('action_label') == 'Account Update' %}selected{% endif %}>Account Update</option>
+            <option {% if request.form.get('action_label') == 'Account Deactivation' %}selected{% endif %}>Account Deactivation</option>
+            <option {% if request.form.get('action_label') == 'Account Activation' %}selected{% endif %}>Account Activation</option>
+            <option {% if request.form.get('action_label') == 'Application Submission' %}selected{% endif %}>Application Submission</option>
+            <option {% if request.form.get('action_label') == 'TA Request Creation' %}selected{% endif %}>TA Request Creation</option>
+            <option {% if request.form.get('action_label') == 'TA Request Update' %}selected{% endif %}>TA Request Update</option>
+            <option {% if request.form.get('action_label') == 'TA Allocation' %}selected{% endif %}>TA Allocation</option>
         </select>
-        <input type="text" placeholder="Search by name…">
-        <input type="date">
-        <input type="date">
-        <button>Apply</button>
-    </div>
+            <input type="text" name="query" placeholder="Search by name…" value="{{ request.form.get('query', '') }}">
+            <input type="date" name="date_from" value="{{ request.form.get('date_from', '') }}">
+            <input type="date" name="date_to" value="{{ request.form.get('date_to', '') }}">
+            <button type="submit">Apply</button>
+        </div>
+    </form>
     <div class="course-container">
         <table>
             <thead>
             <tr><th>Timestamp</th><th>Action Type</th><th>Performed By</th></tr>
             </thead>
             <tbody>
-            <!-- example rows -->
-            <tr><td>2025-06-03 14:12</td><td>Application Submitted</td><td>Bob Smith</td></tr>
-            <tr><td>2025-06-01 09:45</td><td>TA Request Submitted</td><td>James Ducharme</td></tr>
-            <tr><td>2025-05-30 16:20</td><td>TA Allocated</td><td>Sophie Lee</td></tr>
+            {% if not audit_logs %}
+                <tr>
+                    <td colspan="3">
+                        <p class="no-data-message">No logs found.</p>
+                    </td>
+                </tr>
+            {% else %}
+                {% for logs in audit_logs %}
+                <tr class="log-row"
+                    data-time="{{ logs.timestamp.strftime('%Y-%m-%d %H:%M') }}"
+                    data-action="{{ logs.action_type.value }}"
+                    data-user="{% if logs.generated_by_user %}{{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}{% else %}Unknown User{% endif %}"
+                    data-description="{{ logs.description|default('No description available') }}">
+                    <td>{{ logs.timestamp }}</td>
+                    <td>
+                        <span class="status-badge {{ logs.action_type.value|lower|replace(' ', '-') }}">
+                            {{ logs.action_type.value }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if logs.generated_by_user %}
+                            <a href="{{ url_for('admin.user_profile', user_id=logs.generated_by_user.id) }}">
+                            {{ logs.generated_by_user.firstname }} {{ logs.generated_by_user.lastname }}
+                            </a>
+                        {% else %}
+                            Unknown User
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            {% endif %}
             </tbody>
         </table>
     </div>
+
+    <div id="modal-overlay" class="hidden"></div>
     
-    <div id="download-btn">
-        <button class="blue-btn">Download</button>
-    </div>
-    <h2 class="section-title" id="date-title">Date Setting</h2>
-    
-    <div class="form-box">
-    <form method="POST" action="{{ url_for('admin.term_dates') }}">
-        <div class="year-row">
-        <label for="year-picker">Year:</label>
-        <select id="year-picker" name="year" required>
-            <option value="2025">2025</option>
-            <option value="2026">2026</option>
-            <option value="2027">2027</option>
-            <option value="2028">2028</option>
-            <option value="2029">2029</option>
-            <option value="2030">2030</option>
-        </select>
-
-        <label for="session-picker">Session:</label>
-        <select id="session-picker" name="session" required>
-            <option value="Winter">Winter (W)</option>
-            <option value="Summer">Summer (S)</option>
-        </select>
-
-        <label for="term-picker">Term:</label>
-        <select id="term-picker" name="term" required>
-            <option value="T1">Term 1</option>
-            <option value="T2">Term 2</option>
-        </select>
-
-        </div>
-
-        <div class="date-row">
-            <label>Academic Term Start Date:</label>
-            <input type="date" name="term-start-date">
-            <label>Academic Term End Date:</label>
-            <input type="date" name="term-end-date">
-        </div>
-        <div class="date-row">
-            <label>Application Start Date:</label>
-            <input type="date" name="app-start-date">
-            <label>Application End Date:</label>
-            <input type="date" name="app-end-date">
-            <button onclick="return confirm('Are you sure you want to add/update the term?')">Save Changes</button>
-        </div>
-    </form>
-    </div>
-    <!-- Existing Terms Table -->
-    <div id="dates-table-container">
-        <div class="table-container term-date-table">
-            <div id="dates-second-table-container">
-                <div class="table-container">
-                    <table class="data-table" >
-                        <thead>
-                            <tr>
-                                <th>Term Name</th>
-                                <th>Term Start Date</th>
-                                <th>Term End Date</th>
-                                <th>Application Start Date</th>
-                                <th>Application End Date</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for term in terms %}
-                            <tr>
-                                <td>{{ term.name }}</td>
-                                <td>{{ term.academic_start }}</td>
-                                <td>{{ term.academic_end }}</td>
-                                <td>{{ term.application_start }}</td>
-                                <td>{{ term.application_end }}</td>
-                                <td>
-                                    <span class="status-badge {{ 'active' if term.is_active else 'inactive' }}">
-                                        {{ 'Active' if term.is_active else 'Inactive' }}
-                                    </span>
-                                </td>
-                                <td>
-                                    <div id="term-actions">
-                                        <form method="POST" action="{{ url_for('admin.manage_term') }}">
-                                            <input type="hidden" name="term_id" value="{{ term.id }}">
-                                            <button type="submit" name="action" value="toggle_term" class="btn-primary btn-small" onclick="return confirm('Are you sure you want to change the status of {{ term.name }}?')">
-                                                {{ 'Deactivate' if term.is_active else 'Activate' }}
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+    <div id="log-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Log Details</h3>
+            <p><strong>Time:</strong> <span id="log-time"></span></p>
+            <p><strong>Action Type:</strong> <span id="log-action" class="action-badge"></span></p>
+            <p><strong>Performed By:</strong> <span id="log-user"></span></p>
+            <p><strong>Description:</strong> <span id="log-description"></span></p>
         </div>
     </div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
 <script>
-    document.querySelector("form").addEventListener("submit", function(event) {
-        const termStart = new Date(document.querySelector("[name='term-start-date']").value);
-        const termEnd = new Date(document.querySelector("[name='term-end-date']").value);
-        const appStart = new Date(document.querySelector("[name='app-start-date']").value);
-        const appEnd = new Date(document.querySelector("[name='app-end-date']").value);
-        const selectedYear = parseInt(document.querySelector("[name='year']").value);
-        const selected_year = document.querySelector("[name='year']").value;
+    document.querySelector("form[action='{{ url_for('admin.term_dates') }}']").addEventListener("submit", function(event) {
+        let error = "";
+
+        function parseDateInput(value) {
+            const [year, month, day] = value.split("-").map(Number);
+            return new Date(year, month - 1, day); // no time zone shift
+        }
+
+        const termStart = parseDateInput(document.querySelector("[name='term-start-date']").value);
+        const termEnd = parseDateInput(document.querySelector("[name='term-end-date']").value);
+        const appStart = parseDateInput(document.querySelector("[name='app-start-date']").value);
+        const appEnd = parseDateInput(document.querySelector("[name='app-end-date']").value);
+        yearInput = document.querySelector("[name='year']");
+        const session = document.querySelector("#session-picker").value;
+        const term = document.querySelector("#term-picker").value;
+        const yearValue = yearInput.value;
+        const parts = yearValue.split('/');
+
+        if (parts.length !== 2) {
+            error += "Year format must be YYYY/YY, e.g. 2025/26.\n";
+        } else {
+            const leftYear = parseInt(parts[0], 10);
+            const rightYear = parts[1];
+
+            if (isNaN(leftYear)) {
+                error += "Invalid left part of year; must be a 4-digit number.\n";
+            } else {
+                let correctRightYear = (leftYear + 1) % 100;
+                correctRightYear = correctRightYear < 10 ? '0' + correctRightYear : correctRightYear.toString();
+
+                if (rightYear !== correctRightYear) {
+                    error += `Right side of year must be last two digits of (${leftYear} + 1), i.e. ${correctRightYear}.\n`;
+                }
+
+                // Determine selectedYear
+                var selectedYear;
+                if (session === "Winter" && term === "T1") {
+                    selectedYear = leftYear;
+                } else if (session === "Winter" && term === "T2") {
+                    selectedYear = leftYear + 1;
+                } else if (session === "Summer") {
+                    selectedYear = leftYear;
+                } else {
+                    error += "Invalid session or term selection.\n";
+                }
+            }
+        }
+
+        function stripTime(date) {
+            return (
+                date.getFullYear() + "-" +
+                ("0" + (date.getMonth() + 1)).slice(-2) + "-" +
+                ("0" + date.getDate()).slice(-2)
+            );
+        }
 
         // term end dates should be after term start dates
-        let error = "";
-        if (termStart && termEnd && termEnd <= termStart) {
+        if (stripTime(termStart) && stripTime(termEnd) && stripTime(termEnd) <= stripTime(termStart)) {
             error += "Academic term end date must be after start date.\n";
         }
         // application end dates should be after application start dates
-        if (appStart && appEnd && appEnd <= appStart) {
+        if (stripTime(appStart) && stripTime(appEnd) && stripTime(appEnd) <= stripTime(appStart)) {
             error += "Application end date must be after start date.\n";
         }
         // term dates should be within the selected year
@@ -174,13 +180,9 @@
         ) {
             error += `Application years must be in ${selectedYear} or ${selectedYear - 1}.\n`;
         }
-        
-        function stripTime(date) {
-            return (date.getFullYear() + "-" + ("0" + (date.getMonth() + 1)).slice(-2) + "-" + ("0" + (date.getDate()+1)).slice(-2));
-        }
-        //
+        // application end dates should be before term start dates
         if (
-            (appEnd >= termStart)
+            (stripTime(appEnd) >= stripTime(termStart))
         )  {
             error += `Application end dates must be before ${stripTime(termStart)}.\n`;
         }
@@ -188,6 +190,77 @@
             alert(error);
             event.preventDefault();
         }
+    });
+
+    const modal = document.getElementById("log-modal");
+    const overlay = document.getElementById("modal-overlay");
+
+    document.querySelectorAll(".log-row").forEach(row => {
+        row.addEventListener("click", () => {
+            const logAction = row.dataset.action;
+            const badgeClass = "action-badge " + logAction.toLowerCase().replace(/\s+/g, "-");
+
+            const actionElem = document.getElementById("log-action");
+            actionElem.innerText = logAction;
+            actionElem.className = badgeClass;
+            document.getElementById("log-time").innerText = row.dataset.time;
+            document.getElementById("log-action").innerText = row.dataset.action;
+            document.getElementById("log-user").innerText = row.dataset.user;
+            document.getElementById("log-description").innerText = row.dataset.description;
+
+            modal.classList.remove("hidden");
+            overlay.classList.remove("hidden");
+        });
+    });
+
+    document.querySelector(".close-btn").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        overlay.classList.add("hidden");
+    });
+
+    overlay.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        overlay.classList.add("hidden");
+    });
+
+
+  document.querySelector("#download-btn button").addEventListener("click", () => {
+        const doc = new window.jspdf.jsPDF();
+
+        // Headers: add Description here even if not visible in the table
+        const headers = ["Timestamp", "Action Type", "Performed By", "Description"];
+
+        // Get the table rows
+        const table = document.querySelector("table tbody");
+        if (!table) {
+            alert("No logs found.");
+            return;
+        }
+
+        // Extract rows with data-description from each tr
+        const rows = Array.from(table.querySelectorAll("tr")).map(tr => {
+            // If this row is the 'No logs found' message, skip it
+            if (tr.querySelector(".no-data-message")) return null;
+
+            const timestamp = tr.children[0]?.innerText.trim() || "";
+            const actionType = tr.children[1]?.innerText.trim() || "";
+            const performedBy = tr.children[2]?.innerText.trim() || "";
+            const description = tr.dataset.description || "No description available";
+
+            return [timestamp, actionType, performedBy, description];
+        }).filter(row => row !== null);
+
+        if (rows.length === 0) {
+            alert("No logs to download.");
+            return;
+        }
+
+        doc.autoTable({
+            head: [headers],
+            body: rows,
+        });
+
+        doc.save(`logs_summary_${new Date().toISOString().slice(0,10)}.pdf`);
     });
 </script>
 {% endblock %}
