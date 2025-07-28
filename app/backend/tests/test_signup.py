@@ -262,7 +262,3 @@ def test_signup_post_existing_student_number(client, app, new_user):
         assert response.status_code == 200
         assert response.location is None
         assert "This student number is already registered." in response.get_data(as_text=True)
-
-
-
-
