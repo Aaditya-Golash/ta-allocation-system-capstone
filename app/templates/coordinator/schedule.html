@@ -168,8 +168,20 @@
                 hour:       cell.dataset.hour
             });
         });
-        console.log('Assignments to save:', assignments);
-        alert('See console for assignments.');
+        fetch('/coordinator/save-assignments', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(assignments)
+        })
+        .then(response => {
+            if (response.ok) {
+                alert('Schedule saved!');
+            } else {
+                alert('Failed to save schedule.');
+            }
+        });
     }
 
 
