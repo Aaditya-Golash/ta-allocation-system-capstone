@@ -1090,7 +1090,7 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
 
 ---
 
-## Saturday(05/7)
+## Saturday(19/7)
 
 ### Timesheet  
 ![clockify](image-44.png)
@@ -1100,7 +1100,7 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
 * #2: Peer review
 
 
-## Sunday(06/07)
+## Sunday(20/07)
 
 ### Timesheet  
 ![clockify](image-45.png)
@@ -1114,7 +1114,7 @@ Unfortunately, we were lacking on reveiwing PRs and getting everyone to join mee
  
 
 
-## Monday(07/07)
+## Monday(21/07)
 
 ### Timesheet  
 ![clockify](image-46.png)
@@ -1208,5 +1208,85 @@ Lack of development from some team members and some mismanagement in time commit
 * Ensure tests pass and CI remains green with latest environment changes
 
 * Continue contributing to team documentation and dev process cleanup
+
+---
+
+# Cycle 21 Friday(25/7) - Monday(28/7)
+
+## Friday(25/7)
+
+### Timesheet  
+![Clockify](image-50.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: Meeting with TA
+* #2: Personal logs
+* #3: Team meeting
+* #4: [Reviewed PR #476](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/476)
+* #5: [Reviewed PR #487](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/487)
+* #6: [Reviewed PR #483](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/483)
+* #7: [Reviewed PR #484](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/484)
+* #8: [Reviewed PR #489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489)
+* #9: Peer review
+* #10: Development: responsive yet Modular PR [PR #486](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/486)
+* #11: Development: Student portal backend [PR #466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466)
+
+---
+
+## Saturday(26/7)
+
+### Timesheet  
+![clockify](image-51.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: [Reviewed PR #488](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/488)
+* #2: Development: responsive yet Modular PR [PR #486](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/486)
+* #3: Development: Student portal backend [PR #466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466)
+
+
+## Sunday(27/07)
+
+### Timesheet  
+![clockify](image-52.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Fixed responsive yet Modular PR [PR #486](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/486)
+* #2: Development: Feature: CSV,pdf download [PR #489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489)
+* #3: testing for above PR
+
+ 
+
+
+## Monday(28/07)
+
+### Timesheet  
+![clockify](image-46.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Development: Student portal backend [PR #466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466)
+* #2: personal logs
+* #3: [Reviewed PR #462](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/462)
+* #4: [Reviewed PR #464](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/464)
+
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- **What Was Done**  
+Trying to wrapup portals, made decent progress on issues as a team.
+- **What Didn’t Go As Planned**  
+Some team members were sick and others didn't get to work on issues until later due to work and other schedules. PRs were also not cleared as expected.
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Plan next goals
+
+* Finish reintegration and cleanup and testing for current PRs
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Work on assigned tasks and test cases
+
+* Continue contributing to team documentation and dev process cleanup 
 
 ---
