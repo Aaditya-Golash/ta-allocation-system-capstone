@@ -32,7 +32,23 @@ def settings():
                 return redirect(url_for('settings.settings'))
 
             profile_photo = request.files.get('profile_photo')
+            
+            MAX_FILE_SIZE_MB = 2  # 2 MB
+            ALLOWED_MIME_TYPES = {'image/jpeg', 'image/png', 'image/jpg'}
+
             if profile_photo and profile_photo.filename:
+                if profile_photo.mimetype not in ALLOWED_MIME_TYPES:
+                    flash('Invalid file type. Only JPG, PNG, and JPG are allowed.', 'error')
+                    return redirect(url_for('settings.settings'))
+
+                profile_photo.seek(0, 2)
+                file_size = profile_photo.tell()
+                profile_photo.seek(0)
+
+                if file_size > MAX_FILE_SIZE_MB * 1024 * 1024:
+                    flash(f'File too large. Maximum size is {MAX_FILE_SIZE_MB}MB.', 'error')
+                    return redirect(url_for('settings.settings'))
+
                 current_user.profile_picture_data = profile_photo.read()
                 current_user.profile_picture_mimetype = profile_photo.mimetype
 
