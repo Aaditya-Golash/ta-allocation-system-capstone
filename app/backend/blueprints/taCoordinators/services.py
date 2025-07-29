@@ -165,21 +165,16 @@ class CSVDataParser:
         return normalized_data
     
     def parse(self):
-        print(f"DEBUG: Starting parse() for row data: {self.data.get('title')}")
 
         try:
 
             self._create_course()
             if not self.course:
-                print(f"DEBUG: _create_course resulted in no course object. "
-                      f"Likely a duplicate. Skipping schedules.")
                 return
             
-            print(f"DEBUG: _create_course SUCCEEDD. Proceeding to _parse_schedules.")
             self._parse_schedules()
             self._parse_ta_assignments()
         except Exception as e:
-            print(f"FATAL DEBUG: An exception occured inside _create_course: {e}")
             raise
 
     def _create_course(self):

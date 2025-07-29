@@ -165,7 +165,6 @@ def upload_courses():
         return redirect(url_for('ta_coordinator.coordinator_upload'))
     
     term_id = request.form.get('term_id')
-    print("TERM ID AT /UPLOAD_COURSES: " + term_id, flush=True)
     if not term_id:
         flash('You must select a term.', 'error')
         return redirect(url_for('ta_coordinator.coordinator_upload'))
@@ -182,7 +181,6 @@ def upload_courses():
 
         session['temp_filename'] = unique_filename
         session['term_id'] = term_id
-        print(f"DEBUG: TERM CODE IS {session['term_id']} BEFORE GOING TO UPLOAD PREVIEW")
 
         return redirect(url_for('ta_coordinator.preview_upload'))
         
@@ -204,9 +202,7 @@ def preview_upload():
         return redirect(url_for('ta_coordinator.coordinator_upload'))
     
     term_id = session.get('term_id')
-    print("TERM ID AT /PREVIEW_UPLOAD BY GETTING FROM SESSION: " + term_id, flush=True)
     selected_term = Term.query.get(term_id)
-    print("TERM ID AT /PREVIEW_UPLOAD BY QUERYING DB: " + term_id, flush=True)
     
     if not selected_term:
         flash("selected term not found.", "error")
