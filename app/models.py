@@ -7,8 +7,8 @@ from sqlalchemy.dialects.mysql import MEDIUMBLOB
 import enum
 from sqlalchemy.sql import func
 from app.extensions import db
-from flask_security import UserMixin as SecurityUserMixin, RoleMixin
-from flask_login import UserMixin as LoginUserMixin
+from flask_security import UserMixin, RoleMixin
+
 
 
 # Enum definitions
