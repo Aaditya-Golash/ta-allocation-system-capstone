@@ -10,7 +10,6 @@ from app.extensions import db
 from flask_security import UserMixin, RoleMixin
 
 
-
 # Enum definitions
 class DayOfWeek(enum.Enum):
     Monday = "Monday"
@@ -58,8 +57,8 @@ class ActionType(enum.Enum):
     APPLICATION = "TA Application Submitted"
     REQUEST = "TA Request Created"
     ASSIGNMENT = "TA Allocated"
-
-class User(db.Model, SecurityUserMixin, LoginUserMixin):
+    
+class User(db.Model, UserMixin):
     __tablename__ = "users"
 
     id = db.Column(Integer, primary_key=True, autoincrement=True)
