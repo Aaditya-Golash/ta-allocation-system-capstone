@@ -266,8 +266,7 @@ class CSVDataParser:
                     course = self.course,
                     day_of_week=day_enum_value,
                     start_time=start_time,
-                    end_time=end_time,
-                    term_code=self.term.code,
+                    end_time=end_time
                 )
             self.schedules.append(schedule)
             self.caches['new_objects'].append(schedule)
