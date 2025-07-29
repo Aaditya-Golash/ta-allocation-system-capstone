@@ -295,8 +295,8 @@ class TAAssignment(db.Model):
     staff_email = Column(String(100), nullable=False)
 
     # Dates
-    assignment_start_date = Column(Date, nullable=False)  # Changed from SA_Date for consistency
-    assignment_end_date = Column(Date, nullable=False)
+    assignment_start_date = Column(SA_Date, nullable=False)  # Changed from SA_Date for consistency
+    assignment_end_date = Column(SA_Date, nullable=False)
 
     lab_section = Column(String(50))
     is_active = Column(Boolean, default=True)
