@@ -113,7 +113,6 @@ def apply_to_course(course_id):
     
     flash("Your application has been submitted!", "success")
     return redirect(url_for('students.candidate_home'))
-
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
     student_id = current_user.id
@@ -129,6 +128,7 @@ def view_position(course_id):
     course_obj, instructor = course
     request_record = TARequest.query.filter_by(course_id=course_id).first()
     request_data = {}
+
     if request_record:
         response_record = InstructorRequestResponse.query.filter_by(
             request_id=request_record.id
@@ -149,63 +149,62 @@ def view_position(course_id):
 
         request_data["application_deadline"] = request_record.application_deadline
 
-
-        request_data["application_deadline"] = request_record.application_deadline
-
-
+    # Check if student applied
     has_applied = (
         TAApplication.query
         .filter_by(student_id=student_id, course_id=course_id)
         .filter(TAApplication.status == ApplicationStatus.Pending)
         .first()
-    )application = TAApplication.query.filter_by(student_id=student_id, course_id=course_id).first()
-
-# Fetch all lab assignments for the student and course
-assignment_rows = (
-    db.session.query(TAAssignment, LabSchedule)
-    .outerjoin(
-        LabSchedule,
-        (LabSchedule.course_id == TAAssignment.course_id)
-        & (LabSchedule.section == TAAssignment.lab_section)
     )
-    .filter(TAAssignment.student_id == student_id)
-    .filter(TAAssignment.course_id == course_id)
-    .all()
-)
+    application = TAApplication.query.filter_by(
+        student_id=student_id, course_id=course_id
+    ).first()
 
-assignments = [
-    {
-        'assignment_id': a.id,
-        'lab_section': a.lab_section,
-        'status': a.status.name,
-        'lab_day': lab.day_of_week.name if lab else 'N/A',
-        'lab_time': f"{lab.start_time.strftime('%H:%M')} - {lab.end_time.strftime('%H:%M')}" if lab else 'N/A'
+    # Fetch all lab assignments for the student and course
+    assignment_rows = (
+        db.session.query(TAAssignment, LabSchedule)
+        .outerjoin(
+            LabSchedule,
+            (LabSchedule.course_id == TAAssignment.course_id)
+            & (LabSchedule.section == TAAssignment.lab_section)
+        )
+        .filter(TAAssignment.student_id == student_id)
+        .filter(TAAssignment.course_id == course_id)
+        .all()
+    )
+
+    assignments = [
+        {
+            'assignment_id': a.id,
+            'lab_section': a.lab_section,
+            'status': a.status.name,
+            'lab_day': lab.day_of_week.name if lab else 'N/A',
+            'lab_time': f"{lab.start_time.strftime('%H:%M')} - {lab.end_time.strftime('%H:%M')}" if lab else 'N/A'
+        }
+        for a, lab in assignment_rows
+    ]
+
+    has_pending_offer = any(a['status'] == 'Pending' for a in assignments)
+
+    course_data = {
+        'id': course_obj.id,
+        'course_code': course_obj.course_code,
+        'title': course_obj.title,
+        'instructor': f"{instructor.firstname} {instructor.lastname}",
+        'description': 'We can change this later if we put this in',
+        'has_applied': has_applied is not None,
+        'assigned_status': 'Pending' if has_pending_offer else None,
+        'application_status': application.status.name if application else None,
+        'application_id': application.id if application else None,
+        'assignments': assignments,
+        **request_data
     }
-    for a, lab in assignment_rows
-]
 
-has_pending_offer = any(a['status'] == 'Pending' for a in assignments)
-
-course_data = {
-    'id': course_obj.id,
-    'course_code': course_obj.course_code,
-    'title': course_obj.title,
-    'instructor': f"{instructor.firstname} {instructor.lastname}",
-    'description': 'We can change this later if we put this in',
-    'has_applied': has_applied is not None,
-    'assigned_status': 'Pending' if has_pending_offer else None,
-    'application_status': application.status.name if application else None,
-    'application_id': application.id if application else None,
-    'assignments': assignments,
-    **request_data
-}
-
-return render_template(
-    'student/view_position.html',
-    course=course_data,
-    assignments=assignments
-)
-
+    return render_template(
+        'student/view_position.html',
+        course=course_data,
+        assignments=assignments
+    )
 
 
 @students_bp.route('/home')
