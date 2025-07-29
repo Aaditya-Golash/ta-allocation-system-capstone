@@ -2443,4 +2443,18 @@ textarea {
 
 #role-error.show {
   display: block;
+
+}
+.available-slot {
+  background-color: #d0e9ff !important;
+}
+
+.conflict-slot {
+  background-color: #ffcccc !important;
+}
+
+.data-table th,
+.data-table td {
+    text-align: center;
+    vertical-align: middle;
 }
