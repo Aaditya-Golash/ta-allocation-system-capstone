@@ -2,220 +2,178 @@
 {% block title %}Schedule TA – {{ course.course_code }}{% endblock %}
 
 {% block content %}
-<!-- Flash banner for save confirmation -->
 <div id="saveBanner" class="flash-message flash-success" style="display: none; margin-bottom: 1rem;"></div>
 
 <div class="scheduler-container">
-    <aside id="applicantList" class="applicant-list">
-        <h3 style="margin-bottom: 1rem;">Applicants</h3>
-        <ul id="applicantsUl">
-            {% for ta in applicants %}
-            <li class="draggable" data-id="{{ ta.id }}">{{ ta.firstname }} {{ ta.lastname }}</li>
-            {% endfor %}
-        </ul>
-    </aside>
+  <aside id="applicantList" class="applicant-list">
+    <h3 style="margin-bottom: 1rem;">Applicants</h3>
+    <p>Click a student to see their schedule. Drag to assign them.</p>
 
-    <section class="schedule-grid">
-        <div class="grid-header">
-            <div></div>
-            {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday'] %}
-            <div>{{ day }}</div>
-            {% endfor %}
-        </div>
+    <!-- 1st Choice -->
+    <h4>1st Choice</h4>
+    <ul id="firstChoices" class="applicantsUl">
+      {% for app, student, pref in first_choices %}
+      <li class="draggable" data-id="{{ student.id }}">
+        {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+      </li>
+      {% endfor %}
+    </ul>
 
-        {% for hour in range(7, 21) %}
-        <div class="grid-row">
-            <div class="time-label">{{ "%02d:00" % hour }}</div>
-            {% for dow in range(5) %}
-            {% set avail = (dow, hour) in available_slots %}
-            <div
-                    class="schedule-cell droppable{% if avail %} available{% endif %}"
-                    data-day="{{ dow }}"
-                    data-hour="{{ hour }}"
-                    style="position: relative;"
-            ></div>
-            {% endfor %}
-        </div>
-        {% endfor %}
-    </section>
+    <hr>
+
+    <!-- All remaining applicants -->
+    <ul id="applicantsUl">
+      {% for ta in applicants %}
+      <li class="draggable" data-id="{{ ta.id }}">
+        {{ ta.firstname }} {{ ta.lastname }}
+      </li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <section class="schedule-grid">
+    <div class="grid-header"><div></div>
+      {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday'] %}
+      <div>{{ day }}</div>
+      {% endfor %}
+    </div>
+
+    {% for hour in range(7,21) %}
+    <div class="grid-row">
+      <div class="time-label">{{ "%02d:00" % hour }}</div>
+      {% for dow in range(5) %}
+      {% set avail = (dow,hour) in available_slots %}
+      <div
+        class="schedule-cell droppable{% if avail %} available{% endif %}"
+        data-day="{{ dow }}" data-hour="{{ hour }}"
+        style="position: relative;"
+      ></div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </section>
 </div>
 
 <div class="button-container" style="margin-top:1rem;">
-    <button class="btn-primary" onclick="saveSchedule()">Save Schedule</button>
+  <button class="btn-primary" onclick="saveSchedule()">Save Schedule</button>
 </div>
 
 <style>
-    /* grey out assigned sidebar items */
-    .draggable.assigned {
-        opacity: 0.5;
-        pointer-events: none;
-        color: #888;
-    }
-    /* scheduled blocks keep default text color */
-    .scheduled {
-        background: #002145;
-        border-radius: 4px;
-        text-align: center;
-        /* no color override */
-    }
+  .draggable.assigned { opacity:0.5; pointer-events:none; color:#888; }
+  .scheduled { background:#002145; border-radius:4px; text-align:center; }
+  .conflict-slot { background: #fdd; }
 </style>
 
 <script>
-    const availableSlots      = {{ available_slots|list|tojson }};
-    const existingAssignments = {{ existing_assignments|tojson }};
-    const saveBanner          = document.getElementById('saveBanner');
+  const availableSlots       = {{ available_slots|tojson }};
+  const existingAssignments  = {{ existing_assignments|tojson }};
+  const studentSchedules     = {{ student_schedules|tojson }};
+  const saveBanner           = document.getElementById('saveBanner');
 
-    function findApplicantEl(id) {
-        return document.querySelector(`#applicantsUl .draggable[data-id="${id}"]`);
-    }
-
-    function greyOutStudent(id) {
-        const el = findApplicantEl(id);
-        if (el) el.classList.add('assigned');
-    }
-
-    function renderAssignment({ student_id, day, hour }) {
-        // how many slots above
-        let up = 0, down = 0;
-        while (availableSlots.some(([d,h]) => d===day && h===hour-up-1)) up++;
-        while (availableSlots.some(([d,h]) => d===day && h===hour+down+1)) down++;
-        const span = up + down + 1;
-
-        // dropCell is the one they dropped into
-        const dropCell = document.querySelector(
-            `.schedule-cell[data-day="${day}"][data-hour="${hour}"]`
-        );
-        if (!dropCell || dropCell.querySelector(`.scheduled[data-id="${student_id}"]`)) {
-            return;
-        }
-
-        // create the block
-        const orig = findApplicantEl(student_id);
-        const box  = document.createElement('div');
-        box.classList.add('scheduled');
-        box.dataset.id  = student_id;
-        box.textContent = orig.textContent.trim();
-        box.draggable   = true;
-
-        // measure
-        const cellHeight = dropCell.offsetHeight;
-        const totalHeight = cellHeight * span + (span - 1);
-        // shift up by `up` slots (plus borders)
-        const offsetY = -up * (cellHeight + 1);
-
-        Object.assign(box.style, {
-            position:   'absolute',
-            top:        `${offsetY}px`,
-            height:     `${totalHeight}px`,
-            lineHeight: `${cellHeight}px`,
-            width:      '100%',
-            zIndex:     '10'
-        });
-
-        box.addEventListener('dragstart', e => {
-            e.dataTransfer.setData('text/plain', student_id);
-        });
-
-        dropCell.appendChild(box);
-        greyOutStudent(student_id);
-    }
-
-    function makeDraggable(el) {
-        el.draggable = true;
-        el.addEventListener('dragstart', e => {
-            e.dataTransfer.setData('text/plain', el.dataset.id);
-        });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        // initialize draggables + click-to-popup
-        document.querySelectorAll('#applicantsUl .draggable').forEach(el => {
-            makeDraggable(el);
-            el.addEventListener('click', () => {
-                const userId = el.dataset.id;
-                fetch(`{{ url_for('ta_coordinator.applicant_info_details', user_id=0) }}`.replace('/0','/'+userId))
-                    .then(r => r.json())
-                    .then(showApplicantInfo)
-                    .catch(console.error);
-            });
-        });
-
-        // render saved assignments
-        existingAssignments.forEach(renderAssignment);
+  function makeDraggable(el) {
+    el.draggable = true;
+    el.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', el.dataset.id);
+      highlightStudentSchedule(el.dataset.id);
     });
+  }
 
-    // unassign: drag back to list
-    const applicantList = document.getElementById('applicantList');
-    applicantList.addEventListener('dragover', e => e.preventDefault());
-    applicantList.addEventListener('drop', e => {
-        e.preventDefault();
-        const id = e.dataTransfer.getData('text/plain');
-        document.querySelectorAll(`.scheduled[data-id="${id}"]`)
-            .forEach(n=>n.remove());
-        const el = findApplicantEl(id);
-        if (el) el.classList.remove('assigned');
+  function greyOut(id) {
+    const el = document.querySelector(`.draggable[data-id="${id}"]`);
+    if (el) el.classList.add('assigned');
+  }
+
+  function renderAssignment({student_id, day, hour}) {
+    const cell = document.querySelector(
+      `.schedule-cell[data-day="${day}"][data-hour="${hour}"]`
+    );
+    if (!cell || cell.querySelector(`.scheduled[data-id="${student_id}"]`)) return;
+
+    // calculate span
+    let up=0, down=0;
+    while (availableSlots.some(([d,h])=>d===day&&h===hour-up-1)) up++;
+    while (availableSlots.some(([d,h])=>d===day&&h===hour+down+1)) down++;
+    const span = up+down+1, hgt = cell.offsetHeight*span + (span-1),
+          offsetY = -up*(cell.offsetHeight+1);
+
+    const box = document.createElement('div');
+    box.className = 'scheduled';
+    box.dataset.id = student_id;
+    box.textContent = document.querySelector(`.draggable[data-id="${student_id}"]`).textContent.trim();
+    Object.assign(box.style,{
+      position:'absolute', top:`${offsetY}px`, height:`${hgt}px`,
+      lineHeight:`${cell.offsetHeight}px`, width:'100%', zIndex:'10'
     });
+    makeDraggable(box);
+    cell.appendChild(box);
+    greyOut(student_id);
+  }
 
-    // grid drop handlers
-    document.querySelectorAll('.schedule-cell.droppable').forEach(cell => {
-        cell.addEventListener('dragover', e => {
-            if (cell.classList.contains('available')) {
-                e.preventDefault();
-                cell.classList.add('drag-over');
-            }
-        });
-        cell.addEventListener('dragleave', () => cell.classList.remove('drag-over'));
-
-        cell.addEventListener('drop', e => {
-            e.preventDefault();
-            cell.classList.remove('drag-over');
-            if (!cell.classList.contains('available')) return;
-
-            const userId = e.dataTransfer.getData('text/plain');
-            const day    = parseInt(cell.dataset.day, 10);
-            const hour0  = parseInt(cell.dataset.hour, 10);
-
-            // no duplicate in same cell
-            if (cell.querySelector(`.scheduled[data-id="${userId}"]`)) return;
-
-            // remove older placements
-            document.querySelectorAll(`.scheduled[data-id="${userId}"]`)
-                .forEach(n=>n.remove());
-
-            renderAssignment({ student_id: userId, day, hour: hour0 });
-        });
+  function highlightStudentSchedule(id) {
+    document.querySelectorAll('.schedule-cell').forEach(c=>{
+      c.classList.remove('conflict-slot');
     });
+    const slots = studentSchedules[id]||[];
+    slots.forEach(s=>{
+      const day = ['Monday','Tuesday','Wednesday','Thursday','Friday'].indexOf(s.day);
+      const start = +s.start.split(':')[0], end = +s.end.split(':')[0];
+      for (let h=start; h<end; h++) {
+        const c = document.querySelector(`.schedule-cell[data-day="${day}"][data-hour="${h}"]`);
+        if (c) c.classList.add(availableSlots.some(([d,hh])=>d===day&&hh===h) ? 'conflict-slot' : 'available-slot');
+      }
+    });
+  }
 
-    // save schedule
-    function saveSchedule() {
-        const assignments = [];
-        document.querySelectorAll('.scheduled').forEach(el => {
-            const cell = el.parentNode;
-            assignments.push({
-                student_id: el.dataset.id,
-                day:        cell.dataset.day,
-                hour:       cell.dataset.hour
-            });
-        });
-        fetch('{{ url_for("ta_coordinator.save_schedule", course_id=course.id) }}', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(assignments)
-        })
-            .then(res => {
-                saveBanner.textContent = res.ok
-                    ? 'Schedule saved successfully.'
-                    : 'Error saving schedule.';
-                saveBanner.className = 'flash-message ' + (res.ok ? 'flash-success' : 'flash-error');
-                saveBanner.style.display = 'block';
-                setTimeout(() => saveBanner.style.display = 'none', 3000);
-            })
-            .catch(() => {
-                saveBanner.textContent = 'Error saving schedule.';
-                saveBanner.className = 'flash-message flash-error';
-                saveBanner.style.display = 'block';
-                setTimeout(() => saveBanner.style.display = 'none', 3000);
-            });
+  document.addEventListener('DOMContentLoaded', ()=>{
+    document.querySelectorAll('.draggable').forEach(makeDraggable);
+    document.querySelectorAll('.draggable').forEach(el=>{
+      el.addEventListener('click', ()=>highlightStudentSchedule(el.dataset.id));
+    });
+    existingAssignments.forEach(renderAssignment);
+  });
+
+  document.getElementById('applicantList').addEventListener('dragover', e=>e.preventDefault());
+  document.getElementById('applicantList').addEventListener('drop', e=>{
+    e.preventDefault(); 
+    const id=e.dataTransfer.getData('text/plain');
+    document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(n=>n.remove());
+    document.querySelector(`.draggable[data-id="${id}"]`).classList.remove('assigned');
+  });
+
+  document.querySelectorAll('.schedule-cell.droppable').forEach(cell=>{
+    cell.addEventListener('dragover', e=>{ if(cell.classList.contains('available')) e.preventDefault(); });
+    cell.addEventListener('dragleave', ()=>cell.classList.remove('drag-over'));
+    cell.addEventListener('drop', e=>{
+      e.preventDefault(); cell.classList.remove('drag-over');
+      if(!cell.classList.contains('available')) return;
+      const id=e.dataTransfer.getData('text/plain'), d=+cell.dataset.day, h=+cell.dataset.hour;
+      if(cell.querySelector(`.scheduled[data-id="${id}"]`)) return;
+      document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(n=>n.remove());
+      renderAssignment({student_id:id, day:d, hour:h});
+    });
+  });
+
+  function saveSchedule() {
+    const assigns = [], conflicts=[];
+    document.querySelectorAll('.scheduled').forEach(el=>{
+      const c=el.closest('.schedule-cell'), id=el.dataset.id, day=+c.dataset.day, hr=+c.dataset.hour;
+      if(c.classList.contains('conflict-slot')) conflicts.push(el.textContent.trim());
+      assigns.push({student_id:id, day:day, hour:hr});
+    });
+    if(conflicts.length) {
+      alert('Cannot save – conflicts: '+conflicts.join(', '));
+      return;
     }
+    fetch('{{ url_for("ta_coordinator.save_schedule", course_id=course.id) }}', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(assigns)
+    })
+    .then(r=>{
+      saveBanner.textContent = r.ok?'Saved!':'Error saving';
+      saveBanner.className='flash-message '+(r.ok?'flash-success':'flash-error');
+      saveBanner.style.display='block';
+      setTimeout(()=>saveBanner.style.display='none',3000);
+    });
+  }
 </script>
 {% endblock %}
