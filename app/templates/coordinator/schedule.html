@@ -20,7 +20,7 @@
     </ul>
 
     <!-- 2nd Choice -->
-    <h4>2nd Choice</h4>
+    <h4 style="margin-top:1rem;">2nd Choice</h4>
     <ul id="secondChoices" class="applicantsUl">
       {% for app, student, pref in second_choices %}
       <li class="draggable" data-id="{{ student.id }}">
@@ -30,7 +30,7 @@
     </ul>
 
     <!-- 3rd Choice -->
-    <h4>3rd Choice</h4>
+    <h4 style="margin-top:1rem;">3rd Choice</h4>
     <ul id="thirdChoices" class="applicantsUl">
       {% for app, student, pref in third_choices %}
       <li class="draggable" data-id="{{ student.id }}">
@@ -40,7 +40,7 @@
     </ul>
 
     <!-- No Preference -->
-    <h4>No Preference</h4>
+    <h4 style="margin-top:1rem;">No Preference</h4>
     <ul id="noPreference" class="applicantsUl">
       {% for app, student, pref in no_preference %}
       <li class="draggable" data-id="{{ student.id }}">
@@ -51,7 +51,7 @@
 
     <hr>
 
-    <!-- All remaining applicants -->
+    <!-- Other Applicants -->
     <h4>Other Applicants</h4>
     <ul id="applicantsUl">
       {% for ta in applicants %}
@@ -69,7 +69,6 @@
       <div>{{ day }}</div>
       {% endfor %}
     </div>
-
     {% for hour in range(7,21) %}
     <div class="grid-row">
       <div class="time-label">{{ "%02d:00" % hour }}</div>
@@ -93,37 +92,23 @@
 
 <style>
   /* Sidebar spacing */
-  #applicantList h3 {
-    margin-bottom: 0.75rem;
-  }
-  #applicantList p {
-    margin-bottom: 1rem;
-  }
-  #applicantList h4 {
-    margin-top: 1.25rem;
-    margin-bottom: 0.5rem;
-  }
-
-  #applicantList ul {
-    list-style: none;    /* no bullets */
-    padding: 0;          /* remove default padding */
-    margin: 0 0 1rem 0;   /* margin-bottom only */
-  }
-
-  #applicantList li {
-    margin-left: 0.0rem;
-  }
+  #applicantList h3 { margin-bottom: 0.75rem; }
+  #applicantList p  { margin-bottom: 1rem; }
+  #applicantList h4 { margin: 1.25rem 0 0.5rem; }
+  #applicantList ul { list-style:none; padding:0; margin:0 0 1rem; }
+  #applicantList li { margin-left:0.5rem; }
 
   .draggable.assigned { opacity:0.5; pointer-events:none; color:#888; }
-  .scheduled { background:#002145; border-radius:4px; text-align:center; }
-  .conflict-slot { background: rgba(255, 0, 0, 0.2); }
-  .available-slot { background: rgba(255, 0, 0, 0.1); }
+  .scheduled         { background:#002145; border-radius:4px; text-align:center; }
+  .conflict-slot     { background: rgba(255,0,0,0.2); }
+  .available-slot    { background: rgba(255,0,0,0.1); }
 </style>
 
 <script>
-  const availableSlots       = {{ available_slots|tojson }};
-  const existingAssignments  = {{ existing_assignments|tojson }};
-  const studentSchedules     = {{ student_schedules|tojson }};
+  // ⬇ Use |safe so the output is valid JS arrays/objects
+  const availableSlots       = {{ available_slots|tojson|safe }};
+  const existingAssignments  = {{ existing_assignments|tojson|safe }};
+  const studentSchedules     = {{ student_schedules|tojson|safe }};
   const saveBanner           = document.getElementById('saveBanner');
 
   function makeDraggable(el) {
@@ -134,115 +119,183 @@
     });
   }
 
-  function greyOut(id) {
-    const el = document.querySelector(`.draggable[data-id="${id}"]`);
-    if (el) el.classList.add('assigned');
-  }
+  // ▶ NEW: recalculate who’s "fully scheduled" and grey‐out only those
+  function updateGreyOuts() {
+    const cellEl = document.querySelector('.schedule-cell');
+    if (!cellEl) return;
+    // height + 1px border
+    const cellUnit = cellEl.offsetHeight + 1;
+    const totalSlots = availableSlots.length;
 
-  function renderAssignment({student_id, day, hour}) {
-    const cell = document.querySelector(
-            `.schedule-cell[data-day="${day}"][data-hour="${hour}"]`
-    );
-    if (!cell || cell.querySelector(`.scheduled[data-id="${student_id}"]`)) return;
-
-    let up=0, down=0;
-    while (availableSlots.some(([d,h])=>d===day&&h===hour-up-1)) up++;
-    while (availableSlots.some(([d,h])=>d===day&&h===hour+down+1)) down++;
-    const span = up+down+1,
-            hgt  = cell.offsetHeight*span + (span-1),
-            offsetY = -up*(cell.offsetHeight+1);
-
-    const box = document.createElement('div');
-    box.className = 'scheduled';
-    box.dataset.id = student_id;
-    box.textContent = document.querySelector(`.draggable[data-id="${student_id}"]`)
-            .textContent.trim();
-    Object.assign(box.style,{
-      position:'absolute', top:`${offsetY}px`, height:`${hgt}px`,
-      lineHeight:`${cell.offsetHeight}px`, width:'100%', zIndex:'10'
-    });
-    makeDraggable(box);
-    cell.appendChild(box);
-    greyOut(student_id);
-  }
-
-  function highlightStudentSchedule(id) {
-    // clear previous highlights
-    document.querySelectorAll('.schedule-cell').forEach(c=>{
-      c.classList.remove('conflict-slot','available-slot');
-    });
-    const slots = studentSchedules[id] || [];
-    slots.forEach(s=>{
-      const day = ['Monday','Tuesday','Wednesday','Thursday','Friday']
-              .indexOf(s.day);
-      const start = +s.start.split(':')[0], end = +s.end.split(':')[0];
-      for (let h=start; h<end; h++) {
-        const c = document.querySelector(
-                `.schedule-cell[data-day="${day}"][data-hour="${h}"]`
-        );
-        if (!c) continue;
-        if (availableSlots.some(([d,hh])=>d===day&&hh===h)) {
-          c.classList.add('conflict-slot');
-        } else {
-          c.classList.add('available-slot');
-        }
+    document.querySelectorAll('.draggable[data-id]').forEach(li => {
+      const id = li.dataset.id;
+      // sum up how many cells this student is covering
+      let covered = 0;
+      document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(box => {
+        // box.offsetHeight may span multiple cells:
+        covered += Math.round(box.offsetHeight / cellUnit);
+      });
+      // only grey them out once they've covered *every* slot
+      if (covered >= totalSlots) {
+        li.classList.add('assigned');
+      } else {
+        li.classList.remove('assigned');
       }
     });
   }
 
-  document.addEventListener('DOMContentLoaded', ()=>{
-    document.querySelectorAll('.draggable').forEach(makeDraggable);
-    document.querySelectorAll('.draggable').forEach(el=>{
-      el.addEventListener('click', ()=>highlightStudentSchedule(el.dataset.id));
+  function ungrey(id) {
+    const el = document.querySelector(`.draggable[data-id="${id}"]`);
+    if (el) el.classList.remove('assigned');
+  }
+
+  function renderAssignment({ student_id, day, hour }) {
+    const cell = document.querySelector(
+            `.schedule-cell[data-day="${day}"][data-hour="${hour}"]`
+    );
+    if (!cell) return;
+    const oldBox = cell.querySelector('.scheduled');
+    if (oldBox) {
+      const oldId = oldBox.dataset.id;
+      oldBox.remove();
+      ungrey(oldId);
+    }
+
+    // compute how many cells this block spans
+    let up = 0, down = 0;
+    while (availableSlots.some(([d,h]) => d===day && h===hour-up-1)) up++;
+    while (availableSlots.some(([d,h]) => d===day && h===hour+down+1)) down++;
+    const span = up + down + 1,
+            height = cell.offsetHeight * span + (span - 1),
+            offsetY = -up * (cell.offsetHeight + 1);
+
+    const box = document.createElement('div');
+    box.className = 'scheduled';
+    box.dataset.id = student_id;
+    box.textContent = document
+            .querySelector(`.draggable[data-id="${student_id}"]`)
+            .textContent.trim();
+    Object.assign(box.style, {
+      position: 'absolute',
+      top:    `${offsetY}px`,
+      height: `${height}px`,
+      lineHeight: `${cell.offsetHeight}px`,
+      width: '100%',
+      zIndex: '10'
     });
+    makeDraggable(box);
+    cell.appendChild(box);
+
+    // ▶ instead of greyOut(student_id) here, we recalc:
+    updateGreyOuts();
+  }
+
+  function highlightStudentSchedule(id) {
+    document.querySelectorAll('.schedule-cell').forEach(c => {
+      c.classList.remove('conflict-slot','available-slot');
+    });
+    const slots = studentSchedules[id] || [];
+    slots.forEach(s => {
+      const day = ['Monday','Tuesday','Wednesday','Thursday','Friday']
+              .indexOf(s.day);
+      const start = +s.start.split(':')[0], end = +s.end.split(':')[0];
+      for (let h = start; h < end; h++) {
+        const c = document.querySelector(
+                `.schedule-cell[data-day="${day}"][data-hour="${h}"]`
+        );
+        if (!c) continue;
+        c.classList.add(
+                availableSlots.some(([d,hh]) => d===day && hh===h)
+                        ? 'conflict-slot'
+                        : 'available-slot'
+        );
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // make sidebar names draggable
+    document.querySelectorAll('.draggable').forEach(makeDraggable);
+    document.querySelectorAll('.draggable').forEach(el => {
+      el.addEventListener('click', () => highlightStudentSchedule(el.dataset.id));
+    });
+
+    // draw any saved assignments
     existingAssignments.forEach(renderAssignment);
+
+    // recalc greying one last time
+    updateGreyOuts();
   });
 
-  document.getElementById('applicantList').addEventListener('dragover', e=>e.preventDefault());
-  document.getElementById('applicantList').addEventListener('drop', e=>{
-    e.preventDefault();
-    const id=e.dataTransfer.getData('text/plain');
-    document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(n=>n.remove());
-    document.querySelector(`.draggable[data-id="${id}"]`).classList.remove('assigned');
-  });
+  // allow dragging back to applicant list
+  document.getElementById('applicantList')
+          .addEventListener('dragover', e => e.preventDefault());
+  document.getElementById('applicantList')
+          .addEventListener('drop', e => {
+            e.preventDefault();
+            const id = e.dataTransfer.getData('text/plain');
+            document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(n => n.remove());
+            ungrey(id);
+            // recalc greying
+            updateGreyOuts();
+          });
 
-  document.querySelectorAll('.schedule-cell.droppable').forEach(cell=>{
-    cell.addEventListener('dragover', e=>{
+  // allow drops onto grid
+  document.querySelectorAll('.schedule-cell.droppable').forEach(cell => {
+    cell.addEventListener('dragover', e => {
       if (cell.classList.contains('available')) e.preventDefault();
     });
-    cell.addEventListener('dragleave', ()=>cell.classList.remove('drag-over'));
-    cell.addEventListener('drop', e=>{
-      e.preventDefault(); cell.classList.remove('drag-over');
+    cell.addEventListener('dragleave', () => cell.classList.remove('drag-over'));
+    cell.addEventListener('drop', e => {
+      e.preventDefault();
+      cell.classList.remove('drag-over');
       if (!cell.classList.contains('available')) return;
-      const id=e.dataTransfer.getData('text/plain'),
-              d=+cell.dataset.day, h=+cell.dataset.hour;
+      const id = e.dataTransfer.getData('text/plain'),
+              d  = +cell.dataset.day,
+              h  = +cell.dataset.hour;
       if (cell.querySelector(`.scheduled[data-id="${id}"]`)) return;
-      document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(n=>n.remove());
-      renderAssignment({student_id:id, day:d, hour:h});
+      renderAssignment({ student_id: id, day: d, hour: h });
     });
   });
 
   function saveSchedule() {
-    const assigns=[], conflicts=[];
-    document.querySelectorAll('.scheduled').forEach(el=>{
-      const c=el.closest('.schedule-cell'), id=el.dataset.id,
-              day=+c.dataset.day, hr=+c.dataset.hour;
-      if (c.classList.contains('conflict-slot')) conflicts.push(el.textContent.trim());
-      assigns.push({student_id:id, day:day, hour:hr});
+    const assigns = [], conflicts = [];
+    document.querySelectorAll('.scheduled').forEach(el => {
+      const c = el.closest('.schedule-cell'),
+              id = el.dataset.id,
+              day = +c.dataset.day,
+              hr  = +c.dataset.hour;
+      if (c.classList.contains('conflict-slot')) {
+        conflicts.push(el.textContent.trim());
+      }
+      assigns.push({ student_id: id, day, hour: hr });
     });
+
     if (conflicts.length) {
-      alert('Cannot save – conflicts: '+conflicts.join(', '));
+      alert('Cannot save – conflicts: ' + conflicts.join(', '));
       return;
     }
-    fetch('{{ url_for("ta_coordinator.save_schedule", course_id=course.id) }}', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(assigns)
+
+    fetch(`/coordinator/save-schedule/{{ course.id }}`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(assigns)
     })
-            .then(r=>{
-              saveBanner.textContent = r.ok?'Saved!':'Error saving';
-              saveBanner.className='flash-message '+(r.ok?'flash-success':'flash-error');
-              saveBanner.style.display='block';
-              setTimeout(()=>saveBanner.style.display='none',3000);
+            .then(r => {
+              saveBanner.textContent = r.ok ? 'Saved!' : 'Error saving';
+              saveBanner.className  = 'flash-message ' + (r.ok ? 'flash-success' : 'flash-error');
+              saveBanner.style.display = 'block';
+              setTimeout(() => saveBanner.style.display='none',3000);
+              if (r.ok) {
+                // redraw persisted assignments
+                assigns.forEach(renderAssignment);
+              }
+            })
+            .catch(() => {
+              saveBanner.textContent = 'Error saving schedule.';
+              saveBanner.className  = 'flash-message flash-error';
+              saveBanner.style.display = 'block';
+              setTimeout(() => saveBanner.style.display='none',3000);
             });
   }
 </script>

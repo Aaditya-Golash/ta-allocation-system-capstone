@@ -540,26 +540,33 @@ def schedule(course_id):
             'end':   ss.end_time.strftime('%H:%M')
         })
 
-    # Load existing assignments for UI
-    pattern = re.compile(r'^(\d+)_(\d+)$')
+    # Load existing assignments for UI, including both new-style and legacy lab_section
     raw_existing = TAAssignment.query.filter_by(course_id=course.id, is_active=True).all()
     existing_assignments = []
     for a in raw_existing:
-        m = pattern.match(a.lab_section or "")
-        if not m:
-            continue
-        d, h = m.groups()
-        existing_assignments.append({
-            'student_id': a.student_id,
-            'day':        int(d),
-            'hour':       int(h)
-        })
+        if getattr(a, 'assigned_day', None) is not None and getattr(a, 'assigned_hour', None) is not None:
+            # new-style record
+            existing_assignments.append({
+                'student_id': a.student_id,
+                'day':        a.assigned_day,
+                'hour':       a.assigned_hour
+            })
+        else:
+            # legacy fallback: parse lab_section="D_H"
+            m = re.match(r'^(\d+)_(\d+)$', (a.lab_section or ""))
+            if not m:
+                continue
+            d, h = m.groups()
+            existing_assignments.append({
+                'student_id': a.student_id,
+                'day':        int(d),
+                'hour':       int(h)
+            })
 
     return render_template(
         'coordinator/schedule.html',
         course=course,
         applicants=ta_list,
-        # Convert the set to a list for JSON serialization:
         available_slots=list(available_slots),
 
         first_choices=first_choices,
@@ -937,7 +944,7 @@ def save_schedule(course_id):
 
     data = request.get_json() or []
 
-    # build slot - lab_section mapping
+    # build slot → lab_section mapping
     schedules = LabSchedule.query.filter_by(course_id=course_id).all()
     slot_to_section = {}
     for lab in schedules:
@@ -949,6 +956,13 @@ def save_schedule(course_id):
         for h in range(st, et):
             slot_to_section[(di, h)] = lab.section
 
+    # collect all sections that should now exist
+    wanted_sections = {
+        slot_to_section.get((int(entry['day']), int(entry['hour'])),
+                           f"{entry['day']}_{entry['hour']}")
+        for entry in data
+    }
+
     # upsert each assignment by slot
     for entry in data:
         sid = int(entry['student_id'])
@@ -956,24 +970,26 @@ def save_schedule(course_id):
         hr  = int(entry['hour'])
         sec = slot_to_section.get((day, hr), f"{day}_{hr}")
 
-        # find existing by lab_section
         assign = TAAssignment.query.filter_by(
             course_id=course_id,
             lab_section=sec
         ).first()
 
         if assign:
-            if assign.student_id != sid:
-                assign.student_id            = sid
-                assign.scheduler_id          = current_user.id
-                assign.staff_email           = current_user.email
-                assign.assignment_start_date = date.today()
-                assign.status                = 'Pending'
+            assign.student_id            = sid
+            assign.assigned_day          = day
+            assign.assigned_hour         = hr
+            assign.scheduler_id          = current_user.id
+            assign.staff_email           = current_user.email
+            assign.assignment_start_date = date.today()
+            assign.status                = 'Pending'
         else:
             db.session.add(TAAssignment(
                 course_id             = course_id,
                 lab_section           = sec,
                 student_id            = sid,
+                assigned_day          = day,
+                assigned_hour         = hr,
                 scheduler_id          = current_user.id,
                 staff_email           = current_user.email,
                 assignment_start_date = date.today(),
@@ -981,10 +997,14 @@ def save_schedule(course_id):
                 is_active             = True,
                 auto_expire           = False,
                 expired_by_admin      = False,
-                status                = 'Pending',
-                assigned_day          = day,
-                assigned_hour         = hr
+                status                = 'Pending'
             ))
+
+    # remove any old assignments the user cleared out
+    TAAssignment.query.filter(
+        TAAssignment.course_id == course_id,
+        ~TAAssignment.lab_section.in_(wanted_sections)
+    ).delete(synchronize_session='fetch')
 
     db.session.commit()
     return jsonify(success=True)
