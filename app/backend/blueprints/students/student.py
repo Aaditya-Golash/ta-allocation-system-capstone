@@ -109,7 +109,7 @@ def apply_to_course(course_id):
     )
 
     after_count = Notification.query.count()
-    current_app.logger.info(f"Notifications after apply: {after_count}")
+    # current_app.logger.info(f"Notifications after apply: {after_count}")
     
     flash("Your application has been submitted!", "success")
     return redirect(url_for('students.candidate_home'))
@@ -317,7 +317,7 @@ def build_profile():
             flash("Profile saved successfully!", "success")
             return redirect(url_for('students.candidate_home'))
         except Exception as e:
-            current_app.logger.error(f"Error saving profile: {e}")
+            # current_app.logger.error(f"Error saving profile: {e}")
             flash("Error saving profile. Please try again.", "error")
             return redirect(url_for('students.build_profile'))
 
@@ -436,7 +436,7 @@ def withdraw_application(application_id):
     )
 
     after = Notification.query.count()
-    current_app.logger.info(f"[DEBUG] Notifications after apply: {after}")
+   #current_app.logger.info(f"[DEBUG] Notifications after apply: {after}")
     return redirect(url_for('students.candidate_home'))
 
 @students_bp.route('/withdraw_offer/<int:course_id>', methods=['POST'])
