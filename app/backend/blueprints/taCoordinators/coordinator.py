@@ -177,6 +177,7 @@ def upload_courses():
 
         session['temp_filename'] = unique_filename
         session['term_id'] = term_id
+        print(f"DEBUG: TERM CODE IS {session['term_id']} BEFORE GOING TO UPLOAD PREVIEW")
 
         return redirect(url_for('ta_coordinator.preview_upload'))
         
@@ -240,7 +241,7 @@ def commit_file():
         return redirect(url_for('ta_coordinator.coordinator_upload'))
     
     filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], temp_filename)
-    term_code = session.get('term_code')
+    term_code = session.get('term_id')
 
     try:
         import_courses_from_csv(filepath, term_code)
@@ -251,7 +252,7 @@ def commit_file():
         cleanup_temp_file(temp_filename)
         session.pop('temp_filename', None)
     
-    return redirect(url_for(dashboard))
+    return redirect(url_for('ta_coordinator.dashboard'))
 
 
 # View assignment details for a specific course, including instructor request and candidates

@@ -1,6 +1,6 @@
 ALLOWED_EXTENSIONS = {'csv'}
 from flask import current_app, session
-from app.models import Course, Term, User, UserRole, Role, CourseSchedule, TAAssignment
+from app.models import Course, Term, User, Role, CourseSchedule, TAAssignment, LabSchedule
 from app.extensions import db
 from datetime import time
 import os
@@ -77,10 +77,14 @@ def get_or_create_user(identifier, by_student_number, role_obj, cache):
 
         # currently do not have access to Workday or UBCO records, so it is difficult to grab info about the user from just their student number. The admin can change their email, and the user can 
         # change their own password once the email is in the system, so this does not create a user that cannot be accessed. This would be a good place for improvement in the future if Workday/UBCO
-        # integration is used
+        # integration is used. For now, placeholder names are inputted as well
         if not user:
             user = User(
-                by_student_number = identifier,
+                firstname = 'STU PLACEHOLDER NAME',
+                lastname = 'STU PLACEHOLDER LASTNAME',
+                student_number = identifier,
+                email = f"{identifier}@fake.ubc.ca",
+                password=secrets.token_urlsafe(32), # generates a random password for the new user. 
                 fs_uniquifier = secrets.token_hex(16)
             )
             if role_obj:
@@ -91,7 +95,7 @@ def get_or_create_user(identifier, by_student_number, role_obj, cache):
         first_name = parts[0] if parts else ''
         last_name = " ".join(parts[1:]) if len(parts) > 1 else '_placeholder'
 
-        user = session.query(User).join(User.roles).filter(User.firstname==first_name, User.lastname==last_name, Role.name=='instructor').first()
+        user = db.session.query(User).join(User.roles).filter(User.firstname==first_name, User.lastname==last_name, Role.name=='instructor').first()
 
         # since the UBCO instructor emails follow a predictable pattern, this function assigns an email to the user. With UBCO/Workday integration, this can be further improved so that a more complete
         # user can be created.
@@ -99,7 +103,8 @@ def get_or_create_user(identifier, by_student_number, role_obj, cache):
             user = User(
                 firstname = first_name,
                 lastname = last_name,
-                email = first_name + '.' + last_name + '@ubc.ca',
+                email = f"{first_name}.{last_name}@fake.ubc.ca",
+                password=secrets.token_urlsafe(32),
                 fs_uniquifier = secrets.token_hex(16)
             )
             if role_obj:
@@ -124,6 +129,23 @@ class CSVDataParser:
         'assigned tas': 'assigned_tas'
     }
 
+    DISCIPLINE_TO_CATEGORY = {
+        'COSC': 'Computer Science',
+        'MATH': 'Mathematics',
+        'PHYS': 'Physics',
+        'STAT': 'Statistics'
+    }
+
+    DAY_ABBR_TO_ENUM = {
+        'Mon': 'Monday',
+        'Tue': 'Tuesday',
+        'Wed': 'Wednesday',
+        'Thu': 'Thursday',
+        'Fri': 'Friday',
+        'Sat': 'Saturday',
+        'Sun': 'Sunday'
+    }
+
     def __init__(self, row, term_obj, caches):
         self.raw_row = row
         self.term = term_obj
@@ -134,7 +156,7 @@ class CSVDataParser:
         self.ta_assignments = []
 
 
-    def normalize_row(self, row):
+    def _normalize_row(self, row):
         normalized_data = {}
         for key, value in row.items():
             clean_key = str(key).strip().lower()
@@ -151,15 +173,21 @@ class CSVDataParser:
         self._parse_ta_assignments()
 
     def _create_course(self):
-        discipline = self.data.get('discipline')
+        raw_discipline = self.data.get('discipline')
         course_code = self.data.get('course_code')
         section = self.data.get('section_code')
         title = bleach.clean(self.data.get('title', ''))
 
-        if not all([discipline, course_code, section]):
+        if not all([raw_discipline, course_code, section]):
             raise ValueError("Missing required fields: Discipline, Course Code, or Section Code.")
         
-        full_course_code = f"{discipline}{course_code}"
+        cleaned_discipline = raw_discipline.split('_')[0]
+        category = CSVDataParser.DISCIPLINE_TO_CATEGORY.get(cleaned_discipline)
+        if not category:
+            raise ValueError(f"Unkown discipline code '{cleaned_discipline}'.")
+
+        
+        full_course_code = f"{cleaned_discipline}{course_code}"
         course_identifier = (full_course_code, self.term.code, section)
         if course_identifier in self.caches['existing_courses']: # this checks for duplicates and skips if it is one
             return
@@ -167,8 +195,10 @@ class CSVDataParser:
         instructor_name = self.data.get('instructor')
         instructor_role = self.caches['roles'].get('instructor')
         instructor_obj = get_or_create_user(
-            instructor_name, role_obj=instructor_role, cache=self.caches['users']
+            instructor_name, by_student_number=False, role_obj=instructor_role, cache=self.caches['users']
         )
+
+        is_active = not section.upper().startswith('XM')
 
         self.course = Course(
             course_code=full_course_code,
@@ -176,7 +206,7 @@ class CSVDataParser:
             title=title,
             term=self.term.code,
             instructor=instructor_obj,
-            is_active=True
+            is_active=is_active
         )
         self.caches['existing_courses'].add(course_identifier)
         self.caches['new_objects'].append(self.course)
@@ -184,21 +214,37 @@ class CSVDataParser:
     def _parse_schedules(self):
         days_str = self.data.get('days', '')
         times_str = self.data.get('times', '')
+        section = self.data.get('section_code', '').upper()
 
         if not days_str or times_str:
             return
         
         start_time, end_time = parse_time_range(times_str)
-
         days_list = re.findall(r'(Mon|Tue|Wed|Thu|Fri|Sat|Sun)', days_str, re.IGNORECASE)
 
-        for day in days_list:
-            schedule = CourseSchedule(
-                course = self.course,
-                day_of_week=day.capitalize(),
-                start_time=start_time,
-                end_time=end_time
-            )
+        is_lab_or_tut = section.startswith('L') or section.startswith('T')
+
+        for day_abbr in days_list:
+            day_enum_value = CSVDataParser.DAY_ABBR_TO_ENUM.get(day_abbr.capitalize)
+            if not day_enum_value:
+                raise ValueError(f"Invalid day abbreviation '{day_abbr}'.")
+            
+            if(is_lab_or_tut):
+                schedule = LabSchedule(
+                    course = self.course,
+                    section = section,
+                    day_of_week=day_enum_value,
+                    start_time=start_time,
+                    end_time=end_time
+                )
+            else:
+                schedule = CourseSchedule(
+                    course = self.course,
+                    section = section,
+                    day_of_week=day_enum_value,
+                    start_time=start_time,
+                    end_time=end_time
+                )
             self.schedules.append(schedule)
             self.caches['new_objects'].append(schedule)
 
@@ -208,7 +254,12 @@ class CSVDataParser:
             return
         
         ta_ids = re.findall(r'(\d{8})', ta_str)
+        if not ta_ids and ta_str.strip() not in ['()', '']:
+            raise ValueError(f"Could not parse TA list: '{ta_str}'. Expected format like '(12345678|87654321)'.")
+        
         ta_role = self.caches['roles'].get('student')
+        if not ta_role:
+            raise ValueError("System setup error: student role not found in database.")
 
         for student_number in ta_ids:
             ta_user_obj = get_or_create_user(
@@ -220,6 +271,8 @@ class CSVDataParser:
                 course=self.course,
                 assignment_start_date=self.term.start_date,
                 assignment_end_date=self.term.end_date,
+                staff_email=ta_user_obj.email,
+                is_active=False,
                 status='Accepted'
             )
             self.ta_assignments.append(assignment)
@@ -252,7 +305,7 @@ def import_courses_from_csv(filepath, term_code):
     name_cache = {f"{u.firstname} {u.lastname}": u for u in User.query.filter(User.student_number.is_(None))}
     caches['users'].update(name_cache)
 
-    for index, row in data.iterrows:
+    for index, row in data.iterrows():
         try:
             parser = CSVDataParser(row, term_obj, caches)
             parser.parse()
