@@ -223,11 +223,7 @@ class CSVDataParser:
         times_str = self.data.get('times', '')
         section = self.data.get('section_code', '').upper()
 
-        print(f"DEBUG: Parsing schedule for Course `{self.data.get('title')}'."
-              f"Days='{days_str}', Times='{times_str}'")
-
         if not days_str or not times_str or section.startswith('XM'):
-            print(f"DEBUG: Skipping Schedule creation because Days or Times is empty, or section is a placeholder.")
             return
         
         start_time, end_time = parse_time_range(times_str)
@@ -236,12 +232,6 @@ class CSVDataParser:
         is_lab_or_tut = section.startswith('L') or section.startswith('T')
 
         for day_abbr in days_list:
-
-            capitalized_key = day_abbr.capitalize()
-            print(f"DEBUG: Looking for key '{capitalized_key}' in dictionary")
-            print(f"DEBUG: Current dictionary is: {CSVDataParser.DAY_ABBR_TO_ENUM}")
-
-
 
             day_enum_value = CSVDataParser.DAY_ABBR_TO_ENUM.get(day_abbr.capitalize())
             if not day_enum_value:
