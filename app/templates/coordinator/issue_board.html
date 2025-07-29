@@ -49,7 +49,7 @@
                             <td>{{ assignment.course.course_code }} - {{ assignment.course.title }}</td>
                             <td>{{ assignment.lab_section }}</td>
                             <td>
-                                <a href="{{ url_for('ta_coordinator.view_assignment', course_id=assignment.course.id) }}" class="btn-primary">Assign TAs</a>
+                                <a href="{{ url_for('ta_coordinator.schedule', course_id=assignment.course.id) }}" class="btn-primary">Assign TAs</a>
                             </td>
                         </tr>
                         {% endfor %}

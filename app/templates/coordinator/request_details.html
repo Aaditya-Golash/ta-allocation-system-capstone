@@ -44,7 +44,7 @@
         </form>
         <a href="mailto:{{ instructor.email }}" class="btn-primary">Contact Professor</a>
         <a href="{{ url_for('ta_coordinator.edit_request', course_id=course.id) }}" class="btn-primary">Edit Request</a>
-        <a href="{{ url_for('ta_coordinator.view_assignment', course_id=course.id) }}" class="btn-primary">Assign TAs</a>
+        <a href="{{ url_for('ta_coordinator.schedule', course_id=course.id) }}" class="btn-primary">Assign TAs</a>
     </div>
     {% endif %}
 </div>
