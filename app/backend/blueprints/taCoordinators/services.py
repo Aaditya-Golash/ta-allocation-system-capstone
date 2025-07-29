@@ -258,14 +258,16 @@ class CSVDataParser:
                     section = section,
                     day_of_week=day_enum_value,
                     start_time=start_time,
-                    end_time=end_time
+                    end_time=end_time,
+                    term_code=self.term.code
                 )
             else:
                 schedule = CourseSchedule(
                     course = self.course,
                     day_of_week=day_enum_value,
                     start_time=start_time,
-                    end_time=end_time
+                    end_time=end_time,
+                    term_code=self.term.code,
                 )
             self.schedules.append(schedule)
             self.caches['new_objects'].append(schedule)
