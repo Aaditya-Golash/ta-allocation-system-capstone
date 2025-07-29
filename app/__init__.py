@@ -16,12 +16,11 @@ flask.json.JSONEncoder = _json.JSONEncoder
 
 from dotenv import load_dotenv
 from app.backend.blueprints.routes import register_blueprints
-from app.extensions import db, security, login_manager, mail
+from app.extensions import db, security, mail
 from app.seed import seed
 from app.models import User, Role
 from app.backend.forms.signup_form import ExtendedRegisterForm
 from app.backend.forms.reset_password_form import ExtendedResetForm
-from app.backend.forms.login_form import ExtendedLoginForm
 from app.backend.notifications import notifications_bp
 from app.backend.notification_stream import stream_bp
 from app.backend.deadlines import remind_application_deadlines
@@ -73,10 +72,6 @@ def create_app(test_config=None):
     db_name  = os.environ.get('MYSQL_DATABASE')
     db_host  = os.environ.get('MYSQL_HOST')
 
-    # MySQL database configuration
-    if not all([user, password, db_name, db_host]):
-        raise ValueError("MySQL environment variables (MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE, MYSQL_HOST) must be set")
-    
     app.config['SQLALCHEMY_DATABASE_URI'] = f'mysql+pymysql://{user}:{password}@{db_host}/{db_name}'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -92,23 +87,22 @@ def create_app(test_config=None):
 
 
     app.config['SECURITY_RECOVERABLE'] = True
-    app.config['SECURITY_RESET_PASSWORD_TEMPLATE'] = 'security/custom_reset_password.html'
+    app.config['SECURITY_RESET_PASSWORD_TEMPLATE'] = 'security/custom_reset_password.html' 
     app.config['SECURITY_FORGOT_PASSWORD_TEMPLATE'] = 'security/custom_password_recovery.html'
     app.config['SECURITY_RESET_PASSWORD_FORM'] = ExtendedResetForm
     app.config['SECURITY_RESET_PASSWORD_WITHIN'] = "1 days"
     app.config['SECURITY_SEND_PASSWORD_RESET_EMAIL'] = True
     app.config['SECURITY_SEND_PASSWORD_RESET_NOTICE_EMAIL'] = True
-
+    
 
     # Specifying custom templates
     app.config['SECURITY_LOGIN_USER_TEMPLATE'] = 'security/custom_login.html'
-    app.config['SECURITY_LOGIN_FORM'] = ExtendedLoginForm
     app.config['SECURITY_POST_LOGIN_VIEW'] = 'auth.post_login_router'
     app.config['SECURITY_REGISTERABLE'] = True
     app.config['SECURITY_REGISTER_USER_TEMPLATE'] = 'security/custom_signup.html'
     app.config['SECURITY_REGISTER_FORM'] = ExtendedRegisterForm
     app.config['SECURITY_POST_REGISTER_HANDLER'] = 'app.backend.blueprints.auth.services.post_register_handler'
-    
+
     # ─── MAIL CONFIG ───────────────────────────────────────────────────────
     app.config['MAIL_SERVER'] = 'smtp.gmail.com'
     app.config['MAIL_PORT'] = 587
@@ -132,15 +126,6 @@ def create_app(test_config=None):
     # Init extensions
     db.init_app(app)
     mail.init_app(app)
-    
-    # Initialize Flask-Login
-    login_manager.init_app(app)
-    login_manager.login_view = 'auth.login'
-    login_manager.login_message = 'Please log in to access this page.'
-    
-    @login_manager.user_loader
-    def load_user(user_id):
-        return User.query.get(int(user_id))
 
     # ----- Flask-Security init (guard against double registration) -----
     user_datastore = SQLAlchemyUserDatastore(db, User, Role)
