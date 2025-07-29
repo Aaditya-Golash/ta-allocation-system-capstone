@@ -14,7 +14,7 @@ def app():
     config = {
         "TESTING": True,
         "WTF_CSRF_ENABLED": False,
-        "SQLALCHEMY_DATABASE_URI": "mysql+pymysql://test_user:test_password@localhost/ta_allocation_test",
+        "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
         "SERVER_NAME": "localhost",
         "APPLICATION_ROOT": "/",
         "PREFERRED_URL_SCHEME": "http",
