@@ -461,6 +461,8 @@ def display_year(year):
 @ta_coordinators_bp.route('/schedule/<int:course_id>')
 def schedule(course_id):
     course = Course.query.get_or_404(course_id)
+
+    # develop: filter out students below min_year and declined
     department = course.course_code[:4]
     try:
         course_level = int(course.course_code[-3])
@@ -471,7 +473,7 @@ def schedule(course_id):
     declined_subquery = (
         db.session.query(TAAssignment.id)
         .filter(TAAssignment.course_id == course.id)
-        .filter(TAAssignment.status == 'Declined')
+        .filter(TAAssignment.status == AssignmentStatus.Declined)
         .filter(TAAssignment.student_id == User.id)
     )
 
@@ -481,108 +483,66 @@ def schedule(course_id):
         .outerjoin(StudentDepartmentPreference, StudentDepartmentPreference.student_id == User.id)
         .filter(TAApplication.course_id == course.id)
         .filter(User.student_year >= min_year)
-        .filter(~exists(declined_subquery.statement))
+        .filter(~declined_subquery.exists())
         .all()
     )
 
-   
-    seen = set()
-    grouped = {}
+    # Rebuild the flat list for “Other Applicants” sidebar
+    raw_applications = (
+        db.session.query(TAApplication, User)
+        .join(User, TAApplication.student_id == User.id)
+        .filter(TAApplication.course_id == course.id)
+        .all()
+    )
+    ta_list = [user for _, user in raw_applications]
 
+    # Group into preference lists
+    grouped = {}
     for app, student, pref in applications:
         key = (app.id, student.id)
-        if key not in grouped:
-            grouped[key] = {
-                "app": app,
-                "student": student,
-                "prefs": []
-            }
+        grouped.setdefault(key, {'app': app, 'student': student, 'prefs': []})
         if pref:
-            grouped[key]["prefs"].append(pref)
-            
-    schedules = CourseSchedule.query.filter_by(course_id=course_id).all()
-    first_choices = []
-    second_choices = []
-    third_choices = []
-    no_preference = []
+            grouped[key]['prefs'].append(pref)
 
+    first_choices, second_choices, third_choices, no_preference = [], [], [], []
     for entry in grouped.values():
-        app = entry["app"]
-        student = entry["student"]
-        prefs = entry["prefs"]
-
-        matching_pref = next((p for p in prefs if p.department_code == department), None)
-
-        if matching_pref:
-            if matching_pref.rank == 1:
-                first_choices.append((app, student, matching_pref))
-            elif matching_pref.rank == 2:
-                second_choices.append((app, student, matching_pref))
-            elif matching_pref.rank == 3:
-                third_choices.append((app, student, matching_pref))
-            else:
-                no_preference.append((app, student, matching_pref))
+        app = entry['app']
+        student = entry['student']
+        prefs = entry['prefs']
+        match = next((p for p in prefs if p.department_code == department), None)
+        if match and match.rank == 1:
+            first_choices.append((app, student, match))
+        elif match and match.rank == 2:
+            second_choices.append((app, student, match))
+        elif match and match.rank == 3:
+            third_choices.append((app, student, match))
         else:
-            no_preference.append((app, student, None))
+            no_preference.append((app, student, match))
 
-
+    # Build available_slots as a set
     schedules = LabSchedule.query.filter_by(course_id=course.id).all()
     available_slots = set()
     for slot in schedules:
         di = DAY_TO_INDEX.get(slot.day_of_week)
         if di is None:
             continue
-        st = slot.start_time
-        et = slot.end_time
-        
-        for h in range(st.hour, et.hour + (1 if et.minute > 0 else 0)):
+        for h in range(slot.start_time.hour,
+                       slot.end_time.hour + (1 if slot.end_time.minute > 0 else 0)):
             available_slots.add((di, h))
 
-    # load all student schedules
-    all_schedules = StudentSchedule.query.all()
+    # Load student schedules
+    all_ss = StudentSchedule.query.all()
     student_schedule_map = {}
-    for sched in all_schedules:
-        student_schedule_map.setdefault(sched.student_id, []).append({
-            'day':   sched.day_of_week.name,
-            'start': sched.start_time.strftime('%H:%M'),
-            'end':   sched.end_time.strftime('%H:%M')
+    for ss in all_ss:
+        student_schedule_map.setdefault(ss.student_id, []).append({
+            'day':   ss.day_of_week,  # already a string
+            'start': ss.start_time.strftime('%H:%M'),
+            'end':   ss.end_time.strftime('%H:%M')
         })
 
-    # load all assignments + user for display elsewhere
-    assignments = (
-        db.session.query(TAAssignment, User)
-          .join(User, TAAssignment.student_id == User.id)
-          .filter(TAAssignment.course_id == course.id)
-          .all()
-    )
-
-    # build `assignments_data` with names and either explicit assigned_day/hour or fallback to LabSchedule
-    assignments_data = []
-    for a, user in assignments:
-        if getattr(a, 'assigned_day', None) is not None and getattr(a, 'assigned_hour', None) is not None:
-            assignments_data.append({
-                'student_id':     a.student_id,
-                'student_name':   f"{user.firstname} {user.lastname}",
-                'day_index':      a.assigned_day,
-                'assigned_hour':  a.assigned_hour,
-            })
-        else:
-            lab = LabSchedule.query.filter_by(course_id=a.course_id, section=a.lab_section).first()
-            if not lab:
-                continue
-            assignments_data.append({
-                'student_id':    a.student_id,
-                'student_name':  f"{user.firstname} {user.lastname}",
-                'day_index':     DAY_TO_INDEX.get(lab.day_of_week),
-                'assigned_hour': lab.start_time.hour,
-            })
-
-    # existing_assignments for the drag-and-drop UI
+    # Load existing assignments for UI
     pattern = re.compile(r'^(\d+)_(\d+)$')
-    raw_existing = TAAssignment.query.filter_by(
-        course_id=course_id,
-        is_active=True
-    ).all()
+    raw_existing = TAAssignment.query.filter_by(course_id=course.id, is_active=True).all()
     existing_assignments = []
     for a in raw_existing:
         m = pattern.match(a.lab_section or "")
@@ -592,15 +552,15 @@ def schedule(course_id):
         existing_assignments.append({
             'student_id': a.student_id,
             'day':        int(d),
-            'hour':       int(h),
+            'hour':       int(h)
         })
-
 
     return render_template(
         'coordinator/schedule.html',
         course=course,
         applicants=ta_list,
-        available_slots=available_slots,
+        # Convert the set to a list for JSON serialization:
+        available_slots=list(available_slots),
 
         first_choices=first_choices,
         second_choices=second_choices,
@@ -610,11 +570,7 @@ def schedule(course_id):
         display_year=display_year,
         student_schedules=student_schedule_map,
 
-        existing_assignments=existing_assignments,
-
-        assignments_data=assignments_data,
-        assignments=assignments
-
+        existing_assignments=existing_assignments
     )
 
 @ta_coordinators_bp.route('/applicant/<int:user_id>')
