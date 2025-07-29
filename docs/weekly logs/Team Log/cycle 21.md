@@ -7,7 +7,7 @@ This cycle we worked on introducing new features, refactoring, resolving bugs an
 
 ## Date Range:
 
-- [25-07] - [29-07]
+- [25-07] - [28-07]
 
 ## Features in the Project Plan Cycle:
 
@@ -33,7 +33,7 @@ This cycle we worked on introducing new features, refactoring, resolving bugs an
 
 
 ## Burn-up Chart (Velocity):
-### July 22 - July 24
+### July 25 - July 28
 
 <img width="1035" height="589" alt="Screenshot 2025-07-29 at 08 05 00" src="https://github.com/user-attachments/assets/084835c0-680b-402f-96a5-7d994fa6daa5" />
 
