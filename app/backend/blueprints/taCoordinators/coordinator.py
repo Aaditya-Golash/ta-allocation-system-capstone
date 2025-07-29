@@ -1,9 +1,13 @@
+from sqlalchemy.sql import exists
+from glob import escape
+from operator import not_
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify, current_app
 from app.extensions import db
-from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
+from app.models import AssignmentStatus, DayOfWeek, StudentDepartmentPreference, StudentSchedule, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
 from flask_login import current_user
 from flask_security import auth_required
-from datetime import date, datetime
+from sqlalchemy.orm import joinedload
+from datetime import date, datetime, time
 from app.backend.blueprints.admin.services import set_term_date, manage_term_dates
 from app.backend.blueprints.admin.admin import admin_bp
 from app.backend.blueprints.taCoordinators.services import allowed_file, cleanup_temp_file, import_courses_from_csv
@@ -77,8 +81,9 @@ def dashboard():
     )
 
     declined_applications_count = (
-        db.session.query(TAApplication)
-        .filter(TAApplication.status == ApplicationStatus.Rejected)
+        db.session.query(TAAssignment)
+        .filter(TAAssignment.status == 'Declined')
+        .filter(TAAssignment.is_active == True)
         .count()
     )
     # ——— #410: load lab-slot availability per course ———
@@ -390,25 +395,27 @@ def request_details(course_id):
     course = Course.query.get_or_404(course_id)
     instructor = User.query.get(course.instructor_id)
 
-    request_record = TARequest.query.filter_by(course_id=course_id).first()
-    response = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
-
     request_data = {}
+    request_record = TARequest.query.filter_by(course_id=course_id).first()
 
-    if response:
-        response_dict = response.r_responses_details 
+    if request_record:
+        response = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
 
-        request_data = {
-            "num_tas": response_dict.get("num_tas"),
-            "must_have_taken": response_dict.get("must_have_taken"),
-            "min_grade": response_dict.get("min_grade"),
-            "how_recent": response_dict.get("how_recent"),
-            "academic_level": response_dict.get("academic_level"),
-            "has_tad_before": response_dict.get("has_tad_before"),
-            "preferred_roles": response_dict.get("preferred_roles"),
-            "preferred_students": response_dict.get("preferred_students"),
-            "min_rating": response_dict.get("min_rating")
-        }
+        if response:
+            response_dict = response.r_responses_details or {}
+
+            request_data = {
+                "num_tas": response_dict.get("num_tas"),
+                "must_have_taken": response_dict.get("must_have_taken"),
+                "min_grade": response_dict.get("min_grade"),
+                "how_recent": response_dict.get("how_recent"),
+                "academic_level": response_dict.get("academic_level"),
+                "has_tad_before": response_dict.get("has_tad_before"),
+                "preferred_roles": response_dict.get("preferred_roles"),
+                "preferred_students": response_dict.get("preferred_students"),
+                "min_rating": response_dict.get("min_rating")
+            }
+
     user_role=UserRole.query.filter_by(user_id=current_user.id).first()
     role=Role.query.filter_by(id=user_role.role_id).first()
     role_name = role.name if role else None
@@ -560,50 +567,153 @@ def select_course():
         return redirect(url_for('ta_coordinator.schedule', course_id=course_id))
     return render_template('coordinator/select_course.html', courses=courses)
 
+def display_year(year):
+    if year == 6:
+        return "Master's"
+    elif year == 7:
+        return "PhD"
+    suffix = {1: "st", 2: "nd", 3: "rd"}.get(year if year < 20 else year % 10, "th")
+    return f"{year}{suffix}"
+
 
 @ta_coordinators_bp.route('/schedule/<int:course_id>')
 def schedule(course_id):
     course = Course.query.get_or_404(course_id)
+    department = course.course_code[:4]
+    try:
+        course_level = int(course.course_code[-3])
+    except:
+        course_level = 1
+    min_year = course_level + 1
 
-    # load applicants
-    applications = (
-        db.session.query(TAApplication, User)
-          .join(User, TAApplication.student_id == User.id)
-          .filter(TAApplication.course_id == course_id)
-          .all()
+    declined_subquery = (
+        db.session.query(TAAssignment.id)
+        .filter(TAAssignment.course_id == course.id)
+        .filter(TAAssignment.status == 'Declined')
+        .filter(TAAssignment.student_id == User.id)
     )
-    ta_list = [u for _, u in applications]
 
-    # load schedule rows
-    schedules = CourseSchedule.query.filter_by(course_id=course_id).all()
-    print(f">>> found {len(schedules)} schedule rows for course {course_id}")
-    for s in schedules:
-        print("   ", s.id, s.day_of_week, s.start_time, s.end_time)
+    applications = (
+        db.session.query(TAApplication, User, StudentDepartmentPreference)
+        .join(User, TAApplication.student_id == User.id)
+        .outerjoin(StudentDepartmentPreference, StudentDepartmentPreference.student_id == User.id)
+        .filter(TAApplication.course_id == course.id)
+        .filter(User.student_year >= min_year)
+        .filter(~exists(declined_subquery.statement))
+        .all()
+    )
 
-    # build available_slots
+    seen = set()
+    grouped = {}
+
+    for app, student, pref in applications:
+        key = (app.id, student.id)
+        if key not in grouped:
+            grouped[key] = {
+                "app": app,
+                "student": student,
+                "prefs": []
+            }
+        if pref:
+            grouped[key]["prefs"].append(pref)
+
+    first_choices = []
+    second_choices = []
+    third_choices = []
+    no_preference = []
+
+    for entry in grouped.values():
+        app = entry["app"]
+        student = entry["student"]
+        prefs = entry["prefs"]
+
+        matching_pref = next((p for p in prefs if p.department_code == department), None)
+
+        if matching_pref:
+            if matching_pref.rank == 1:
+                first_choices.append((app, student, matching_pref))
+            elif matching_pref.rank == 2:
+                second_choices.append((app, student, matching_pref))
+            elif matching_pref.rank == 3:
+                third_choices.append((app, student, matching_pref))
+            else:
+                no_preference.append((app, student, matching_pref))
+        else:
+            no_preference.append((app, student, None))
+
+
+    schedules = LabSchedule.query.filter_by(course_id=course.id).all()
     available_slots = set()
     for slot in schedules:
         di = DAY_TO_INDEX.get(slot.day_of_week)
         if di is None:
-            print(f"  ! unknown day_of_week enum: {slot.day_of_week}")
             continue
-
-        # slot.start_time and end_time are time objects already
         st = slot.start_time
         et = slot.end_time
-        start_hour = st.hour
-        end_hour   = et.hour + (1 if et.minute > 0 else 0)
-
-        for h in range(start_hour, end_hour):
+        for h in range(st.hour, et.hour + (1 if et.minute > 0 else 0)):
             available_slots.add((di, h))
 
-    print(">>> available_slots:", available_slots)
+    all_schedules = StudentSchedule.query.all()
+    student_schedule_map = {}
+
+    for sched in all_schedules:
+        student_schedule_map.setdefault(sched.student_id, []).append({
+            'day': sched.day_of_week,
+            'start': sched.start_time.strftime('%H:%M'),
+            'end': sched.end_time.strftime('%H:%M')
+        })
+
+    assignments = (
+        db.session.query(TAAssignment, User)
+        .join(User, TAAssignment.student_id == User.id)
+        .filter(TAAssignment.course_id == course.id)
+        .all()
+    )
+
+    existing_assignments = (
+        TAAssignment.query
+        .filter_by(course_id=course.id)
+        .filter(TAAssignment.status == AssignmentStatus.Accepted or TAAssignment.status == AssignmentStatus.Pending)
+        .all()
+    )
+
+    assignments_data = []
+    for a in existing_assignments:
+        student = User.query.get(a.student_id)
+
+        if a.assigned_day is not None and a.assigned_hour is not None:
+            assignments_data.append({
+                'student_id': a.student_id,
+                'student_name': f"{student.firstname} {student.lastname}",
+                'day_index': a.assigned_day,
+                'assigned_hour': a.assigned_hour,
+            })
+        else:
+            lab = LabSchedule.query.filter_by(course_id=a.course_id, section=a.lab_section).first()
+            if not lab:
+                continue
+            assignments_data.append({
+                'student_id': a.student_id,
+                'student_name': f"{student.firstname} {student.lastname}",
+                'day_index': DAY_TO_INDEX.get(lab.day_of_week),
+                'assigned_hour': lab.start_time.hour,
+            })
+
+
 
     return render_template(
         'coordinator/schedule.html',
         course=course,
-        applicants=ta_list,
-        available_slots=available_slots
+        available_slots=available_slots,
+        first_choices=first_choices,
+        second_choices=second_choices,
+        third_choices=third_choices,
+        no_preference=no_preference,
+        display_year=display_year,
+        student_schedules=student_schedule_map,
+        existing_assignments=assignments_data,
+        assignments=assignments
+
     )
 
 @ta_coordinators_bp.route('/applicant/<int:user_id>')
@@ -962,3 +1072,48 @@ def manage_course():
 
     db.session.commit()
     return redirect(url_for('ta_coordinator.terms_courses'))
+
+@ta_coordinators_bp.route('/save-assignments/<int:course_id>', methods=['POST'])
+def save_schedule_assignments(course_id):
+    data = request.get_json()
+
+    schedules = LabSchedule.query.filter_by(course_id=course_id).all()
+    slot_to_section = {}
+    for lab in schedules:
+        di = DAY_TO_INDEX.get(lab.day_of_week)
+        if di is None:
+            continue
+        st = lab.start_time.hour
+        et = lab.end_time.hour + (1 if lab.end_time.minute > 0 else 0)
+        for h in range(st, et):
+            slot_to_section[(di, h)] = lab.section
+
+    for entry in data:
+        student_id = int(entry['student_id'])
+        hour = int(entry['hour'])
+        day = int(entry['day'])
+        lab_section = slot_to_section.get((day, hour))
+
+        lab = LabSchedule.query.filter_by(course_id=course_id, section=lab_section).first()
+        assignment_start_date = lab.term.start_date
+        assignment_end_date = lab.term.end_date
+
+        assignment = TAAssignment(
+            student_id=student_id,
+            course_id=course_id,
+            lab_section=lab_section,
+            scheduler_id=current_user.id,
+            staff_email=current_user.email,
+            assignment_start_date=assignment_start_date,
+            assignment_end_date=assignment_end_date,
+            is_active=True,
+            auto_expire=False,
+            expired_by_admin=False,
+            status='Pending',
+            assigned_day=day,
+            assigned_hour=hour
+        )
+        db.session.add(assignment)
+
+    db.session.commit()
+    return jsonify({"message": "Assignments saved"}), 200
