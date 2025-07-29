@@ -1,7 +1,7 @@
 # Cycle 21 (25/7-28/7)
 ---
 ## Burn-up Chart (Velocity)
-### July 22 - July 24
+### July 25 - July 28
 
 <img width="1039" height="552" alt="Screenshot 2025-07-29 at 08 40 44" src="https://github.com/user-attachments/assets/0cad79b0-e0c8-499b-a5b4-27a2e6db5cf4" />
 
