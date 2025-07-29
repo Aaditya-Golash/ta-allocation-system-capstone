@@ -6,7 +6,7 @@
 
 <div class="scheduler-container">
   <aside id="applicantList" class="applicant-list">
-    <h3 style="margin-bottom: 1rem;">Applicants</h3>
+    <h3>Applicants</h3>
     <p>Click a student to see their schedule. Drag to assign them.</p>
 
     <!-- 1st Choice -->
@@ -19,9 +19,40 @@
       {% endfor %}
     </ul>
 
+    <!-- 2nd Choice -->
+    <h4>2nd Choice</h4>
+    <ul id="secondChoices" class="applicantsUl">
+      {% for app, student, pref in second_choices %}
+      <li class="draggable" data-id="{{ student.id }}">
+        {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+      </li>
+      {% endfor %}
+    </ul>
+
+    <!-- 3rd Choice -->
+    <h4>3rd Choice</h4>
+    <ul id="thirdChoices" class="applicantsUl">
+      {% for app, student, pref in third_choices %}
+      <li class="draggable" data-id="{{ student.id }}">
+        {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+      </li>
+      {% endfor %}
+    </ul>
+
+    <!-- No Preference -->
+    <h4>No Preference</h4>
+    <ul id="noPreference" class="applicantsUl">
+      {% for app, student, pref in no_preference %}
+      <li class="draggable" data-id="{{ student.id }}">
+        {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+      </li>
+      {% endfor %}
+    </ul>
+
     <hr>
 
     <!-- All remaining applicants -->
+    <h4>Other Applicants</h4>
     <ul id="applicantsUl">
       {% for ta in applicants %}
       <li class="draggable" data-id="{{ ta.id }}">
@@ -32,7 +63,8 @@
   </aside>
 
   <section class="schedule-grid">
-    <div class="grid-header"><div></div>
+    <div class="grid-header">
+      <div></div>
       {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday'] %}
       <div>{{ day }}</div>
       {% endfor %}
@@ -42,11 +74,12 @@
     <div class="grid-row">
       <div class="time-label">{{ "%02d:00" % hour }}</div>
       {% for dow in range(5) %}
-      {% set avail = (dow,hour) in available_slots %}
+      {% set avail = (dow, hour) in available_slots %}
       <div
-        class="schedule-cell droppable{% if avail %} available{% endif %}"
-        data-day="{{ dow }}" data-hour="{{ hour }}"
-        style="position: relative;"
+              class="schedule-cell droppable{% if avail %} available{% endif %}"
+              data-day="{{ dow }}"
+              data-hour="{{ hour }}"
+              style="position: relative;"
       ></div>
       {% endfor %}
     </div>
@@ -59,9 +92,32 @@
 </div>
 
 <style>
+  /* Sidebar spacing */
+  #applicantList h3 {
+    margin-bottom: 0.75rem;
+  }
+  #applicantList p {
+    margin-bottom: 1rem;
+  }
+  #applicantList h4 {
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+
+  #applicantList ul {
+    list-style: none;    /* no bullets */
+    padding: 0;          /* remove default padding */
+    margin: 0 0 1rem 0;   /* margin-bottom only */
+  }
+
+  #applicantList li {
+    margin-left: 0.0rem;
+  }
+
   .draggable.assigned { opacity:0.5; pointer-events:none; color:#888; }
   .scheduled { background:#002145; border-radius:4px; text-align:center; }
-  .conflict-slot { background: #fdd; }
+  .conflict-slot { background: rgba(255, 0, 0, 0.2); }
+  .available-slot { background: rgba(255, 0, 0, 0.1); }
 </style>
 
 <script>
@@ -85,21 +141,22 @@
 
   function renderAssignment({student_id, day, hour}) {
     const cell = document.querySelector(
-      `.schedule-cell[data-day="${day}"][data-hour="${hour}"]`
+            `.schedule-cell[data-day="${day}"][data-hour="${hour}"]`
     );
     if (!cell || cell.querySelector(`.scheduled[data-id="${student_id}"]`)) return;
 
-    // calculate span
     let up=0, down=0;
     while (availableSlots.some(([d,h])=>d===day&&h===hour-up-1)) up++;
     while (availableSlots.some(([d,h])=>d===day&&h===hour+down+1)) down++;
-    const span = up+down+1, hgt = cell.offsetHeight*span + (span-1),
-          offsetY = -up*(cell.offsetHeight+1);
+    const span = up+down+1,
+            hgt  = cell.offsetHeight*span + (span-1),
+            offsetY = -up*(cell.offsetHeight+1);
 
     const box = document.createElement('div');
     box.className = 'scheduled';
     box.dataset.id = student_id;
-    box.textContent = document.querySelector(`.draggable[data-id="${student_id}"]`).textContent.trim();
+    box.textContent = document.querySelector(`.draggable[data-id="${student_id}"]`)
+            .textContent.trim();
     Object.assign(box.style,{
       position:'absolute', top:`${offsetY}px`, height:`${hgt}px`,
       lineHeight:`${cell.offsetHeight}px`, width:'100%', zIndex:'10'
@@ -110,16 +167,25 @@
   }
 
   function highlightStudentSchedule(id) {
+    // clear previous highlights
     document.querySelectorAll('.schedule-cell').forEach(c=>{
-      c.classList.remove('conflict-slot');
+      c.classList.remove('conflict-slot','available-slot');
     });
-    const slots = studentSchedules[id]||[];
+    const slots = studentSchedules[id] || [];
     slots.forEach(s=>{
-      const day = ['Monday','Tuesday','Wednesday','Thursday','Friday'].indexOf(s.day);
+      const day = ['Monday','Tuesday','Wednesday','Thursday','Friday']
+              .indexOf(s.day);
       const start = +s.start.split(':')[0], end = +s.end.split(':')[0];
       for (let h=start; h<end; h++) {
-        const c = document.querySelector(`.schedule-cell[data-day="${day}"][data-hour="${h}"]`);
-        if (c) c.classList.add(availableSlots.some(([d,hh])=>d===day&&hh===h) ? 'conflict-slot' : 'available-slot');
+        const c = document.querySelector(
+                `.schedule-cell[data-day="${day}"][data-hour="${h}"]`
+        );
+        if (!c) continue;
+        if (availableSlots.some(([d,hh])=>d===day&&hh===h)) {
+          c.classList.add('conflict-slot');
+        } else {
+          c.classList.add('available-slot');
+        }
       }
     });
   }
@@ -134,33 +200,37 @@
 
   document.getElementById('applicantList').addEventListener('dragover', e=>e.preventDefault());
   document.getElementById('applicantList').addEventListener('drop', e=>{
-    e.preventDefault(); 
+    e.preventDefault();
     const id=e.dataTransfer.getData('text/plain');
     document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(n=>n.remove());
     document.querySelector(`.draggable[data-id="${id}"]`).classList.remove('assigned');
   });
 
   document.querySelectorAll('.schedule-cell.droppable').forEach(cell=>{
-    cell.addEventListener('dragover', e=>{ if(cell.classList.contains('available')) e.preventDefault(); });
+    cell.addEventListener('dragover', e=>{
+      if (cell.classList.contains('available')) e.preventDefault();
+    });
     cell.addEventListener('dragleave', ()=>cell.classList.remove('drag-over'));
     cell.addEventListener('drop', e=>{
       e.preventDefault(); cell.classList.remove('drag-over');
-      if(!cell.classList.contains('available')) return;
-      const id=e.dataTransfer.getData('text/plain'), d=+cell.dataset.day, h=+cell.dataset.hour;
-      if(cell.querySelector(`.scheduled[data-id="${id}"]`)) return;
+      if (!cell.classList.contains('available')) return;
+      const id=e.dataTransfer.getData('text/plain'),
+              d=+cell.dataset.day, h=+cell.dataset.hour;
+      if (cell.querySelector(`.scheduled[data-id="${id}"]`)) return;
       document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(n=>n.remove());
       renderAssignment({student_id:id, day:d, hour:h});
     });
   });
 
   function saveSchedule() {
-    const assigns = [], conflicts=[];
+    const assigns=[], conflicts=[];
     document.querySelectorAll('.scheduled').forEach(el=>{
-      const c=el.closest('.schedule-cell'), id=el.dataset.id, day=+c.dataset.day, hr=+c.dataset.hour;
-      if(c.classList.contains('conflict-slot')) conflicts.push(el.textContent.trim());
+      const c=el.closest('.schedule-cell'), id=el.dataset.id,
+              day=+c.dataset.day, hr=+c.dataset.hour;
+      if (c.classList.contains('conflict-slot')) conflicts.push(el.textContent.trim());
       assigns.push({student_id:id, day:day, hour:hr});
     });
-    if(conflicts.length) {
+    if (conflicts.length) {
       alert('Cannot save – conflicts: '+conflicts.join(', '));
       return;
     }
@@ -168,12 +238,12 @@
       method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify(assigns)
     })
-    .then(r=>{
-      saveBanner.textContent = r.ok?'Saved!':'Error saving';
-      saveBanner.className='flash-message '+(r.ok?'flash-success':'flash-error');
-      saveBanner.style.display='block';
-      setTimeout(()=>saveBanner.style.display='none',3000);
-    });
+            .then(r=>{
+              saveBanner.textContent = r.ok?'Saved!':'Error saving';
+              saveBanner.className='flash-message '+(r.ok?'flash-success':'flash-error');
+              saveBanner.style.display='block';
+              setTimeout(()=>saveBanner.style.display='none',3000);
+            });
   }
 </script>
 {% endblock %}
