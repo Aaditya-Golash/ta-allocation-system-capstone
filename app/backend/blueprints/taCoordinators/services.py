@@ -165,12 +165,22 @@ class CSVDataParser:
         return normalized_data
     
     def parse(self):
-        self._create_course()
-        if not self.course:
-            return
-        
-        self._parse_schedules()
-        self._parse_ta_assignments()
+        print(f"DEBUG: Starting parse() for row data: {self.data.get('title')}")
+
+        try:
+
+            self._create_course()
+            if not self.course:
+                print(f"DEBUG: _create_course resulted in no course object. "
+                      f"Likely a duplicate. Skipping schedules.")
+                return
+            
+            print(f"DEBUG: _create_course SUCCEEDD. Proceeding to _parse_schedules.")
+            self._parse_schedules()
+            self._parse_ta_assignments()
+        except Exception as e:
+            print(f"FATAL DEBUG: An exception occured inside _create_course: {e}")
+            raise
 
     def _create_course(self):
         raw_discipline = self.data.get('discipline')
@@ -190,6 +200,7 @@ class CSVDataParser:
         full_course_code = f"{cleaned_discipline}{course_code}"
         course_identifier = (full_course_code, self.term.code, section)
         if course_identifier in self.caches['existing_courses']: # this checks for duplicates and skips if it is one
+            self.course = None
             return
         
         instructor_name = self.data.get('instructor')
@@ -206,6 +217,7 @@ class CSVDataParser:
             title=title,
             term=self.term.code,
             instructor=instructor_obj,
+            category=category,
             is_active=is_active
         )
         self.caches['existing_courses'].add(course_identifier)
@@ -216,7 +228,11 @@ class CSVDataParser:
         times_str = self.data.get('times', '')
         section = self.data.get('section_code', '').upper()
 
-        if not days_str or times_str:
+        print(f"DEBUG: Parsing schedule for Course `{self.data.get('title')}'."
+              f"Days='{days_str}', Times='{times_str}'")
+
+        if not days_str or not times_str or section.startswith('XM'):
+            print(f"DEBUG: Skipping Schedule creation because Days or Times is empty, or section is a placeholder.")
             return
         
         start_time, end_time = parse_time_range(times_str)
@@ -225,7 +241,14 @@ class CSVDataParser:
         is_lab_or_tut = section.startswith('L') or section.startswith('T')
 
         for day_abbr in days_list:
-            day_enum_value = CSVDataParser.DAY_ABBR_TO_ENUM.get(day_abbr.capitalize)
+
+            capitalized_key = day_abbr.capitalize()
+            print(f"DEBUG: Looking for key '{capitalized_key}' in dictionary")
+            print(f"DEBUG: Current dictionary is: {CSVDataParser.DAY_ABBR_TO_ENUM}")
+
+
+
+            day_enum_value = CSVDataParser.DAY_ABBR_TO_ENUM.get(day_abbr.capitalize())
             if not day_enum_value:
                 raise ValueError(f"Invalid day abbreviation '{day_abbr}'.")
             
@@ -240,7 +263,6 @@ class CSVDataParser:
             else:
                 schedule = CourseSchedule(
                     course = self.course,
-                    section = section,
                     day_of_week=day_enum_value,
                     start_time=start_time,
                     end_time=end_time
