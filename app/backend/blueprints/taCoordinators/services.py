@@ -226,72 +226,45 @@ class CSVDataParser:
             self.caches['new_objects'].append(assignment)
 
 
-# This function is responsible for sanitizing and uploading the data from the csv into the database. 
-# Calls on other functions to sanitize and getting the proper formatting
-# def parse_csv_and_insert(filepath):
-#     term_id = session.get('term_id')
-#     if not term_id:
-#         raise ValueError("Session expired or term was not selected. Please try again.")
+# this function orchestrates the entire CSV import by using CSVDataParser on each row
+def import_courses_from_csv(filepath, term_code):
+    term_obj = Term.query.get(term_code)
+    if not term_obj:
+        raise ValueError(f"Selected term (Code: {term_code}) not found.")
     
-#     term_obj = Term.query.get(term_id)
-#     if not term_obj:
-#         raise ValueError(f"Term {term_id} not found. Please create term before creating courses for that term.")
+    try:
+        data = pd.read_csv(filepath, keep_default_na=False)
+    except Exception as e:
+        raise ValueError(f"Could not parse the CSV file: {e}")
     
-#     try:
-#         data = pd.read_csv(filepath)
-#     except Exception as e:
-#         raise ValueError(f"Could not parse the CSV file: {e}")
+    # this is a super duper helpful list of caches for the importer. Rather than constantly querying the database, this imports all the relevant info from the database
+    # into cache and checks the cache. This has a high up-front cost, but will save resources on large imports. It also makes sure that the database resources are accessed
+    # minimally (once at startup), so it saves A LOT of database queries, which are very resource intensive
+    caches = {
+        'existing_courses': {
+            (c.course_code, c.term, c.section)
+            for c in Course.query.filter_by(term=term_code).all()
+        },
+        'users': {u.student_number: u for u in User.query.filter(User.student_number.isnot(None))},
+        'roles': {r.name: r for r in Role.query.all()},
+        'new_objects': []
+    }
+    name_cache = {f"{u.firstname} {u.lastname}": u for u in User.query.filter(User.student_number.is_(None))}
+    caches['users'].update(name_cache)
+
+    for index, row in data.iterrows:
+        try:
+            parser = CSVDataParser(row, term_obj, caches)
+            parser.parse()
+        except ValueError as e:
+            raise ValueError(f"Error on CSV row {index + 2}: {e}")
+        
+    if not caches['new_objects']:
+        return
     
-#     existing_courses = {
-#         (course.course_code, course.title, course.section)
-#         for course in Course.session.query(Course.term==term_id)
-#     }
-
-#     existing_instructors = {u.name: u for u in User.query.join(User.roles).filter(Role.name =='instructor')}
-#     instructor_role = Role.query.filter_by(name='instructor').first()
-
-#     if not instructor_role:
-#         raise ValueError("System error: instructor role not found")
-
-#     courses_to_add = []
-
-#     for index, row in data.iterrows():
-#         try:
-#             course_obj = parse_course_row(
-#                 row,
-#                 term_obj, 
-#                 existing_courses,
-#                 existing_instructors,
-#                 instructor_role
-#             )
-#             if course_obj:
-#                 courses_to_add.append(course_obj)
-#         except ValueError as e:
-#             raise ValueError(f"Error on CSV row {index + 2}: {e}")
-    
-#     if not courses_to_add:
-#         return
-    
-#     try:
-#         db.session.add_all(courses_to_add)
-#         db.session.commit()
-#     except Exception as e:
-#         db.session.rollback()
-#         raise ValueError(f"Database error during final save: {e}")
-    
-
-# def parse_course_row(row, term_obj, existing_courses, existing_instructors, instructor_role):
-#     discipline = str(row.get('Discipline', '')).strip()
-#     course_code = str(row.get('Course Code', '')).strip()
-#     section_code = str(row.get('Section Code', '')).strip()
-#     course_title = str(row.get('Course Title', '')).strip()
-#     instructor_name = str(row.get('Instructor', '')).strip()
-
-#     course_code_final = discipline + course_code
-
-#     if not all(discipline, course_code, section_code, course_title):
-#         raise ValueError("One or more rquired fields (Discipline, Code, Section, Title) are missing.")
-    
-#     course_identifier = (course_code_final, course_code, section_code)
-
-    
+    try:
+        db.session.add_all(caches['new_objects'])
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        raise ValueError(f"Database error during final save: {e}")
