@@ -40,6 +40,7 @@
                 {% elif 'student' in current_user.roles  and session['current_role'] == 'student' %}
                 <li><a href="{{ url_for('students.student_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
                 <li><a href="{{ url_for('students.candidate_home') }}"><span class="icon">👤</span><span class="label">Candidate Home</span></a></li>
+                <li><a href="{{ url_for('students.build_profile') }}" id="profile-link"><span class="icon">📝</span><span class="label" id="profile-label">Edit Profile</span></a></li>
                 <li><a href="{{ url_for('students.availability') }}"><span class="icon">📅</span><span class="label">Timetable</span></a></li> 
                 
                 {% endif %}
@@ -58,7 +59,7 @@
                 {% endif %}
 
                 {% if 'student' in current_user.roles and not session['current_role'] == 'student' %}
-                <li><a href="{{ url_for('students.student_dashboard')}}"><span class="icon">🏠</span><span class="label">To Student Dashboard</span></a></li>
+                <li><a href="{{ url_for('students.candidate_home')}}"><span class="icon">🏠</span><span class="label">To Student Home</span></a></li>
                 {% endif %}
 
 
@@ -73,8 +74,10 @@
         <ul>
             <!-- TODO replace hashtag below with settings route -->
             <li><a href="#">  <span class="icon">⚙️</span><span class="label">Settings</span></a></li>
-            <li><a href="{{url_for('security.logout')}}"><span class="icon">↩️</span><span class="label">Logout</span></a></li>
-            <li><a href="{{ url_for('support.about') }}"><span class="icon">ℹ️</span><span class="label">About</span></a></li>
+
+                            <li><a href="{{url_for('security.logout')}}" onclick="clearProfileData()"><span class="icon">↩️</span><span class="label">Logout</span></a></li>
+            <li><a href="#"><span class="icon">ℹ️</span><span class="label">About</span></a></li>
+
             <li><a href="#"><span class="icon">❓</span><span class="label">Help</span></a></li>
             <li><a href="{{ url_for('support.contact') }}"><span class="icon">📧</span><span class="label">Contact Us</span></a></li>
         </ul>
@@ -86,4 +89,24 @@
     document.getElementById('sidebar-toggle').addEventListener('click', () => {
         document.getElementById('sidebar').classList.toggle('collapsed');
     });
+    
+    // Check profile status for sidebar label
+    document.addEventListener('DOMContentLoaded', function() {
+        const profileLabel = document.getElementById('profile-label');
+        if (profileLabel) {
+            const hasProfile = localStorage.getItem('hasProfile');
+            console.log('Sidebar profile check - hasProfile:', hasProfile);
+            if (hasProfile !== 'true') {
+                profileLabel.textContent = 'Build Profile';
+                console.log('Sidebar: Changed to Build Profile');
+            } else {
+                console.log('Sidebar: Keeping Edit Profile');
+            }
+        }
+    });
+    
+    // Clear profile data when logging out
+    function clearProfileData() {
+        localStorage.removeItem('hasProfile');
+    }
 </script>

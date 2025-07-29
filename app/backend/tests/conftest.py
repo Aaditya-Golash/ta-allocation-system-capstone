@@ -4,7 +4,7 @@ from datetime import time, date, datetime, timezone
 import io
 from flask import url_for
 from app import create_app, db
-from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, LabSchedule, DayOfWeek
+from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, LabSchedule, DayOfWeek,StudentProfile
 import secrets
 from flask_security import hash_password
 
@@ -15,6 +15,9 @@ def app():
         "TESTING": True,
         "WTF_CSRF_ENABLED": False,
         "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:",
+        "SERVER_NAME": "localhost",
+        "APPLICATION_ROOT": "/",
+        "PREFERRED_URL_SCHEME": "http",
         "SECURITY_PASSWORD_SALT": "test-salt-for-testing-only",
         "SECURITY_RECOVERABLE": True,
         "SECURITY_SEND_REGISTER_EMAIL": True,
@@ -213,6 +216,40 @@ def sample_ta_review(app, sample_ta_assignment, sample_users, sample_course):
     return review
 
 @pytest.fixture
+def test_user(app, sample_roles):
+    """Create a test user for student profile testing"""
+    user = User(
+        email="test.student@example.com",
+        firstname="Test",
+        lastname="Student",
+        password=hash_password("password123"),
+        student_number="12345678",
+        student_program="Computer Science",
+        student_year=3,
+        fs_uniquifier=secrets.token_hex(16)
+    )
+    db.session.add(user)
+    db.session.flush()
+
+    # Add student role
+    user_role = UserRole(user_id=user.id, role_id=sample_roles["student"].id)
+    db.session.add(user_role)
+    db.session.commit()
+
+    return user
+
+
+@pytest.fixture
+def init_database(app):
+    """Initialize database for testing"""
+    with app.app_context():
+        db.create_all()
+        yield db
+        db.session.remove()
+        db.drop_all()
+
+
+@pytest.fixture
 def login_helper(client):
     """POST /login using Flask-Security."""
     def _login(email, password):
@@ -222,6 +259,7 @@ def login_helper(client):
             follow_redirects=True
         )
     return _login
+
 
 @pytest.fixture
 def fresh_course_id(app, db_session, instructor_user):
@@ -239,6 +277,7 @@ def fresh_course_id(app, db_session, instructor_user):
         db.session.add(c)
         db.session.commit()
         return c.id
+
 
 @pytest.fixture
 def ta_request_for_course(app, db_session, fresh_course_id, instructor_user):

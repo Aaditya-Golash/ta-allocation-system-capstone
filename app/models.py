@@ -339,6 +339,7 @@ class StudentProfile(db.Model):
     skill = Column(JSON)
     course_pref = Column(JSON)
     application_info = Column(JSON)
+    availability = Column(JSON)
 
     user = relationship("User", back_populates="student_profile")
 
