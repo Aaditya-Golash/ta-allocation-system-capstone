@@ -1259,13 +1259,12 @@ Lack of development from some team members and some mismanagement in time commit
 ## Monday(28/07)
 
 ### Timesheet  
-![clockify](image-46.png)
+![clockify](image-53.png)
 
 ### Current Tasks (Provide sufficient detail)  
 * #1: Development: Student portal backend [PR #466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466)
 * #2: personal logs
-* #3: [Reviewed PR #462](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/462)
-* #4: [Reviewed PR #464](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/464)
+
 
 ---
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
