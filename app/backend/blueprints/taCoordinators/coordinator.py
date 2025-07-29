@@ -1,4 +1,5 @@
 import base64
+import re
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
 from app.extensions import db
 from app.models import DayOfWeek, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
@@ -457,34 +458,46 @@ def schedule(course_id):
 
     # load schedule rows
     schedules = CourseSchedule.query.filter_by(course_id=course_id).all()
-    print(f">>> found {len(schedules)} schedule rows for course {course_id}")
-    for s in schedules:
-        print("   ", s.id, s.day_of_week, s.start_time, s.end_time)
 
     # build available_slots
     available_slots = set()
     for slot in schedules:
         di = DAY_TO_INDEX.get(slot.day_of_week)
         if di is None:
-            print(f"  ! unknown day_of_week enum: {slot.day_of_week}")
             continue
-
-        # slot.start_time and end_time are time objects already
         st = slot.start_time
         et = slot.end_time
         start_hour = st.hour
         end_hour   = et.hour + (1 if et.minute > 0 else 0)
-
         for h in range(start_hour, end_hour):
             available_slots.add((di, h))
 
-    print(">>> available_slots:", available_slots)
+    # —— NEW: load only those assignments whose lab_section is "<day>_<hour>" ——
+    pattern = re.compile(r'^(\d+)_(\d+)$')
+    existing = (
+        TAAssignment.query
+          .filter_by(course_id=course_id, is_active=True)
+          .all()
+    )
+    existing_assignments = []
+    for a in existing:
+        m = pattern.match(a.lab_section or "")
+        if not m:
+            # skip any legacy / non-grid assignment like "Lab1"
+            continue
+        day_str, hour_str = m.groups()
+        existing_assignments.append({
+          'student_id': a.student_id,
+          'day':        int(day_str),
+          'hour':       int(hour_str)
+        })
 
     return render_template(
         'coordinator/schedule.html',
         course=course,
         applicants=ta_list,
-        available_slots=available_slots
+        available_slots=available_slots,
+        existing_assignments=existing_assignments
     )
 
 @ta_coordinators_bp.route('/applicant/<int:user_id>')
@@ -852,25 +865,43 @@ def save_schedule(course_id):
     assignments = request.get_json() or []
 
     for item in assignments:
-        student_id = int(item.get('student_id'))
-        day        = int(item.get('day'))
-        hour       = int(item.get('hour'))
+        student_id  = int(item['student_id'])
+        day         = int(item['day'])
+        hour        = int(item['hour'])
         lab_section = f"{day}_{hour}"
 
-        assignment = TAAssignment(
-            course_id             = course_id,
-            lab_section           = lab_section,
-            student_id            = student_id,
-            scheduler_id          = current_user.id,
-            staff_email           = current_user.email,
-            assignment_start_date = date.today(),
-            assignment_end_date   = date.today(),
-            is_active             = True,
-            auto_expire           = False,
-            expired_by_admin      = False,
-            status                = 'Pending'
-        )
-        db.session.add(assignment)
+        # Look for an existing assignment in that slot
+        assignment = TAAssignment.query.filter_by(
+            course_id   = course_id,
+            lab_section = lab_section
+        ).first()
+
+        if assignment:
+            # If it's the same student, do nothing
+            if assignment.student_id == student_id:
+                continue
+            # Otherwise, overwrite with the new student
+            assignment.student_id            = student_id
+            assignment.scheduler_id          = current_user.id
+            assignment.staff_email           = current_user.email
+            assignment.assignment_start_date = date.today()
+            assignment.status                = 'Pending'
+        else:
+            # No assignment yet → create it
+            assignment = TAAssignment(
+                course_id             = course_id,
+                lab_section           = lab_section,
+                student_id            = student_id,
+                scheduler_id          = current_user.id,
+                staff_email           = current_user.email,
+                assignment_start_date = date.today(),
+                assignment_end_date   = date.today(),
+                is_active             = True,
+                auto_expire           = False,
+                expired_by_admin      = False,
+                status                = 'Pending'
+            )
+            db.session.add(assignment)
 
     db.session.commit()
     return jsonify(success=True)
