@@ -4,7 +4,7 @@ from datetime import time, date, datetime, timezone
 import io
 from flask import url_for
 from app import create_app, db
-from app.models import Course, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, LabSchedule, DayOfWeek,StudentProfile
+from app.models import Course, DayOfWeek, LabSchedule, TAApplication, TAAssignment, TAReview, TARequest, User, Role, UserRole, InstructorRequestResponse, LabSchedule, DayOfWeek,StudentProfile
 import secrets
 from flask_security import hash_password
 
@@ -215,6 +215,33 @@ def sample_ta_review(app, sample_ta_assignment, sample_users, sample_course):
     db.session.commit()
     return review
 
+
+@pytest.fixture
+def sample_lab_schedule(sample_course):
+    from app.models import Term
+
+    course = sample_course["course"]
+    term = Term(
+        code="2024W1",
+        name="Winter 2024",
+        start_date=date(2024, 1, 1),
+        end_date=date(2024, 4, 30),
+        is_active=True
+    )
+    db.session.add(term)
+
+    lab = LabSchedule(
+        course_id=course.id,
+        section='LabA',
+        day_of_week=DayOfWeek.Tuesday,
+        start_time=time(10, 0),
+        end_time=time(11, 30),
+        term_code="2024W1"
+    )
+    db.session.add(lab)
+    db.session.commit()
+    return lab
+
 @pytest.fixture
 def test_user(app, sample_roles):
     """Create a test user for student profile testing"""
@@ -330,10 +357,36 @@ def sample_lab_schedules(app, sample_course):
     course2 = sample_course['course_2']
 
     schedules = [
-        LabSchedule(course_id=course1.id, section="001", day_of_week="Monday", start_time=time(9, 0), end_time=time(11, 0)),
-        LabSchedule(course_id=course1.id, section="002", day_of_week="Friday", start_time=time(13, 0), end_time=time(15, 0)),
-        LabSchedule(course_id=course2.id, section="001", day_of_week="Tuesday", start_time=time(10, 0), end_time=time(12, 0)),
+        LabSchedule(course_id=course1.id, section="001", day_of_week="Monday", start_time=time(9, 0), end_time=time(11, 0), term_code="2025W2"),
+        LabSchedule(course_id=course1.id, section="002", day_of_week="Friday", start_time=time(13, 0), end_time=time(15, 0), term_code="2025W2"),
+        LabSchedule(course_id=course2.id, section="001", day_of_week="Tuesday", start_time=time(10, 0), end_time=time(12, 0), term_code="2025W2"),
     ]
     db.session.add_all(schedules)
     db.session.commit()
     return schedules
+
+@pytest.fixture
+def sample_lab_schedule(sample_course):
+    from app.models import Term
+
+    course = sample_course["course"]
+    term = Term(
+        code="2024W1",
+        name="Winter 2024",
+        start_date=date(2024, 1, 1),
+        end_date=date(2024, 4, 30),
+        is_active=True
+    )
+    db.session.add(term)
+
+    lab = LabSchedule(
+        course_id=course.id,
+        section='LabA',
+        day_of_week=DayOfWeek.Tuesday,
+        start_time=time(10, 0),
+        end_time=time(11, 30),
+        term_code="2024W1"
+    )
+    db.session.add(lab)
+    db.session.commit()
+    return lab
