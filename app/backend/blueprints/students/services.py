@@ -1,7 +1,7 @@
 import os
 from flask import current_app
 from werkzeug.utils import secure_filename
-from app.models import StudentProfile, StudentAvailability, Course
+from app.models import StudentProfile, StudentAvailability, Course, Notification
 from app.extensions import db
 from datetime import datetime, timedelta
 import json
@@ -18,7 +18,7 @@ def _get_transcripts_dir():
 def get_student_profile(user_id):
     """
     Retrieve the StudentProfile record for the given user_id, or None.
-    """
+    """ 
     return StudentProfile.query.filter_by(user_id=user_id).first()
 
 
@@ -28,6 +28,10 @@ def save_student_profile(user_id, form_data, transcript_file=None):
     form_data: dict from build_profile form
     transcript_file: optional FileStorage for 'transcript_upload'
     """
+    # Ensure preferences are unique
+    prefs = [form_data.get('first_preference'), form_data.get('second_preference'), form_data.get('third_preference')]
+    if len(set(p for p in prefs if p)) != len([p for p in prefs if p]):
+        raise ValueError("Duplicate course preferences selected.")
     
     current_app.logger.info(f"Form data received for user {user_id}: {form_data}")
 

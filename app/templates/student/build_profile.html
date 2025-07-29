@@ -21,31 +21,60 @@
 
         
         <!-- Personal Information Section -->
+        <!-- Personal Information Section -->
         <div class="form-section">
-            <h2 class="section-title">Personal Information</h2>
+        <h2 class="section-title">Personal Information</h2>
+        
+        <div class="form-grid">
+            <!-- Full Name -->
+            <div class="form-group">
+            <label for="name">Name *</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ profile.name or (user.firstname ~ ' ' ~ user.lastname) }}"
+                required
+            >
+            </div>
             
-            <div class="form-grid">
-                <div class="form-group">
-                    <label for="name">Name *</label>
-                    <input type="text" id="name" name="name" value="{{ user.firstname + ' ' + user.lastname if user.firstname and user.lastname else '' }}" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email">Email *</label>
-                    <input type="email" id="email" name="email" value="{{ user.email }}" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="student_number">Student Number *</label>
-                    <input type="text" id="student_number" name="student_number" value="{{ user.student_number or '' }}" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="employee_id">Employee ID (if previously worked at UBCO)</label>
-                    <input type="text" id="employee_id" name="employee_id" value="{{ profile.employee_id or '' }}">
-                </div>
+            <!-- Email Address -->
+            <div class="form-group">
+            <label for="email">Email *</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ profile.email or user.email }}"
+                required
+            >
+            </div>
+            
+            <!-- Student Number -->
+            <div class="form-group">
+            <label for="student_number">Student Number *</label>
+            <input
+                type="text"
+                id="student_number"
+                name="student_number"
+                value="{{ profile.student_number or user.student_number }}"
+                required
+            >
+            </div>
+            
+            <!-- Employee ID -->
+            <div class="form-group">
+            <label for="employee_id">Employee ID (if previously worked at UBCO)</label>
+            <input
+                type="text"
+                id="employee_id"
+                name="employee_id"
+                value="{{ profile.employee_id or '' }}"
+            >
             </div>
         </div>
+        </div>
+
 
         <!-- Academic Information Section -->
         <div class="form-section">
@@ -301,7 +330,7 @@
                 </div>
             </div>
             
-            <input type="hidden" id="availability_data" name="availability_data" value="{}">
+            <input type="hidden" id="availability_data" name="availability_data" value="{{ profile.availability_data | safe }}">
         </div>
 
         <!-- Final Exam Period Availability (GTA Only) -->
@@ -346,7 +375,8 @@
                     </div>
                 </div>
                 
-                <input type="hidden" id="exam_availability_data" name="exam_availability_data" value="">
+                    <input type="hidden" id="exam_availability_data" name="final_exam_availability"
+                       value="{{ profile.final_exam_availability or '' }}">
             </div>
             
             <div class="exam-period-info">
@@ -358,6 +388,11 @@
                 </ul>
                 <p><em>Note: GTA duties during exam periods may include proctoring, grading, and office hours.</em></p>
             </div>
+            <div class="form-group">
+                <label for="exam_period_details">Exam Period Details (Optional)</label>
+                <textarea id="exam_period_details" name="exam_period_details" rows="3"
+                          placeholder="Provide details about your availability during exams...">{{ profile.exam_period_details or '' }}</textarea>
+            </div>
         </div>
 
         <!-- Status Information Section -->
@@ -368,11 +403,13 @@
                 <label>Do you reside in Kelowna? *</label>
                 <div class="radio-group horizontal">
                     <label class="radio-item">
-                                                <input type="radio" id="kelowna_yes" name="resides_in_kelowna" value="yes" required>
+                                                                        <input type="radio" id="kelowna_yes" name="resides_in_kelowna" value="yes"
+                               {% if profile.resides_in_kelowna == 'yes' %}checked{% endif %} required>
                         <span>Yes</span>
                     </label>
                     <label class="radio-item">
-                                                <input type="radio" id="kelowna_no" name="resides_in_kelowna" value="no" required>
+                                                                        <input type="radio" id="kelowna_no" name="resides_in_kelowna" value="no"
+                               {% if profile.resides_in_kelowna == 'no' %}checked{% endif %} required>
                         <span>No</span>
                     </label>
                 </div>
@@ -393,11 +430,13 @@
                 <label>Will you be a full-time student in the terms you are applying for? *</label>
                 <div class="radio-group horizontal">
                     <label class="radio-item">
-                                                <input type="radio" id="fulltime_yes" name="full_time_student" value="yes" required>
+                                                                       <input type="radio" id="fulltime_yes" name="full_time_student" value="yes"
+                               {% if profile.full_time_student == 'yes' %}checked{% endif %} required>
                         <span>Yes</span>
                     </label>
                     <label class="radio-item">
-                                                <input type="radio" id="fulltime_no" name="full_time_student" value="no" required>
+                                                                        <input type="radio" id="fulltime_no" name="full_time_student" value="no"
+                               {% if profile.full_time_student == 'no' %}checked{% endif %} required>
                         <span>No</span>
                     </label>
                 </div>
@@ -412,11 +451,13 @@
                 <label>Have you accepted or applied for any other student positions? *</label>
                 <div class="radio-group horizontal">
                     <label class="radio-item">
-                                                <input type="radio" id="other_positions_yes" name="other_positions" value="yes" required>
+                                                                        <input type="radio" id="other_positions_yes" name="other_positions" value="yes"
+                               {% if profile.other_positions == 'yes' %}checked{% endif %} required>
                         <span>Yes</span>
                     </label>
                     <label class="radio-item">
-                                                <input type="radio" id="other_positions_no" name="other_positions" value="no" required>
+                                                                        <input type="radio" id="other_positions_no" name="other_positions" value="no"
+                               {% if profile.other_positions == 'no' %}checked{% endif %} required>
                         <span>No</span>
                     </label>
                 </div>
@@ -425,7 +466,7 @@
             <div class="form-group" id="other_positions_details" style="display: none;">
                 <label for="other_positions_description">Please provide details</label>
                 <textarea id="other_positions_description" name="other_positions_description" rows="3" 
-                          placeholder="Describe the other positions you have applied for or accepted..."></textarea>
+                          placeholder="Describe the other positions you have applied for or accepted...">{{ profile.other_positions_description or '' }}</textarea>
             </div>
         </div>
 
@@ -468,6 +509,59 @@ function resetProfileStatus() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+
+
+    // -------------------------
+    // 1. Prevent duplicate preferences
+    // -------------------------
+    const preferenceFields = [
+        document.getElementById('first_preference'),
+        document.getElementById('second_preference'),
+        document.getElementById('third_preference')
+    ];
+
+    function validatePreferences() {
+        const selectedValues = preferenceFields.map(f => f.value).filter(v => v !== '');
+        const uniqueValues = new Set(selectedValues);
+        if (uniqueValues.size !== selectedValues.length) {
+            alert("Please select different courses for each preference.");
+            return false;
+        }
+        return true;
+    }
+
+    document.querySelector('.profile-form').addEventListener('submit', function (e) {
+        if (!validatePreferences()) {
+            e.preventDefault();
+        }
+    });
+
+    // -------------------------
+    // 2. Auto-populate 'Position Applying For' based on year
+    // -------------------------
+    const yearSelect = document.getElementById('year_of_study');
+    const positionSelect = document.getElementById('position_type');
+
+    function autoSelectPosition() {
+        const year = yearSelect.value;
+        if (year === 'Graduate') {
+            positionSelect.value = "GTA_Masters"; // Default for graduates
+        } else if (parseInt(year, 10) >= 3) {
+            positionSelect.value = "UTA"; // Default for 3rd year and above
+        }
+    }
+
+    yearSelect.addEventListener('change', autoSelectPosition);
+
+    // -------------------------
+    // 3. Trim 'Program' input (prevent saving blanks)
+    // -------------------------
+    const programInput = document.getElementById('program');
+    programInput.addEventListener('blur', function () {
+        programInput.value = programInput.value.trim();
+    });
+
+
     // Check if user has already built a profile
     checkProfileStatus();
     

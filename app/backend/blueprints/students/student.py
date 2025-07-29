@@ -4,7 +4,7 @@ from flask_security import auth_required, current_user
 from app.models import (
     ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule,
     StudentAvailability, TAApplication, TAAssignment, User, TARequest,
-    InstructorRequestResponse, InstructorRequestQuestion, StudentProfile
+    InstructorRequestResponse, InstructorRequestQuestion, StudentProfile, Notification
 )
 from app.extensions import db
 from sqlalchemy.orm import aliased
@@ -72,6 +72,11 @@ def apply_to_course(course_id):
     if not profile:
         flash("Please complete your profile before applying.", "warning")
         return redirect(url_for('students.build_profile'))
+    
+    # NEW: Ensure availability is set
+    if not profile.availability or len(profile.availability) == 0:
+        flash("Please set your availability before applying to courses.", "warning")
+        return redirect(url_for('students.build_profile'))
 
     # Create the application, stamping in all the new fields
     new_application = TAApplication(
@@ -97,9 +102,17 @@ def apply_to_course(course_id):
     db.session.add(new_application)
     db.session.commit()
 
+    notify_user(
+        student_id,
+        f"Your application for {course.course_code} has been submitted.",
+        url_for('students.view_position', course_id=course.id)
+    )
+
+    after_count = Notification.query.count()
+    current_app.logger.info(f"Notifications after apply: {after_count}")
+    
     flash("Your application has been submitted!", "success")
     return redirect(url_for('students.candidate_home'))
-
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
@@ -290,6 +303,9 @@ def build_profile():
     if request.method == 'POST':
         try:
             form = request.form.to_dict()
+            form['program'] = form.get('program', '').strip()
+            form['name'] = form.get('name', '').strip()
+            form['student_number'] = form.get('student_number', '').strip()
             transcript = request.files.get('transcript_upload')
 
             # Save student profile and availability
@@ -307,9 +323,15 @@ def build_profile():
 
     # Fetch current student profile
     profile_obj = get_student_profile(current_user.id)
+    if profile_obj and not profile_obj.application_info.get('position_type'):
+        if profile_obj.year_of_study == 'Graduate':
+            profile_obj.application_info['position_type'] = 'GTA_Masters'
+        elif profile_obj.year_of_study and str(profile_obj.year_of_study).isdigit() and int(profile_obj.year_of_study) >= 3:
+            profile_obj.application_info['position_type'] = 'UTA'
+        
     if profile_obj:
         profile = {
-            'name': profile_obj.name,
+            'name': profile_obj.name or f"{current_user.firstname} {current_user.lastname}",
             'email': current_user.email,
             'student_number': profile_obj.student_number,
             'employee_id': profile_obj.employee_id,
@@ -321,7 +343,7 @@ def build_profile():
             'second_preference': profile_obj.course_pref.get('second') if profile_obj.course_pref else "",
             'third_preference': profile_obj.course_pref.get('third') if profile_obj.course_pref else "",
             'previous_ta_experience': profile_obj.ta_experience.get("details", "") if profile_obj.ta_experience else "",
-            'skills_qualifications': ", ".join(profile_obj.skill) if profile_obj.skill else "",
+            'skills_qualifications': ", ".join(profile_obj.skill.get("programming", [])) if profile_obj.skill else "",
             'position_type': profile_obj.application_info.get('position_type') if profile_obj.application_info else "",
             'term_applying': profile_obj.application_info.get('term_applying') if profile_obj.application_info else "",
             'hours_per_week': profile_obj.application_info.get('hours_per_week') if profile_obj.application_info else "",
@@ -361,7 +383,14 @@ def build_profile():
 def submit_profile():
     """Handle profile submission (POST) for students"""
     form_data = request.form.to_dict(flat=True)
+
+# Strip unwanted spaces
+    form_data['program'] = form_data.get('program', '').strip()
+    form_data['name'] = form_data.get('name', '').strip()
+    form_data['student_number'] = form_data.get('student_number', '').strip()
+
     files = request.files
+    
 
     user_id = current_user.id
 
@@ -400,11 +429,15 @@ def withdraw_application(application_id):
     db.session.delete(application)
     db.session.commit()
 
-    notify_user(sid, f"You withdrew your application for {course.course_code}.",
-                url_for('students.view_position', course_id=course.id))
+    notify_user(
+        current_user.id,  # Instead of sid
+        f"You have successfully withdrawn your application for {course.course_code}.",
+        url_for('students.candidate_home')  # Use candidate_home
+    )
 
+    after = Notification.query.count()
+    current_app.logger.info(f"[DEBUG] Notifications after apply: {after}")
     return redirect(url_for('students.candidate_home'))
-
 
 @students_bp.route('/withdraw_offer/<int:course_id>', methods=['POST'])
 def withdraw_offer(course_id):
@@ -468,25 +501,26 @@ def availability():
         StudentAvailability.query.filter_by(user_id=user_id).delete()
         for entry in selected:
             day_str, time_str = entry.split('_')
-            start_t = datetime.strptime(time_str, "%H:%M").time()                     # proper Python time
+            start_t = datetime.strptime(time_str, "%H:%M").time()
             end_t   = (datetime.combine(date.today(), start_t) + timedelta(hours=1)).time()
 
             new_slot = StudentAvailability(
-                user_id    = user_id,
-                day_of_week= day,
-                start_time = datetime.strptime(time, "%H:%M").time(),
-                end_time   = (datetime.combine(datetime.now().date(),
-                                               datetime.strptime(time, "%H:%M").time())
-                              + timedelta(hours=1)).time()
+                user_id=user_id,
+                day_of_week=day_str.capitalize(),
+                start_time=start_t,
+                end_time=end_t
             )
             db.session.add(new_slot)
         db.session.commit()
 
-        notify_user(user_id, "Your availability has been updated.",
-                    url_for('students.availability'))
+        notify_user(
+            user_id,
+            "Your availability has been updated.",
+            url_for('students.build_profile')
+        )
         return redirect(url_for('students.availability'))
 
-    existing   = StudentAvailability.query.filter_by(user_id=user_id).all()
+    existing = StudentAvailability.query.filter_by(user_id=user_id).all()
     saved_slots = {
         f"{entry.day_of_week.name}_{entry.start_time.strftime('%H:%M')}"
         for entry in existing
