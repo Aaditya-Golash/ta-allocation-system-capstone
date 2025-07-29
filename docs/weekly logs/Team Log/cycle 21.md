@@ -57,19 +57,19 @@ This cycle we worked on introducing new features, refactoring, resolving bugs an
 | [#437](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/437) | Must be able to submit TA skills requests for each course | Joy |
 | [#403](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/403) | Should receive notifications on key events (e.g., application accepted, deadline approaching). | Gabriel |
 | [#387](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/387) | Must be able to create/edit academic terms | Sammie |
-| [#378](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/378) | Need to link route on assignments tab on nav |  |
-| [#374](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/374) | Adjust for double scroll bar on coordinator portal |  |
-| [#371](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/371) | Requests is missing deactivate - uses delete |  |
-| [#370](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/370) | Allow form to have hidden questions based on answers to above questions |  |
-| [#369](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/369) | Should not have true or false but instead yes or no on request details |  |
-| [#361](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/361) | Remove the temporary student ID being used in student.py |  |
-| [#346](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/346) | Implement forgot password and remember me functionality |  |
-| [#327](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/327) | About Page |  |
-| [#323](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/323) | Contact Us Page |  |
-| [#322](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/322) | Password protection needs stricter guidelines for passwords on login |  |
-| [#321](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/321) | Adjust signup to not allow duplicate student numbers |  |
-| [#320](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/320) | Autofill covers errors |  |
-| [#319](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/319) | Change url from user_register to signup |  |
+| [#378](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/378) | Need to link route on assignments tab on nav | Sammie |
+| [#374](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/374) | Adjust for double scroll bar on coordinator portal | Aaditya |
+| [#371](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/371) | Requests is missing deactivate - uses delete | Aaditya |
+| [#370](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/370) | Allow form to have hidden questions based on answers to above questions | Aaditya |
+| [#369](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/369) | Should not have true or false but instead yes or no on request details | Aaditya |
+| [#361](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/361) | Remove the temporary student ID being used in student.py | Joshua |
+| [#346](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/346) | Implement forgot password and remember me functionality | Joshua |
+| [#327](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/327) | About Page | Sammie |
+| [#323](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/323) | Contact Us Page | Sammie |
+| [#322](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/322) | Password protection needs stricter guidelines for passwords on login | Joshua |
+| [#321](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/321) | Adjust signup to not allow duplicate student numbers | Joy |
+| [#320](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/320) | Autofill covers errors | Joy |
+| [#319](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/issues/319) | Change url from user_register to signup | Joy |
 
 
 
