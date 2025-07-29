@@ -525,6 +525,10 @@
     width: calc(100% - 240px);
     background: #f9f9f9;
 }
+.no-sidebar .reports-main-area {
+    margin-left: 0;
+    width: 100%;
+}
 .dashboard-main-area {
     margin-left: 240px;        /* Same as sidebar width */
     padding: 1.5rem;
