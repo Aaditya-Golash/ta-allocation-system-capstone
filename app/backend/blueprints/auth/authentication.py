@@ -1,15 +1,12 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash
-from flask_security import current_user, login_required
-from flask_security.utils import hash_password, verify_password
-from flask_login import login_user, logout_user, login_required as flask_login_required
-from functools import wraps
+from flask_security import current_user, login_required, login_user
+from flask_security.utils import hash_password
 
 from app.backend.forms.signup_form import ExtendedRegisterForm
-from app.backend.forms.login_form import ExtendedLoginForm
 from app.backend.blueprints.auth.services import post_register_handler
 from app.backend.blueprints.admin.admin import log_action
-from app.models import ActionType, User
-from app.extensions import security, db
+from app.models import ActionType
+from app.extensions import security
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -17,79 +14,10 @@ PACIFIC = ZoneInfo("America/Vancouver")
 
 auth_bp = Blueprint('auth', __name__)
 
-def anonymous_user_required(f):
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if current_user.is_authenticated:
-            return redirect(url_for('auth.post_login_router'))
-        return f(*args, **kwargs)
-    return decorated_function
-
 # Home Page
 @auth_bp.route('/')
 def index():
     return render_template('index.html')
-
-# ==============================
-# LOGIN
-# ==============================
-
-@auth_bp.route('/login', methods=['GET', 'POST'])
-@anonymous_user_required
-def login():
-    # Return 200 for form renders, 302 for redirects
-    form = ExtendedLoginForm()
-
-    if request.method == 'POST':
-        # First validate the form data
-        if not form.validate():
-            flash("Invalid email or password", "error")
-            return render_template('security/custom_login.html', 
-                                login_user_form=form,
-                                error_cls="bg-red-50 text-red-700"), 200
-
-        # Get the stripped values from the form
-        email = form.email.data.strip() if form.email.data else ""
-        password = form.password.data.strip() if form.password.data else ""
-
-        # Find the user
-        user = User.query.filter_by(email=email).first()
-        if not user:
-            flash("Invalid email or password", "error")
-            form.password.errors.append("Invalid email or password")
-            return render_template('security/custom_login.html', 
-                                login_user_form=form,
-                                error_cls="bg-red-50 text-red-700"), 200
-
-        # Check password
-        if not verify_password(password, user.password):
-            flash("Invalid email or password", "error")
-            form.password.errors.append("Invalid email or password")
-            return render_template('security/custom_login.html', 
-                                login_user_form=form,
-                                error_cls="bg-red-50 text-red-700"), 200
-
-        # Check if account is active
-        if not user.active:
-            flash("Account is disabled", "error")
-            form.password.errors.append("Account is disabled")
-            return render_template('security/custom_login.html', 
-                                login_user_form=form,
-                                error_cls="bg-red-50 text-red-700"), 200
-
-        # Login successful using Flask-Login
-        login_user(user, remember=form.remember.data)
-        log_action(
-            user.id,
-            datetime.now(PACIFIC),
-            ActionType.LOGIN,
-            f"User \"ID{user.id}: {user.firstname} {user.lastname}\" logged in."
-        )
-        return redirect(url_for('auth.post_login_router'))
-
-    return render_template('security/custom_login.html', 
-                         login_user_form=form), 200
-
 # ==============================
 # SIGNUP
 # ==============================
@@ -143,7 +71,13 @@ def user_register():
     return render_template(
         'security/custom_signup.html',
         register_user_form=form
-    ), 200
+    )
+# ==============================
+# LOGIN
+# ==============================
+
+# this function is responsible for routing users to the correct page after they sign in.
+
 
 # if someone has multiple roles, it will route them from the highest privilege role they have.
 # these privileges, in order, are admin, coordinator, instructor, student
@@ -151,6 +85,12 @@ def user_register():
 @auth_bp.route('/post-login-router')
 @login_required
 def post_login_router():
+    log_action(
+        current_user.id,
+        datetime.now(PACIFIC),
+        ActionType.LOGIN,
+        f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" logged in."
+    )
     if current_user.has_role('admin'):
         return redirect(url_for('admin.admin_dashboard'))
     if current_user.has_role('scheduler'):
@@ -160,14 +100,3 @@ def post_login_router():
     if current_user.has_role('student'):
         return redirect(url_for('students.student_dashboard'))
     return redirect('/')
-
-# ==============================
-# LOGOUT
-# ==============================
-
-@auth_bp.route('/logout')
-@flask_login_required
-def logout():
-    logout_user()
-    flash('You have been logged out.', 'info')
-    return redirect(url_for('auth.index'))
