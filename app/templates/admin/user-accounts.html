@@ -50,7 +50,7 @@
       <tbody>
       {% if users %}
         {% for info in users %}
-          <tr>
+          <tr class="{% if not info.active %}inactive-user{% endif %}">
             <td>{{ info.id }}</td>
             <td><a href="{{ url_for('admin.user_profile', user_id=info.id) }}">{{ info.firstname }} {{ info.lastname }}</a></td>
             <td>{{ info.email }}</td>
@@ -72,7 +72,7 @@
               {% else %}
                 <td>
                   <form method="POST" action="{{ url_for('admin.activate_user', user_id=info.id) }}" style="display:inline;">
-                    <button type="submit" onclick="return confirm('Are you sure you want to activate {{ info.firstname }} {{ info.lastname }}?')">Activate</button>
+                    <button type="submit" class="reactivate-button" onclick="return confirm('Are you sure you want to activate {{ info.firstname }} {{ info.lastname }}?')">Activate</button>
                   </form>
                 </td>
               {% endif %}
