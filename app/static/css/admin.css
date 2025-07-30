@@ -236,9 +236,14 @@
   color: #c62828;
 }
 
+.status-badge.account-created {
+  background: #fff8e1;
+  color: #f9a825;
+}
+
 .status-badge.account-updated {
-  background: #fff3e0;  /* new: softer amber */
-  color: #ef6c00;        /* new: modern orange */
+  background: #fff3e0;
+  color: #ef6c00;
 }
 
 .status-badge.ta-request-updated {
