@@ -110,7 +110,12 @@ def admin_user_accounts():
     name = request.args.get("query")
     status = request.args.get("active_status")
 
-    users = get_users(role=role, name=name, status=status)
+    try:
+        users = get_users(role=role, name=name, status=status)
+    except Exception as e:
+        flash("Failed to load user accounts due to internal error.", "error")
+        users = []
+        
     current_user_id = current_user.id if current_user.is_authenticated else None
 
     return render_template(
