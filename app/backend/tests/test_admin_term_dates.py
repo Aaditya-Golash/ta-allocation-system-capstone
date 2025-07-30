@@ -17,19 +17,43 @@ def test_create_term(client, sample_users):
         "year": "2029",
         "session": "Winter",
         "term": "T1",
+        "date_type": "term",
         "term_name": "Winter T1 2029",
         "term-start-date": "2029-01-01",
         "term-end-date": "2029-04-30",
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Verify success message is displayed
+    assert b"Term Winter T1 2029 saved successfully!" in response.data
+    
+    data = {
+        "year": "2029",
+        "session": "Winter",
+        "term": "T1",
+        "date_type": "application",
+        "term_name": "Winter T1 2029",
         "student-app-start-date": "2028-11-01",
         "student-app-end-date": "2028-12-15",
+    }
+    response = client.post("/admin/term-dates", data=data, follow_redirects=True)
+    assert response.status_code == 200
+    # Verify success message is displayed
+    assert b"Term Winter T1 2029 updated successfully!" in response.data
+    
+    data = {
+        "year": "2029",
+        "session": "Winter",
+        "term": "T1",
+        "date_type": "ta_request",
+        "term_name": "Winter T1 2029",
         "req-start-date": "2028-11-01",
         "req-end-date": "2028-12-15",
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
-    
     # Verify success message is displayed
-    assert b"Term Winter T1 2029 saved successfully!" in response.data
+    assert b"Term Winter T1 2029 updated successfully!" in response.data
     
     # Verify term was actually saved in database
     saved_term = db.session.query(Date).filter_by(name="Winter T1 2029").first()
@@ -41,6 +65,9 @@ def test_create_term(client, sample_users):
     assert saved_term.academic_end == date(2029, 4, 30)
     assert saved_term.application_start == date(2028, 11, 1)
     assert saved_term.application_end == date(2028, 12, 15)
+    assert saved_term.ta_request_start == date(2028, 11, 1)
+    assert saved_term.ta_request_end == date(2028, 12, 15)
+    
 
 def test_update_term(client, sample_users):
     admin = sample_users['admin']
