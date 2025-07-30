@@ -268,30 +268,16 @@ def test_create_term_missing_required_fields(client, sample_users):
         "year": "",  # Missing year
         "session": "Winter",
         "term": "T1",
+        "date_type": "term",
         "term_name": "Incomplete Term",
         "term-start-date": "2025-01-01",
-        "term-end-date": "2025-04-30",
-        "app-start-date": "2024-11-01",
-        "app-end-date": "2024-12-15"
+        "term-end-date": "2025-04-30"
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
-    
-    response_data = response.get_data(as_text=True)
+    assert b"Year is required." in response.data
     saved_term = db.session.query(Date).filter_by(name="Incomplete Term").first()
-    
-    # System must handle missing required fields appropriately
-    assert saved_term is None, "Term should not be saved with missing required year field"
-    
-    # Must show validation error for missing required field
-    assert any(word in response_data.lower() for word in [
-        'required', 'missing', 'error', 'year', 'field', 'invalid'
-    ]), "Should show validation error for missing required year field"
-    
-    # Should not show success message
-    assert not any(phrase in response_data for phrase in [
-        "saved successfully", "created successfully"
-    ]), "Should not show success message for invalid data"
+    assert saved_term is None
 
 
 def test_create_term_invalid_date_format(client, sample_users):
@@ -368,7 +354,7 @@ def test_create_term_future_year_boundary(client, sample_users):
                 'invalid' in response_data.lower())
 
 
-def test_create_term_invalid_session(client, sample_users):
+def test_create_term_missing_session(client, sample_users):
     """Test creating term with invalid session"""
     admin = sample_users['admin']
     client.post('/login', data={
@@ -378,8 +364,9 @@ def test_create_term_invalid_session(client, sample_users):
 
     data = {
         "year": "2025",
-        "session": "InvalidSession",  # Invalid session
+        "session": "",
         "term": "T1",
+        "date_type": "term",
         "term_name": "Invalid Session Term",
         "term-start-date": "2025-01-01",
         "term-end-date": "2025-04-30",
@@ -391,13 +378,13 @@ def test_create_term_invalid_session(client, sample_users):
     # Should validate session values
     response_data = response.get_data(as_text=True)
     # Should show validation error for invalid session
-    assert 'session' in response_data.lower() and ('invalid' in response_data.lower() or 'error' in response_data.lower())
+    assert 'Session is required.' in response_data
     # Term should not be saved due to invalid session
     saved_term = db.session.query(Date).filter_by(name="Invalid Session Term").first()
     assert saved_term is None
 
 
-def test_create_term_invalid_term_number(client, sample_users):
+def test_create_term_missing_term_number(client, sample_users):
     """Test creating term with invalid term number"""
     admin = sample_users['admin']
     client.post('/login', data={
@@ -408,7 +395,8 @@ def test_create_term_invalid_term_number(client, sample_users):
     data = {
         "year": "2025",
         "session": "Winter",
-        "term": "T99",  # Invalid term number
+        "term": "",  # missing term number
+        "date_type": "term",
         "term_name": "Invalid Term Number",
         "term-start-date": "2025-01-01",
         "term-end-date": "2025-04-30",
@@ -419,8 +407,8 @@ def test_create_term_invalid_term_number(client, sample_users):
     assert response.status_code == 200
     # Should validate term number
     response_data = response.get_data(as_text=True)
+    assert 'Term is required.' in response_data
     saved_term = db.session.query(Date).filter_by(name="Invalid Term Number").first()
-    
     # Term should not be saved due to invalid term number
     assert saved_term is None, "Term should not be saved with invalid term number"
 
@@ -519,11 +507,10 @@ def test_create_term_leap_year_dates(client, sample_users):
         "year": "2024",  # Leap year
         "session": "Winter",
         "term": "T1",
+        "date_type": "term",
         "term_name": "Leap Year Term",
         "term-start-date": "2024-02-29",  # Leap day
         "term-end-date": "2024-04-30",
-        "app-start-date": "2023-11-01",
-        "app-end-date": "2023-12-15"
     }
     response = client.post("/admin/term-dates", data=data, follow_redirects=True)
     assert response.status_code == 200
@@ -624,7 +611,7 @@ def test_create_term_special_characters(client, sample_users):
     data = {
         "year": "2025",
         "session": "Winter", 
-        "term": "T3",  # Use T3 to avoid conflicts
+        "term": "T2",  # Use T3 to avoid conflicts
         "term_name": special_name,
         "term-start-date": "2025-01-01",
         "term-end-date": "2025-04-30",

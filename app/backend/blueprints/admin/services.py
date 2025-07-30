@@ -55,6 +55,13 @@ def set_term_date(data):
     term = data.get("term")
     date_type = data.get('date_type')
 
+    if not year:
+        return False, "Year is required."
+    elif not session:
+        return False, "Session is required."
+    elif not term:
+        return False, "Term is required."
+
     # Parse the year string "2025/26"
     parts = year.split('/')
     left_year = int(parts[0])
