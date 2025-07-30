@@ -2519,3 +2519,36 @@ textarea {
     margin-right: 0.4rem;
     font-weight: bold;
 }
+
+.csv-instructions {
+    margin-top: -0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 0.25rem;
+    background-color: #f9f9f9;
+}
+
+.csv-instructions summary {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    color: #555;
+}
+
+.csv-instructions[open] summary {
+    border-bottom: 1px solid #ddd;
+}
+
+.instructions-content {
+    padding: 0 1rem 0.5rem 1rem;
+}
+
+.instructions-content ul {
+    padding-left: 20px;
+    margin-bottom: 0.5rem;
+}
+
+.instructions-content li {
+    margin-bottom: 0.25rem;
+}
