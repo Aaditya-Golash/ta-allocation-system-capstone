@@ -108,8 +108,9 @@ def manage_term():
 def admin_user_accounts():
     role = request.args.get("role")
     name = request.args.get("query")
+    status = request.args.get("active_status")
 
-    users = get_users(role=role, name=name)
+    users = get_users(role=role, name=name, status=status)
     current_user_id = current_user.id if current_user.is_authenticated else None
 
     return render_template(

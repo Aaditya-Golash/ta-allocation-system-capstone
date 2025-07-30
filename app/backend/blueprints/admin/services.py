@@ -150,7 +150,7 @@ def manage_term_dates(term_id):
 
 # ==========User==========
 
-def get_users(role=None, name=None):
+def get_users(role=None, name=None, status=None):
     try:
         query = (
             db.session.query(
@@ -189,6 +189,12 @@ def get_users(role=None, name=None):
                         User.lastname.ilike(last_like)  # last name match second part
                     )
                 )
+
+        if status is not None:
+            if status == "active":
+                query = query.filter(User.active == True)
+            elif status == "inactive":
+                query = query.filter(User.active == False)
 
         users_data = query.all()
 

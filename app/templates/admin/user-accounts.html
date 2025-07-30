@@ -30,6 +30,13 @@
         <option value="scheduler" {% if request.args.get('role') == 'scheduler' %}selected{% endif %}>TA Coordinator</option>
         <option value="admin" {% if request.args.get('role') == 'admin' %}selected{% endif %}>Admin</option>
       </select>
+
+      <select name="active_status">
+        <option value="" {% if request.args.get('active_status') == '' %}selected{% endif %}>All</option>
+        <option value="active" {% if request.args.get('active_status') == 'active' %}selected{% endif %}>Active</option>
+        <option value="inactive" {% if request.args.get('active_status') == 'inactive' %}selected{% endif %}>Inactive</option>
+      </select>
+
       <input
       type="text"
       name="query"
