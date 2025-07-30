@@ -20,19 +20,19 @@
     <form method="POST" action="{{ url_for('ta_coordinator.upload_courses') }}" enctype="multipart/form-data">
         <div class="form-group">
             <label class="form-label">Courses csv</label>
-            <p>
-                <input type="file" name="file" accept=".csv">
-            </p>
-            <select name="term_id" id="term_select" required>
+            <div>
+                <input type="file" name="file" accept=".csv" class="form-control form-select">
+            </div>
+            <select name="term_id" id="term_select" class="form-select" required>
                 <option value=""> -- Please select a term --</option>
                 {% for term in terms %}
                     <option value="{{ term.code }}"> {{ term.code }} </option>
                 {% endfor %}
             </select>
-            <p>
+            <div>
                 <input type="hidden" name="filename" value="{{ temp_filename}}">
                 <button type="submit" class="submit-button">Preview Upload</button>
-            </p>
+            </div>
         </div>
     </form>
 </div>
