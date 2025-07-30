@@ -46,7 +46,7 @@ def create_app(test_config=None):
 
     app = Flask(
         __name__,
-        static_folder=css_path,
+        static_folder=os.path.join(basedir, 'static'),
         static_url_path='/static',
         template_folder='templates'
     )

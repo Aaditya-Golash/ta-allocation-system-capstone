@@ -23,6 +23,9 @@
             <div>
                 <input type="file" name="file" accept=".csv" class="form-control form-select">
             </div>
+            <div class="template-link-container">
+                <a href="{{ url_for('static', filename='csv_templates/courses_template.csv') }}" class="template-link" download>Download CSV Template</a>
+            </div>
             <select name="term_id" id="term_select" class="form-select" required>
                 <option value=""> -- Please select a term --</option>
                 {% for term in terms %}

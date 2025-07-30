@@ -2495,3 +2495,27 @@ textarea {
 .form-control-file::file-selector-button:hover {
     background-color: #0056b3;
 }
+
+.template-link-container {
+    margin-top: -0.5rem;
+    margin-bottom: 1rem; 
+    text-align: center;   
+}
+
+.template-link {
+    font-size: 0.9rem;
+    color: #007bff;
+    text-decoration: none;
+    transition: text-decoration 0.15s ease-in-out;
+}
+
+.template-link:hover {
+    text-decoration: underline;
+}
+
+.template-link::before {
+    content: '↓';
+    display: inline-block;
+    margin-right: 0.4rem;
+    font-weight: bold;
+}
