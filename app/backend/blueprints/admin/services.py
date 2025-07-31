@@ -6,11 +6,9 @@ from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
 from sqlalchemy import or_, and_, func
 from datetime import datetime
-from markupsafe import escape
 from zoneinfo import ZoneInfo
 
 PACIFIC = ZoneInfo("America/Vancouver")
-
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
@@ -52,58 +50,91 @@ def search_logs(query, date_from=None, date_to=None, action_label=None):
 # ==========Dates==========
 
 def set_term_date(data):
-    year_str = data.get("year", "").strip()
-    if not year_str:
-        return False, "Year field is required"
-    
-    try:
-        year = int(year_str)
-    except ValueError:
-        return False, "Invalid year format"
-    
-    session = data.get("session", "").strip()
-    term = data.get("term", "").strip()
-    
-    if not session or not term:
-        return False, "Session and term fields are required"
+    year = data.get("year")  # e.g. "2025/26"
+    session = data.get("session")
+    term = data.get("term")
+    date_type = data.get('date_type')
 
-    try:
-        check_term = db.session.query(Date).filter_by(
-            year=year,
-            session=session,
-            term=term
-        ).first()
-        if check_term:
-            check_term.academic_start = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
-            check_term.academic_end = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
-            check_term.application_start = datetime.strptime(data.get("student-app-start-date"), "%Y-%m-%d") if data.get("student-app-start-date") else None
-            check_term.application_end = datetime.strptime(data.get("student-app-end-date"), "%Y-%m-%d") if data.get("student-app-end-date") else None
-            check_term.ta_request_start = datetime.strptime(data.get("req-start-date"), "%Y-%m-%d") if data.get("req-start-date") else None
-            check_term.ta_request_end = datetime.strptime(data.get("req-end-date"), "%Y-%m-%d") if data.get("req-end-date") else None
+    if not year:
+        return False, "Year is required."
+    elif not session:
+        return False, "Session is required."
+    elif not term:
+        return False, "Term is required."
+
+    # Parse the year string "2025/26"
+    parts = year.split('/')
+    left_year = int(parts[0])
+    right_year_full = left_year + 1
+
+    if session == "Winter" and term == "T1":
+        selected_year = left_year
+    elif session == "Winter" and term == "T2":
+        selected_year = right_year_full
+    elif session == "Summer":
+        selected_year = left_year
+    else:
+        raise ValueError("Invalid session or term selection.")
+
+    print("Selected Year:", selected_year)
+
+    term_name = f"{session} {term} {selected_year}"
+    
+    check_term = db.session.query(Date).filter_by(
+        year=selected_year,
+        session=session,
+        term=term
+    ).first()
+    if check_term:
+        try:
+            if date_type == "term":
+                if data.get("term-start-date"):
+                    check_term.academic_start = datetime.strptime(data["term-start-date"], "%Y-%m-%d")
+                if data.get("term-end-date"):
+                    check_term.academic_end = datetime.strptime(data["term-end-date"], "%Y-%m-%d")
+            elif date_type == "application":
+                if data.get("student-app-start-date"):
+                    check_term.application_start = datetime.strptime(data["student-app-start-date"], "%Y-%m-%d")
+                if data.get("student-app-end-date"):
+                    check_term.application_end = datetime.strptime(data["student-app-end-date"], "%Y-%m-%d")
+            elif date_type == "ta_request":
+                if data.get("req-start-date"):
+                    check_term.ta_request_start = datetime.strptime(data["req-start-date"], "%Y-%m-%d")
+                if data.get("req-end-date"):
+                    check_term.ta_request_end = datetime.strptime(data["req-end-date"], "%Y-%m-%d")
+
             db.session.commit()
-            return True, f"Term {escape(session)} {escape(term)} {year} updated successfully!"
-        else:
-            new_term = Date(
-                name=session + " " + term + " " + str(year),
-                year=year,
+            return True, f"Term {term_name} updated successfully!"
+
+        except Exception as e:
+            db.session.rollback()
+            return False, str(e)
+    else:
+        try:
+            new_term_kwargs = dict(
+                name=term_name,
+                year=selected_year,
                 session=session,
                 term=term,
-                academic_start=datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None,
-                academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
-                application_start=datetime.strptime(data.get("student-app-start-date"), "%Y-%m-%d") if data.get("student-app-start-date") else None,
-                application_end=datetime.strptime(data.get("student-app-end-date"), "%Y-%m-%d") if data.get("student-app-end-date") else None,
-                ta_request_start=datetime.strptime(data.get("req-start-date"), "%Y-%m-%d") if data.get("req-start-date") else None,
-                ta_request_end=datetime.strptime(data.get("req-end-date"), "%Y-%m-%d") if data.get("req-end-date") else None,
                 is_active=False
             )
+            if date_type == "term":
+                new_term_kwargs["academic_start"] = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
+                new_term_kwargs["academic_end"] = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
+            elif date_type == "application":
+                new_term_kwargs["application_start"] = datetime.strptime(data.get("student-app-start-date"), "%Y-%m-%d") if data.get("student-app-start-date") else None
+                new_term_kwargs["application_end"] = datetime.strptime(data.get("student-app-end-date"), "%Y-%m-%d") if data.get("student-app-end-date") else None
+            else:
+                new_term_kwargs["ta_request_start"] = datetime.strptime(data.get("req-start-date"), "%Y-%m-%d") if data.get("req-start-date") else None
+                new_term_kwargs["ta_request_end"] = datetime.strptime(data.get("req-end-date"), "%Y-%m-%d") if data.get("req-end-date") else None
+
+            new_term = Date(**new_term_kwargs)
             db.session.add(new_term)
             db.session.commit()
-            return True, f"Term {escape(session)} {escape(term)} {year} saved successfully!"
-    except Exception as e:
-        db.session.rollback()
-        if "UNIQUE constraint failed" in str(e) or "uq_year_session_term" in str(e):
-            return False, f"A term for {escape(session)} {escape(term)} {year} already exists. Please choose a different combination."
-        return False, str(e)
+            return True, f"Term {term_name} saved successfully!"
+        except Exception as e:
+            db.session.rollback()
+            return False, str(e)
         
 def get_dates():
     dates = db.session.query(Date).all()
@@ -126,7 +157,7 @@ def manage_term_dates(term_id):
 
 # ==========User==========
 
-def get_users(role=None, name=None):
+def get_users(role=None, name=None, status=None):
     try:
         query = (
             db.session.query(
@@ -166,9 +197,14 @@ def get_users(role=None, name=None):
                     )
                 )
 
+        if status is not None:
+            if status == "active":
+                query = query.filter(User.active == True)
+            elif status == "inactive":
+                query = query.filter(User.active == False)
+
         users_data = query.all()
 
- 
         user_list = [
             {
                 'id': user.id,
@@ -223,7 +259,9 @@ def activate_user_account(user_id):
 class UserCreationError(Exception):
      pass
 
+
 def create_new_user(firstname, lastname, email, password, selected_roles, student_number=None, student_program=None, student_year=None):
+     
     if User.query.filter_by(email=email).first():
          raise UserCreationError(f"A user with the email '{email}' already exists")
     
@@ -270,11 +308,6 @@ def edit_user_profile(user_id, firstname, lastname, email, selected_roles, stude
     user_to_edit = db.session.get(User, user_id)
     if user_to_edit is None:
         abort(404)
-    
-    for role_id in selected_roles:
-        role_obj = Role.query.filter_by(id=role_id).first()
-        if not role_obj:
-            raise Exception(f"Invalid role ID: {role_id}")
 
     try:
         user_to_edit.firstname = firstname
@@ -335,7 +368,6 @@ def get_courses(name=None):
 
         course_data = query.all()
 
- 
         course_list = []
         for course in course_data:
             course_info = {
@@ -421,7 +453,6 @@ def get_applications(name=None):
 
         application_data = query.all()
 
-       
         application_list = []
         for app in application_data:
             application_info = {
@@ -500,7 +531,6 @@ def get_requests(name=None):
 
         request_data = query.all()
 
- 
         request_list = []
         for request in request_data:
             request_info = {
@@ -570,7 +600,6 @@ def get_assignments(name=None):
 
         assignment_data = query.all()
 
-  
         assignment_list = []
         for assignment in assignment_data:
             assignment_info = {
@@ -647,7 +676,6 @@ def get_reviews(name=None):
 
         review_data = query.all()
 
-       
         review_list = []
         for review in review_data:
             review_info = {
@@ -682,6 +710,7 @@ def remove_reviews_info(review_id):
         print(f"Error removing course: {e}", flush=True)
 
     reviews = get_reviews()
+
     return reviews
 def get_course_allocations():
     return (
@@ -737,3 +766,4 @@ def get_overbooked_students_count():
         .having(func.count(TAAssignment.course_id) > 1)
         .count()
     )
+

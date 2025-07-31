@@ -102,19 +102,7 @@ def term_dates():
         flash(message, "success" if success else "danger")
         return redirect(url_for('admin.admin_dates'))
 
-    terms = get_dates()
-    has_admin_role = False
-    current_user_roles = UserRole.query.filter_by(user_id=current_user.id).all()
-    role_ids = [ur.role_id for ur in current_user_roles]
-    if 4 in role_ids:
-        has_admin_role = True
-
-    return render_template(
-        "/setting_dates.html",
-        current_year=datetime.now().year,
-        terms=terms,
-        has_admin_role=has_admin_role
-    )
+    return render_template("/setting_dates.html")
 
 @admin_bp.route("/manage-term", methods=["GET", "POST"])
 def manage_term():
@@ -130,18 +118,21 @@ def manage_term():
 def admin_user_accounts():
     role = request.args.get("role")
     name = request.args.get("query")
+    status = request.args.get("active_status")
 
     try:
-        users = get_users(role=role, name=name)
+        users = get_users(role=role, name=name, status=status)
     except Exception as e:
-        flash(f"Error retrieving users: {str(e)}", "error")
-        users = []  # Return empty list as fallback
+        flash("Failed to load user accounts due to internal error.", "error")
+        users = []
+        
+    current_user_id = current_user.id if current_user.is_authenticated else None
 
     return render_template(
         'admin/user-accounts.html',
         current_year=datetime.now().year,
         users=users,
-        current_user_id=current_user.id,
+        current_user_id=current_user_id,
     )
 
 
@@ -337,13 +328,8 @@ def admin_applications():
 
 @admin_bp.route('/remove-apps/<int:app_id>', methods=['POST'])
 def remove_applications(app_id):
-    try:
-        applications = remove_applications_info(app_id)
-        flash(f"Application ID: {app_id} removed successfully.", "success")
-    except Exception as e:
-        flash(f"Error removing application: {str(e)}", "error")
-        applications = get_applications()  # Get fresh list as fallback
-    
+    applications = remove_applications_info(app_id)
+    flash(f"Application ID: {app_id} removed successfully.", "success")
     return render_template(
         'admin/applications.html',
         current_year=datetime.now().year,

@@ -107,6 +107,23 @@
     text-align: left;
 }
 
+.inactive-user{
+  background-color: #f1f1f1;
+  color: #999;
+}
+
+.reactivate-button{
+  background-color: #cce0ff; /* soft light blue */
+  color: #002145;            /* your existing sidebar blue text */
+  border: 1px solid #002145;
+}
+
+.reactivate-button:hover {
+  background-color: #b3d1ff; /* slightly darker blue on hover */
+  cursor: pointer;
+  box-shadow: 0 0 0 2px #00214533; /* soft focus ring */
+}
+
 .role-box {
   display: flex;
   width: 300px;
@@ -218,9 +235,14 @@
   color: #c62828;
 }
 
+.status-badge.account-created {
+  background: #fff8e1;
+  color: #f9a825;
+}
+
 .status-badge.account-updated {
-  background: #fff3e0;  /* new: softer amber */
-  color: #ef6c00;        /* new: modern orange */
+  background: #fff3e0;
+  color: #ef6c00;
 }
 
 .status-badge.ta-request-updated {
