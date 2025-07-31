@@ -1,43 +1,56 @@
-# Cycle 20
-  ## Tuesday (22/07)
+# Cycle 21
+  ## Friday (25/07)
 
   ### Timesheet
-  ![alt text](image-48.png)
+  ![alt text](image-51.png)
+
   ### Current Tasks (Provide sufficient detail)
-    * #1: Attened team meeting on Tuesday
-    * #2: Finalized About Us Page
-    * #3: PR's - [471](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/471), [469](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/469), [454](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/454) 
-    
+    * #1: Worked on assigning students to lab slots on coordinator portal
+    * #2: Personal Logs
+    * #3: Meeting with TA
+    * #4: PR's - [421](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/421), [460](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/460)
+    * #5: Team discussion
   ---
-  ## Wednesday (23/07)
+
+  ## Saturday (26/07)
+
+  ### Current Tasks (Provide sufficient detail)
+    Not Applicable
+  ---
+
+  ## Sunday (27/07)
+  ![alt text](image-52.png)
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Worked on assigning students to lab slots on coordinator portal
+  ---
+
+  ## Monday (28/07)
 
   ### Timesheet
-  ![alt text](image-49.png)
+  ![alt text](image-53.png)
+
   ### Current Tasks (Provide sufficient detail)
-    * #1: PR's - [421](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/421), [429](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/429), [442](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/442), [460](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/460), [463](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/463)
+    * #1: PR's - [473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466), [485](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/485), [486](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/486), [489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489), [490](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/490), [492](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/492)
+    * #2: Worked on assigning students to lab slots on coordinator portal
+    * #3: Fixes for the coordinator portal - assigning students
   ---
 
-  ## Thursday (24/07)
-
-  ### Timesheet
-  ![alt text](image-50.png)
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Working on coorindator portal assignment of students
-
-  ---
-
-    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-  This cycle was slower than I would have liked. While I did manage to get through some PRs, my overall pace was not where I wanted it to be. In particular, progress on the coordinator portal’s student assignment feature was limited due to mismatched dropdown options across the site, which slowed development and caused unexpected blockers.
+  This cycle I focused heavily on getting the coordinator portal’s lab slot assignment functionality complete and tested in time for our event. I was able to get that done and also pushed and reviewed several PRs. One major challenge this cycle was the lack of thorough self-testing before PRs were submitted for review. Team members often requested re-reviews without fully confirming their features were working, which resulted in broken or non-functional branches being reviewed multiple times. This created a lot of unnecessary work and frustration for those of us doing code reviews, as we had to repeatedly test and give feedback on the same PRs without meaningful progress being made. Most of the branches did not get merged for the testing class.
 
   Retrospective
-  The process is still functional, but it's getting bogged down by fragmented UI components and inconsistent data inputs. These inconsistencies across the site—like dropdown values not aligning—are introducing avoidable friction in development. Improving internal consistency and clarifying workflows across pages would help speed things up. Additionally, some delays in PR review also impacted momentum.
-  
+  The issues that came up this cycle weren’t new or surprising. Problems like lack of testing, incomplete work being submitted, and poor follow-through have been persistent throughout the semester. We’ve addressed these concerns multiple times in meetings, but there hasn’t been meaningful improvement. It’s been a frustrating and often exhausting process — the same avoidable issues continue to slow things down and make collaboration harder than it needs to be
+
+
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * Get pending PRs reviewed and merged
-    * Finalize and implement the coordinator portal's student assignment functionality
-    * Get more tests up for coordinator portal
+    * Clear more PR's
+    * Organize oursevles for the last cycle of development
+    * Study for the test
 
 
 # Cycle 2 and 3
@@ -858,6 +871,46 @@
     * Identify how were going to re-design the system based on feedback
 
 
+# Cycle 20
+  ## Tuesday (22/07)
+
+  ### Timesheet
+  ![alt text](image-48.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Attened team meeting on Tuesday
+    * #2: Finalized About Us Page
+    * #3: PR's - [471](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/471), [469](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/469), [454](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/454) 
+    
+  ---
+  ## Wednesday (23/07)
+
+  ### Timesheet
+  ![alt text](image-49.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PR's - [421](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/421), [429](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/429), [442](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/442), [460](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/460), [463](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/463)
+  ---
+
+  ## Thursday (24/07)
+
+  ### Timesheet
+  ![alt text](image-50.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Working on coorindator portal assignment of students
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This cycle was slower than I would have liked. While I did manage to get through some PRs, my overall pace was not where I wanted it to be. In particular, progress on the coordinator portal’s student assignment feature was limited due to mismatched dropdown options across the site, which slowed development and caused unexpected blockers.
+
+  Retrospective
+  The process is still functional, but it's getting bogged down by fragmented UI components and inconsistent data inputs. These inconsistencies across the site—like dropdown values not aligning—are introducing avoidable friction in development. Improving internal consistency and clarifying workflows across pages would help speed things up. Additionally, some delays in PR review also impacted momentum.
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Get pending PRs reviewed and merged
+    * Finalize and implement the coordinator portal's student assignment functionality
+    * Get more tests up for coordinator portal
 ___________________________________________________________________________________________________
 
 
@@ -958,3 +1011,5 @@ ________________________________________________________________________________
     * 
     * 
     * 
+
+
