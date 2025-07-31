@@ -402,17 +402,14 @@
   color: #0055a5;
 }
 
-/* ========================
-   Reports & Analytics Page
-   ======================== */
-.summary-cards {
+.admin-page .summary-cards {
   display: flex;
   gap: 20px;
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
 
-.summary-card {
+.admin-page .summary-card {
   flex: 1;
   min-width: 200px;
   background: #fff;
@@ -423,22 +420,19 @@
   text-align: center;
 }
 
-.summary-card h4 {
+.admin-page .summary-card h4 {
   margin-bottom: 0.5rem;
   font-size: 1.1rem;
   color: #002145;
 }
 
-.summary-card p {
+.admin-page .summary-card p {
   font-size: 1.5rem;
   font-weight: bold;
   color: #333;
 }
 
-/* ========================
-   Report Box Styles
-   ======================== */
-.report-box {
+.admin-page .report-box {
   background: #fff;
   padding: 1rem;
   border-radius: 6px;
@@ -446,49 +440,46 @@
   margin-bottom: 20px;
 }
 
-.report-header {
+.admin-page .report-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
 }
 
-.data-table {
+.admin-page .data-table {
   width: 100%;
   border-collapse: collapse;
   background: #fff;
   border: 1px solid #ccc;
 }
 
-.data-table th,
-.data-table td {
+.admin-page .data-table th,
+.admin-page .data-table td {
   padding: 8px 12px;
   text-align: left;
   border-bottom: 1px solid #e0e0e0;
 }
 
-.data-table th {
+.admin-page .data-table th {
   background-color: #f4f6f8;
   font-weight: 600;
 }
 
-.data-table tr:nth-child(even) {
+.admin-page .data-table tr:nth-child(even) {
   background-color: #f9f9f9;
 }
 
-.data-table tr:hover {
+.admin-page .data-table tr:hover {
   background-color: #eef4ff;
 }
 
-/* ========================
-   Dropdown Styling
-   ======================== */
-.dropdown {
+.admin-page .dropdown {
   position: relative;
   display: inline-block;
 }
 
-.dropdown-btn {
+.admin-page .dropdown-btn {
   padding: 0.5rem 1rem;
   background-color: #002145;
   color: white;
@@ -497,7 +488,7 @@
   cursor: pointer;
 }
 
-.dropdown-content {
+.admin-page .dropdown-content {
   display: none;
   position: absolute;
   background-color: white;
@@ -507,7 +498,7 @@
   z-index: 10;
 }
 
-.dropdown-content a {
+.admin-page .dropdown-content a {
   color: #333;
   padding: 8px 12px;
   text-decoration: none;
@@ -515,45 +506,51 @@
   font-size: 0.9rem;
 }
 
-.dropdown-content a:hover {
+.admin-page .dropdown-content a:hover {
   background-color: #f1f1f1;
 }
 
-.dropdown:hover .dropdown-content {
+.admin-page .dropdown:hover .dropdown-content {
   display: block;
 }
-.data-table td, .data-table th {
-    text-align: left;
-    white-space: nowrap;
+
+.admin-page .data-table td,
+.admin-page .data-table th {
+  text-align: left;
+  white-space: nowrap;
 }
 
-.data-table td:nth-child(2) {
-    white-space: normal;
-    word-break: break-word;
+.admin-page .data-table td:nth-child(2) {
+  white-space: normal;
+  word-break: break-word;
 }
-.sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;          /* Full height */
-    width: 240px;           /* Sidebar width */
-    overflow-y: auto;       /* Scrollbar enabled */
-    background-color: #002145;
-    z-index: 100;           /* Stays above content */
+
+.admin-page .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 240px;
+  overflow-y: auto;
+  background-color: #002145;
+  z-index: 100;
 }
-.reports-main-area {
-    margin-left: 240px;        /* Same as sidebar width */
-    padding: 1.5rem;
-    width: calc(100% - 240px);
-    background: #f9f9f9;
+
+.admin-page .reports-main-area {
+  margin-left: 240px;
+  padding: 1.5rem;
+  width: calc(100% - 240px);
+  background: #f9f9f9;
 }
-.no-sidebar .reports-main-area {
-    margin-left: 0;
-    width: 100%;
+
+.admin-page .no-sidebar .reports-main-area {
+  margin-left: 0;
+  width: 100%;
 }
-.dashboard-main-area {
-    margin-left: 240px;        /* Same as sidebar width */
-    padding: 1.5rem;
-    width: calc(100% - 240px);
-    background: #f9f9f9;
+
+.admin-page .dashboard-main-area {
+  margin-left: 240px;
+  padding: 1.5rem;
+  width: calc(100% - 240px);
+  background: #f9f9f9;
 }
