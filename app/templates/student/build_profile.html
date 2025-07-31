@@ -3,6 +3,7 @@
 {% block title %}Profile{% endblock %}
 
 {% block content %}
+<div class="student-portal">
 {% with messages = get_flashed_messages(with_categories=true) %}
   {% if messages %}
     <div class="flash-messages">
@@ -12,6 +13,7 @@
     </div>
   {% endif %}
 {% endwith %}
+
 
 <div class="dashboard-container">
     <h1 class="page-title" id="profile-title">Build Your Profile</h1>
@@ -1051,6 +1053,6 @@ function initializeExamCalendar() {
 }
 </script>
 
-
+</div>
 
 {% endblock %} 

@@ -1,7 +1,7 @@
 import os
 from flask import current_app
 from werkzeug.utils import secure_filename
-from app.models import StudentProfile, StudentAvailability, Course, Notification
+from app.models import StudentProfile, StudentAvailability, Course, Notification, User
 from app.extensions import db
 from datetime import datetime, timedelta
 import json
@@ -98,9 +98,26 @@ def save_student_profile(user_id, form_data, transcript_file=None):
         save_path = os.path.join(transcripts_dir, f"user_{user_id}_{filename}")
         transcript_file.save(save_path)
         profile.transcript_filename = os.path.basename(save_path)
+        
+        
+    user = User.query.get(user_id)
+    if user:
+        new_email = form_data.get("email")
+        if new_email and new_email != user.email:
+            user.email = new_email
+
+        full_name = form_data.get("name")
+        if full_name:
+            parts = full_name.strip().split(" ", 1)
+            user.firstname = parts[0]
+            user.lastname = parts[1] if len(parts) > 1 else ""
+
+        if form_data.get("student_number"):
+            user.student_number = form_data["student_number"]
 
     db.session.commit()
     return profile
+
 
 
 def save_student_availability(user_id, availability_data):
