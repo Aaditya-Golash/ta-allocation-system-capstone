@@ -1176,3 +1176,70 @@ With the Testing Event approaching, I hope we can improve coordination and ensur
 - Review currently open PRs and provide feedback.
 - Help divide and assign remaining tasks among the team to ensure balanced progress.
 - Fix bugs as they arise, especially in preparation for the upcoming Testing Event.
+
+
+# Cycle 21 Fri(7/25) ~ Mon(7/28)
+
+## Friday (7/25)
+
+### Timesheet
+<img width="1338" height="232" alt="Image" src="https://github.com/user-attachments/assets/427f51c0-33d6-4d70-96ad-e10ea8178597" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended meetings with team and with Scott.
+* #2: Did a PR Review for [#460](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/460) and [#475](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/475) and [#486](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/486).
+* #3: Did a peer evaluation.
+
+--- 
+
+## Saturday (7/26)
+
+### Timesheet
+<img width="1339" height="168" alt="Image" src="https://github.com/user-attachments/assets/28e6c117-c059-4057-a852-cf6d2b392e7f" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Fix bug of Audit Log popup [#488](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/488).
+* #2: Reviewed the codes for [#473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473) and [#466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466)  to begin work on Calendar View. However, I found it difficult to proceed without those two PRs being completed, so I paused for now.
+
+--- 
+
+## Sunday (7/27)
+
+### Timesheet
+<img width="1337" height="169" alt="Image" src="https://github.com/user-attachments/assets/03a3a0a0-0b90-4773-a0cb-8068236b819e" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Restored and refactored Settings page previously implemented by Aadutya. [#492](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/492).
+* #2: Did a PR Review for [#466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466) and [#473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473).
+
+--- 
+
+## Monday (7/28)
+
+### Timesheet
+<img width="1336" height="353" alt="Image" src="https://github.com/user-attachments/assets/8328d616-33df-42da-afe1-fd15a3266b5c" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Did a PR Review for [#466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466), [#473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [#485](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/485), [#486](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/486), [#489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489), [#490](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/490) and [#493](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/493).
+* #2: Wrote down my personal log.
+* #3: Found the root cause of the instructor portal changes but Sammie also did and made a change on her branch.
+* #4: Fix bugs on Setting page based on the feedback from teammates.
+* #5: Prepared list of actions and changed some questions for Testing Event.
+
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+Reflection:
+I actively participated in code reviews, which helped move team progress forward and ensured higher code quality. I was also able to fix several UI and functional issues effectively, addressing feedback promptly. Additionally, I successfully restored and enhanced the previously removed Settings page, bringing back important features in a cleaner, more maintainable form.
+
+The implementation of the Calendar View was delayed due to dependencies on pending PRs, which made it difficult to proceed. Furthermore, tracking down certain bugs took more time than expected, partly due to overlapping branches and changes made simultaneously by different team members.
+
+Retrospective:
+Only some team members consistently participated in PR reviews, which slowed overall progress and created bottlenecks. Additionally, some files were unnecessarily modified, leading to unintended bugs and the removal of existing features. Improved coordination and clearer communication around code ownership and responsibilities would help avoid these issues in future cycles.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Review PRs and help them merge
+- Fix existing bugs in the system.
+- Implement missing features.
