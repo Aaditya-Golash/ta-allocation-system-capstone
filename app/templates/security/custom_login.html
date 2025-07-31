@@ -7,7 +7,7 @@
             <h2 class="text-2xl font-bold text-gray-900">Welcome back</h2>
             <p class="mt-1 text-sm text-gray-500">Enter your credentials to access your account</p>
         </div>
-        <form method="POST" action="{{ url_for('auth.login') }}" class="space-y-5" name="login_user_form">
+        <form method="POST" action="{{ url_for('security.login') }}" class="space-y-5" name="login_user_form">
             {{ login_user_form.hidden_tag() }}
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}

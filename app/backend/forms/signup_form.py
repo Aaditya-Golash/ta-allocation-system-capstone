@@ -1,18 +1,12 @@
 from flask_security.forms import RegisterFormV2
 from wtforms import StringField, SelectField, PasswordField
 from flask_wtf.file import FileField, FileAllowed
-from wtforms.validators import DataRequired, Length, Regexp, EqualTo, Email, ValidationError
+from wtforms.validators import DataRequired, Length, Regexp, EqualTo
 from .validators.validators import FileSizeLimit
 from app.models import User
 
 # this form extends flask-security's built-in register form
 class ExtendedRegisterForm(RegisterFormV2):
-    # Override the email field with less strict validation
-    email = StringField('Email', [
-        DataRequired(message="Email is required"),
-        Email(message="Invalid email format")
-    ])
-
     firstname = StringField('First Name', [DataRequired()])
     lastname = StringField('Last Name', [DataRequired()])
 
@@ -55,14 +49,6 @@ class ExtendedRegisterForm(RegisterFormV2):
         FileAllowed(['jpg', 'jpeg', 'png'], 'Only jpg, jpeg, or png images are allowed.'),
         FileSizeLimit(max_size_in_mb=5)
     ], render_kw={'required': False})
-
-    def validate_email(self, field):
-        # Strip whitespace from email
-        if field.data:
-            field.data = field.data.strip()
-        
-        if not field.data:
-            raise ValidationError("Email is required")
 
     # printing to see if the form validates properly
     def validate(self, **kwargs):
