@@ -1,3 +1,4 @@
 Discipline,Course Code,Section Code,Course Title,Instructor,Days,Times,Assigned Tas
-COSC,111,001,Computer Programming I,John Doe,Mon Wed,2:00 p.m. - 3:30 p.m.,12345671
+COSC_O,111,001,Computer Programming I,John Doe,Mon Wed,2:00 p.m. - 3:30 p.m.,12345671
+COSC_O,111,L01,Computer Programming I,, Tue, 3:30 p.m. - 4:30 p.m.,44433322
 PHYS_O,403,001,Statistical Mechanics,Jane Doe,Mon Wed,12:30 p.m. - 2:00 p.m.,(12345678|87654321)
