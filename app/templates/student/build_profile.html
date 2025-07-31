@@ -377,8 +377,8 @@
                     </div>
                 </div>
                 
-                    <input type="hidden" id="exam_availability_data" name="final_exam_availability"
-                       value="{{ profile.final_exam_availability or '' }}">
+                   <input type="hidden" id="exam_availability_data" name="exam_availability_data"  value='{{ profile.exam_period_details | safe }}'>
+
             </div>
             
             <div class="exam-period-info">
@@ -942,6 +942,7 @@ function toggleFinalExamSection() {
     // Initialize on page load
     updateFinalExamSection();
 }
+
 
 // Exam Calendar Functionality
 function initializeExamCalendar() {

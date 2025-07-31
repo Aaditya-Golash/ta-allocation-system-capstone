@@ -94,9 +94,22 @@ def save_student_profile(user_id, form_data, transcript_file=None):
         profile.availability = {}
 
 
-    # Final Exam (optional)
-    profile.final_exam_avail = form_data.get('final_exam_availability', '')
-    profile.exam_details = form_data.get('exam_period_details', '')
+
+    # Final Exam (safe handling)
+    exam_json_str = form_data.get('exam_availability_data', '[]').strip()
+    try:
+        exam_days = json.loads(exam_json_str)
+        if not isinstance(exam_days, list):
+            raise ValueError
+    except (json.JSONDecodeError, ValueError):
+        exam_days = []
+
+    # Store short summary in final_exam_avail (safe for VARCHAR)
+    profile.final_exam_avail = f"{len(exam_days)} days selected" if exam_days else ""
+
+    # Store full list in exam_details
+    profile.exam_details = json.dumps(exam_days)
+
 
     # Handle Transcript Upload
     if transcript_file and transcript_file.filename:
