@@ -2566,6 +2566,7 @@ textarea {
     text-align: center;
     vertical-align: middle;
 }
+
 /* Login Page Styles */
 .login-container {
     min-height: 100vh;
@@ -2829,3 +2830,4 @@ input[type="file"].form-input::-webkit-file-upload-button:hover {
         background-size: 1.5em 1.5em;
         padding-right: 2.5rem;
     }
+
