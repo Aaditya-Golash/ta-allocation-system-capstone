@@ -121,6 +121,17 @@ class UserRole(db.Model):
     Index('ix_user_roles_user_id', 'user_id')
     Index('ix_user_roles_role_id', 'role_id')
 
+class StudentDepartmentPreference(db.Model):
+    __tablename__ = 'student_department_preferences'
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    department_code = db.Column(db.String(10), nullable=False)
+    rank = db.Column(db.Integer, nullable=False)
+
+    student = db.relationship('User', backref='department_preferences')
+
+
 class Course(db.Model):
     __tablename__ = "courses"
     __table_args__ = (UniqueConstraint("course_code", "term", "section", name="uix_course_term_section"),)
@@ -166,12 +177,23 @@ class LabSchedule(db.Model):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     course_id = Column(Integer, ForeignKey("courses.id", ondelete="CASCADE"), nullable=False, index=True)
+
     section = Column(String(10), nullable=False)
     day_of_week = Column(Enum(DayOfWeek), nullable=False)
     start_time = Column(Time, nullable=False)
     end_time = Column(Time, nullable=False)
+    term_code = db.Column(db.String(10), db.ForeignKey("terms.code"), nullable=False)
+    term = db.relationship("Term", backref="lab_schedules")
 
     course = relationship("Course", back_populates="lab_schedules")
+
+class StudentSchedule(db.Model):
+    __tablename__ = 'student_schedule'
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    day_of_week = db.Column(db.String(15), nullable=False)
+    start_time = db.Column(db.Time, nullable=False)
+    end_time = db.Column(db.Time, nullable=False)
 
 class TARequest(db.Model):
     __tablename__ = "ta_requests"
@@ -245,6 +267,8 @@ class TAAssignment(db.Model):
     expired_by_admin = Column(Boolean, default=False)
     status = Column(Enum(AssignmentStatus), default=AssignmentStatus.Pending)
     assigned_date = Column(TIMESTAMP, server_default=func.now())
+    assigned_day = Column(db.Integer)
+    assigned_hour = Column(db.Integer)
 
     student = relationship("User", back_populates="ta_assignments", foreign_keys=[student_id])
     course = relationship("Course", back_populates="ta_assignments")

@@ -89,7 +89,6 @@ def view_position(course_id):
 
     if request_record:
         response_record = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
-
         if response_record:
             details = response_record.r_responses_details or {}
             request_data = {
@@ -115,12 +114,25 @@ def view_position(course_id):
 
     application = TAApplication.query.filter_by(student_id=student_id, course_id=course_id).first()
 
-    assignment = (
-        TAAssignment.query
-        .filter_by(student_id=student_id, course_id=course_id)
-        .filter(TAAssignment.status != AssignmentStatus.Declined)
-        .first()
+    # fetch all lab assignments
+    assignment_rows = (
+        db.session.query(TAAssignment, LabSchedule)
+        .outerjoin(LabSchedule, (LabSchedule.course_id == TAAssignment.course_id) & (LabSchedule.section == TAAssignment.lab_section))
+        .filter(TAAssignment.student_id == student_id)
+        .filter(TAAssignment.course_id == course_id)
+        .all()
     )
+
+    assignments = [{
+        'assignment_id': a.id,
+        'lab_section': a.lab_section,
+        'status': a.status.name,
+        'lab_day': lab.day_of_week.name if lab else 'N/A',
+        'lab_time': f"{lab.start_time.strftime('%H:%M')} - {lab.end_time.strftime('%H:%M')}" if lab else 'N/A'
+    } for a, lab in assignment_rows]
+
+    has_pending_offer = any(a['status'] == 'Pending' for a in assignments)
+
 
 
     course_data = {
@@ -130,12 +142,20 @@ def view_position(course_id):
         'instructor': f"{instructor.firstname} {instructor.lastname}",
         'description': 'We can change this later if we put this in',
         'has_applied': has_applied is not None,
-        'assigned_status': assignment.status.name if assignment else None,
+        'assigned_status': 'Pending' if has_pending_offer else None,
         'application_status': application.status.name if application else None,
+        'application_id': application.id if application else None,
+        'assignments': assignments,
         **request_data
     }
 
-    return render_template('student/view_position.html', course=course_data)
+
+    return render_template(
+        'student/view_position.html',
+        course=course_data,
+        assignments=assignments
+    )
+
 
 @students_bp.route('/home')
 def candidate_home():
@@ -455,3 +475,20 @@ def get_student_by_name_and_id(name, id):
 @students_bp.route('/')
 def index():
     return render_template('student_dashboard.html')
+
+@students_bp.route('/accept-offer/<int:assignment_id>', methods=['POST'])
+def accept_lab_offer(assignment_id):
+    assignment = TAAssignment.query.get_or_404(assignment_id)
+    assignment.status = AssignmentStatus.Accepted
+    db.session.commit()
+    return redirect(url_for('students.view_position', course_id=assignment.course_id))
+
+
+@students_bp.route('/decline-offer/<int:assignment_id>', methods=['POST'])
+def decline_lab_offer(assignment_id):
+    assignment = TAAssignment.query.get_or_404(assignment_id)
+    assignment.status = AssignmentStatus.Declined
+    assignment.assigned_day = None
+    assignment.assigned_hour = None
+    db.session.commit()
+    return redirect(url_for('students.view_position', course_id=assignment.course_id))

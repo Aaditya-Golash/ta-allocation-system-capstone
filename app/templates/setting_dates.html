@@ -127,7 +127,7 @@
       </span>
     </div>
     <div class="term-details">
-      <p><strong>Term:</strong> {{ term.academic_start }} → {{ term.academic_end }}</p>
+      <p><strong>Term:</strong>{% if term.academic_start and term.academic_end %} {{ term.academic_start }} → {{ term.academic_end }} {% else %} N/A {% endif %}</p>
       <p><strong>TA Request:</strong>{% if term.ta_request_start and term.ta_request_end %} {{ term.ta_request_start }} → {{ term.ta_request_end }} {% else %} N/A {% endif %}</p>
       <p><strong>Student Application:</strong>{% if term.application_start and term.application_end %} {{ term.application_start }} → {{ term.application_end }} {% else %} N/A {% endif %}</p>
     </div>

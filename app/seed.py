@@ -1,5 +1,5 @@
 import secrets
-from app.models import db 
+from app.models import StudentDepartmentPreference, StudentSchedule, db 
 from datetime import time, date, datetime, timezone
 from app.models import (
     User, Role, UserRole, Course, CourseSchedule, LabSchedule, TARequest,
@@ -26,14 +26,18 @@ def seed():
         #TODO the seeding probably needs to be changed for Users to use the datastore.
         # 2. Insert users
         users = [
-            User(email='superuser@gmail.com', firstname='Student', lastname='One', password=hash_password('password'), student_number='12345678', student_program='Computer Science', student_year=1, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='superuser@gmail.com', firstname='Student', lastname='One', password=hash_password('password'), student_number='12345678', student_program='Computer Science', student_year=4, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='instructor@gmail.com', firstname='Instructor', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='coordinatortas@gmail.com', firstname='Scheduler', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='adm.tas31@gmail.com', firstname='Admin', lastname='One', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='student@gmail.com', firstname='Student', lastname='Two', password=hash_password('password'), student_number='87654321', student_program='Mathematics', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='student@gmail.com', firstname='Student', lastname='Two', password=hash_password('password'), student_number='87654321', student_program='Mathematics', student_year=4, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='Instructor2@gmail.com', firstname='Instructor', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='scheduler2@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='admin2@gmail.com', firstname='Admin', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16))
+            User(email='admin2@gmail.com', firstname='Admin', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='student2@gmail.com', firstname='Betty', lastname='Salem', password=hash_password('password'), student_number='10000001', student_program='Computer Science', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='master@gmail.com', firstname='Inez', lastname='Bolter', password=hash_password('password'), student_number='10000002', student_program='Mathematics', student_year=3, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='phd@gmail.com', firstname='Taylor', lastname='Swift', password=hash_password('password'), student_number='10000003', student_program='Physics', student_year=4, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='student3@gmail.com', firstname='Cassandra', lastname='Robin', password=hash_password('password'), student_number='10000004', student_program='Data Science', student_year=5, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16))
         ]
         db.session.add_all(users)
         db.session.commit()
@@ -56,10 +60,74 @@ def seed():
             UserRole(user_id=users[4].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
             UserRole(user_id=users[5].id, role_id=role_map['instructor'], created_at=datetime.now(timezone.utc)),
             UserRole(user_id=users[6].id, role_id=role_map['scheduler'], created_at=datetime.now(timezone.utc)),
-            UserRole(user_id=users[7].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc))
+            UserRole(user_id=users[7].id, role_id=role_map['admin'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[8].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[9].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[10].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc)),
+            UserRole(user_id=users[11].id, role_id=role_map['student'], created_at=datetime.now(timezone.utc))
         ]
         db.session.add_all(user_roles)
         db.session.commit()
+
+        department_preferences = [
+            StudentDepartmentPreference(student_id=users[0].id, department_code='COSC', rank=1),
+            StudentDepartmentPreference(student_id=users[0].id, department_code='STAT', rank=2),
+            StudentDepartmentPreference(student_id=users[0].id, department_code='MATH', rank=3),
+
+            StudentDepartmentPreference(student_id=users[4].id, department_code='COSC', rank=1),
+            StudentDepartmentPreference(student_id=users[4].id, department_code='STAT', rank=2),
+            StudentDepartmentPreference(student_id=users[4].id, department_code='MATH', rank=3),
+
+            StudentDepartmentPreference(student_id=users[8].id, department_code='COSC', rank=1),
+            StudentDepartmentPreference(student_id=users[8].id, department_code='MATH', rank=2),
+            StudentDepartmentPreference(student_id=users[8].id, department_code='PHYS', rank=3),
+
+            StudentDepartmentPreference(student_id=users[9].id, department_code='MATH', rank=1),
+            StudentDepartmentPreference(student_id=users[9].id, department_code='COSC', rank=2),
+            StudentDepartmentPreference(student_id=users[9].id, department_code='STAT', rank=3),
+
+            StudentDepartmentPreference(student_id=users[10].id, department_code='PHYS', rank=1),
+            StudentDepartmentPreference(student_id=users[10].id, department_code='COSC', rank=2),
+            StudentDepartmentPreference(student_id=users[10].id, department_code='MATH', rank=3),
+
+            StudentDepartmentPreference(student_id=users[11].id, department_code='DATA', rank=1),
+            StudentDepartmentPreference(student_id=users[11].id, department_code='COSC', rank=2),
+            StudentDepartmentPreference(student_id=users[11].id, department_code='STAT', rank=3),
+        ]
+
+        db.session.add_all(department_preferences)
+        db.session.commit()
+
+        student_schedules = [
+            StudentSchedule(student_id=users[0].id, day_of_week='Monday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[0].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[0].id, day_of_week='Friday', start_time=time(14, 0), end_time=time(15, 30)),
+
+            StudentSchedule(student_id=users[4].id, day_of_week='Monday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[4].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[4].id, day_of_week='Friday', start_time=time(14, 0), end_time=time(15, 30)),
+
+            StudentSchedule(student_id=users[8].id, day_of_week='Tuesday', start_time=time(11, 0), end_time=time(12, 30)),
+            StudentSchedule(student_id=users[8].id, day_of_week='Thursday', start_time=time(13, 0), end_time=time(14, 30)),
+            StudentSchedule(student_id=users[8].id, day_of_week='Friday', start_time=time(10, 0), end_time=time(11, 30)),
+
+            StudentSchedule(student_id=users[9].id, day_of_week='Monday', start_time=time(15, 0), end_time=time(16, 30)),
+            StudentSchedule(student_id=users[9].id, day_of_week='Wednesday', start_time=time(13, 0), end_time=time(14, 30)),
+            StudentSchedule(student_id=users[9].id, day_of_week='Thursday', start_time=time(8, 0), end_time=time(9, 30)),
+
+            StudentSchedule(student_id=users[10].id, day_of_week='Monday', start_time=time(10, 0), end_time=time(12, 0)),
+            StudentSchedule(student_id=users[10].id, day_of_week='Tuesday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[10].id, day_of_week='Thursday', start_time=time(15, 0), end_time=time(17, 0)),
+
+            StudentSchedule(student_id=users[11].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
+            StudentSchedule(student_id=users[11].id, day_of_week='Friday', start_time=time(11, 0), end_time=time(12, 30)),
+            StudentSchedule(student_id=users[11].id, day_of_week='Tuesday', start_time=time(14, 0), end_time=time(15, 30)),
+        ]
+
+        db.session.add_all(student_schedules)
+        db.session.commit()
+
+
         # 3. Insert terms
         terms = [
             Term(code='2025W2', name='Fall 2025', start_date=date(2025, 9, 1), end_date=date(2025, 12, 15)),
@@ -72,14 +140,14 @@ def seed():
         # 4. Insert courses
         courses = [
             Course(course_code='COSC101', title='Intro to Programming', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
-            Course(course_code='COSC222', title='Data Structures', term='2025W2', section='001', instructor_id=users[0].id, category='Computer Science'),
+            Course(course_code='COSC222', title='Data Structures', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
             Course(course_code='COSC304', title='Intro to Databases', term='2025W2', section='001', instructor_id=users[1].id, category='Computer Science'),
             Course(course_code='STAT121', title='Elementary Statistics', term='2025W2', section='001', instructor_id=users[5].id, category='Statistics'),
             Course(course_code='STAT203', title='Statistics for Life Sciences', term='2025W2', section='001', instructor_id=users[1].id, category='Statistics'),
-            Course(course_code='MATH100', title='Differential Calculus', term='2025W2', section='001', instructor_id=users[0].id, category='Mathematics'),
+            Course(course_code='MATH100', title='Differential Calculus', term='2025W2', section='001', instructor_id=users[1].id, category='Mathematics'),
             Course(course_code='MATH221', title='Matrix Algebra', term='2025W2', section='001', instructor_id=users[5].id, category='Mathematics'),
             Course(course_code='MATH317', title='Probability and Statistics', term='2025W2', section='001', instructor_id=users[1].id, category='Mathematics'),
-            Course(course_code='PHYS111', title='Introductory Physics I', term='2025W2', section='001', instructor_id=users[0].id, category='Physics'),
+            Course(course_code='PHYS111', title='Introductory Physics I', term='2025W2', section='001', instructor_id=users[1].id, category='Physics'),
             Course(course_code='PHYS117', title='Electricity, Magnetism, and Waves', term='2025W2', section='001', instructor_id=users[5].id, category='Physics'),
             Course(course_code='PHYS215', title='Thermodynamics and Modern Physics', term='2025W2', section='001', instructor_id=users[5].id, category='Physics'),
                     
@@ -110,29 +178,29 @@ def seed():
         db.session.add_all(course_schedules)
         db.session.commit()
 
-        lab_schedules = [
-            LabSchedule(
-                course_id=1,
-                section='Lab1',
-                day_of_week=DayOfWeek.Tuesday,
-                start_time=time(14, 0),
-                end_time=time(15, 30)
-            ),
-            LabSchedule(
-                course_id=2,
-                section='Lab2',
-                day_of_week=DayOfWeek.Thursday,
-                start_time=time(16, 0),
-                end_time=time(17, 30)
-            ),
-            LabSchedule(
-                course_id=3,
-                section='Lab3',
-                day_of_week=DayOfWeek.Wednesday,
-                start_time=time(9, 0),
-                end_time=time(10, 30)
-            ),
-        ]
+        lab_schedules = []
+        courses = Course.query.all()
+
+        for course in courses:
+            lab_schedules.extend([
+                LabSchedule(
+                    course_id=course.id,
+                    section='Lab1',
+                    day_of_week=DayOfWeek.Monday,
+                    start_time=time(14, 0),
+                    end_time=time(15, 30),
+                    term_code='2025W2'
+                ),
+                LabSchedule(
+                    course_id=course.id,
+                    section='Lab2',
+                    day_of_week=DayOfWeek.Wednesday,
+                    start_time=time(16, 0),
+                    end_time=time(17, 30),
+                    term_code='2025W2'
+                )
+            ])
+
         db.session.add_all(lab_schedules)
         db.session.commit()
 
@@ -227,7 +295,7 @@ def seed():
                     "num_tas": "2",
                     "min_gpa": "3.2",
                     "min_grade": "A-",
-                    "how_recent": "Within 2 years",
+                    "how_recent": "More than a year ago",
                     "academic_level": "Year 3",
                     "must_have_taken": True,
                     "has_tad_before": False,
@@ -243,11 +311,11 @@ def seed():
                     "num_tas": "1",
                     "min_gpa": "3.0",
                     "min_grade": "B+",
-                    "how_recent": "Within 1 year",
+                    "how_recent": "Within the last year",
                     "academic_level": "Year 4",
                     "must_have_taken": False,
                     "has_tad_before": True,
-                    "min_rating": "3.5",
+                    "min_rating": "3",
                     "preferred_roles": ["Lab Support"]
                 }
             ),
@@ -258,11 +326,11 @@ def seed():
                     "num_tas": "18",
                     "min_gpa": "3.0",
                     "min_grade": "B+",
-                    "how_recent": "Within 3 year",
+                    "how_recent": "Within the last year",
                     "academic_level": "Year 2",
                     "must_have_taken": False,
                     "has_tad_before": True,
-                    "min_rating": "3.5",
+                    "min_rating": "3",
                     "preferred_roles": ["Lab Support"]
                 }
             ),
@@ -273,11 +341,11 @@ def seed():
                     "num_tas": "3",
                     "min_gpa": "3.0",
                     "min_grade": "B+",
-                    "how_recent": "Within 1 year",
+                    "how_recent": "Within the last year",
                     "academic_level": "Year 4",
                     "must_have_taken": False,
                     "has_tad_before": True,
-                    "min_rating": "3.5",
+                    "min_rating": "3",
                     "preferred_roles": ["Lab Support"]
                 }
             ),
@@ -288,8 +356,8 @@ def seed():
                     "num_tas": "2",
                     "min_gpa": "3.2",
                     "min_grade": "B-",
-                    "how_recent": "Within 2 years",
-                    "academic_level": "Year 4",
+                    "how_recent": "Last term",
+                    "academic_level": "Masters",
                     "must_have_taken": True,
                     "has_tad_before": False,
                     "min_rating": "4.0",
@@ -304,8 +372,8 @@ def seed():
                     "num_tas": "2",
                     "min_gpa": "3.2",
                     "min_grade": "A+",
-                    "how_recent": "Within 2 years",
-                    "academic_level": "Year 3",
+                    "how_recent": "More than a year ago",
+                    "academic_level": "PhD",
                     "must_have_taken": True,
                     "has_tad_before": False,
                     "min_rating": "3.0",
@@ -320,7 +388,7 @@ def seed():
                     "num_tas": "2",
                     "min_gpa": "3.5",
                     "min_grade": "A+",
-                    "how_recent": "Within 2 years",
+                    "how_recent": "Within the last year",
                     "academic_level": "Year 4",
                     "must_have_taken": True,
                     "has_tad_before": False,
@@ -365,6 +433,61 @@ def seed():
                 course_id=3,
                 status=ApplicationStatus.Pending
             ),
+            TAApplication(
+                student_id=users[8].id, 
+                course_id=1, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[8].id, 
+                course_id=2, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[8].id, 
+                course_id=3, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[9].id, 
+                course_id=6, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[9].id, 
+                course_id=7, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[9].id, 
+                course_id=8, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[10].id, 
+                course_id=9, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[10].id, 
+                course_id=10, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[10].id, 
+                course_id=11, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[11].id, 
+                course_id=3, 
+                status=ApplicationStatus.Pending
+                ),
+            TAApplication(
+                student_id=users[11].id, 
+                course_id=6, 
+                status=ApplicationStatus.Pending
+                ),
         ]
         db.session.add_all(ta_applications)
         db.session.commit()
