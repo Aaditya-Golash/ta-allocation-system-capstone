@@ -171,7 +171,7 @@ def instructor_requests(course_id):
                 current_user.id,
                 datetime.now(),
                 ActionType.UPDATE_REQUEST,
-                f"Instructor {current_user.id} updated TA request for {course.course_code}."
+                f"Instructor {current_user.id} updated TA request for {course.course_code} - {course.title}."
             )
         else:
             # Create new TARequest + response
@@ -195,7 +195,7 @@ def instructor_requests(course_id):
                 current_user.id,
                 datetime.now(),
                 ActionType.REQUEST,
-                f"Instructor {current_user.id} created TA request for {course_code}."
+                f"Instructor {current_user.id} created TA request for {course.course_code} - {course.title}."
             )
 
         db.session.commit()
