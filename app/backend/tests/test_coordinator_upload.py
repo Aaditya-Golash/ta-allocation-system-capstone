@@ -200,6 +200,7 @@ def parser_dependencies():
     mock_term = Term(code="2025F", name="2025 Fall", start_date=date(2025, 9, 1), end_date=date(2025, 12, 31))
     caches = {
         'existing_courses': set(),
+        'parent_courses': {},
         'users': {},
         'roles': {'instructor': Role(id=1, name='Instructor'), 'student': Role(id=2, name='TA')},
         'new_objects': []
@@ -217,7 +218,7 @@ def test_unit_parser_full_row(app, mocker, parser_dependencies):
     mocker.patch('app.backend.blueprints.taCoordinators.services.get_or_create_user', side_effect=user_side_effect)
 
     raw_row = pd.Series({
-        'Discipline': 'COSC_O', 'Course Code': '310', 'Section Code': 'L01',
+        'Discipline': 'COSC_O', 'Course Code': '310', 'Section Code': '001',
         'Course Title': 'Data Structures', 'Instructor': 'Ada Lovelace',
         'Days': 'Mon Wed', 'Times': '2:00 p.m. - 3:30 p.m.', 'Assigned TAs': '(12345678)'
     })
@@ -225,7 +226,7 @@ def test_unit_parser_full_row(app, mocker, parser_dependencies):
     parser = CSVDataParser(raw_row, mock_term, caches)
     parser.parse()
 
-    assert len(caches['new_objects']) == 4 # 1 Course, 2 LabSchedules, 1 TAAssignment
+    assert len(caches['new_objects']) == 4 # 1 Course, 2 CourseSchedules, 1 TAAssignment
     
     course_obj = next(obj for obj in caches['new_objects'] if isinstance(obj, Course))
     assert course_obj.course_code == "COSC310"

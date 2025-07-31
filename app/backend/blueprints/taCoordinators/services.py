@@ -277,6 +277,9 @@ class CSVDataParser:
         if not ta_str:
             return
         
+        section = self.data.get('section_code', '').upper()
+        is_lab_or_tut = section.startswith(('L', 'T'))
+        
         ta_ids = re.findall(r'(\d{8})', ta_str)
         if not ta_ids and ta_str.strip() not in ['()', '']:
             raise ValueError(f"Could not parse TA list: '{ta_str}'. Expected format like '(12345678|87654321)'.")
@@ -290,16 +293,20 @@ class CSVDataParser:
                 student_number, by_student_number=True, role_obj=ta_role, cache=self.caches['users']
             )
 
-            assignment = TAAssignment(
-                student=ta_user_obj,
-                course=self.course,
-                assignment_start_date=self.term.start_date,
-                assignment_end_date=self.term.end_date,
-                staff_email=ta_user_obj.email,
-                is_active=False,
-                status='Accepted'
-            )
-            self.ta_assignments.append(assignment)
+            assignment_args = {
+                'student': ta_user_obj,
+                'course': self.course,
+                'assignment_start_date': self.term.start_date,
+                'assignment_end_date': self.term.end_date,
+                'staff_email': ta_user_obj.email,
+                'is_active': self.course.is_active,
+                'status': 'Accepted'
+            }
+
+            if is_lab_or_tut:
+                assignment_args['lab_section'] = section
+
+            assignment = TAAssignment(**assignment_args)
             self.caches['new_objects'].append(assignment)
 
 
