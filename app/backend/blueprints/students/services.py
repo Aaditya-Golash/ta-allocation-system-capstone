@@ -55,8 +55,15 @@ def save_student_profile(user_id, form_data, transcript_file=None):
     }
 
     skills_raw = form_data.get('skills_qualifications', '')
-    skills_list = [s.strip() for s in skills_raw.split(",") if s.strip()]
-    # tests expect a dict with key "programming"
+    skills_list = []
+    seen = set()
+
+    for s in skills_raw.split(','):
+        skill = s.strip()
+        if skill and skill.lower() not in seen:
+            skills_list.append(skill)
+            seen.add(skill.lower())
+
     profile.skill = {"programming": skills_list}
 
     # Ranked Preferences

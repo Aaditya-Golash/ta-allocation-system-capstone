@@ -535,8 +535,19 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelector('.profile-form').addEventListener('submit', function (e) {
         if (!validatePreferences()) {
             e.preventDefault();
+            return;
+        }
+
+        const availabilityInput = document.getElementById('availability_data');
+        const availability = availabilityInput?.value?.trim();
+
+        if (!availability || availability === '{}' || availability === '[]') {
+            alert("Please set your weekly availability before submitting your profile.");
+            e.preventDefault();
+            return;
         }
     });
+
 
     // -------------------------
     // 2. Auto-populate 'Position Applying For' based on year

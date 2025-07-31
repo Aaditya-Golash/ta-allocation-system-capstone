@@ -375,7 +375,7 @@ def build_profile():
             'full_time_student': profile_obj.application_info.get('full_time_student') if profile_obj.application_info else "",
             'other_positions': profile_obj.application_info.get('other_positions') if profile_obj.application_info else "",
             'other_positions_description': profile_obj.application_info.get('other_positions_description') if profile_obj.application_info else "",
-            'availability_data': json.dumps(profile_obj.availability or {}),
+            'availability_data': "\n".join(f"{day}: {', '.join(times)}" for day, times in (profile_obj.availability or {}).items()),
             'final_exam_availability': profile_obj.final_exam_avail,
             'exam_period_details': profile_obj.exam_details,
             'transcript_filename': profile_obj.transcript_filename,
