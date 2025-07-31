@@ -332,7 +332,7 @@
                 </div>
             </div>
             
-            <input type="hidden" id="availability_data" name="availability_data" value="{{ profile.availability_data | safe }}">
+            <input type="hidden" id="availability_data" name="availability_data" value="{{ profile.availability | tojson | safe }}">
         </div>
 
         <!-- Final Exam Period Availability (GTA Only) -->
