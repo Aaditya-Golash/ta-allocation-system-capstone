@@ -844,7 +844,58 @@ Clockify tracking was consistent throughout the cycle. Frontend development and 
 - Merge finalized edge case testing PR  
 - Continue assisting teammates with PR reviews and testing  
 - Maintain consistent time tracking via Clockify  
+- Prepare documentation for final submission and QA findings
+
+# Cycle 21: Friday (25/7) ~ Monday (28/7)
+
+### Friday (25/7)  
+**Timesheet**  
+**Clockify Report:** 09:39:39
+
+**Current Tasks**  
+- Attended team meeting  
+- Added personal log  
+- Reviewed three pull requests[#477](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/477)  ,[#487](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/487)  ,[#486](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/486)   
+- Started fixing homepage UI  
+- Fixed errors in existing PRs
+- Merged finalized edge case testing PR
+
+### Saturday (26/7)  
+**Timesheet**  
+**Clockify Report:** No activity – 0 hours  
+
+**Current Tasks**  
+- No activity  
+
+### Sunday (27/7)  
+**Timesheet**  
+**Clockify Report:** 02:05:20
+**Current Tasks**  
+- Continued PR error resolution  
+
+### Monday (28/7)  
+**Timesheet**  
+**Clockify Report:** 01:13:20
+
+**Current Tasks**  
+- Continued polishing Student Portal features  
+<img width="806" height="436" alt="Screenshot 2025-07-31 at 00 02 00" src="https://github.com/user-attachments/assets/77525f79-bd2e-48c3-8c1b-f75801840759" />
+
+## Cycle 21 – Goal Review
+
+### Reflection  
+This cycle focused on polishing Student Portal UI, fixing bugs, and resolving PR errors. Collaborative PR reviews ensured steady progress and maintained code quality.
+
+### Retrospective  
+Consistent time tracking and active teamwork helped address critical issues. The team remained coordinated through meetings and peer support.
+
+## Next Cycle Goals (Cycle 22: Tuesday 29/7 ~ Thursday 31/7)  
+- Complete homepage UI improvements  
+- Finalize remaining bug fixes  
 - Prepare documentation for final submission and QA findings  
+- Continue assisting teammates with PR reviews and testing  
+- Maintain consistent Clockify tracking  
+
 
 
 
