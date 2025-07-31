@@ -165,9 +165,7 @@ class CSVDataParser:
         return normalized_data
     
     def parse(self):
-
         try:
-
             self._create_course()
             if not self.course:
                 return
@@ -181,42 +179,60 @@ class CSVDataParser:
         raw_discipline = self.data.get('discipline')
         course_code = self.data.get('course_code')
         section = self.data.get('section_code')
-        title = bleach.clean(self.data.get('title', ''))
 
         if not all([raw_discipline, course_code, section]):
             raise ValueError("Missing required fields: Discipline, Course Code, or Section Code.")
         
+
         cleaned_discipline = raw_discipline.split('_')[0]
-        category = CSVDataParser.DISCIPLINE_TO_CATEGORY.get(cleaned_discipline)
-        if not category:
-            raise ValueError(f"Unkown discipline code '{cleaned_discipline}'.")
-
-        
         full_course_code = f"{cleaned_discipline}{course_code}"
-        course_identifier = (full_course_code, self.term.code, section)
-        if course_identifier in self.caches['existing_courses']: # this checks for duplicates and skips if it is one
-            self.course = None
-            return
+
+        parent_course_key = (full_course_code, self.term.code)
+        specific_section_key = (full_course_code, self.term.code, section)
+
+        is_main_course = section.isdigit()
+        is_lab_or_tut = section.upper().startswith(('L', 'T'))
+        is_xm_section = section.upper().startswith('XM')
+
+        if is_main_course:
+            if specific_section_key in self.caches['existing_courses']:
+                self.course = None
+                return
+            
+            title = bleach.clean(self.data.get('title', ''))
+            category = CSVDataParser.DISCIPLINE_TO_CATEGORY.get(cleaned_discipline)
+            if not category:
+                raise ValueError(f"Unkown discipline code '{cleaned_discipline}'.")
         
-        instructor_name = self.data.get('instructor')
-        instructor_role = self.caches['roles'].get('instructor')
-        instructor_obj = get_or_create_user(
-            instructor_name, by_student_number=False, role_obj=instructor_role, cache=self.caches['users']
-        )
+            instructor_name = self.data.get('instructor')
+            instructor_role = self.caches['roles'].get('instructor')
+            instructor_obj = get_or_create_user(
+                instructor_name, by_student_number=False, role_obj=instructor_role, cache=self.caches['users']
+            )
 
-        is_active = not section.upper().startswith('XM')
+            self.course = Course(
+                course_code=full_course_code,
+                section=section,
+                title=title,
+                term=self.term.code,
+                instructor=instructor_obj,
+                category=category,
+                is_active=True
+            )
+            self.caches['new_objects'].append(self.course)
+            self.caches['existing_courses'].add(specific_section_key)
 
-        self.course = Course(
-            course_code=full_course_code,
-            section=section,
-            title=title,
-            term=self.term.code,
-            instructor=instructor_obj,
-            category=category,
-            is_active=is_active
-        )
-        self.caches['existing_courses'].add(course_identifier)
-        self.caches['new_objects'].append(self.course)
+            if parent_course_key not in self.caches['parent_courses']:
+                self.caches['parent_courses'][parent_course_key] = self.course
+
+        elif is_lab_or_tut or is_xm_section:
+            parent_course = self.caches['parent_courses'].get(parent_course_key)
+            if not parent_course:
+                raise ValueError(f"Could not find a main course section for '{full_course_code} to link to section '{section}' to, Please ensure sure main course sections (001, 002) appear before labs or tutorials in the CSV.")
+            self.course = parent_course
+        else:
+            raise ValueError(f"Unknown section format: '{section}'. Expected a numeric section, or one starting with L, T, or XM")
+            
 
     def _parse_schedules(self):
         days_str = self.data.get('days', '')
@@ -294,7 +310,17 @@ def import_courses_from_csv(filepath, term_code):
         raise ValueError(f"Selected term (Code: {term_code}) not found.")
     
     try:
-        data = pd.read_csv(filepath, keep_default_na=False)
+        data = pd.read_csv(filepath, keep_default_na=False, dtype=str, encoding='utf-8-sig')
+
+        original_columns = list(data.columns)
+        data.columns = [c.lower().strip() for c in original_columns]
+
+        required_cols = ['discipline', 'course code', 'section code']
+        missing_cols = [col for col in required_cols if col not in data.columns]
+
+        if missing_cols:
+            raise ValueError(f"CSV file is missing required columns: {missing_cols}. Please check the file headers.")
+        data = data.sort_values(by=required_cols).reset_index(drop=True)
     except Exception as e:
         raise ValueError(f"Could not parse the CSV file: {e}")
     
@@ -302,16 +328,24 @@ def import_courses_from_csv(filepath, term_code):
     # into cache and checks the cache. This has a high up-front cost, but will save resources on large imports. It also makes sure that the database resources are accessed
     # minimally (once at startup), so it saves A LOT of database queries, which are very resource intensive
     caches = {
-        'existing_courses': {
-            (c.course_code, c.term, c.section)
-            for c in Course.query.filter_by(term=term_code).all()
-        },
+        'existing_courses': set(),
         'users': {u.student_number: u for u in User.query.filter(User.student_number.isnot(None))},
         'roles': {r.name: r for r in Role.query.all()},
-        'new_objects': []
+        'new_objects': [],
+        'parent_courses': {}
     }
     name_cache = {f"{u.firstname} {u.lastname}": u for u in User.query.filter(User.student_number.is_(None))}
     caches['users'].update(name_cache)
+
+    existing_db_courses = Course.query.filter_by(term=term_code).all()
+
+    for course in existing_db_courses:
+        specific_section_key = (course.course_code, course.term, course.section)
+        caches['existing_courses'].add(specific_section_key
+                                       )
+        parent_key = (course.course_code, course.term)
+        if parent_key not in caches['parent_courses']:
+            caches['parent_courses'][parent_key] = course
 
     for index, row in data.iterrows():
         try:
