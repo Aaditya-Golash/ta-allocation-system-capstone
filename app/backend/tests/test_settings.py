@@ -1,6 +1,8 @@
 import pytest
 from flask import url_for
 from flask_security.utils import verify_password
+import io, requests
+
 
 
 def test_change_password_success(client, sample_users):
@@ -135,3 +137,65 @@ def test_update_profile_duplicate_email(client, sample_users):
     }, follow_redirects=True)
 
     assert b"Email is already in use. Please use a different one." in response.data
+
+
+def test_profile_picture_upload_success(client, sample_users):
+    user = sample_users['student']
+    client.post("/login", data={
+        "email": user.email,
+        "password": "dummyhash1"
+    }, follow_redirects=True)
+
+    small_image = io.BytesIO(b"x" * (500 * 1024))  # 500KB
+    small_image.name = "small.png"
+
+    response = client.post("/settings", data={
+        "form_type": "profile_form",
+        "firstname": "Test",
+        "lastname": "Student",
+        "email": "student_updated@example.com",
+        "theme": "Light",
+        "profile_photo": (small_image, "small.png")
+    }, content_type='multipart/form-data', follow_redirects=True)
+
+    assert b"Profile updated successfully" in response.data
+
+
+def test_profile_picture_upload_too_large(client, sample_users):
+    user = sample_users['student']
+    client.post("/login", data={
+        "email": user.email,
+        "password": "dummyhash1"
+    }, follow_redirects=True)
+
+    large_image = io.BytesIO(b"x" * (3 * 1024 * 1024))  # 3MB
+    large_image.name = "large.png"
+
+    response = client.post("/settings", data={
+        "form_type": "profile_form",
+        "firstname": "Test",
+        "lastname": "Student",
+        "email": "student_updated@example.com",
+        "theme": "Light",
+        "profile_photo": (large_image, "large.png")
+    }, content_type='multipart/form-data', follow_redirects=True)
+
+    assert b"File too large. Maximum size is 2MB." in response.data
+
+
+def test_nginx_413_response():
+    url = "http://nginx/settings"
+    big_file = b"x" * (11 * 1024 * 1024)  # 11MB to trigger Nginx 413
+    files = {
+        "profile_photo": ("huge.png", big_file, "image/png"),
+        "form_type": (None, "profile_form"),
+        "firstname": (None, "Test"),
+        "lastname": (None, "Student"),
+        "email": (None, "test@example.com"),
+        "theme": (None, "Light")
+    }
+
+    response = requests.post(url, files=files)
+    print(response.text)
+    assert response.status_code == 413
+    assert "413 Request Entity Too Large" in response.text
