@@ -96,25 +96,24 @@ def dashboard():
         })
 
     fulfilled_map = {}
-    for course, instructor, request, assigned_tas_count in courses:
-        lab_count = LabSchedule.query.filter_by(course_id=course.id).count()
-        accepted_count = (
+    for course in courses:
+        lab_slots = LabSchedule.query.filter_by(course_id=course.Course.id).count()
+        accepted_assignments = (
             TAAssignment.query
-            .filter_by(course_id=course.id, status=AssignmentStatus.Accepted, is_active=True)
+            .filter_by(course_id=course.Course.id, status=AssignmentStatus.Accepted, is_active=True)
             .count()
         )
-
-        if not course.is_active:
+        if not course.Course.is_active:
             status = "Inactive"
-        elif lab_count > 0 and accepted_count >= lab_count:
+        elif accepted_assignments >= lab_slots and lab_slots > 0:
             status = "Fulfilled"
         else:
-            status = "Pending"
+            status = "Active"
 
-        fulfilled_map[course.id] = {
-            "status": status,
-            "filled": accepted_count,
-            "total": lab_count
+        fulfilled_map[course.Course.id] = {
+            'status': status,
+            'filled': accepted_assignments,
+            'total': lab_slots
         }
 
     return render_template(
