@@ -421,20 +421,22 @@ def request_details(course_id):
         course=course,
         instructor=instructor,
         request=request_data,
-        user_role=role_name
+        user_role=role_name,
+        has_request=bool(request_record)
     )
 
 # Editting a request from coordinator pov
 @ta_coordinators_bp.route('/request/<int:course_id>/edit', methods=['GET', 'POST'])
 def edit_request(course_id):
     course = Course.query.get_or_404(course_id)
-    request_record = TARequest.query.filter_by(course_id=course_id).first()
 
+    request_record = TARequest.query.filter_by(course_id=course_id).first()
     if not request_record:
-        return "Request not found", 404
+        request_record = TARequest(course_id=course_id, is_active=True)
+        db.session.add(request_record)
+        db.session.commit()
 
     response = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
-    request_data = response.r_responses_details if response else {}
 
     if request.method == 'POST':
         updated_data = {
@@ -448,10 +450,20 @@ def edit_request(course_id):
             "min_rating": request.form.get("min_rating"),
             "preferred_roles": request.form.getlist("preferred_roles")
         }
-        response.r_responses_details = updated_data
+        if response:
+            response.r_responses_details = updated_data
+        else:
+            question_id = InstructorRequestQuestion.query.first().id if InstructorRequestQuestion.query.first() else 1
+            response = InstructorRequestResponse(
+                request_id=request_record.id,
+                r_question_id=question_id,
+                r_responses_details=updated_data
+            )
+            db.session.add(response)
         db.session.commit()
         return redirect(url_for('ta_coordinator.request_details', course_id=course_id))
 
+    request_data = response.r_responses_details if response else {}
     return render_template("coordinator/edit_request.html", course=course, data=request_data)
 
 # Delete a student TA application
