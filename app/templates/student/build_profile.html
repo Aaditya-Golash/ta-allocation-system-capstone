@@ -8,7 +8,7 @@
     <p class="subtitle" id="profile-subtitle">Complete your profile to start applying for TA positions</p>
 
     <form method="POST" action="{{ url_for('students.submit_profile') }}" class="profile-form" enctype="multipart/form-data">
-    <!--{{ csrf_token() }}  if you have CSRF protection enabled -->
+    
 
         
         <!-- Personal Information Section -->
@@ -95,40 +95,40 @@
                 <div class="preference-ranking">
                     <div class="form-group">
                         <label for="first_preference">First Preference *</label>
-                        <select id="first_preference" name="subject_preferences" required>
+                        <select id="first_preference" name="first_preference" required>
                             <option value="">Select First Preference</option>
-                            <option value="ASTR">ASTR - Astronomy</option>
-                            <option value="COSC">COSC - Computer Science</option>
-                            <option value="MATH">MATH - Mathematics</option>
-                            <option value="STAT">STAT - Statistics</option>
-                            <option value="PHYS">PHYS - Physics</option>
-                            <option value="DATA">DATA - Data Science</option>
+                            <option value="ASTR" {% if profile.first_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
+                            <option value="COSC" {% if profile.first_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
+                            <option value="MATH" {% if profile.first_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
+                            <option value="STAT" {% if profile.first_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
+                            <option value="PHYS" {% if profile.first_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
+                            <option value="DATA" {% if profile.first_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
                         </select>
                     </div>
                     
                     <div class="form-group">
                         <label for="second_preference">Second Preference *</label>
-                        <select id="second_preference" name="subject_preferences" required>
+                        <select id="second_preference" name="second_preference" required>
                             <option value="">Select Second Preference</option>
-                            <option value="ASTR">ASTR - Astronomy</option>
-                            <option value="COSC">COSC - Computer Science</option>
-                            <option value="MATH">MATH - Mathematics</option>
-                            <option value="STAT">STAT - Statistics</option>
-                            <option value="PHYS">PHYS - Physics</option>
-                            <option value="DATA">DATA - Data Science</option>
+                            <option value="ASTR" {% if profile.second_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
+                            <option value="COSC" {% if profile.second_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
+                            <option value="MATH" {% if profile.second_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
+                            <option value="STAT" {% if profile.second_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
+                            <option value="PHYS" {% if profile.second_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
+                            <option value="DATA" {% if profile.second_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
                         </select>
                     </div>
                     
                     <div class="form-group">
                         <label for="third_preference">Third Preference *</label>
-                        <select id="third_preference" name="subject_preferences" required>
+                        <select id="third_preference" name="third_preference" required>
                             <option value="">Select Third Preference</option>
-                            <option value="ASTR">ASTR - Astronomy</option>
-                            <option value="COSC">COSC - Computer Science</option>
-                            <option value="MATH">MATH - Mathematics</option>
-                            <option value="STAT">STAT - Statistics</option>
-                            <option value="PHYS">PHYS - Physics</option>
-                            <option value="DATA">DATA - Data Science</option>
+                            <option value="ASTR" {% if profile.third_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
+                            <option value="COSC" {% if profile.third_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
+                            <option value="MATH" {% if profile.third_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
+                            <option value="STAT" {% if profile.third_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
+                            <option value="PHYS" {% if profile.third_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
+                            <option value="DATA" {% if profile.third_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
                         </select>
                     </div>
                 </div>
