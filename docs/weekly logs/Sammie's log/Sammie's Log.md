@@ -1,57 +1,43 @@
-# Cycle 21
-  ## Friday (25/07)
+# Cycle 22
+  ## Tuesday (29/07)
 
   ### Timesheet
-  ![alt text](image-51.png)
-
+  ![alt text](image-54.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: Worked on assigning students to lab slots on coordinator portal
-    * #2: Personal Logs
-    * #3: Meeting with TA
-    * #4: PR's - [421](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/421), [460](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/460)
-    * #5: Team discussion
+    * #1: Team Testing Event
+    * #2: Small Team meeting
+    
   ---
-
-  ## Saturday (26/07)
-
-  ### Current Tasks (Provide sufficient detail)
-    Not Applicable
-  ---
-
-  ## Sunday (27/07)
-  ![alt text](image-52.png)
-  ### Timesheet
-
-
-  ### Current Tasks (Provide sufficient detail)
-    * #1: Worked on assigning students to lab slots on coordinator portal
-  ---
-
-  ## Monday (28/07)
+  ## Wednesday (30/07)
 
   ### Timesheet
-  ![alt text](image-53.png)
-
+  ![alt text](image-55.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: PR's - [473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466), [485](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/485), [486](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/486), [489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489), [490](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/490), [492](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/492)
-    * #2: Worked on assigning students to lab slots on coordinator portal
-    * #3: Fixes for the coordinator portal - assigning students
+    * #1: PR's - [490](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/490), [492](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/492), [496](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/496), [498](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/498), [499](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/499)
   ---
 
-  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+  ## Thursday (31/07)
+
+  ### Timesheet
+  ![alt text](image-56.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Coordinator Bugs
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-  This cycle I focused heavily on getting the coordinator portal’s lab slot assignment functionality complete and tested in time for our event. I was able to get that done and also pushed and reviewed several PRs. One major challenge this cycle was the lack of thorough self-testing before PRs were submitted for review. Team members often requested re-reviews without fully confirming their features were working, which resulted in broken or non-functional branches being reviewed multiple times. This created a lot of unnecessary work and frustration for those of us doing code reviews, as we had to repeatedly test and give feedback on the same PRs without meaningful progress being made. Most of the branches did not get merged for the testing class.
+  This cycle saw strong progress on wrapping up outstanding work. Early in the week, the team testing event and small team meeting helped align priorities, which set the stage for more efficient solo contributions. I handled a high volume of PRs mid-week—specifically #490, #492, #496, #498, and #499—and these contributed directly to identifing issues. Thursday was spent refining coordinator portal. While some small blockers and coordination inefficiencies persisted, overall this cycle was productive for me.
 
   Retrospective
-  The issues that came up this cycle weren’t new or surprising. Problems like lack of testing, incomplete work being submitted, and poor follow-through have been persistent throughout the semester. We’ve addressed these concerns multiple times in meetings, but there hasn’t been meaningful improvement. It’s been a frustrating and often exhausting process — the same avoidable issues continue to slow things down and make collaboration harder than it needs to be
-
-
+  We’re still falling behind schedule, with several tasks and bugs carrying over from past cycles. PR turnaround continues to be a major bottleneck—too many remain open for too long, and some are being submitted without adequate testing or attention to review feedback. This has led to avoidable rework and delays, especially on the coordinator side where polish and stability are critical. Although our team testing event and smaller meetings helped surface issues and clarify priorities, we’re not always following through quickly or effectively. There’s a noticeable gap between identifying problems and resolving them, and it’s putting added pressure on the end of each cycle.
+  
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * Clear more PR's
-    * Organize oursevles for the last cycle of development
-    * Study for the test
-
+    * Close out remaining coordinator-side bugs
+    * Support final testing to ensure system issue-free
+    * Finalize and merge all open work this cycle
 
 # Cycle 2 and 3
   ## Sunday (18/5)
@@ -911,6 +897,62 @@
     * Get pending PRs reviewed and merged
     * Finalize and implement the coordinator portal's student assignment functionality
     * Get more tests up for coordinator portal
+
+# Cycle 21
+  ## Friday (25/07)
+
+  ### Timesheet
+  ![alt text](image-51.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Worked on assigning students to lab slots on coordinator portal
+    * #2: Personal Logs
+    * #3: Meeting with TA
+    * #4: PR's - [421](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/421), [460](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/460)
+    * #5: Team discussion
+  ---
+
+  ## Saturday (26/07)
+
+  ### Current Tasks (Provide sufficient detail)
+    Not Applicable
+  ---
+
+  ## Sunday (27/07)
+  ![alt text](image-52.png)
+  ### Timesheet
+
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Worked on assigning students to lab slots on coordinator portal
+  ---
+
+  ## Monday (28/07)
+
+  ### Timesheet
+  ![alt text](image-53.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PR's - [473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466), [485](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/485), [486](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/486), [489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489), [490](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/490), [492](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/492)
+    * #2: Worked on assigning students to lab slots on coordinator portal
+    * #3: Fixes for the coordinator portal - assigning students
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This cycle I focused heavily on getting the coordinator portal’s lab slot assignment functionality complete and tested in time for our event. I was able to get that done and also pushed and reviewed several PRs. One major challenge this cycle was the lack of thorough self-testing before PRs were submitted for review. Team members often requested re-reviews without fully confirming their features were working, which resulted in broken or non-functional branches being reviewed multiple times. This created a lot of unnecessary work and frustration for those of us doing code reviews, as we had to repeatedly test and give feedback on the same PRs without meaningful progress being made. Most of the branches did not get merged for the testing class.
+
+  Retrospective
+  The issues that came up this cycle weren’t new or surprising. Problems like lack of testing, incomplete work being submitted, and poor follow-through have been persistent throughout the semester. We’ve addressed these concerns multiple times in meetings, but there hasn’t been meaningful improvement. It’s been a frustrating and often exhausting process — the same avoidable issues continue to slow things down and make collaboration harder than it needs to be
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Clear more PR's
+    * Organize oursevles for the last cycle of development
+    * Study for the test
+
+
 ___________________________________________________________________________________________________
 
 
