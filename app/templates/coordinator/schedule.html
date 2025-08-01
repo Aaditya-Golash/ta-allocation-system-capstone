@@ -231,7 +231,7 @@
         });
 
     if (hasConflict) {
-        alert("❌ Cannot save. Conflicts detected for:\n\n" + conflicts.join('\n'));
+        alert("Cannot save. Conflicts detected for:\n\n" + conflicts.join('\n'));
 
         document.querySelectorAll('.scheduled').forEach(el => {
             const cell = el.closest('.schedule-cell');
@@ -252,10 +252,10 @@
         })
         .then(response => {
             if (response.ok) {
-                alert("✅ Schedule saved successfully!");
+                alert("Schedule saved successfully!");
                 location.reload();
             } else {
-                alert("⚠️ Error saving schedule.");
+                alert("Error saving schedule.");
             }
         });
     }
