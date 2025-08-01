@@ -107,23 +107,6 @@
     text-align: left;
 }
 
-.inactive-user{
-  background-color: #f1f1f1;
-  color: #999;
-}
-
-.reactivate-button{
-  background-color: #cce0ff; /* soft light blue */
-  color: #002145;            /* your existing sidebar blue text */
-  border: 1px solid #002145;
-}
-
-.reactivate-button:hover {
-  background-color: #b3d1ff; /* slightly darker blue on hover */
-  cursor: pointer;
-  box-shadow: 0 0 0 2px #00214533; /* soft focus ring */
-}
-
 .role-box {
   display: flex;
   width: 300px;
@@ -235,14 +218,9 @@
   color: #c62828;
 }
 
-.status-badge.account-created {
-  background: #fff8e1;
-  color: #f9a825;
-}
-
 .status-badge.account-updated {
-  background: #fff3e0;
-  color: #ef6c00;
+  background: #fff3e0;  /* new: softer amber */
+  color: #ef6c00;        /* new: modern orange */
 }
 
 .status-badge.ta-request-updated {
@@ -402,14 +380,17 @@
   color: #0055a5;
 }
 
-.admin-page .summary-cards {
+/* ========================
+   Reports & Analytics Page
+   ======================== */
+.summary-cards {
   display: flex;
   gap: 20px;
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
 
-.admin-page .summary-card {
+.summary-card {
   flex: 1;
   min-width: 200px;
   background: #fff;
@@ -420,19 +401,22 @@
   text-align: center;
 }
 
-.admin-page .summary-card h4 {
+.summary-card h4 {
   margin-bottom: 0.5rem;
   font-size: 1.1rem;
   color: #002145;
 }
 
-.admin-page .summary-card p {
+.summary-card p {
   font-size: 1.5rem;
   font-weight: bold;
   color: #333;
 }
 
-.admin-page .report-box {
+/* ========================
+   Report Box Styles
+   ======================== */
+.report-box {
   background: #fff;
   padding: 1rem;
   border-radius: 6px;
@@ -440,46 +424,49 @@
   margin-bottom: 20px;
 }
 
-.admin-page .report-header {
+.report-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
 }
 
-.admin-page .data-table {
+.data-table {
   width: 100%;
   border-collapse: collapse;
   background: #fff;
   border: 1px solid #ccc;
 }
 
-.admin-page .data-table th,
-.admin-page .data-table td {
+.data-table th,
+.data-table td {
   padding: 8px 12px;
   text-align: left;
   border-bottom: 1px solid #e0e0e0;
 }
 
-.admin-page .data-table th {
+.data-table th {
   background-color: #f4f6f8;
   font-weight: 600;
 }
 
-.admin-page .data-table tr:nth-child(even) {
+.data-table tr:nth-child(even) {
   background-color: #f9f9f9;
 }
 
-.admin-page .data-table tr:hover {
+.data-table tr:hover {
   background-color: #eef4ff;
 }
 
-.admin-page .dropdown {
+/* ========================
+   Dropdown Styling
+   ======================== */
+.dropdown {
   position: relative;
   display: inline-block;
 }
 
-.admin-page .dropdown-btn {
+.dropdown-btn {
   padding: 0.5rem 1rem;
   background-color: #002145;
   color: white;
@@ -488,7 +475,7 @@
   cursor: pointer;
 }
 
-.admin-page .dropdown-content {
+.dropdown-content {
   display: none;
   position: absolute;
   background-color: white;
@@ -498,7 +485,7 @@
   z-index: 10;
 }
 
-.admin-page .dropdown-content a {
+.dropdown-content a {
   color: #333;
   padding: 8px 12px;
   text-decoration: none;
@@ -506,51 +493,41 @@
   font-size: 0.9rem;
 }
 
-.admin-page .dropdown-content a:hover {
+.dropdown-content a:hover {
   background-color: #f1f1f1;
 }
 
-.admin-page .dropdown:hover .dropdown-content {
+.dropdown:hover .dropdown-content {
   display: block;
 }
-
-.admin-page .data-table td,
-.admin-page .data-table th {
-  text-align: left;
-  white-space: nowrap;
+.data-table td, .data-table th {
+    text-align: left;
+    white-space: nowrap;
 }
 
-.admin-page .data-table td:nth-child(2) {
-  white-space: normal;
-  word-break: break-word;
+.data-table td:nth-child(2) {
+    white-space: normal;
+    word-break: break-word;
 }
-
-.admin-page .sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  width: 240px;
-  overflow-y: auto;
-  background-color: #002145;
-  z-index: 100;
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;          /* Full height */
+    width: 240px;           /* Sidebar width */
+    overflow-y: auto;       /* Scrollbar enabled */
+    background-color: #002145;
+    z-index: 100;           /* Stays above content */
 }
-
-.admin-page .reports-main-area {
-  margin-left: 240px;
-  padding: 1.5rem;
-  width: calc(100% - 240px);
-  background: #f9f9f9;
+.reports-main-area {
+    margin-left: 240px;        /* Same as sidebar width */
+    padding: 1.5rem;
+    width: calc(100% - 240px);
+    background: #f9f9f9;
 }
-
-.admin-page .no-sidebar .reports-main-area {
-  margin-left: 0;
-  width: 100%;
-}
-
-.admin-page .dashboard-main-area {
-  margin-left: 240px;
-  padding: 1.5rem;
-  width: calc(100% - 240px);
-  background: #f9f9f9;
+.dashboard-main-area {
+    margin-left: 240px;        /* Same as sidebar width */
+    padding: 1.5rem;
+    width: calc(100% - 240px);
+    background: #f9f9f9;
 }
