@@ -17,9 +17,11 @@ def _get_transcripts_dir():
 
 def get_student_profile(user_id):
     """
-    Retrieve the StudentProfile record for the given user_id, or None.
-    """ 
-    return StudentProfile.query.filter_by(user_id=user_id).first()
+    Retrieve the StudentProfile record for the given user_id and their availability.
+    """
+    profile = StudentProfile.query.filter_by(user_id=user_id).first()
+    availability = StudentAvailability.query.filter_by(user_id=user_id).all()
+    return profile, availability
 
 
 def save_student_profile(user_id, form_data, transcript_file=None):
@@ -35,7 +37,7 @@ def save_student_profile(user_id, form_data, transcript_file=None):
     
     current_app.logger.info(f"Form data received for user {user_id}: {form_data}")
 
-    profile = get_student_profile(user_id)
+    profile, _ = get_student_profile(user_id)
     if not profile:
         profile = StudentProfile(user_id=user_id)
         db.session.add(profile)
@@ -54,7 +56,7 @@ def save_student_profile(user_id, form_data, transcript_file=None):
         "details": form_data.get('previous_ta_experience', '')
     }
 
-    skills_raw = form_data.get('skills_qualifications', '')
+    skills_raw = form_data.get('skills_qualifications') or ''
     skills_list = []
     seen = set()
 

@@ -68,15 +68,16 @@ def apply_to_course(course_id):
         return redirect(url_for('students.candidate_home'))
 
     # Load the student's completed profile
-    profile = get_student_profile(student_id)
+    profile, availability = get_student_profile(student_id)
+
     if not profile:
         flash("Please complete your profile before applying.", "warning")
         return redirect(url_for('students.build_profile'))
-    
-    # NEW: Ensure availability is set
-    if not profile.availability or len(profile.availability) == 0:
+
+    if not availability or len(availability) == 0:
         flash("Please set your availability before applying to courses.", "warning")
         return redirect(url_for('students.build_profile'))
+
 
     # Create the application, stamping in all the new fields
     new_application = TAApplication(
@@ -91,7 +92,7 @@ def apply_to_course(course_id):
         third_pref      = profile.course_pref.get('third'),
 
         # UR4.3: carry over calendar availability JSON
-        availability    = profile.availability,
+        availability    = availability,
 
         # UR4.3: carry over key position info
         position_type   = profile.application_info.get('position_type'),
@@ -102,11 +103,8 @@ def apply_to_course(course_id):
     db.session.add(new_application)
     db.session.commit()
 
-    notify_user(
-        student_id,
-        f"Your application for {course.course_code} has been submitted.",
-        url_for('students.view_position', course_id=course.id)
-    )
+    notify_user(current_user.id, f"You applied for TA position in {course.name}.", url="/students/dashboard")
+
 
     after_count = Notification.query.count()
     # current_app.logger.info(f"Notifications after apply: {after_count}")
@@ -345,7 +343,7 @@ def build_profile():
             return redirect(url_for('students.build_profile'))
 
     # Fetch current student profile
-    profile_obj = get_student_profile(current_user.id)
+    profile_obj, availability = get_student_profile(current_user.id)
     if profile_obj and not profile_obj.application_info.get('position_type'):
         if profile_obj.year_of_study == 'Graduate':
             profile_obj.application_info['position_type'] = 'GTA_Masters'
@@ -375,7 +373,12 @@ def build_profile():
             'full_time_student': profile_obj.application_info.get('full_time_student') if profile_obj.application_info else "",
             'other_positions': profile_obj.application_info.get('other_positions') if profile_obj.application_info else "",
             'other_positions_description': profile_obj.application_info.get('other_positions_description') if profile_obj.application_info else "",
-            'availability_data': "\n".join(f"{day}: {', '.join(times)}" for day, times in (profile_obj.availability or {}).items()),
+            'availability_data': "\n".join(
+                f"{day}: {', '.join(times if isinstance(times, list) else [str(times)])}"
+                for day, times in (profile_obj.availability or {}).items()
+            ),
+            # <— add this line so the template can JSON-serialize it:
+            'availability': profile_obj.availability or {},
             'final_exam_availability': profile_obj.final_exam_avail,
             'exam_period_details': profile_obj.exam_details,
             'transcript_filename': profile_obj.transcript_filename,
@@ -452,11 +455,7 @@ def withdraw_application(application_id):
     db.session.delete(application)
     db.session.commit()
 
-    notify_user(
-        current_user.id,  # Instead of sid
-        f"You have successfully withdrawn your application for {course.course_code}.",
-        url_for('students.candidate_home')  # Use candidate_home
-    )
+    notify_user(current_user.id, "You withdrew your TA application.", url="/students/dashboard")
 
     after = Notification.query.count()
    #current_app.logger.info(f"[DEBUG] Notifications after apply: {after}")

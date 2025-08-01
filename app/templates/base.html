@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="{{ url_for('css_static', filename='admin.css') }}">
     <link rel="stylesheet" href="{{ url_for('css_static', filename='student.css') }}">
 </head>
-<body{% if hide_sidebar %} class="no-sidebar"{% endif %}>
+<body{% if hide_sidebar %} class="no-sidebar student-portal"{% else %} class="student-portal"{% endif %}>
+
 <div class="app-container">
 
       {% if current_user.is_authenticated and not hide_sidebar %}
