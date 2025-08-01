@@ -51,66 +51,97 @@ def student_dashboard():
     return render_template('student/student_dashboard.html', courses=course_data)
 
 
+# @students_bp.route('/apply/<int:course_id>', methods=['POST'])
+# def apply_to_course(course_id):
+#     student_id = current_user.id
+#     course = Course.query.get_or_404(course_id)
+#     if not course.is_active:
+#         return "This course is no longer accepting applications.", 403
+
+#     # Prevent double‐submits
+#     existing = TAApplication.query.filter_by(
+#         student_id=student_id,
+#         course_id=course_id
+#     ).first()
+#     if existing:
+#         flash("You’ve already applied to this course.", "info")
+#         return redirect(url_for('students.candidate_home'))
+
+#     # Load the student's completed profile
+#     profile, availability = get_student_profile(student_id)
+
+#     # if not profile:
+#     #      flash("Please complete your profile before applying.", "warning")
+#     #      return redirect(url_for('students.build_profile'))
+#     # if not availability or len(availability) == 0:
+#     #      flash("Please set your availability before applying to courses.", "warning")
+#     #      return redirect(url_for('students.build_profile'))
+
+
+#     # Create the application, stamping in all the new fields
+#     new_application = TAApplication(
+#         student_id      = student_id,
+#         course_id       = course_id,
+#         status          = ApplicationStatus.Pending,
+#         application_date= datetime.utcnow(),
+
+#         # UR4.3: carry over ranked prefs
+#         first_pref      = profile.course_pref.get('first'),
+#         second_pref     = profile.course_pref.get('second'),
+#         third_pref      = profile.course_pref.get('third'),
+
+#         # UR4.3: carry over calendar availability JSON
+#         availability    = availability,
+
+#         # UR4.3: carry over key position info
+#         position_type   = profile.application_info.get('position_type'),
+#         term_applying   = profile.application_info.get('term_applying'),
+#         hours_per_week  = profile.application_info.get('hours_per_week'),
+#     )
+
+#     db.session.add(new_application)
+#     db.session.commit()
+
+#     notify_user(current_user.id, "Application submitted for TA position.", url_for('students.student_dashboard'))
+
+
+#     after_count = Notification.query.count()
+#     # current_app.logger.info(f"Notifications after apply: {after_count}")
+    
+#     flash("Your application has been submitted!", "success")
+#     return redirect(url_for('students.candidate_home'))
 @students_bp.route('/apply/<int:course_id>', methods=['POST'])
 def apply_to_course(course_id):
     student_id = current_user.id
-    course = Course.query.get_or_404(course_id)
+    course     = Course.query.get_or_404(course_id)
     if not course.is_active:
         return "This course is no longer accepting applications.", 403
 
-    # Prevent double‐submits
-    existing = TAApplication.query.filter_by(
-        student_id=student_id,
-        course_id=course_id
-    ).first()
-    if existing:
+    # Prevent double-submits
+    if TAApplication.query.filter_by(student_id=student_id, course_id=course_id).first():
         flash("You’ve already applied to this course.", "info")
         return redirect(url_for('students.candidate_home'))
 
-    # Load the student's completed profile
-    profile, availability = get_student_profile(student_id)
-
-    if not profile:
-        flash("Please complete your profile before applying.", "warning")
-        return redirect(url_for('students.build_profile'))
-
-    if not availability or len(availability) == 0:
-        flash("Please set your availability before applying to courses.", "warning")
-        return redirect(url_for('students.build_profile'))
-
-
-    # Create the application, stamping in all the new fields
+    # Create the application (no profile required here)
     new_application = TAApplication(
-        student_id      = student_id,
-        course_id       = course_id,
-        status          = ApplicationStatus.Pending,
-        application_date= datetime.utcnow(),
-
-        # UR4.3: carry over ranked prefs
-        first_pref      = profile.course_pref.get('first'),
-        second_pref     = profile.course_pref.get('second'),
-        third_pref      = profile.course_pref.get('third'),
-
-        # UR4.3: carry over calendar availability JSON
-        availability    = availability,
-
-        # UR4.3: carry over key position info
-        position_type   = profile.application_info.get('position_type'),
-        term_applying   = profile.application_info.get('term_applying'),
-        hours_per_week  = profile.application_info.get('hours_per_week'),
+        student_id       = student_id,
+        course_id        = course_id,
+        status           = ApplicationStatus.Pending,
+        application_date = datetime.utcnow(),
     )
-
     db.session.add(new_application)
     db.session.commit()
 
-    notify_user(current_user.id, "Application submitted for TA position.", url="/students/dashboard")
+    notify_user(
+        current_user.id,
+        "Application submitted for TA position.",
+        url_for('students.student_dashboard')
+    )
 
-
-    after_count = Notification.query.count()
-    # current_app.logger.info(f"Notifications after apply: {after_count}")
-    
     flash("Your application has been submitted!", "success")
     return redirect(url_for('students.candidate_home'))
+
+
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
     student_id = current_user.id
@@ -455,7 +486,7 @@ def withdraw_application(application_id):
     db.session.delete(application)
     db.session.commit()
 
-    notify_user(current_user.id, "You withdrew your TA application.", url="/students/dashboard")
+    notify_user(current_user.id, "You withdrew your application.", url_for('students.student_dashboard'))
 
     after = Notification.query.count()
    #current_app.logger.info(f"[DEBUG] Notifications after apply: {after}")
