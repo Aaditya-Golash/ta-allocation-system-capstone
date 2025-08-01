@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+
+<!-- Shows the data in the CSV before uploading -->
+<h2 class="section-title">Preview Data:</h2>
+<p style="text-align: center">Please review the data below before import. The first 50 rows are shown. </p>
+
+<div class="form-container" style="margin-top: 2em; text-align: center">
+    <strong>Importing courses for term: {{ selected_term }}</strong>
+</div>
+
+<div class="table-container" style="max-height: 400px; overflow-y: auto;">
+    <table class="data-table">
+        <thead>
+            <tr>
+                {% for header in headers %}
+                    <th> {{ header }} </th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                {% for header in headers%}
+                    <td> {{ row[header] | default('N/A') }} </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="form-container" style="margin-top: 2em; text-align: center">
+        <form action="{{url_for('ta_coordinator.commit_file')}}" method="post">
+            <div class="form-group" style="align-items: center;">
+                <input type="hidden" name="filename" value="{{ temp_filename }}">
+                <button type="submit" class="submit-button" style="max-width: 400px; ">Confirm Import</button>
+            </div>
+        </form>
+
+        <a href="{{url_for('ta_coordinator.coordinator_upload')}}">Cancel</a>
+    </div>
+</div>
+
+<script>
+  
+</script>
+
+{% endblock %}

@@ -167,7 +167,14 @@
             body: rows,
         });
 
-        doc.save(`logs_summary_${new Date().toISOString().slice(0,10)}.pdf`);
+        const dateInVancouver = new Date().toLocaleString("en-CA", {
+            timeZone: "America/Vancouver",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+        });
+
+        doc.save(`logs_summary_${dateInVancouver}.pdf`);
     });
 </script>
 {% endblock %}
