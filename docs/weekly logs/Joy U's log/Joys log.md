@@ -1243,3 +1243,52 @@ Only some team members consistently participated in PR reviews, which slowed ove
 - Review PRs and help them merge
 - Fix existing bugs in the system.
 - Implement missing features.
+
+
+# Cycle 22 Tue(7/29) ~ Thu(7/31)
+
+## Tuesday(7/29)
+
+### Timesheet
+<img width="1336" height="230" alt="Image" src="https://github.com/user-attachments/assets/75f0eb41-77f9-4eb4-9483-80fe06ee28bd" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended the Testing Event #2.
+* #2: Fixed bug for Admin Portal [#499](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/499).
+* #3: Did a team meeting on discord.
+
+--- 
+
+## Wednesday (7/30)
+
+### Timesheet
+<img width="1338" height="166" alt="Image" src="https://github.com/user-attachments/assets/ee3e2928-b0d0-4365-8c3b-d9663d9a8f4d" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Refactored Settings page. [#492](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/492).
+* #2: Did a PR Review for [#466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466), [#473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [#489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489), [#490](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/490), [#498](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/498) and [#500](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/500).
+
+--- 
+
+## Thursday (7/31)
+
+### Timesheet
+<img width="1338" height="109" alt="Image" src="https://github.com/user-attachments/assets/d327f460-1876-46e4-875b-3cbd5e43f2fb" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Did a PR Review for [#444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [#473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [#489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489), [#501](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/501) and [#502](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/502).
+
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+I addressed a bug in the admin module, participated in the team testing event and discussions, and refactored the Settings page to improve maintainability.
+
+Retrospective:
+Several PRs have remained open for too long. These need to be fixed, reviewed and merged promptly to avoid bottlenecks, especially with the development deadline approaching next Tuesday.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Review currently open PRs and provide feedback.
+- Implement Calendar View for TA Assignment backend.
+- Add audit logs for more actions.
+- Fix bugs as they arise.
