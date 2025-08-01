@@ -103,7 +103,7 @@ def apply_to_course(course_id):
     db.session.add(new_application)
     db.session.commit()
 
-    notify_user(current_user.id, f"You applied for TA position in {course.name}.", url="/students/dashboard")
+    notify_user(current_user.id, "Application submitted for TA position.", url="/students/dashboard")
 
 
     after_count = Notification.query.count()
@@ -385,7 +385,7 @@ def build_profile():
         }
         is_editing = True
     else:
-        profile = {}
+        profile = {'availability': {}}
         is_editing = False
 
     # Get distinct terms from the Course table for dropdown
