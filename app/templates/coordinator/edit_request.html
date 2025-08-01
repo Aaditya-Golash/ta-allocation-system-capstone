@@ -9,7 +9,7 @@
     <div class="form-grid">
       <div class="form-group">
         <label class="form-label">Number of TAs Required</label>
-        <input type="number" name="num_tas" min="1" class="form-input" value="{{ data.num_tas or '' }}" required />
+        <input type="number" name="num_tas" min="1" max="20" class="form-input" value="{{ data.num_tas or '' }}" required />
       </div>
 
       <div class="form-group">
