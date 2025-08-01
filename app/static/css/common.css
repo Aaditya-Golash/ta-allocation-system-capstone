@@ -1263,7 +1263,7 @@ textarea {
     border: 1px solid #ccc;
 }
 
-.status-badge.pending {
+.status-badge.inProgress {
     background: #d0f0fd;
     color: #0288d1;
 }
