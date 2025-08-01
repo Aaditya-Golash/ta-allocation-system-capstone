@@ -27,7 +27,7 @@
                 <th>Instructor</th>
                 <th>Discipline</th>
                 <th>Status</th>
-                <th>Assigned TAs</th>
+                <th>Lab Slots</th>
                 <th>Availability</th>
                 <th>Action</th>
             </tr>
@@ -54,7 +54,12 @@
                     <span class="status-badge inactive">Inactive</span>
                   {% endif %}
                 </td>
-                <td>{{ assigned_tas }}</td>
+                <td>
+                  {% set coverage = fulfilled_map[course.id] %}
+                  <span class="lab-count">
+                    {{ coverage.filled }} / {{ coverage.total }}
+                  </span>
+                </td>
                 <td>
                   {% for slot in availability.get(course.id, []) %}
                     <div class="small">
