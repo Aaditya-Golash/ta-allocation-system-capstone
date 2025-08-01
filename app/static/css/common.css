@@ -1263,6 +1263,10 @@ textarea {
     border: 1px solid #ccc;
 }
 
+.status-badge.pending {
+    background: #d0f0fd;
+    color: #0288d1;
+}
 
 /* ===== TERMS & COURSES MANAGEMENT STYLES ===== */
 

@@ -44,11 +44,15 @@
                 <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
                 <td>{{ course.category }}</td>
                 <td>
-                    {% if course.is_active %}
-                        <span class="status-badge active">Active</span>
+                  {% if course.is_active %}
+                    {% if fulfilled_map[course.id] %}
+                      <span class="status-badge pending">Active</span>
                     {% else %}
-                        <span class="status-badge inactive">Inactive</span>
+                      <span class="status-badge active">Completed</span>
                     {% endif %}
+                  {% else %}
+                    <span class="status-badge inactive">Inactive</span>
+                  {% endif %}
                 </td>
                 <td>{{ assigned_tas }}</td>
                 <td>
