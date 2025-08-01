@@ -703,7 +703,7 @@ def schedule(course_id):
     existing_assignments = (
         TAAssignment.query
         .filter_by(course_id=course.id)
-        .filter(TAAssignment.status == AssignmentStatus.Accepted or TAAssignment.status == AssignmentStatus.Pending)
+        .filter(TAAssignment.status.in_([AssignmentStatus.Accepted, AssignmentStatus.Pending]))
         .all()
     )
 
