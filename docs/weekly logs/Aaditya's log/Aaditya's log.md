@@ -1289,3 +1289,63 @@ Some team members were sick and others didn't get to work on issues until later 
 * Continue contributing to team documentation and dev process cleanup 
 
 ---
+
+---
+
+# Cycle 22 Tuesday (29/07) ~ Thursday (31/07)
+
+## Tuesday (29/07)
+
+### Timesheet  
+![Clockify](image-54.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: Development: Student portal backend [PR #466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466)
+* #2: Personal logs: Updated and reviewed daily time-tracking entries
+* #3: Testing event
+---
+
+## Wednesday (30/07)
+
+### Timesheet  
+
+
+### Current Tasks (Provide sufficient detail)  
+* #1: No time recorded (laptop out of service)
+
+
+## Thursday (31/07)
+
+### Timesheet  
+![alt text](image-55.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Development: Student portal backend [PR #466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466)
+* #2: Development: Feature: CSV,pdf download [PR #489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489)
+* #3: responsive yet Modular PR [PR #486](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/486)
+* #4: study for quiz
+
+---
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- **What Was Done**  
+Clearing existing PRs, and fixing bugs in admin and student portal.
+
+- **What Didn’t Go As Planned**  
+Lack of team meetings due to quiz and user testing and my laptop being out of service for a little bit
+
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+
+* Fix all reviews and errors on PRs
+
+* Work on next set of features and dev
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Continue contributing to team documentation and dev process cleanup
+
+---
