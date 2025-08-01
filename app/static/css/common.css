@@ -1244,6 +1244,25 @@ textarea {
     border: 1px solid #c8e6c9;
 }
 
+.status-badge.inactive {
+    background: #fef3e2;
+    color: #f57c00;
+    border: 1px solid #ffe0b2;
+}
+
+.status-badge.declined {
+    background: #fdecea;
+    color: #c62828;
+    border: 1px solid #f5c6cb;
+    text-align: center;
+}
+
+.status-badge.unassigned {
+    background-color: #e6e6e6;
+    color: #555;
+    border: 1px solid #ccc;
+}
+
 
 /* ===== TERMS & COURSES MANAGEMENT STYLES ===== */
 
@@ -1340,24 +1359,6 @@ textarea {
     margin: 0 0.1rem;
 }
 
-/* Status badges */
-.status-badge {
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.875rem;
-    font-weight: 500;
-}
-
-.status-badge.active {
-    background-color: #d4edda;
-    color: #155724;
-}
-
-.status-badge.inactive {
-    background-color: #f8d7da;
-    color: #721c24;
-}
-
 /* Modal styling */
 .modal {
     position: fixed;
@@ -1421,26 +1422,6 @@ textarea {
         padding: 0.2rem 0.4rem;
         margin: 0 0.1rem;
     }
-}
-
-
-.status-badge.inactive {
-    background: #fef3e2;
-    color: #f57c00;
-    border: 1px solid #ffe0b2;
-}
-
-.status-badge.declined {
-    background: #fdecea;
-    color: #c62828;
-    border: 1px solid #f5c6cb;
-    text-align: center;
-}
-
-.status-badge.unassigned {
-    background-color: #e6e6e6;
-    color: #555;
-    border: 1px solid #ccc;
 }
 
 /*TA Coordinator page CSS*/
