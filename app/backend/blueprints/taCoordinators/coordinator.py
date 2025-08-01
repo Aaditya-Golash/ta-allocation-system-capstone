@@ -95,13 +95,36 @@ def dashboard():
             'end':   slot.end_time.strftime('%H:%M')
         })
 
+    fulfilled_map = {}
+    for course, instructor, request, assigned_tas_count in courses:
+        lab_count = LabSchedule.query.filter_by(course_id=course.id).count()
+        accepted_count = (
+            TAAssignment.query
+            .filter_by(course_id=course.id, status=AssignmentStatus.Accepted, is_active=True)
+            .count()
+        )
+
+        if not course.is_active:
+            status = "Inactive"
+        elif lab_count > 0 and accepted_count >= lab_count:
+            status = "Fulfilled"
+        else:
+            status = "Pending"
+
+        fulfilled_map[course.id] = {
+            "status": status,
+            "filled": accepted_count,
+            "total": lab_count
+        }
+
     return render_template(
         'coordinator/ta_coordinator_dashboard.html',
         courses=courses,
         applications=applications,
         no_applications_count=no_applications_count,
         declined_applications_count=declined_applications_count,
-        availability = availability
+        availability = availability,
+        fulfilled_map=fulfilled_map 
     )
 
 
