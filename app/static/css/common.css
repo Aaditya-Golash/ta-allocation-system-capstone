@@ -1266,7 +1266,15 @@ textarea {
 .status-badge.inProgress {
     background: #d0f0fd;
     color: #0288d1;
+    border: 1px solid #c6d3f5;
 }
+
+.status-badge.pending {
+    background-color: #fff9c4;
+    color: #c6a700;
+    border: 1px solid #f0e68c;
+}
+
 
 /* ===== TERMS & COURSES MANAGEMENT STYLES ===== */
 
