@@ -2641,6 +2641,15 @@ textarea {
 
 .form-input {
     padding: 0.75rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    margin-bottom: 1rem;
     border: 1px solid #d1d5db;
     border-radius: 6px;
     font-size: 0.875rem;
@@ -2648,10 +2657,32 @@ textarea {
     width: 100%;
 }
 
+
+.form-control:focus {
+    color: #495057;
+    background-color: #fff;
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
 .form-input:focus {
     outline: none;
     border-color: #002145;
     box-shadow: 0 0 0 2px rgba(0, 33, 69, 0.1);
+}
+.form-control-file::file-selector-button {
+    padding: 0.5rem 1rem;
+    margin: -0.5rem -0.75rem;
+    margin-inline-end: 0.75rem;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 0.25rem 0 0 0.25rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+}
+.form-control-file::file-selector-button:hover {
+    background-color: #0056b3;
 }
 
 .form-input::placeholder {
@@ -2664,6 +2695,30 @@ textarea {
     margin-top: 0.25rem;
 }
 
+
+.template-link-container {
+    margin-top: -0.5rem;
+    margin-bottom: 1rem; 
+    text-align: center;  
+}
+.template-link {
+    font-size: 0.9rem;
+    color: #007bff;
+    text-decoration: none;
+    transition: text-decoration 0.15s ease-in-out;
+}
+.template-link::before {
+    content: '↓';
+    display: inline-block;
+    margin-right: 0.4rem;
+    font-weight: bold;
+}
+
+
+
+.template-link:hover {
+    text-decoration: underline;
+}
 .form-options {
     display: flex;
     justify-content: space-between;
@@ -2690,6 +2745,46 @@ textarea {
     color: #374151;
 }
 
+.csv-instructions {
+    margin-top: -0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 0.25rem;
+    background-color: #f9f9f9;
+
+}
+
+.csv-instructions summary {
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    color: #555;
+}
+
+.csv-instructions[open] summary {
+    border-bottom: 1px solid #ddd;
+}
+.instructions-content {
+    padding: 0 1rem 0.5rem 1rem;
+}
+
+.instructions-content ul {
+    padding-left: 20px;
+    margin-bottom: 0.5rem;
+}
+
+.instructions-content li {
+    margin-bottom: 0.25rem;
+}
+
+.instructions-content p {
+    margin-bottom: 0.75rem;
+    color: #374151;
+}
+
+.csv-instructions[open] .instructions-content {
+    padding: 1rem;
+}
 .forgot-password {
     font-size: 0.875rem;
     color: #002145;
