@@ -36,14 +36,14 @@ def student_user(client, db_session):
     return user
 
 @pytest.fixture
-def graduate_user(client, db_session):
-    """Create a test graduate student user"""
+def gta_user(client, db_session):
+    """Create a test GTA user"""
     from flask_security import hash_password
     user = User(
-        email='graduate@test.com',
+        email='gta@test.com',
         password=hash_password('password123'),
         firstname='Test',
-        lastname='Graduate',
+        lastname='GTA',
         fs_uniquifier='test456',
         active=True
     )
@@ -141,28 +141,28 @@ class TestCalendarView:
         assert slots[0].day_of_week == DayOfWeek.Tuesday
         assert slots[0].start_time == create_time(10)
 
-    def test_graduate_exam_schedule(self, client, graduate_user, test_course, db_session):
-        """Test graduate student exam schedule display"""
+    def test_gta_exam_schedule(self, client, gta_user, test_course, db_session):
+        """Test GTA exam schedule display"""
         # Login
         client.post('/login', data={
-            'email': graduate_user.email,
+            'email': gta_user.email,
             'password': 'password123'
         }, follow_redirects=True)
 
         # Create regular and exam assignments
         assignments = [
             TAAssignment(
-                student_id=graduate_user.id,
+                student_id=gta_user.id,
                 course_id=test_course.id,
-                staff_email=graduate_user.email,
+                staff_email=gta_user.email,
                 assignment_start_date=datetime.now().date(),
                 assignment_end_date=datetime.now().date(),
                 lab_section='L01'
             ),
             TAAssignment(
-                student_id=graduate_user.id,
+                student_id=gta_user.id,
                 course_id=test_course.id,
-                staff_email=graduate_user.email,
+                staff_email=gta_user.email,
                 assignment_start_date=datetime.now().date(),
                 assignment_end_date=datetime.now().date(),
                 lab_section='FINAL',

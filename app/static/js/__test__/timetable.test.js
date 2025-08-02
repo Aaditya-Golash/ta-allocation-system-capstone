@@ -106,30 +106,30 @@ describe('Timetable Component', () => {
         });
     });
 
-    describe('Graduate vs Undergraduate View', () => {
+    describe('GTA vs Non-GTA View', () => {
         beforeEach(() => {
             document.getElementById('exam_assignments_data').value = JSON.stringify(mockExamAssignments);
         });
 
-        it('should show final exams for graduate students', () => {
+        it('should show final exams for GTAs', () => {
             initializeCalendarView(true);
             const finalExams = container.querySelectorAll('.has-exam.final');
             expect(finalExams.length).toBe(1);
         });
 
-        it('should hide final exams for undergraduate students', () => {
+        it('should hide final exams for non-GTAs', () => {
             initializeCalendarView(false);
             const finalExams = container.querySelectorAll('.has-exam.final');
             expect(finalExams.length).toBe(0);
         });
 
-        it('should show other assignments for both graduate and undergraduate students', () => {
-            // Test for graduate student
+        it('should show other assignments for both GTAs and non-GTAs', () => {
+            // Test for GTA
             initializeCalendarView(true);
             let labAssignments = container.querySelectorAll('.has-exam.lab');
             expect(labAssignments.length).toBe(1);
 
-            // Test for undergraduate student
+            // Test for non-GTA
             container.innerHTML = '';
             initializeCalendarView(false);
             labAssignments = container.querySelectorAll('.has-exam.lab');

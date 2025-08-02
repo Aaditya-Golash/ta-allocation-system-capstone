@@ -525,16 +525,16 @@ def availability():
     existing = StudentAvailability.query.filter_by(user_id=user_id).all()
     saved_slots = [f"{entry.day_of_week.name}_{entry.start_time.strftime('%H:%M')}" for entry in existing]
 
-    # Check if user is a graduate student (Master's or PhD)
+    # Check if user is a GTA
     student_profile = StudentProfile.query.filter_by(user_id=current_user.id).first()
-    is_graduate = False
+    is_gta = False
     if student_profile and student_profile.application_info:
         degree = student_profile.application_info.get('degree')
-        is_graduate = degree in ['Master', 'PhD']
+        is_gta = degree in ['Master', 'PhD']
     
-    # Get exam assignments for graduate students
+    # Get exam assignments for GTAs
     exam_assignments = []
-    if is_graduate:
+    if is_gta:
         assignments = TAAssignment.query.filter_by(
             student_id=user_id,
             is_active=True,
@@ -578,7 +578,7 @@ def availability():
     return render_template('student/timetable.html', 
                          saved_slots=saved_slots,
                          exam_assignments=exam_assignments,
-                         is_graduate=is_graduate)
+                         is_gta=is_gta)
 
 
 

@@ -4,7 +4,7 @@
 
 {% block content %}
 {% set exam_assignments = exam_assignments if exam_assignments is defined else [] %}
-{% set is_graduate = is_graduate if is_graduate is defined else false %}
+{% set is_gta = is_gta if is_gta is defined else false %}
 <div class="dashboard-container">
     <h1 class="page-title">My Timetable</h1>
 
@@ -34,7 +34,7 @@
                 <div class="legend-color lab"></div>
                 <span>Lab Assignment</span>
             </div>
-            {% if is_graduate %}
+            {% if is_gta %}
             <div class="legend-item">
                 <div class="legend-color final-exam"></div>
                 <span>Final Exam Period Assignment</span>
@@ -48,15 +48,15 @@
 <input type="hidden" id="unavailable_data" name="unavailable_data" value="{{ saved_slots | tojson }}">
 <!-- Hidden input to store exam assignments data -->
 <input type="hidden" id="exam_assignments_data" name="exam_assignments_data" value="{{ exam_assignments | tojson }}">
-<!-- Hidden input to store graduate status -->
-<input type="hidden" id="is_graduate" value="{{ is_graduate | tojson | safe }}">
+<!-- Hidden input to store GTA status -->
+<input type="hidden" id="is_gta" value="{{ is_gta | tojson | safe }}">
 
 <!-- Load external JavaScript file as module -->
 <script type="module">
 import { initializeCalendarView } from "{{ url_for('static', filename='js/timetable.js') }}";
 document.addEventListener('DOMContentLoaded', function() {
-    var isGraduate = document.getElementById('is_graduate').value === 'true';
-    initializeCalendarView(isGraduate);
+    var isGTA = document.getElementById('is_gta').value === 'true';
+    initializeCalendarView(isGTA);
 });
 </script>
 {% endblock %}
