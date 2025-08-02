@@ -86,7 +86,8 @@ def test_schedule_page_loads(auth, sample_users):
     with auth.application.app_context():
         student = User(
             firstname="Test", lastname="Student",
-            email="stu@example.com", password="hash", fs_uniquifier="abcd"
+            email="stu@example.com", password="hash", fs_uniquifier="abcd",
+            student_year=2  # ensure meets min_year filter for TST100 (min_year=2)
         )
         db.session.add(student)
         course = Course(

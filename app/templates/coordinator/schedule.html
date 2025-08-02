@@ -40,7 +40,7 @@
     </ul>
 
     <!-- No Preference -->
-    <h4 style="margin-top:1rem;">No Preference</h4>
+    <h4 style="margin-top:1rem;">Other Applicants</h4>
     <ul id="noPreference" class="applicantsUl">
       {% for app, student, pref in no_preference %}
       <li class="draggable" data-id="{{ student.id }}">
@@ -50,16 +50,6 @@
     </ul>
 
     <hr>
-
-    <!-- Other Applicants -->
-    <h4>Other Applicants</h4>
-    <ul id="applicantsUl">
-      {% for ta in applicants %}
-      <li class="draggable" data-id="{{ ta.id }}">
-        {{ ta.firstname }} {{ ta.lastname }}
-      </li>
-      {% endfor %}
-    </ul>
   </aside>
 
   <section class="schedule-grid">
@@ -90,20 +80,6 @@
   <button class="btn-primary" onclick="saveSchedule()">Save Schedule</button>
 </div>
 
-<style>
-  /* Sidebar spacing */
-  #applicantList h3 { margin-bottom: 0.75rem; }
-  #applicantList p  { margin-bottom: 1rem; }
-  #applicantList h4 { margin: 1.25rem 0 0.5rem; }
-  #applicantList ul { list-style:none; padding:0; margin:0 0 1rem; }
-  #applicantList li { margin-left:0.5rem; }
-
-  .draggable.assigned { opacity:0.5; pointer-events:none; color:#888; }
-  .scheduled         { background:#002145; border-radius:4px; text-align:center; }
-  .conflict-slot     { background: rgba(255,0,0,0.2); }
-  .available-slot    { background: rgba(255,0,0,0.1); }
-  .conflict-target   { outline: 2px solid rgba(255,0,0,0.8); } /* kept but no longer applied */
-</style>
 
 <script>
   // Use safe so the output is valid JS arrays/objects
@@ -112,6 +88,16 @@
   const studentSchedules     = {{ student_schedules|tojson|safe }};
   const saveBanner           = document.getElementById('saveBanner');
   window.currentDragId = null;
+
+  function showFlash(text, isSuccess = true, duration = 3000) {
+    saveBanner.textContent = text;
+    saveBanner.className = 'flash-message ' + (isSuccess ? 'flash-success' : 'flash-error');
+    saveBanner.style.display = 'block';
+    clearTimeout(saveBanner._timeout);
+    saveBanner._timeout = setTimeout(() => {
+      saveBanner.style.display = 'none';
+    }, duration);
+  }
 
   function makeDraggable(el) {
     el.draggable = true;
@@ -339,10 +325,7 @@
     });
 
     if (conflicts.length) {
-      saveBanner.textContent = 'Cannot save – conflicts: ' + [...new Set(conflicts)].join(', ');
-      saveBanner.className  = 'flash-message flash-error';
-      saveBanner.style.display = 'block';
-      setTimeout(() => saveBanner.style.display='none',3000);
+      showFlash('Cannot save – conflicts: ' + [...new Set(conflicts)].join(', '), false);
       return;
     }
 
@@ -352,20 +335,16 @@
       body: JSON.stringify(assigns)
     })
             .then(r => {
-              saveBanner.textContent = r.ok ? 'Saved!' : 'Error saving';
-              saveBanner.className  = 'flash-message ' + (r.ok ? 'flash-success' : 'flash-error');
-              saveBanner.style.display = 'block';
-              setTimeout(() => saveBanner.style.display='none',3000);
               if (r.ok) {
+                showFlash('Saved!', true);
                 // redraw persisted assignments
                 assigns.forEach(renderAssignment);
+              } else {
+                showFlash('Error saving', false);
               }
             })
             .catch(() => {
-              saveBanner.textContent = 'Error saving schedule.';
-              saveBanner.className  = 'flash-message flash-error';
-              saveBanner.style.display = 'block';
-              setTimeout(() => saveBanner.style.display='none',3000);
+              showFlash('Error saving schedule.', false);
             });
   }
 </script>
