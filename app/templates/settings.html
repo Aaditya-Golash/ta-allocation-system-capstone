@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}User Settings – UBC TA Portal{% endblock %}
+
+{% block content %}
+<div class="settings-page">
+  <div class="form-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash-message flash-{{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data" action="{{ url_for('settings.settings') }}">
+    <input type="hidden" name="form_type" value="profile_form">
+      <!-- Profile Information -->
+      <div class="settings-section">
+        <h3 class="section-title">Profile Information</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstname" class="form-label">First Name</label>
+            <input id="firstname" name="firstname" type="text" class="form-input" value="{{ user.firstname }}" required>
+          </div>
+          <div class="form-group">
+            <label for="lastname" class="form-label">Last Name</label>
+            <input id="lastname" name="lastname" type="text" class="form-input" value="{{ user.lastname }}" required>
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" name="email" type="email" class="form-input" value="{{ user.email }}" required>
+          </div>
+          <div class="form-group">
+            <label for="theme" class="form-label block">Theme</label>
+            <input type="hidden" id="theme" name="theme" value="{{ user.theme }}">
+            <button type="button" id="themeToggle" class="p-2 px-4 bg-blue-900 text-white rounded">
+              🌓 Toggle Theme ({{ user.theme or 'Light' }})
+            </button>
+            <p class="text-xs text-gray-500 mt-1">This will change the appearance and be saved in your profile.</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Profile Picture (jpeg, png, jpg)</label>
+            <div class="custom-file-input">
+              <input type="file" name="profile_photo" id="profile_photo" accept="image/*">
+              <span class="file-name">No file chosen</span>
+            </div>
+          </div>
+          <div class="form-group">
+              {% if user.profile_picture_data %}
+                  <img src="{{ url_for('settings.user_profile_pic', user_id=user.id) }}" alt="Profile Picture" class="profile-picture">
+                </li>
+              {% else %}
+                <div class="profile-picture placeholder"></div>
+              {% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="button-container">
+        <button type="submit" class="submit-button" onclick="confirm('Are you sure you want to update your profile?')">Update Profile</button>
+      </div>
+    </form>
+    <form method="POST" action="{{ url_for('settings.settings') }}">
+    <input type="hidden" name="form_type" value="password_form">
+      <!-- Security -->
+      <div class="settings-section">
+        <h3 class="section-title">Change Password</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="old_password" class="form-label">Old Password</label>
+            <input id="old_password" name="old_password" type="password" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="new_password" class="form-label">New Password</label>
+            <input id="new_password" name="new_password" type="password" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label for="confirm_password" class="form-label">Confirm Password</label>
+            <input id="confirm_password" name="confirm_password" type="password" class="form-input" required>
+          </div>
+        </div>
+      </div>
+      <div class="button-container">
+        <button type="submit" class="submit-button" onclick="confirm('Are you sure you want to update your password?')">Update Password</button>
+      </div>
+    </form>
+  </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const hiddenInput = document.getElementById("theme");
+
+    // Set initial theme on page load
+    const savedTheme = "{{ user.theme|lower }}";
+    if (savedTheme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+
+    // Toggle handler
+    toggleBtn.addEventListener("click", () => {
+      const isDark = root.classList.toggle("dark");
+      const newTheme = isDark ? "Dark" : "Light";
+      hiddenInput.value = newTheme;
+      toggleBtn.innerHTML = `🌓 Toggle Theme (${newTheme})`;
+    });
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('profile_photo');
+    const fileNameSpan = document.querySelector('.file-name');
+
+    input.addEventListener('change', () => {
+      if (input.files.length > 0) {
+        fileNameSpan.textContent = input.files[0].name;
+      } else {
+        fileNameSpan.textContent = 'No file chosen';
+      }
+    });
+  });
+</script>
+
+{% endblock %}
