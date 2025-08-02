@@ -95,7 +95,7 @@ def test_student_dashboard_lists_courses(client, db_session, sample_users):
     assert b"Network Science" not in response.data
 
 
-def test_student_candidate_one_application(client, sample_users, sample_ta_application):
+def test_student_candidate_home_one_application(client, sample_users, sample_ta_application):
     student = sample_users['student']
     client.post('/login', data={
         'email': student.email,
@@ -104,12 +104,16 @@ def test_student_candidate_one_application(client, sample_users, sample_ta_appli
     )
 
     response = client.get("/students/home")
+    instructor = sample_users['instructor']
+    expected_name = f"{instructor.firstname} {instructor.lastname}".encode()
     assert response.status_code == 200
     assert b"COSC499" in response.data
     assert b"Capstone" in response.data
+    assert b"Pending" in response.data
+    assert expected_name in response.data
 
 
-def test_student_candidate_multiple_applications(client, db_session, sample_users, sample_course, sample_ta_application):
+def test_student_candidate_home_multiple_applications(client, db_session, sample_users, sample_course, sample_ta_application):
     student = sample_users['student']
     client.post('/login', data={
         'email': student.email,
@@ -133,3 +137,19 @@ def test_student_candidate_multiple_applications(client, db_session, sample_user
     assert b"Capstone" in response.data
     assert b"COSC328" in response.data
     assert b"Computer Network" in response.data
+    assert b"Pending" in response.data
+    assert b"Pending" in response.data
+
+
+def test_student_candidate_home_accepted_offer(client, sample_users, sample_ta_assignment):
+    student = sample_users['student']
+    client.post('/login', data={
+        'email': student.email,
+        'password': 'dummyhash1'},
+        follow_redirects=True
+    )
+    response = client.get("/students/home")
+    assert response.status_code == 200
+    assert b"COSC499" in response.data
+    assert b"Capstone" in response.data
+    assert b"Pending" in response.data
