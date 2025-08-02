@@ -2047,20 +2047,7 @@ textarea {
     color: #fff;
 }
 
-.availability-cell.has-exam.marking {
-    background-color: #ffe0b2;
-    color: #e65100;
-}
 
-.availability-cell.has-exam.prep {
-    background-color: #bbdefb;
-    color: #1565c0;
-}
-
-.availability-cell.has-exam.coordination {
-    background-color: #e1bee7;
-    color: #7b1fa2;
-}
 
 .availability-cell.has-exam.final {
     background-color: #ffd600;
@@ -2137,20 +2124,7 @@ textarea {
     border-color: #2e7031;
 }
 
-.legend-color.marking {
-    background-color: #ffe0b2;
-    border-color: #ff9800;
-}
 
-.legend-color.prep {
-    background-color: #bbdefb;
-    border-color: #2196f3;
-}
-
-.legend-color.coordination {
-    background-color: #e1bee7;
-    border-color: #9c27b0;
-}
 
 .legend-color.final-exam {
     background-color: #ffd600; /* Bright yellow for final exam */

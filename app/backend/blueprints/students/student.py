@@ -548,7 +548,7 @@ def availability():
                 exam_assignments.append({
                     'title': f'TA Assignment for {assignment.course.course_code}',
                     'course_code': assignment.course.course_code,
-                    'type': 'Lab' if assignment.lab_section else 'Marking',
+                    'type': 'Lab',
                     'day_of_week': schedule.day_of_week.name,
                     'start_time': schedule.start_time.strftime('%H:%M'),
                     'end_time': schedule.end_time.strftime('%H:%M'),
