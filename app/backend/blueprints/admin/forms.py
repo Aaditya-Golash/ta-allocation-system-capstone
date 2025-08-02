@@ -104,4 +104,3 @@ class CreateUserForm(FlaskForm):
                 return False
         
         return True
-    
