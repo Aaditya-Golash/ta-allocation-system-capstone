@@ -153,4 +153,5 @@ def test_student_candidate_home_accepted_offer(client, sample_users, sample_ta_a
     assert response.status_code == 200
     assert b"COSC499" in response.data
     assert b"Capstone" in response.data
+    assert b"Lab1" in response.data
     assert b"Offered" in response.data
