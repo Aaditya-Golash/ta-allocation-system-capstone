@@ -1402,17 +1402,7 @@ textarea {
     margin: 0.5rem 0;
 }
 
-/* Responsive design for terms & courses */
-@media (max-width: 768px) {
-    .button-center {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-}
+
 
 /* Keep table action buttons horizontal on mobile */
 @media (max-width: 480px) {
@@ -1813,32 +1803,7 @@ textarea {
     display: block;
 }
 
-/* Responsive design for smaller screens */
-@media (max-width: 768px) {
-    .profile-form {
-        width: 100%;
-        max-width: none;
-    }
-    
-    .profile-form .form-section {
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
-    }
-    
-    .profile-form .form-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-    
-    .checkbox-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-    
-    .radio-group.horizontal {
-        gap: 1rem;
-    }
-}
+
 
 
 
@@ -2144,28 +2109,7 @@ textarea {
     margin-top: 20px;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-    .calendar-header,
-    .calendar-row {
-        grid-template-columns: 80px repeat(5, 1fr);
-    }
-    
-    .time-header, .time-cell {
-        font-size: 12px;
-        padding: 8px 4px;
-    }
-    
-    .availability-cell {
-        padding: 8px 4px;
-        min-height: 40px;
-    }
-    
-    .calendar-legend {
-        flex-direction: column;
-        align-items: center;
-    }
-}
+
 
 /* Course Reference Styling */
 .course-reference {
@@ -2282,40 +2226,7 @@ textarea {
     font-size: 14px;
 }
 
-/* Responsive Design for Build Profile */
-@media (max-width: 768px) {
-    .calendar-header,
-    .calendar-row {
-        grid-template-columns: 80px repeat(5, 1fr);
-    }
-    
-    .time-header, .time-cell {
-        font-size: 12px;
-        padding: 8px 4px;
-    }
-    
-    .availability-cell {
-        padding: 8px 4px;
-        min-height: 40px;
-    }
-    
-    .skills-input-area {
-        flex-direction: column;
-    }
-    
-    .preferences-container {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    
-    .preference-ranking {
-        grid-template-columns: 1fr;
-    }
-    
-    .course-reference-sidebar {
-        max-height: 400px;
-    }
-}
+
 
 /* Schedule Conflict Instructions */
 .conflict-instructions {
@@ -2510,22 +2421,7 @@ textarea {
     border-color: #ffeaa7;
 }
 
-/* Responsive Design for Exam Calendar */
-@media (max-width: 768px) {
-    .exam-calendar-container {
-        margin: 10px;
-    }
-    
-    .calendar-day {
-        font-size: 12px;
-    }
-    
-    .calendar-legend {
-        flex-direction: column;
-        gap: 10px;
-        align-items: center;
-    }
-}
+
 
 /* Hide the role-error by default, only show when JS adds .show */
 #role-error {
