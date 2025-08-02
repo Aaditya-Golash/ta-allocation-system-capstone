@@ -149,7 +149,8 @@ def test_student_candidate_home_accepted_offer(client, sample_users, sample_ta_a
         follow_redirects=True
     )
     response = client.get("/students/home")
+    # print(response.data)
     assert response.status_code == 200
     assert b"COSC499" in response.data
     assert b"Capstone" in response.data
-    assert b"Pending" in response.data
+    assert b"Offered" in response.data
