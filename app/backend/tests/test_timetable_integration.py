@@ -15,7 +15,7 @@ def create_time(hour, minute=0):
 def setup_roles(db_session):
     """Create necessary roles"""
     roles = {}
-    for role_name in ['student', 'GTA']:
+    for role_name in ['student']:
         role = Role.query.filter_by(name=role_name).first()
         if not role:
             role = Role(name=role_name)
@@ -44,20 +44,27 @@ def setup_users(db_session, setup_roles):
     db_session.add(UserRole(user_id=student.id, role_id=setup_roles['student'].id))
     users['student'] = student
 
-    # Create GTA
-    gta = User(
-        email='gta@test.com',
+    # Create graduate student
+    graduate = User(
+        email='graduate@test.com',
         password=hash_password('password123'),
         firstname='Test',
-        lastname='GTA',
+        lastname='Graduate',
         fs_uniquifier='test456',
         active=True
     )
-    db_session.add(gta)
+    db_session.add(graduate)
     db_session.commit()
-    db_session.add(UserRole(user_id=gta.id, role_id=setup_roles['GTA'].id))
-    db_session.add(UserRole(user_id=gta.id, role_id=setup_roles['student'].id))
-    users['gta'] = gta
+    db_session.add(UserRole(user_id=graduate.id, role_id=setup_roles['student'].id))
+    
+    # Create student profile with graduate degree
+    from app.models import StudentProfile
+    profile = StudentProfile(
+        user_id=graduate.id,
+        application_info={'degree': 'Master'}
+    )
+    db_session.add(profile)
+    users['graduate'] = graduate
 
     db_session.commit()
     return users
@@ -129,11 +136,11 @@ class TestCalendarIntegration:
         assert slots[0].day_of_week == DayOfWeek.Tuesday
         assert slots[0].start_time == create_time(10)
 
-    def test_gta_calendar_workflow(self, client, setup_users, setup_course, db_session):
-        """Test complete GTA calendar workflow with exam assignments"""
-        # 1. Login as GTA
+    def test_graduate_calendar_workflow(self, client, setup_users, setup_course, db_session):
+        """Test complete graduate student calendar workflow with exam assignments"""
+        # 1. Login as graduate student
         response = client.post('/login', data={
-            'email': setup_users['gta'].email,
+            'email': setup_users['graduate'].email,
             'password': 'password123'
         }, follow_redirects=True)
         assert response.status_code == 200
@@ -147,17 +154,17 @@ class TestCalendarIntegration:
         # 3. Create assignments
         assignments = [
             TAAssignment(  # Regular lab assignment
-                student_id=setup_users['gta'].id,
+                student_id=setup_users['graduate'].id,
                 course_id=setup_course.id,
-                staff_email=setup_users['gta'].email,
+                staff_email=setup_users['graduate'].email,
                 assignment_start_date=datetime.now().date(),
                 assignment_end_date=datetime.now().date(),
                 lab_section='L01'
             ),
             TAAssignment(  # Final exam assignment
-                student_id=setup_users['gta'].id,
+                student_id=setup_users['graduate'].id,
                 course_id=setup_course.id,
-                staff_email=setup_users['gta'].email,
+                staff_email=setup_users['graduate'].email,
                 assignment_start_date=datetime.now().date(),
                 assignment_end_date=datetime.now().date(),
                 lab_section='FINAL',
@@ -182,7 +189,7 @@ class TestCalendarIntegration:
         assert response.status_code == 200
 
         # 6. Verify final state
-        slots = StudentAvailability.query.filter_by(user_id=setup_users['gta'].id).all()
+        slots = StudentAvailability.query.filter_by(user_id=setup_users['graduate'].id).all()
         assert len(slots) == 2
         assert any(s.day_of_week == DayOfWeek.Monday and s.start_time == create_time(11) for s in slots)
         assert any(s.day_of_week == DayOfWeek.Tuesday and s.start_time == create_time(14) for s in slots) 

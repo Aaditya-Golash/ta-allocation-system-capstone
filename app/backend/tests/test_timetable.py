@@ -36,31 +36,21 @@ def student_user(client, db_session):
     return user
 
 @pytest.fixture
-def gta_user(client, db_session):
-    """Create a test GTA user"""
+def graduate_user(client, db_session):
+    """Create a test graduate student user"""
     from flask_security import hash_password
     user = User(
-        email='gta@test.com',
+        email='graduate@test.com',
         password=hash_password('password123'),
         firstname='Test',
-        lastname='GTA',
+        lastname='Graduate',
         fs_uniquifier='test456',
         active=True
     )
     db_session.add(user)
     db_session.commit()
     
-    # Add GTA role
-    gta_role = Role.query.filter_by(name='GTA').first()
-    if not gta_role:
-        gta_role = Role(name='GTA')
-        db.session.add(gta_role)
-        db_session.commit()
-    
-    user_role = UserRole(user_id=user.id, role_id=gta_role.id)
-    db_session.add(user_role)
-    
-    # Also add student role as GTAs are also students
+    # Add student role
     student_role = Role.query.filter_by(name='student').first()
     if not student_role:
         student_role = Role(name='student')
@@ -69,6 +59,14 @@ def gta_user(client, db_session):
     
     user_role = UserRole(user_id=user.id, role_id=student_role.id)
     db_session.add(user_role)
+    
+    # Create student profile with graduate degree
+    from app.models import StudentProfile
+    profile = StudentProfile(
+        user_id=user.id,
+        application_info={'degree': 'Master'}
+    )
+    db_session.add(profile)
     db_session.commit()
     return user
 
@@ -143,28 +141,28 @@ class TestCalendarView:
         assert slots[0].day_of_week == DayOfWeek.Tuesday
         assert slots[0].start_time == create_time(10)
 
-    def test_gta_exam_schedule(self, client, gta_user, test_course, db_session):
-        """Test GTA exam schedule display"""
+    def test_graduate_exam_schedule(self, client, graduate_user, test_course, db_session):
+        """Test graduate student exam schedule display"""
         # Login
         client.post('/login', data={
-            'email': gta_user.email,
+            'email': graduate_user.email,
             'password': 'password123'
         }, follow_redirects=True)
 
         # Create regular and exam assignments
         assignments = [
             TAAssignment(
-                student_id=gta_user.id,
+                student_id=graduate_user.id,
                 course_id=test_course.id,
-                staff_email=gta_user.email,
+                staff_email=graduate_user.email,
                 assignment_start_date=datetime.now().date(),
                 assignment_end_date=datetime.now().date(),
                 lab_section='L01'
             ),
             TAAssignment(
-                student_id=gta_user.id,
+                student_id=graduate_user.id,
                 course_id=test_course.id,
-                staff_email=gta_user.email,
+                staff_email=graduate_user.email,
                 assignment_start_date=datetime.now().date(),
                 assignment_end_date=datetime.now().date(),
                 lab_section='FINAL',

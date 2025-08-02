@@ -39,7 +39,7 @@ function findExamAssignment(day, time, examAssignments) {
 }
 
 // Main calendar initialization function
-function initializeCalendarView(isGTA) {
+function initializeCalendarView(isGraduate) {
     const calendarBody = document.getElementById('calendar_body');
     const examAssignmentsInput = document.getElementById('exam_assignments_data');
     const unavailableInput = document.getElementById('unavailable_data');
@@ -54,7 +54,7 @@ function initializeCalendarView(isGTA) {
     let examAssignments = [];
     try {
         examAssignments = JSON.parse(examAssignmentsInput?.value || '[]');
-        if (!isGTA) {
+        if (!isGraduate) {
             examAssignments = examAssignments.filter(exam => exam.type !== 'Final');
         }
     } catch (e) {
