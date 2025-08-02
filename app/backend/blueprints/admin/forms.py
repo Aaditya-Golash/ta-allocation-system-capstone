@@ -103,4 +103,4 @@ class CreateUserForm(FlaskForm):
                 self.student_year.errors.append('Year is required for students.')
                 return False
         
-        return True    
+        return True
