@@ -2596,3 +2596,31 @@ textarea {
   border-radius: 6px;
   cursor: pointer;
 }
+
+.pagination {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.pagination-list {
+  list-style: none;
+  padding: 0;
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.pagination-item a {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #ccc;
+  text-decoration: none;
+  border-radius: 4px;
+  color: #333;
+  background-color: #f9f9f9;
+}
+
+.pagination-item.active a {
+  background-color: #0c4a6e;
+  color: #fff;
+  border-color: #0c4a6e;
+}

@@ -100,6 +100,19 @@
             {% endfor %}
         </tbody>
     </table>
+    {% if total_courses > per_page_courses %}
+      <div class="pagination">
+        <ul class="pagination-list">
+          {% for p in range(1, (total_courses // per_page_courses) + (1 if total_courses % per_page_courses > 0 else 0) + 1) %}
+            <li class="pagination-item {% if p == page_courses %}active{% endif %}">
+              <a href="{{ url_for('ta_coordinator.dashboard', page_courses=p, page_students=page_students, query=request.args.get('query'), status=request.args.get('status')) }}">
+                {{ p }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
   </div>
 
   <div class="table-container">

@@ -144,14 +144,29 @@ def dashboard():
             'end':   slot.end_time.strftime('%H:%M')
         })
 
+    page_courses = int(request.args.get('page_courses', 1))
+    per_page_courses = int(request.args.get('per_page_courses', 8))
+    page_students = int(request.args.get('page_students', 1))
+    per_page_students = int(request.args.get('per_page_students', 10))
+
+    courses_paginated, total_courses = paginate(courses, page_courses, per_page_courses)
+    applications_paginated, total_students = paginate(applications, page_students, per_page_students)
+
+
     return render_template(
         'coordinator/ta_coordinator_dashboard.html',
-        courses=courses,
-        applications=applications,
+        courses=courses_paginated,
+        applications=applications_paginated,
         no_applications_count=no_applications_count,
         declined_applications_count=declined_applications_count,
         availability=availability,
-        fulfilled_map=fulfilled_map
+        fulfilled_map=fulfilled_map,
+        page_courses=page_courses,
+        total_courses=total_courses,
+        per_page_courses=per_page_courses,
+        page_students=page_students,
+        total_students=total_students,
+        per_page_students=per_page_students
     )
 
 # ==============Dates==============
@@ -1224,4 +1239,8 @@ def applicant_info_details(user_id):
         "active":          user.active
     })
 
-
+def paginate(items, page, per_page):
+    total = len(items)
+    start = (page - 1) * per_page
+    end = start + per_page
+    return items[start:end], total
