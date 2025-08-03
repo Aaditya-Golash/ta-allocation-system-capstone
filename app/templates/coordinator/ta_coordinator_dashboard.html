@@ -84,7 +84,7 @@
                 <td>
                   {% for slot in availability.get(course.id, []) %}
                     <div class="small">
-                      {{ slot.day }} {{ slot.start }}–{{ slot.end }}
+                      {{ slot.day.name }} {{ slot.start }}–{{ slot.end }}
                     </div>
                   {% else %}
                     <div class="small text-muted">No slots</div>
