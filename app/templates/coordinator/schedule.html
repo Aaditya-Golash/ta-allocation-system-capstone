@@ -180,7 +180,7 @@
 
   function renderAssignment({ student_id, day, hour }) {
     const cell = document.querySelector(
-            `.schedule-cell[data-day="${day}"][data-hour="${hour}"]`
+      `.schedule-cell[data-day="${day}"][data-hour="${hour}"]`
     );
     if (!cell) return;
     const oldBox = cell.querySelector('.scheduled');
@@ -195,17 +195,17 @@
     while (availableSlots.some(([d,h]) => d===day && h===hour-up-1)) up++;
     while (availableSlots.some(([d,h]) => d===day && h===hour+down+1)) down++;
     const span = up + down + 1,
-            height = cell.offsetHeight * span + (span - 1),
-            offsetY = -up * (cell.offsetHeight + 1);
-
-    const box = document.createElement('div');
-    box.className = 'scheduled';
-    box.dataset.id = student_id;
+          height = cell.offsetHeight * span + (span - 1),
+          offsetY = -up * (cell.offsetHeight + 1);
 
     const match = existingAssignments.find(e =>
       e.student_id == student_id && e.day == day && e.hour == hour
     );
     const status = match?.status || 'Draft';
+
+    const box = document.createElement('div');
+    box.className = `scheduled ${status.toLowerCase()}`;
+    box.dataset.id = student_id;
     box.dataset.status = status;
 
     box.textContent = document
@@ -222,7 +222,7 @@
     });
     makeDraggable(box);
 
-cell.appendChild(box);
+    cell.appendChild(box);
 
     // instead of greyOut(student_id) here, we recalc:
     updateGreyOuts();
