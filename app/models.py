@@ -70,6 +70,7 @@ class User(db.Model, UserMixin):
     student_program = db.Column(String(100))
     student_year = db.Column(Integer)
     profile_picture_data = db.Column(LargeBinary().with_variant(MEDIUMBLOB, "mysql"), nullable=True)
+    theme = db.Column(db.String(10), default='Light', nullable=False)
     created_at = db.Column(TIMESTAMP, server_default=func.now())
     active = db.Column(Boolean, default=True)
     fs_uniquifier = db.Column(db.String(64), unique=True, nullable=False)
