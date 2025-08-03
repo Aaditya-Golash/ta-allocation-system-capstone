@@ -201,9 +201,17 @@
     const box = document.createElement('div');
     box.className = 'scheduled';
     box.dataset.id = student_id;
+
+    const match = existingAssignments.find(e =>
+      e.student_id == student_id && e.day == day && e.hour == hour
+    );
+    const status = match?.status || 'Draft';
+    box.dataset.status = status;
+
     box.textContent = document
-            .querySelector(`.draggable[data-id="${student_id}"]`)
-            .textContent.trim();
+      .querySelector(`.draggable[data-id="${student_id}"]`)
+      .textContent.trim();
+
     Object.assign(box.style, {
       position: 'absolute',
       top:    `${offsetY}px`,
@@ -213,7 +221,8 @@
       zIndex: '10'
     });
     makeDraggable(box);
-    cell.appendChild(box);
+
+cell.appendChild(box);
 
     // instead of greyOut(student_id) here, we recalc:
     updateGreyOuts();
@@ -257,17 +266,25 @@
   });
 
   // allow dragging back to applicant list
-  document.getElementById('applicantList')
-          .addEventListener('dragover', e => e.preventDefault());
-  document.getElementById('applicantList')
-          .addEventListener('drop', e => {
-            e.preventDefault();
-            const id = e.dataTransfer.getData('text/plain');
-            document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(n => n.remove());
-            ungrey(id);
-            // recalc greying
-            updateGreyOuts();
-          });
+  const applicantList = document.getElementById('applicantList');
+
+  applicantList.addEventListener('dragover', e => e.preventDefault());
+
+  applicantList.addEventListener('drop', e => {
+    e.preventDefault();
+    const id = e.dataTransfer.getData('text/plain');
+
+    document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(n => {
+      const status = n.dataset.status;
+      if (status === "Accepted" || status === "Pending") {
+        return;
+      }
+      n.remove();
+      ungrey(id);
+      updateGreyOuts();
+    });
+  });
+
 
   // allow drops onto grid with conflict prevention (including multi-hour spans)
   document.querySelectorAll('.schedule-cell.droppable').forEach(cell => {
@@ -338,8 +355,7 @@
             .then(r => {
               if (r.ok) {
                 showFlash('Saved!', true);
-                // redraw persisted assignments
-                assigns.forEach(renderAssignment);
+                setTimeout(() => location.reload(), 800);
               } else {
                 showFlash('Error saving', false);
               }

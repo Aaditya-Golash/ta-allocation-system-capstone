@@ -705,7 +705,8 @@ def schedule(course_id):
             existing_assignments.append({
                 'student_id': a.student_id,
                 'day':        a.assigned_day,
-                'hour':       a.assigned_hour
+                'hour':       a.assigned_hour,
+                'status':     a.status.value
             })
         else:
             # legacy fallback: parse lab_section="D_H"
