@@ -620,11 +620,11 @@ def schedule(course_id):
         course_level = 1
     min_year = course_level + 1
 
-    declined_subquery = (
-        db.session.query(TAAssignment.id)
+    non_declined_subquery = (
+        db.session.query(TAAssignment.student_id)
         .filter(TAAssignment.course_id == course.id)
-        .filter(TAAssignment.status == AssignmentStatus.Declined)
-        .filter(TAAssignment.student_id == User.id)
+        .filter(TAAssignment.status != AssignmentStatus.Declined)
+        .subquery()
     )
 
     applications = (
@@ -633,7 +633,13 @@ def schedule(course_id):
         .outerjoin(StudentDepartmentPreference, StudentDepartmentPreference.student_id == User.id)
         .filter(TAApplication.course_id == course.id)
         .filter(User.student_year >= min_year)
-        .filter(~declined_subquery.exists())
+        .filter(
+            ~User.id.in_(
+                db.session.query(TAAssignment.student_id)
+                .filter(TAAssignment.course_id == course.id)
+                .filter(~TAAssignment.student_id.in_(non_declined_subquery))
+            )
+        )
         .all()
     )
 
@@ -1126,6 +1132,8 @@ def save_schedule(course_id):
         ).first()
 
         if assign:
+            if assign.status in [AssignmentStatus.Accepted, AssignmentStatus.Pending]:
+                continue
             assign.student_id            = sid
             assign.assigned_day          = day
             assign.assigned_hour         = hr
@@ -1153,7 +1161,8 @@ def save_schedule(course_id):
     # remove any old assignments the user cleared out
     TAAssignment.query.filter(
         TAAssignment.course_id == course_id,
-        ~TAAssignment.lab_section.in_(wanted_sections)
+        ~TAAssignment.lab_section.in_(wanted_sections),
+        TAAssignment.status == AssignmentStatus.Declined
     ).delete(synchronize_session='fetch')
 
     db.session.commit()
