@@ -72,9 +72,10 @@ class User(db.Model, UserMixin):
     student_program       = Column(String(100))
     student_year          = Column(Integer)
     profile_picture_data  = Column(LargeBinary().with_variant(MEDIUMBLOB, "mysql"), nullable=True)
+    theme                 = Column(String(10), default='Light', nullable=False)
     created_at            = Column(TIMESTAMP, server_default=func.now())
     active                = Column(Boolean, default=True)
-    fs_uniquifier         = Column(db.String(64), unique=True, nullable=False)
+    fs_uniquifier         = Column(String(64), unique=True, nullable=False)
 
     # Relationships
     roles                 = relationship("Role", secondary="user_roles", back_populates="users")

@@ -25,22 +25,12 @@
 
                 <!-- ta coordinator sidebar -->
                {% elif 'scheduler' in current_user.roles and session['current_role'] == 'scheduler' %}
-                <li>
-                    <a href="{{ url_for('ta_coordinator.dashboard') }}">
-                    <span class="icon">🏠</span><span class="label">Dashboard</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ url_for('ta_coordinator.select_course') }}">
-                    <span class="icon">📁</span><span class="label">Assignments</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ url_for('ta_coordinator.issue_board') }}">
-                    <span class="icon">❗</span><span class="label">Issue Board</span>
-                    </a>
-                </li>
+                <li><a href="{{ url_for('ta_coordinator.dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <li><a href="{{ url_for('ta_coordinator.select_course') }}"><span class="icon">📁</span><span class="label">Assignments</span></a></li>
+                <li><a href="{{ url_for('ta_coordinator.issue_board') }}"><span class="icon">❗</span><span class="label">Issue Board</span></a></li>
                 <li><a href="{{ url_for('ta_coordinator.set_dates') }}"><span class="icon">📆</span><span class="label">Dates</span></a></li>
+                <li><a href="{{ url_for('ta_coordinator.coordinator_upload') }}"><span class="icon">📤</span><span class="label">Upload</span></a></li>
+
                 <!-- instructor sidebar -->
                 {% elif 'instructor' in current_user.roles and session['current_role'] == 'instructor' %}
                 <li><a href="{{ url_for('instructors.dashboard') }}"><span class="icon">🏠</span><span class="label">Instructor Home</span></a></li>
@@ -83,7 +73,7 @@
     <div class="bottom-section">
         <ul>
             <!-- TODO replace hashtag below with settings route -->
-            <li><a href="#">  <span class="icon">⚙️</span><span class="label">Settings</span></a></li>
+            <li><a href="{{url_for('settings.settings')}}">  <span class="icon">⚙️</span><span class="label">Settings</span></a></li>
 
                             <li><a href="{{url_for('security.logout')}}" onclick="clearProfileData()"><span class="icon">↩️</span><span class="label">Logout</span></a></li>
             <li><a href="{{ url_for('support.about') }}"><span class="icon">ℹ️</span><span class="label">About</span></a></li>

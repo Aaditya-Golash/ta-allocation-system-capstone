@@ -1,7 +1,7 @@
 from sqlalchemy.sql import exists
 from glob import escape
 from operator import not_
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify, current_app
 from app.extensions import db
 from app.models import AssignmentStatus, DayOfWeek, StudentDepartmentPreference, StudentSchedule, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
 from flask_login import current_user
@@ -10,10 +10,16 @@ from sqlalchemy.orm import joinedload
 from datetime import date, datetime, time
 from app.backend.blueprints.admin.services import set_term_date, manage_term_dates
 from app.backend.blueprints.admin.admin import admin_bp
+from app.backend.blueprints.taCoordinators.services import allowed_file, cleanup_temp_file, import_courses_from_csv
 # from markupsafe import escape
 import re
 from sqlalchemy import func, case
 from flask import request as flask_request 
+
+from werkzeug.utils import secure_filename
+import os
+import pandas as pd
+import uuid
 
 # Map DayOfWeek enum members directly to 0–4
 DAY_TO_INDEX = {
@@ -138,6 +144,116 @@ def coordinator_manage_term():
     flash(f"Term: {term.name} {status} successfully.", "success")
     return redirect(request.referrer or url_for('ta_coordinator.set_dates'))
 
+
+# ==============CSV Uploads============== #
+@ta_coordinators_bp.route("/upload", methods=["GET", "POST"])
+def coordinator_upload():
+    active_terms = Term.query.order_by(Term.code).all()
+    return render_template("coordinator/upload.html", terms = active_terms)
+
+@ta_coordinators_bp.route('/upload_courses', methods=["POST"])
+def upload_courses():
+
+    if 'file' not in request.files:
+        flash('No file found in request.', 'error')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    file = request.files['file']
+
+    if file.filename == '':
+        flash('No file selected for uploading.', 'error')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    term_id = request.form.get('term_id')
+    if not term_id:
+        flash('You must select a term.', 'error')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    # this is a successful file upload: file was found in form and of the correct type
+    if file and allowed_file(file.filename):
+        
+        cleanup_temp_file(session.get('temp_filename'))
+
+        original_filename = secure_filename(file.filename)
+        unique_filename = f"{uuid.uuid4().hex}_{original_filename}"
+        filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], unique_filename)
+        file.save(filepath)
+
+        session['temp_filename'] = unique_filename
+        session['term_id'] = term_id
+
+        return redirect(url_for('ta_coordinator.preview_upload'))
+        
+    flash('File type not allowed.', 'error')
+    return redirect(url_for('ta_coordinator.coordinator_upload'))
+
+
+@ta_coordinators_bp.route('/preview_upload')
+def preview_upload():
+    temp_filename = session.get('temp_filename')
+    if not temp_filename:
+        flash('No file is currently being processed. Please upload a new one.', 'info')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], temp_filename)
+    if not os.path.exists(filepath):
+        flash('The temporary file was not found. Please upload again.', 'error')
+        session.pop('temp_filename', None)
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    term_id = session.get('term_id')
+    selected_term = Term.query.get(term_id)
+    
+    if not selected_term:
+        flash("selected term not found.", "error")
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    try:
+        data = pd.read_csv(filepath)
+        data.fillna('', inplace=True)
+
+        required_columns = [
+            'Discipline', 'Course Code', 'Section Code', 'Course Title'
+        ]
+
+        if not all(col in data.columns for col in required_columns):
+            flash(f"CSV is missing one or more required columns: {', '.join(required_columns)}", 'error')
+            cleanup_temp_file(temp_filename)
+            session.pop('temp_filename', None)
+            return redirect(url_for('ta_coordinator.coordinator_upload'))
+            
+        headers = data.columns.tolist()
+        preview_data = data.head(50).to_dict(orient='records')
+        return render_template('coordinator/upload_preview.html', headers = headers, data = preview_data, selected_term = selected_term.code)
+
+    except Exception as e:
+        flash(f'An error occurred during file read: {e}', 'error')
+        cleanup_temp_file(temp_filename)
+        session.pop('temp_filename', None)
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+
+
+@ta_coordinators_bp.route('/commit_file', methods=["POST"])
+def commit_file():
+    temp_filename = session.get('temp_filename')
+    if not temp_filename:
+        flash('Your session has expired. Please upload the file again.', 'error')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], temp_filename)
+    term_code = session.get('term_id')
+
+    try:
+        import_courses_from_csv(filepath, term_code)
+        flash('CSV data successfully processed!', 'success')
+    except ValueError as e:
+        flash(str(e), 'error')
+    finally:
+        cleanup_temp_file(temp_filename)
+        session.pop('temp_filename', None)
+    
+    return redirect(url_for('ta_coordinator.dashboard'))
 
 
 # View assignment details for a specific course, including instructor request and candidates
