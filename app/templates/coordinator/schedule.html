@@ -208,9 +208,21 @@
     box.dataset.id = student_id;
     box.dataset.status = status;
 
-    box.textContent = document
-      .querySelector(`.draggable[data-id="${student_id}"]`)
-      .textContent.trim();
+    let nameOnly = "";
+
+    const listItem = document.querySelector(`.draggable[data-id="${student_id}"]`);
+    if (listItem) {
+      const fullText = listItem.textContent.trim();
+      nameOnly = fullText.split(" — ")[0];
+    }
+
+    if (status === "Accepted") {
+      nameOnly += " — Accepted";
+    } else if (status === "Pending") {
+      nameOnly += " — Offered";
+    }
+
+    box.textContent = nameOnly;
 
     Object.assign(box.style, {
       position: 'absolute',
