@@ -610,41 +610,14 @@ def decline_offer(course_id):
     return redirect(url_for('students.candidate_home'))
 
 
-@students_bp.route('/availability', methods=['GET', 'POST'])
-def availability():
-    user_id = current_user.id
-    if request.method == 'POST':
-        selected = request.form.getlist('availability')
-        StudentAvailability.query.filter_by(user_id=user_id).delete()
-        for entry in selected:
-            day_str, time_str = entry.split('_')
-            start_t = datetime.strptime(time_str, "%H:%M").time()
-            end_t   = (datetime.combine(date.today(), start_t) + timedelta(hours=1)).time()
-
-            new_slot = StudentAvailability(
-                user_id=user_id,
-                day_of_week=day_str.capitalize(),
-                start_time=start_t,
-                end_time=end_t
-            )
-            db.session.add(new_slot)
-        db.session.commit()
-
-        notify_user(
-            user_id,
-            "Your availability has been updated.",
-            url_for('students.build_profile')
-        )
-        return redirect(url_for('students.availability'))
-
-    # For GET requests, we don't need the selected variable
-    # Get existing availability
-    existing = StudentAvailability.query.filter_by(user_id=user_id).all()
-    saved_slots = {
-        f"{entry.day_of_week.name}_{entry.start_time.strftime('%H:%M')}"
-        for entry in existing
-    }
-    return render_template('student/timetable.html', saved_slots=saved_slots)
+@students_bp.route('/view-assignments', methods=['GET', 'POST'])
+def assignments():
+    profile, availability = get_student_profile(current_user.id)
+    if not profile:
+        flash("Please complete your profile before viewing assignments.", "danger")
+        return redirect(url_for('students.build_profile'))
+    availability_dict = profile.availability or {}
+    return render_template('student/timetable.html', availability=availability_dict)
 
 
 @students_bp.route('/name/<string:name>')

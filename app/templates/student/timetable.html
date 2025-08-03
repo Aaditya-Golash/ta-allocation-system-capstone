@@ -41,23 +41,70 @@
             </div>
             {% endif %}
         </div>
+        <input type="hidden" id="availability_data" name="availability_data"
+               value='{{ availability | tojson | safe }}'>
     </div>
 </div>
-
-<!-- Hidden input to store unavailable slots data -->
-<input type="hidden" id="unavailable_data" name="unavailable_data" value="{{ saved_slots | tojson }}">
-<!-- Hidden input to store exam assignments data -->
-<input type="hidden" id="exam_assignments_data" name="exam_assignments_data" value="{{ exam_assignments | tojson }}">
-<!-- Hidden input to store GTA status -->
-<input type="hidden" id="is_gta" value="{{ is_gta | tojson | safe }}">
 
 <!-- Load external JavaScript file as module -->
 <script type="module">
 import { initializeCalendarView } from "{{ url_for('static', filename='js/timetable.js') }}";
 document.addEventListener('DOMContentLoaded', function() {
-    var isGTA = document.getElementById('is_gta').value === 'true';
-    initializeCalendarView(isGTA);
+    initializeAvailabilityCalendar();
 });
+
+// Availability Calendar Functionality
+function initializeAvailabilityCalendar() {
+    const calendarBody = document.getElementById('calendar_body');
+    const availabilityDataInput = document.getElementById('availability_data');
+    if (!calendarBody || !availabilityDataInput) return;
+
+    let availabilityData = {};
+    try {
+        const existing = availabilityDataInput.value;
+        if (existing && existing.trim() !== '' && existing !== '{}' && existing !== '[]') {
+            availabilityData = JSON.parse(existing);
+        }
+    } catch (e) {
+        availabilityData = {};
+    }
+
+    const timeSlots = [
+        '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
+        '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM',
+        '7:00 PM', '8:00 PM', '9:00 PM'
+    ];
+    const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
+
+    calendarBody.innerHTML = '';
+    timeSlots.forEach(time => {
+        const row = document.createElement('div');
+        row.className = 'calendar-row';
+
+        const timeCell = document.createElement('div');
+        timeCell.className = 'time-cell';
+        timeCell.textContent = time;
+        row.appendChild(timeCell);
+
+        days.forEach(day => {
+            const cell = document.createElement('div');
+            cell.className = 'availability-cell';
+            cell.dataset.day = day;
+            cell.dataset.time = time;
+
+            const slotKey = `${day}_${time}`;
+            if (availabilityData[slotKey]) {
+                cell.classList.add('blocked');
+            }
+
+            row.appendChild(cell);
+        });
+
+        calendarBody.appendChild(row);
+    });
+
+    availabilityDataInput.value = JSON.stringify(availabilityData);
+}
 </script>
 {% endblock %}
 
