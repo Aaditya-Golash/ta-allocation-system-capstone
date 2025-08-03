@@ -894,7 +894,54 @@ Consistent time tracking and active teamwork helped address critical issues. The
 - Finalize remaining bug fixes  
 - Prepare documentation for final submission and QA findings  
 - Continue assisting teammates with PR reviews and testing  
-- Maintain consistent Clockify tracking  
+- Maintain consistent Clockify tracking
+
+# Cycle 22: Tuesday (29/7) ~ Thursday (31/7)
+
+## Tuesday (29/7)
+
+**Timesheet**  
+**Clockify Report:** 03:40:16 – Logged via Clockify  
+
+**Current Tasks**
+- Participated in a peer testing event and gathered feedback.  
+- Attended a team meeting to discuss next steps and task distribution.  
+
+## Wednesday (30/7)
+
+**Timesheet**  
+**Clockify Report:** 00:16:41 – Logged via Clockify  
+
+**Current Tasks**
+- Added personal logs for Cycle 21.  
+## Thursday (31/7)
+
+**Timesheet**  
+**Clockify Report:** 02:01:47 – Logged via Clockify  
+
+**Current Tasks**
+- Fixed errors on existing PRs based on teammate review comments.  
+- Continued polishing homepage UI.
+
+<img width="806" height="436" alt="Screenshot 2025-08-01 at 20 02 07" src="https://github.com/user-attachments/assets/44c5817a-c694-4cff-8d3e-e8945b0e5576" />
+
+
+## Cycle 22 – Goal Review
+
+### Reflection
+This cycle was geared toward final peer testing and follow-up polish. Tuesday’s testing session offered essential feedback that shaped refinements throughout the week. Meetings helped clarify priorities and next action items. Error fixes and final UI polish made the Student Portal more stable and presentable.
+
+### Retrospective
+Time tracking remained consistent across all three days. The team demonstrated strong collaboration during and after peer testing. The homepage UI and related bugs received significant attention. As the project approaches its final phase, the team is well-positioned to deliver a stable and refined product.
+
+
+## Next Cycle Goals (Cycle 23: Friday 1/8 ~ Monday 4/8)
+- Finalize homepage UI and Student Portal responsiveness  
+- Review and close out remaining PRs  
+- Complete documentation for final QA submission  
+- Support teammates with any last-minute testing or fixes  
+- Ensure complete and accurate Clockify tracking  
+
 
 
 
@@ -909,3 +956,5 @@ Consistent time tracking and active teamwork helped address critical issues. The
 
 
  
+
+
