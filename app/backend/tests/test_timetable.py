@@ -141,15 +141,15 @@ class TestCalendarView:
         assert slots[0].day_of_week == DayOfWeek.Tuesday
         assert slots[0].start_time == create_time(10)
 
-    def test_gta_exam_schedule(self, client, gta_user, test_course, db_session):
-        """Test GTA exam schedule display"""
+    def test_gta_assignment_schedule(self, client, gta_user, test_course, db_session):
+        """Test GTA assignment schedule display"""
         # Login
         client.post('/login', data={
             'email': gta_user.email,
             'password': 'password123'
         }, follow_redirects=True)
 
-        # Create regular and exam assignments
+        # Create lab assignments
         assignments = [
             TAAssignment(
                 student_id=gta_user.id,
@@ -165,8 +165,7 @@ class TestCalendarView:
                 staff_email=gta_user.email,
                 assignment_start_date=datetime.now().date(),
                 assignment_end_date=datetime.now().date(),
-                lab_section='FINAL',
-                is_final_exam=True
+                lab_section='L02'
             )
         ]
         for assignment in assignments:
@@ -177,5 +176,4 @@ class TestCalendarView:
         response = client.get(url_for('students.availability'))
         assert response.status_code == 200
         assert b'availability-calendar' in response.data
-        assert b'calendar-legend' in response.data
-        assert b'final-exam' in response.data 
+        assert b'calendar-legend' in response.data 

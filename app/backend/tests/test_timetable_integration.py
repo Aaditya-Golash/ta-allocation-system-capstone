@@ -161,14 +161,13 @@ class TestCalendarIntegration:
                 assignment_end_date=datetime.now().date(),
                 lab_section='L01'
             ),
-            TAAssignment(  # Final exam assignment
+            TAAssignment(  # Additional lab assignment
                 student_id=setup_users['gta'].id,
                 course_id=setup_course.id,
                 staff_email=setup_users['gta'].email,
                 assignment_start_date=datetime.now().date(),
                 assignment_end_date=datetime.now().date(),
-                lab_section='FINAL',
-                is_final_exam=True
+                lab_section='L02'
             )
         ]
         for assignment in assignments:
@@ -180,7 +179,6 @@ class TestCalendarIntegration:
         assert response.status_code == 200
         assert b'availability-calendar' in response.data
         assert b'calendar-legend' in response.data
-        assert b'final-exam' in response.data
 
         # 5. Set availability around assignments
         response = client.post(url_for('students.availability'), data={

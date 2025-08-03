@@ -268,8 +268,6 @@ class TAAssignment(db.Model):
     status = Column(Enum(AssignmentStatus), default=AssignmentStatus.Pending)
     assigned_date = Column(TIMESTAMP, server_default=func.now())
 
-    is_final_exam = Column(Boolean, default=False)
-
     assigned_day = Column(db.Integer)
     assigned_hour = Column(db.Integer)
 
