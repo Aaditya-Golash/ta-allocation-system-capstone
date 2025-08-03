@@ -612,12 +612,27 @@ def decline_offer(course_id):
 
 @students_bp.route('/view-assignments', methods=['GET', 'POST'])
 def assignments():
+    # Fetch current student profile
     profile, availability = get_student_profile(current_user.id)
     if not profile:
         flash("Please complete your profile before viewing assignments.", "danger")
         return redirect(url_for('students.build_profile'))
     availability_dict = profile.availability or {}
-    return render_template('student/timetable.html', availability=availability_dict)
+    # Fetch current student assignment
+    assignments = TAAssignment.query.filter_by(student_id=current_user.id).all()
+    assigned_courses = [a.course_id for a in assignments]
+    assigned_labs = [a.lab_section for a in assignments]
+    lab_times = LabSchedule.query.filter(
+        LabSchedule.course_id.in_(assigned_courses),
+        LabSchedule.section.in_(assigned_labs)
+    ).all()
+    assignment_dict = {}
+    for t in lab_times:
+        time_str = t.start_time.strftime('%-I:%M %p')
+        day_str = t.day_of_week.name.lower()
+        slot_key = f"{day_str}_{time_str}"
+        assignment_dict[slot_key] = True
+    return render_template('student/timetable.html', availability=availability_dict, assignments=assignment_dict)
 
 
 @students_bp.route('/name/<string:name>')

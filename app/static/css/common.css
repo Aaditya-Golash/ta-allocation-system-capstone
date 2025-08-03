@@ -1975,12 +1975,7 @@ textarea {
     position: relative;
     cursor: pointer;
     transition: all 0.2s ease;
-}
-
-.availability-cell:hover {
-    background-color: #c8e6c9;
-    transform: scale(1.02);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1;
 }
 
 /* Add a subtle indicator for clickability */
@@ -1997,13 +1992,23 @@ textarea {
     transition: all 0.2s ease;
 }
 
-.availability-cell:hover::after {
-    border-color: #4caf50;
-}
-
 .availability-cell.blocked {
     background-color: #ffcdd2;
     color: #c62828;
+}
+
+.availability-cell.lab {
+    background-color: #4caf50;
+    border-bottom: none;  /* remove bottom border */
+    border-color: #4caf50; /* green border on sides and top */
+    z-index: 2; /* keep on top */
+}
+
+.availability-cell.lab-above {
+    background-color: #4caf50;
+    border-top: none;     /* remove top border */
+    border-color: #4caf50; /* green border on sides and bottom */
+    z-index: 1; /* below lab cell to avoid overlap issues */
 }
 
 /* Exam assignment styling */
