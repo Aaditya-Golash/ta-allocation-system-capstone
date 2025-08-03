@@ -1,7 +1,9 @@
+import base64
+import re
 from sqlalchemy.sql import exists
 from glob import escape
 from operator import not_
-from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify
+from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify, current_app
 from app.extensions import db
 from app.models import AssignmentStatus, DayOfWeek, StudentDepartmentPreference, StudentSchedule, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
 from flask_login import current_user
@@ -10,10 +12,16 @@ from sqlalchemy.orm import joinedload
 from datetime import date, datetime, time
 from app.backend.blueprints.admin.services import set_term_date, manage_term_dates
 from app.backend.blueprints.admin.admin import admin_bp
+from app.backend.blueprints.taCoordinators.services import allowed_file, cleanup_temp_file, import_courses_from_csv
 # from markupsafe import escape
 import re
 from sqlalchemy import func, case
 from flask import request as flask_request 
+
+from werkzeug.utils import secure_filename
+import os
+import pandas as pd
+import uuid
 
 # Map DayOfWeek enum members directly to 0–4
 DAY_TO_INDEX = {
@@ -138,6 +146,116 @@ def coordinator_manage_term():
     flash(f"Term: {term.name} {status} successfully.", "success")
     return redirect(request.referrer or url_for('ta_coordinator.set_dates'))
 
+
+# ==============CSV Uploads============== #
+@ta_coordinators_bp.route("/upload", methods=["GET", "POST"])
+def coordinator_upload():
+    active_terms = Term.query.order_by(Term.code).all()
+    return render_template("coordinator/upload.html", terms = active_terms)
+
+@ta_coordinators_bp.route('/upload_courses', methods=["POST"])
+def upload_courses():
+
+    if 'file' not in request.files:
+        flash('No file found in request.', 'error')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    file = request.files['file']
+
+    if file.filename == '':
+        flash('No file selected for uploading.', 'error')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    term_id = request.form.get('term_id')
+    if not term_id:
+        flash('You must select a term.', 'error')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    # this is a successful file upload: file was found in form and of the correct type
+    if file and allowed_file(file.filename):
+        
+        cleanup_temp_file(session.get('temp_filename'))
+
+        original_filename = secure_filename(file.filename)
+        unique_filename = f"{uuid.uuid4().hex}_{original_filename}"
+        filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], unique_filename)
+        file.save(filepath)
+
+        session['temp_filename'] = unique_filename
+        session['term_id'] = term_id
+
+        return redirect(url_for('ta_coordinator.preview_upload'))
+        
+    flash('File type not allowed.', 'error')
+    return redirect(url_for('ta_coordinator.coordinator_upload'))
+
+
+@ta_coordinators_bp.route('/preview_upload')
+def preview_upload():
+    temp_filename = session.get('temp_filename')
+    if not temp_filename:
+        flash('No file is currently being processed. Please upload a new one.', 'info')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], temp_filename)
+    if not os.path.exists(filepath):
+        flash('The temporary file was not found. Please upload again.', 'error')
+        session.pop('temp_filename', None)
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    term_id = session.get('term_id')
+    selected_term = Term.query.get(term_id)
+    
+    if not selected_term:
+        flash("selected term not found.", "error")
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    try:
+        data = pd.read_csv(filepath)
+        data.fillna('', inplace=True)
+
+        required_columns = [
+            'Discipline', 'Course Code', 'Section Code', 'Course Title'
+        ]
+
+        if not all(col in data.columns for col in required_columns):
+            flash(f"CSV is missing one or more required columns: {', '.join(required_columns)}", 'error')
+            cleanup_temp_file(temp_filename)
+            session.pop('temp_filename', None)
+            return redirect(url_for('ta_coordinator.coordinator_upload'))
+            
+        headers = data.columns.tolist()
+        preview_data = data.head(50).to_dict(orient='records')
+        return render_template('coordinator/upload_preview.html', headers = headers, data = preview_data, selected_term = selected_term.code)
+
+    except Exception as e:
+        flash(f'An error occurred during file read: {e}', 'error')
+        cleanup_temp_file(temp_filename)
+        session.pop('temp_filename', None)
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+
+
+@ta_coordinators_bp.route('/commit_file', methods=["POST"])
+def commit_file():
+    temp_filename = session.get('temp_filename')
+    if not temp_filename:
+        flash('Your session has expired. Please upload the file again.', 'error')
+        return redirect(url_for('ta_coordinator.coordinator_upload'))
+    
+    filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], temp_filename)
+    term_code = session.get('term_id')
+
+    try:
+        import_courses_from_csv(filepath, term_code)
+        flash('CSV data successfully processed!', 'success')
+    except ValueError as e:
+        flash(str(e), 'error')
+    finally:
+        cleanup_temp_file(temp_filename)
+        session.pop('temp_filename', None)
+    
+    return redirect(url_for('ta_coordinator.dashboard'))
 
 
 # View assignment details for a specific course, including instructor request and candidates
@@ -459,6 +577,8 @@ def display_year(year):
 @ta_coordinators_bp.route('/schedule/<int:course_id>')
 def schedule(course_id):
     course = Course.query.get_or_404(course_id)
+
+    # develop: filter out students below min_year and declined
     department = course.course_code[:4]
     try:
         course_level = int(course.course_code[-3])
@@ -469,7 +589,7 @@ def schedule(course_id):
     declined_subquery = (
         db.session.query(TAAssignment.id)
         .filter(TAAssignment.course_id == course.id)
-        .filter(TAAssignment.status == 'Declined')
+        .filter(TAAssignment.status == AssignmentStatus.Declined)
         .filter(TAAssignment.student_id == User.id)
     )
 
@@ -479,121 +599,101 @@ def schedule(course_id):
         .outerjoin(StudentDepartmentPreference, StudentDepartmentPreference.student_id == User.id)
         .filter(TAApplication.course_id == course.id)
         .filter(User.student_year >= min_year)
-        .filter(~exists(declined_subquery.statement))
+        .filter(~declined_subquery.exists())
         .all()
     )
 
-    seen = set()
-    grouped = {}
+    # Rebuild the flat list for “Other Applicants” sidebar
+    raw_applications = (
+        db.session.query(TAApplication, User)
+        .join(User, TAApplication.student_id == User.id)
+        .filter(TAApplication.course_id == course.id)
+        .all()
+    )
+    ta_list = [user for _, user in raw_applications]
 
+    # Group into preference lists
+    grouped = {}
     for app, student, pref in applications:
         key = (app.id, student.id)
-        if key not in grouped:
-            grouped[key] = {
-                "app": app,
-                "student": student,
-                "prefs": []
-            }
+        grouped.setdefault(key, {'app': app, 'student': student, 'prefs': []})
         if pref:
-            grouped[key]["prefs"].append(pref)
+            grouped[key]['prefs'].append(pref)
 
-    first_choices = []
-    second_choices = []
-    third_choices = []
-    no_preference = []
-
+    first_choices, second_choices, third_choices, no_preference = [], [], [], []
     for entry in grouped.values():
-        app = entry["app"]
-        student = entry["student"]
-        prefs = entry["prefs"]
-
-        matching_pref = next((p for p in prefs if p.department_code == department), None)
-
-        if matching_pref:
-            if matching_pref.rank == 1:
-                first_choices.append((app, student, matching_pref))
-            elif matching_pref.rank == 2:
-                second_choices.append((app, student, matching_pref))
-            elif matching_pref.rank == 3:
-                third_choices.append((app, student, matching_pref))
-            else:
-                no_preference.append((app, student, matching_pref))
+        app = entry['app']
+        student = entry['student']
+        prefs = entry['prefs']
+        match = next((p for p in prefs if p.department_code == department), None)
+        if match and match.rank == 1:
+            first_choices.append((app, student, match))
+        elif match and match.rank == 2:
+            second_choices.append((app, student, match))
+        elif match and match.rank == 3:
+            third_choices.append((app, student, match))
         else:
-            no_preference.append((app, student, None))
+            no_preference.append((app, student, match))
 
-
+    # Build available_slots as a set
     schedules = LabSchedule.query.filter_by(course_id=course.id).all()
     available_slots = set()
     for slot in schedules:
         di = DAY_TO_INDEX.get(slot.day_of_week)
         if di is None:
             continue
-        st = slot.start_time
-        et = slot.end_time
-        for h in range(st.hour, et.hour + (1 if et.minute > 0 else 0)):
+        for h in range(slot.start_time.hour,
+                       slot.end_time.hour + (1 if slot.end_time.minute > 0 else 0)):
             available_slots.add((di, h))
 
-    all_schedules = StudentSchedule.query.all()
+    # Load student schedules
+    all_ss = StudentSchedule.query.all()
     student_schedule_map = {}
-
-    for sched in all_schedules:
-        student_schedule_map.setdefault(sched.student_id, []).append({
-            'day': sched.day_of_week,
-            'start': sched.start_time.strftime('%H:%M'),
-            'end': sched.end_time.strftime('%H:%M')
+    for ss in all_ss:
+        student_schedule_map.setdefault(ss.student_id, []).append({
+            'day':   ss.day_of_week,  # already a string
+            'start': ss.start_time.strftime('%H:%M'),
+            'end':   ss.end_time.strftime('%H:%M')
         })
 
-    assignments = (
-        db.session.query(TAAssignment, User)
-        .join(User, TAAssignment.student_id == User.id)
-        .filter(TAAssignment.course_id == course.id)
-        .all()
-    )
-
-    existing_assignments = (
-        TAAssignment.query
-        .filter_by(course_id=course.id)
-        .filter(TAAssignment.status == AssignmentStatus.Accepted or TAAssignment.status == AssignmentStatus.Pending)
-        .all()
-    )
-
-    assignments_data = []
-    for a in existing_assignments:
-        student = User.query.get(a.student_id)
-
-        if a.assigned_day is not None and a.assigned_hour is not None:
-            assignments_data.append({
+    # Load existing assignments for UI, including both new-style and legacy lab_section
+    raw_existing = TAAssignment.query.filter_by(course_id=course.id, is_active=True).all()
+    existing_assignments = []
+    for a in raw_existing:
+        if getattr(a, 'assigned_day', None) is not None and getattr(a, 'assigned_hour', None) is not None:
+            # new-style record
+            existing_assignments.append({
                 'student_id': a.student_id,
-                'student_name': f"{student.firstname} {student.lastname}",
-                'day_index': a.assigned_day,
-                'assigned_hour': a.assigned_hour,
+                'day':        a.assigned_day,
+                'hour':       a.assigned_hour
             })
         else:
-            lab = LabSchedule.query.filter_by(course_id=a.course_id, section=a.lab_section).first()
-            if not lab:
+            # legacy fallback: parse lab_section="D_H"
+            m = re.match(r'^(\d+)_(\d+)$', (a.lab_section or ""))
+            if not m:
                 continue
-            assignments_data.append({
+            d, h = m.groups()
+            existing_assignments.append({
                 'student_id': a.student_id,
-                'student_name': f"{student.firstname} {student.lastname}",
-                'day_index': DAY_TO_INDEX.get(lab.day_of_week),
-                'assigned_hour': lab.start_time.hour,
+                'day':        int(d),
+                'hour':       int(h)
             })
-
-
 
     return render_template(
         'coordinator/schedule.html',
         course=course,
-        available_slots=available_slots,
+        applicants=ta_list,
+        available_slots=list(available_slots),
+
         first_choices=first_choices,
         second_choices=second_choices,
         third_choices=third_choices,
         no_preference=no_preference,
+
         display_year=display_year,
         student_schedules=student_schedule_map,
-        existing_assignments=assignments_data,
-        assignments=assignments
 
+        existing_assignments=existing_assignments
     )
 
 @ta_coordinators_bp.route('/applicant/<int:user_id>')
@@ -953,10 +1053,14 @@ def manage_course():
     db.session.commit()
     return redirect(url_for('ta_coordinator.terms_courses'))
 
-@ta_coordinators_bp.route('/save-assignments/<int:course_id>', methods=['POST'])
-def save_schedule_assignments(course_id):
-    data = request.get_json()
+@ta_coordinators_bp.route('/save-schedule/<int:course_id>', methods=['POST'])
+def save_schedule(course_id):
+    if not current_user.has_role('scheduler'):
+        abort(403)
 
+    data = request.get_json() or []
+
+    # build slot → lab_section mapping
     schedules = LabSchedule.query.filter_by(course_id=course_id).all()
     slot_to_section = {}
     for lab in schedules:
@@ -968,32 +1072,73 @@ def save_schedule_assignments(course_id):
         for h in range(st, et):
             slot_to_section[(di, h)] = lab.section
 
+    # collect all sections that should now exist
+    wanted_sections = {
+        slot_to_section.get((int(entry['day']), int(entry['hour'])),
+                           f"{entry['day']}_{entry['hour']}")
+        for entry in data
+    }
+
+    # upsert each assignment by slot
     for entry in data:
-        student_id = int(entry['student_id'])
-        hour = int(entry['hour'])
+        sid = int(entry['student_id'])
         day = int(entry['day'])
-        lab_section = slot_to_section.get((day, hour))
+        hr  = int(entry['hour'])
+        sec = slot_to_section.get((day, hr), f"{day}_{hr}")
 
-        lab = LabSchedule.query.filter_by(course_id=course_id, section=lab_section).first()
-        assignment_start_date = lab.term.start_date
-        assignment_end_date = lab.term.end_date
-
-        assignment = TAAssignment(
-            student_id=student_id,
+        assign = TAAssignment.query.filter_by(
             course_id=course_id,
-            lab_section=lab_section,
-            scheduler_id=current_user.id,
-            staff_email=current_user.email,
-            assignment_start_date=assignment_start_date,
-            assignment_end_date=assignment_end_date,
-            is_active=True,
-            auto_expire=False,
-            expired_by_admin=False,
-            status='Pending',
-            assigned_day=day,
-            assigned_hour=hour
-        )
-        db.session.add(assignment)
+            lab_section=sec
+        ).first()
+
+        if assign:
+            assign.student_id            = sid
+            assign.assigned_day          = day
+            assign.assigned_hour         = hr
+            assign.scheduler_id          = current_user.id
+            assign.staff_email           = current_user.email
+            assign.assignment_start_date = date.today()
+            assign.status                = 'Pending'
+        else:
+            db.session.add(TAAssignment(
+                course_id             = course_id,
+                lab_section           = sec,
+                student_id            = sid,
+                assigned_day          = day,
+                assigned_hour         = hr,
+                scheduler_id          = current_user.id,
+                staff_email           = current_user.email,
+                assignment_start_date = date.today(),
+                assignment_end_date   = date.today(),
+                is_active             = True,
+                auto_expire           = False,
+                expired_by_admin      = False,
+                status                = 'Pending'
+            ))
+
+    # remove any old assignments the user cleared out
+    TAAssignment.query.filter(
+        TAAssignment.course_id == course_id,
+        ~TAAssignment.lab_section.in_(wanted_sections)
+    ).delete(synchronize_session='fetch')
 
     db.session.commit()
-    return jsonify({"message": "Assignments saved"}), 200
+    return jsonify(success=True)
+
+
+@ta_coordinators_bp.route('/applicant/details/<int:user_id>')
+def applicant_info_details(user_id):
+    user = User.query.get_or_404(user_id)
+    pic = user.profile_picture_data or b''
+    return jsonify({
+        "id": user.id,
+        "firstname": user.firstname,
+        "lastname":  user.lastname,
+        "email":     user.email,
+        "student_number": user.student_number,
+        "student_program": user.student_program,
+        "student_year":    user.student_year,
+        "profile_picture": base64.b64encode(pic).decode('ascii'),
+        "created_at":      user.created_at.isoformat(),
+        "active":          user.active
+    })
