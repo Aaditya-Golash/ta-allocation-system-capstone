@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}413 – Request Entity Too Large{% endblock %}
+
+{% block content %}
+<div class="error-container">
+  <h1>413 – Request Entity Too Large</h1>
+  <p>Your upload exceeded the allowed size. Please upload a smaller file.</p>
+  <div class="error-actions">
+    <button onclick="history.back()" class="blue-btn">
+      ← Go Back
+    </button>
+  </div>
+</div>
+{% endblock %}
