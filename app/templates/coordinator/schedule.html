@@ -283,7 +283,7 @@
     });
 
     // draw any saved assignments
-    existingAssignments.forEach(renderAssignment);
+    existingAssignments.filter(e => e.status === "Accepted" || e.status === "Pending").forEach(renderAssignment);
 
     // recalc greying one last time
     updateGreyOuts();
