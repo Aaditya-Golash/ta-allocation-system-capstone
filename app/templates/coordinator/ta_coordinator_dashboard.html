@@ -18,6 +18,11 @@
   {% endwith %}
 
   <form method="get" class="dashboard-filters">
+    <input type="hidden" name="page_students" value="{{ page_students }}">
+    <input type="hidden" name="per_page_students" value="{{ per_page_students }}">
+    <input type="hidden" name="app_query" value="{{ request.args.get('app_query') }}">
+    <input type="hidden" name="app_status" value="{{ request.args.get('app_status') }}">
+
     <select name="status">
       <option value="all" {% if request.args.get('status') == 'all' %}selected{% endif %}>All Statuses</option>
       <option value="active" {% if request.args.get('status') == 'active' %}selected{% endif %}>Active</option>
@@ -105,7 +110,8 @@
         <ul class="pagination-list">
           {% for p in range(1, (total_courses // per_page_courses) + (1 if total_courses % per_page_courses > 0 else 0) + 1) %}
             <li class="pagination-item {% if p == page_courses %}active{% endif %}">
-              <a href="{{ url_for('ta_coordinator.dashboard', page_courses=p, page_students=page_students, query=request.args.get('query'), status=request.args.get('status')) }}">
+              <a href="{{ url_for('ta_coordinator.dashboard', page_courses=p, per_page_courses=per_page_courses, page_students=page_students, per_page_students=per_page_students, query=request.args.get('query'), status=request.args.get('status'), app_query=request.args.get('app_query'), app_status=request.args.get('app_status')) }}">
+
                 {{ p }}
               </a>
             </li>
@@ -116,6 +122,23 @@
   </div>
 
   <div class="table-container">
+    <form method="get" class="dashboard-filters">
+      <input type="hidden" name="page_courses" value="{{ page_courses }}">
+      <input type="hidden" name="per_page_courses" value="{{ per_page_courses }}">
+      <input type="hidden" name="query" value="{{ request.args.get('query') }}">
+      <input type="hidden" name="status" value="{{ request.args.get('status') }}">
+
+      <select name="app_status">
+        <option value="all" {% if request.args.get('app_status') == 'all' %}selected{% endif %}>All Statuses</option>
+        <option value="accepted" {% if request.args.get('app_status') == 'accepted' %}selected{% endif %}>Hired</option>
+        <option value="declined" {% if request.args.get('app_status') == 'declined' %}selected{% endif %}>Declined</option>
+        <option value="pending" {% if request.args.get('app_status') == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="unassigned" {% if request.args.get('app_status') == 'unassigned' %}selected{% endif %}>Unassigned</option>
+      </select>
+
+      <input type="text" name="app_query" value="{{ request.args.get('app_query', '') }}" placeholder="Search by student or course"/>
+      <button type="submit">Search</button>
+    </form>
     <h2 class="table-title">TA Applications</h2>
     <table class="data-table">
       <thead>
@@ -160,7 +183,7 @@
         <ul class="pagination-list">
           {% for p in range(1, (total_students // per_page_students) + (1 if total_students % per_page_students > 0 else 0) + 1) %}
             <li class="pagination-item {% if p == page_students %}active{% endif %}">
-              <a href="{{ url_for('ta_coordinator.dashboard', page_courses=page_courses, page_students=p, query=request.args.get('query'), status=request.args.get('status')) }}">
+              <a href="{{ url_for('ta_coordinator.dashboard', page_courses=page_courses, per_page_courses=per_page_courses, page_students=p, per_page_students=per_page_students, query=request.args.get('query'), status=request.args.get('status'), app_query=request.args.get('app_query'), app_status=request.args.get('app_status')) }}">
                 {{ p }}
               </a>
             </li>

@@ -113,6 +113,9 @@ def dashboard():
             if fulfilled_map.get(c.Course.id, {}).get('status', '').lower() == status_filter
         ]
 
+    app_query = request.args.get('app_query', '').lower().strip()
+    app_status_filter = request.args.get('app_status', 'all').lower()
+
     applications = (
         db.session.query(TAApplication, User, Course, TAAssignment)
         .join(User, TAApplication.student_id == User.id)
@@ -121,6 +124,20 @@ def dashboard():
         .filter(TAApplication.status != ApplicationStatus.Withdrawn)
         .all()
     )
+
+    if app_query:
+        applications = [
+            a for a in applications
+            if app_query in f"{a[1].firstname} {a[1].lastname}".lower()
+            or app_query in a[2].course_code.lower()
+        ]
+
+    if app_status_filter != "all":
+        applications = [
+            a for a in applications
+            if (a[3] and a[3].status and a[3].status.value.lower() == app_status_filter)
+            or (not a[3] and app_status_filter == "unassigned")
+        ]
 
     no_applications_count = (
         db.session.query(Course)
