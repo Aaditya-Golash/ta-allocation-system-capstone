@@ -113,10 +113,10 @@ def student_dashboard():
 @students_bp.route('/apply/<int:course_id>', methods=['POST'])
 def apply_to_course(course_id):
     # --- 1) Profile completeness guard ---
-    profile = StudentProfile.query.filter_by(user_id=current_user.id).first()
-    if not profile or not profile.is_complete():
-        flash('Please complete your profile before applying for any course.', 'warning')
-        return redirect(url_for('students.build_profile'))
+    # profile = StudentProfile.query.filter_by(user_id=current_user.id).first()
+    # if not profile or not profile.is_complete():
+    #     flash('Please complete your profile before applying for any course.', 'warning')
+    #     return redirect(url_for('students.build_profile'))
 
     # --- 2) Fetch course and check status ---
     course = Course.query.get_or_404(course_id)
@@ -146,7 +146,7 @@ def apply_to_course(course_id):
     notify_user(
         current_user.id,
         "Application submitted for TA position.",
-        url_for('students.student_dashboard')
+        url_for('students.candidate_home')
     )
     flash("Your application has been submitted!", "success")
     return redirect(url_for('students.candidate_home'))
@@ -550,7 +550,7 @@ def withdraw_application(application_id):
     db.session.delete(application)
     db.session.commit()
 
-    notify_user(current_user.id, "You withdrew your application.", url_for('students.student_dashboard'))
+    notify_user(current_user.id, "You withdrew your application.", url_for('students.candidate_home'))
 
     after = Notification.query.count()
    #current_app.logger.info(f"[DEBUG] Notifications after apply: {after}")
