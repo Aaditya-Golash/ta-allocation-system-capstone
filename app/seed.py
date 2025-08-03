@@ -535,6 +535,20 @@ def seed():
                 expired_by_admin=False,
                 status=AssignmentStatus.Accepted
             ),
+            TAAssignment(
+                student_id=2,
+                course_id=1,
+                scheduler_id=3,
+                admin_id=4,
+                staff_email="student103@example.com",
+                assignment_start_date=date(2025, 9, 1),
+                assignment_end_date=date(2025, 12, 15),
+                lab_section="0_9",
+                is_active=True,
+                auto_expire=False,
+                expired_by_admin=False,
+                status=AssignmentStatus.Accepted
+            ),
         ]
         db.session.add_all(ta_assignments)
         db.session.commit()
