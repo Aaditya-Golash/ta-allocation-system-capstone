@@ -147,7 +147,7 @@ def dashboard():
     page_courses = int(request.args.get('page_courses', 1))
     per_page_courses = int(request.args.get('per_page_courses', 8))
     page_students = int(request.args.get('page_students', 1))
-    per_page_students = int(request.args.get('per_page_students', 10))
+    per_page_students = int(request.args.get('per_page_students', 8))
 
     courses_paginated, total_courses = paginate(courses, page_courses, per_page_courses)
     applications_paginated, total_students = paginate(applications, page_students, per_page_students)
