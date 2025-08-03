@@ -1,23 +1,66 @@
 from app.extensions import db
 from flask import flash, abort
 import secrets
-from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview, Date)
+from app.models import (User, UserRole, Role, Course, TAApplication, TARequest, TAAssignment, TAReview, Date, ActionType, AuditLog)
 from flask_security.utils import hash_password
 from sqlalchemy.orm import aliased
-from sqlalchemy import or_, and_
+from sqlalchemy import or_, and_, func
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Vancouver")
 
 # service that returns a list of the users in the database.
 # TODO when the database connects each user to their role, this query must be updated. It must join the users table and the user_roles table and 
 # get the user role as a part of the query
 
+# ==========Audit Log==========
+ACTION_LABEL_TO_ENUM = {
+    "Account Creation": ActionType.NEW_USER,
+    "Login": ActionType.LOGIN,
+    "Account Activation": ActionType.ACTIVATE,
+    "Account Deactivation": ActionType.DEACTIVATE,
+    "Account Update": ActionType.UPDATE_ACCOUNT,
+    "Application Submission": ActionType.APPLICATION,
+    "TA Request Creation": ActionType.REQUEST,
+    "TA Request Update": ActionType.UPDATE_REQUEST,
+    "TA Allocation": ActionType.ASSIGNMENT,
+}
+
+def search_logs(query, date_from=None, date_to=None, action_label=None):
+    filters = []
+    if query:
+        users = get_users(name=query)
+        if users:
+            filters.append(AuditLog.user_id == users[0]['id'])
+        else:
+            return AuditLog.query.filter(False).order_by(AuditLog.timestamp.desc())
+
+    if date_from:
+        filters.append(AuditLog.timestamp >= date_from)
+    if date_to:
+        filters.append(AuditLog.timestamp <= date_to)
+
+    if action_label and action_label != "All Actions":
+        action_type = ACTION_LABEL_TO_ENUM.get(action_label)
+        if action_type:
+            filters.append(AuditLog.action_type == action_type)
+
+    return AuditLog.query.filter(*filters).order_by(AuditLog.timestamp.desc())
 # ==========Dates==========
 
 def set_term_date(data):
-
     year = data.get("year")  # e.g. "2025/26"
     session = data.get("session")
     term = data.get("term")
+    date_type = data.get('date_type')
+
+    if not year:
+        return False, "Year is required."
+    elif not session:
+        return False, "Session is required."
+    elif not term:
+        return False, "Term is required."
 
     # Parse the year string "2025/26"
     parts = year.split('/')
@@ -44,10 +87,22 @@ def set_term_date(data):
     ).first()
     if check_term:
         try:
-            check_term.academic_start = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
-            check_term.academic_end = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
-            check_term.application_start = datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None
-            check_term.application_end = datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None
+            if date_type == "term":
+                if data.get("term-start-date"):
+                    check_term.academic_start = datetime.strptime(data["term-start-date"], "%Y-%m-%d")
+                if data.get("term-end-date"):
+                    check_term.academic_end = datetime.strptime(data["term-end-date"], "%Y-%m-%d")
+            elif date_type == "application":
+                if data.get("student-app-start-date"):
+                    check_term.application_start = datetime.strptime(data["student-app-start-date"], "%Y-%m-%d")
+                if data.get("student-app-end-date"):
+                    check_term.application_end = datetime.strptime(data["student-app-end-date"], "%Y-%m-%d")
+            elif date_type == "ta_request":
+                if data.get("req-start-date"):
+                    check_term.ta_request_start = datetime.strptime(data["req-start-date"], "%Y-%m-%d")
+                if data.get("req-end-date"):
+                    check_term.ta_request_end = datetime.strptime(data["req-end-date"], "%Y-%m-%d")
+
             db.session.commit()
             return True, f"Term {term_name} updated successfully!"
 
@@ -56,17 +111,24 @@ def set_term_date(data):
             return False, str(e)
     else:
         try:
-            new_term = Date(
+            new_term_kwargs = dict(
                 name=term_name,
                 year=selected_year,
-                session=data.get("session"),
-                term=data.get("term"),
-                academic_start=datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None,
-                academic_end=datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None,
-                application_start=datetime.strptime(data.get("app-start-date"), "%Y-%m-%d") if data.get("app-start-date") else None,
-                application_end=datetime.strptime(data.get("app-end-date"), "%Y-%m-%d") if data.get("app-end-date") else None,
+                session=session,
+                term=term,
                 is_active=False
             )
+            if date_type == "term":
+                new_term_kwargs["academic_start"] = datetime.strptime(data.get("term-start-date"), "%Y-%m-%d") if data.get("term-start-date") else None
+                new_term_kwargs["academic_end"] = datetime.strptime(data.get("term-end-date"), "%Y-%m-%d") if data.get("term-end-date") else None
+            elif date_type == "application":
+                new_term_kwargs["application_start"] = datetime.strptime(data.get("student-app-start-date"), "%Y-%m-%d") if data.get("student-app-start-date") else None
+                new_term_kwargs["application_end"] = datetime.strptime(data.get("student-app-end-date"), "%Y-%m-%d") if data.get("student-app-end-date") else None
+            else:
+                new_term_kwargs["ta_request_start"] = datetime.strptime(data.get("req-start-date"), "%Y-%m-%d") if data.get("req-start-date") else None
+                new_term_kwargs["ta_request_end"] = datetime.strptime(data.get("req-end-date"), "%Y-%m-%d") if data.get("req-end-date") else None
+
+            new_term = Date(**new_term_kwargs)
             db.session.add(new_term)
             db.session.commit()
             return True, f"Term {term_name} saved successfully!"
@@ -95,7 +157,7 @@ def manage_term_dates(term_id):
 
 # ==========User==========
 
-def get_users(role=None, name=None):
+def get_users(role=None, name=None, status=None):
     try:
         query = (
             db.session.query(
@@ -134,6 +196,12 @@ def get_users(role=None, name=None):
                         User.lastname.ilike(last_like)  # last name match second part
                     )
                 )
+
+        if status is not None:
+            if status == "active":
+                query = query.filter(User.active == True)
+            elif status == "inactive":
+                query = query.filter(User.active == False)
 
         users_data = query.all()
 
@@ -192,7 +260,7 @@ class UserCreationError(Exception):
      pass
 
 
-def create_new_user(firstname, lastname, email, password, role, student_number=None, student_program=None, student_year=None):
+def create_new_user(firstname, lastname, email, password, selected_roles, student_number=None, student_program=None, student_year=None):
      
     if User.query.filter_by(email=email).first():
          raise UserCreationError(f"A user with the email '{email}' already exists")
@@ -204,31 +272,37 @@ def create_new_user(firstname, lastname, email, password, role, student_number=N
             email=email,
             password = hash_password(password),
             fs_uniquifier = secrets.token_hex(32)
-            # role=RoleEnum[role]
         )
 
-        if role == '1':
+        if 1 in selected_roles:
             new_user.student_number = student_number
             new_user.student_program = student_program
             new_user.student_year = student_year
 
         db.session.add(new_user)
         db.session.flush()
+        roles = []
 
-        role=Role.query.filter_by(id=int(role)).first()
-        new_user_role = UserRole(user_id=new_user.id, role_id=role.id)
-        
-        db.session.add(new_user_role)
+        for role_id in selected_roles:
+            new_user_role = UserRole(user_id=new_user.id, role_id=role_id, created_at=datetime.now(PACIFIC))
+            db.session.add(new_user_role)
+            role = Role.query.filter_by(id=role_id).first()
+            if role:
+                roles.append(role.name)
+
+        roles_str = ", ".join(roles)
+
         db.session.commit()
 
-        return new_user
+        return new_user, roles_str
     
     except Exception as e:
-         db.session.rollback()
-         raise UserCreationError(f"Could not create user due to error: {e}")
+        db.session.rollback()
+        flash(f"Error creating user: {e}", "error")
+        raise UserCreationError(f"Could not create user due to error: {e}")
 
 
-def edit_user_profile(user_id, firstname, lastname, email, role, student_program=None, student_year=None):
+def edit_user_profile(user_id, firstname, lastname, email, selected_roles, student_number=None, student_program=None, student_year=None):
     print("Entered edit_user_profile")
 
     user_to_edit = db.session.get(User, user_id)
@@ -240,20 +314,20 @@ def edit_user_profile(user_id, firstname, lastname, email, role, student_program
         user_to_edit.lastname = lastname
         user_to_edit.email = email
 
-        user_role = UserRole.query.filter_by(user_id=user_id).first()
+        UserRole.query.filter_by(user_id=user_id).delete()
 
-        if user_role.role_id != int(role):
-            user_role.role_id = int(role)
-            print("Role updated.")
+        for role_id in selected_roles:
+            new_user_role = UserRole(user_id=user_id, role_id=role_id, created_at=datetime.now(PACIFIC))
+            db.session.add(new_user_role)
 
-        if role == '1':
+        if 1 in selected_roles:
+            user_to_edit.student_number = student_number
             user_to_edit.student_program = student_program
             user_to_edit.student_year = student_year
         else:
             user_to_edit.student_program = None
             user_to_edit.student_year = None
         
-        db.session.add(user_role)
         db.session.add(user_to_edit)
         db.session.commit()
     
@@ -323,9 +397,12 @@ def remove_courses_info(course_id):
             abort(404)
     try:
         course_to_remove.is_active = False
-        request_to_deactivate.is_active = False
-        application_to_deactivate.is_active = False 
-        assignment_to_deactivate.is_active = False
+        if request_to_deactivate is not None:
+            request_to_deactivate.is_active = False
+        if application_to_deactivate is not None:
+            application_to_deactivate.is_active = False 
+        if assignment_to_deactivate is not None:
+            assignment_to_deactivate.is_active = False
         db.session.commit()
     except Exception as e:
         db.session.rollback()

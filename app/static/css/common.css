@@ -46,14 +46,6 @@ button,
     font-size: 1rem;           /* Standard font size */
     transition: background 0.2s; /* Smooth background transition */
 }
-#download-btn {
-  display: flex; 
-  justify-content: flex-end; 
-  align-items: center;
-  display: flex; 
-  justify-content: flex-end; 
-  align-items: center;
-}
 
 /* Button hover state */
 button:hover,
@@ -280,72 +272,6 @@ textarea {
     border-radius: 4px;        /* Rounded corners */
     cursor: pointer;           /* Pointer cursor */
 }
-
-/* Date-picker row layout */
-.date-row {
-    display: flex;              /* Inline layout */
-    align-items: center;        /* Vertical centering */
-    gap: 0.5rem;                /* Space between items */
-    margin-top: 1rem;           /* Space above */
-}
-.date-row input {
-    flex: 1;                /* Fill available space */
-    padding: 0.5rem;        /* Inner spacing */
-    border: 1px solid #ccc; /* Light gray border */
-    border-radius: 4px;     /* Rounded corners */
-}
-.date-row button {
-    padding: 0.5rem 1rem;      /* Inner spacing */
-    background-color: #0055a5; /* Accent blue */
-    color: white;              /* White text */
-    border: none;              /* No border */
-    border-radius: 4px;        /* Rounded corners */
-    cursor: pointer;           /* Pointer cursor */
-}
-.year-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-.year-row select input{
-  width: 150px;
-  padding: 0.5rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-#term-name{
-  width: 150px;
-  padding: 0.5rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-}
-.form-box {
-  padding: 0.5rem 1.5rem 1.5rem 1.5rem; /* top right bottom left */
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  background-color: #f9f9f9;
-  margin-top: 0.5rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-}
-#session-picker,
-#term-picker,
-#dates-table-container{
-    margin-left: 1rem;
-}
-#date-row{
-    margin-top:1rem;
-}
-#dates-second-table-container{
-    margin-top: 2rem;
-    overflow-y: scroll;
-}
-#term-actions{
-    display: inline;
-}
-
-
-
 
 /* Course list container */
 .course-container {
@@ -601,7 +527,7 @@ button:hover {
 .data-table th, .data-table td {
     padding: 0.75rem 0.75rem;
     border-bottom: 1px solid #eee;
-    text-align: left;
+    text-align: center;
 }
 
 .data-table th, .data-table .text-center {
@@ -762,7 +688,7 @@ button:hover {
   display: block;
   width: 100%;
   padding: 0.75rem 1.5rem;
-  background-color: #0055a5;
+  background-color: #002145;
   color: white;
   border: none;
   border-radius: 4px;
@@ -1261,7 +1187,7 @@ textarea {
   display: block;
   width: 100%;
   padding: 0.75rem 1.5rem;
-  background-color: #0055a5;
+  background-color: #002145;
   color: white;
   border: none;
   border-radius: 4px;
@@ -1470,6 +1396,10 @@ textarea {
 .table-container {
     overflow-x: auto;
     margin-bottom: 0.5rem;
+}
+
+.table-title{
+    margin: 0.5rem 0;
 }
 
 /* Responsive design for terms & courses */
@@ -1702,4 +1632,923 @@ textarea {
     display: flex;
     justify-content: center;
     margin-top: 1rem;
+}
+
+/* ==============================
+   BUILD PROFILE PAGE STYLES
+   ============================== */
+
+.profile-form {
+    max-width: 1200px;
+    width: 95%;
+    margin: 0 auto;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+/* Profile form sections - extending existing form-section styles */
+.profile-form .form-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.profile-form .section-title {
+    color: #002145;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e0e0e0;
+    font-size: 1.2rem;
+}
+
+/* Profile form grids - extending existing form-grid styles */
+.profile-form .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Profile form groups - extending existing form-group styles */
+.profile-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.profile-form .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.profile-form .form-group input,
+.profile-form .form-group select,
+.profile-form .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.profile-form .form-group input:focus,
+.profile-form .form-group select:focus,
+.profile-form .form-group textarea:focus {
+    outline: none;
+    border-color: #002145;
+    box-shadow: 0 0 0 2px rgba(0, 33, 69, 0.1);
+}
+
+/* Checkbox and radio styling for profile form */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.checkbox-item,
+.radio-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.checkbox-item:hover,
+.radio-item:hover {
+    background: #f0f7ff;
+    border-color: #002145;
+    box-shadow: 0 2px 4px rgba(0, 33, 69, 0.1);
+}
+
+.checkbox-item input,
+.radio-item input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    margin-top: 2px;
+    accent-color: #002145;
+    cursor: pointer;
+}
+
+.checkbox-item span,
+.radio-item span {
+    margin: 0;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+    line-height: 1.4;
+    flex: 1;
+}
+
+.checkbox-item input:checked + span,
+.radio-item input:checked + span {
+    color: #002145;
+    font-weight: 600;
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* For horizontal radio groups */
+.radio-group.horizontal {
+    flex-direction: row;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.form-hint {
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+/* Profile form actions */
+.profile-form .form-actions {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* Extend existing btn-primary for profile form */
+.profile-form .btn-primary {
+    background-color: #002145;
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.profile-form .btn-primary:hover {
+    background-color: #003366;
+}
+
+/* Full width layout when sidebar is hidden */
+.no-sidebar .main-area {
+    margin-left: 0;
+    width: 100%;
+}
+
+.no-sidebar .app-container {
+    display: block;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .profile-form {
+        width: 100%;
+        max-width: none;
+    }
+    
+    .profile-form .form-section {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .profile-form .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .radio-group.horizontal {
+        gap: 1rem;
+    }
+}
+
+
+
+/* Skills Selection Styling (Indeed-style) */
+.skills-container {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    position: relative;
+}
+
+.skills-input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.skills-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.skills-input:focus {
+    outline: none;
+    border-color: #002145;
+    box-shadow: 0 0 0 2px rgba(0, 33, 69, 0.1);
+}
+
+/* Skills Dropdown Styling */
+.skills-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.skills-dropdown-content {
+    padding: 0;
+}
+
+.skill-option {
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+    font-size: 14px;
+}
+
+.skill-option:hover {
+    background-color: #f5f5f5;
+}
+
+.skill-option:last-child {
+    border-bottom: none;
+}
+
+.skills-list {
+    min-height: 50px;
+    border: 2px dashed #ccc;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: white;
+}
+
+.skill-item {
+    display: inline-flex;
+    align-items: center;
+    background-color: #002145;
+    color: white;
+    padding: 5px 10px;
+    margin: 5px;
+    border-radius: 20px;
+    cursor: move;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+.skill-item:hover {
+    background-color: #003366;
+}
+
+.skill-text {
+    margin-right: 8px;
+}
+
+.skill-remove {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.skill-remove:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Availability Calendar Styling */
+.availability-calendar {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: 100px repeat(5, 1fr);
+    background-color: #002145;
+    color: white;
+}
+
+.time-header, .day-header {
+    padding: 12px;
+    text-align: center;
+    font-weight: bold;
+    border-right: 1px solid #003366;
+}
+
+.calendar-body {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.calendar-row {
+    display: grid;
+    grid-template-columns: 100px repeat(5, 1fr);
+    border-bottom: 1px solid #ddd;
+}
+
+.time-cell {
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-right: 1px solid #ddd;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.availability-cell {
+    padding: 10px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    background-color: #e8f5e8;
+    color: #2e7d32;
+    position: relative;
+}
+
+.availability-cell:hover {
+    background-color: #c8e6c9;
+    transform: scale(1.02);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.availability-cell.blocked {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* Add a subtle indicator for clickability */
+.availability-cell::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 90%;
+    border: 2px dashed transparent;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.availability-cell:hover::after {
+    border-color: #4caf50;
+}
+
+/* Calendar Legend Styling */
+.calendar-legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #666;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.legend-color.available {
+    background-color: #e8f5e8;
+    border-color: #4caf50;
+}
+
+.legend-color.unavailable {
+    background-color: #ffcdd2;
+    border-color: #f44336;
+}
+
+/* Course Reference Styling */
+.course-reference {
+    margin-top: 15px;
+}
+
+.course-reference-content {
+    margin-top: 15px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.course-list {
+    display: grid;
+    gap: 15px;
+}
+
+.course-item {
+    padding: 15px;
+    background-color: white;
+    border-radius: 4px;
+    border-left: 4px solid #002145;
+}
+
+.course-item h4 {
+    color: #002145;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.course-item p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Preference Ranking Styling */
+.preferences-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 15px;
+    align-items: start;
+}
+
+.preference-ranking {
+    display: grid;
+    gap: 15px;
+}
+
+.course-reference-sidebar {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.course-reference-sidebar h3 {
+    color: #002145;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 8px;
+}
+
+.section-description {
+    color: #666;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+/* File Upload Styling */
+.file-upload-container {
+    border: 2px dashed #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    background-color: #f9f9f9;
+    transition: border-color 0.2s;
+}
+
+.file-upload-container:hover {
+    border-color: #002145;
+}
+
+.file-upload-container input[type="file"] {
+    margin-bottom: 15px;
+}
+
+.file-upload-info {
+    color: #666;
+    font-size: 14px;
+}
+
+.file-upload-info p {
+    margin: 5px 0;
+}
+
+.current-file {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #e8f5e8;
+    border-radius: 4px;
+    border-left: 4px solid #4caf50;
+}
+
+.current-file p {
+    margin: 0;
+    color: #2e7d32;
+    font-size: 14px;
+}
+
+/* Responsive Design for Build Profile */
+@media (max-width: 768px) {
+    .calendar-header,
+    .calendar-row {
+        grid-template-columns: 80px repeat(5, 1fr);
+    }
+    
+    .time-header, .time-cell {
+        font-size: 12px;
+        padding: 8px 4px;
+    }
+    
+    .availability-cell {
+        padding: 8px 4px;
+        min-height: 40px;
+    }
+    
+    .skills-input-area {
+        flex-direction: column;
+    }
+    
+    .preferences-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .preference-ranking {
+        grid-template-columns: 1fr;
+    }
+    
+    .course-reference-sidebar {
+        max-height: 400px;
+    }
+}
+
+/* Schedule Conflict Instructions */
+.conflict-instructions {
+    margin: 15px 0;
+    padding: 12px;
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 4px;
+    border-left: 4px solid #f39c12;
+}
+
+.conflict-instructions p {
+    margin: 0;
+    color: #856404;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Final Exam Period Styling */
+.exam-period-info {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f0f7ff;
+    border-radius: 6px;
+    border-left: 4px solid #002145;
+}
+
+.exam-period-info h4 {
+    color: #002145;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.exam-period-info ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.exam-period-info li {
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.exam-period-info p {
+    margin: 10px 0 0 0;
+    color: #666;
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* Exam Calendar Styling */
+.exam-calendar-container {
+    max-width: 600px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: #002145;
+    color: white;
+}
+
+.calendar-nav-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.calendar-nav-btn:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+#current-month {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.calendar-grid {
+    padding: 20px;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-bottom: 10px;
+}
+
+.calendar-weekdays > div {
+    text-align: center;
+    font-weight: 600;
+    color: #666;
+    padding: 10px 5px;
+    font-size: 14px;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.calendar-day:hover:not(.available):not(.unavailable) {
+    background-color: #f0f0f0;
+}
+
+.calendar-day.other-month {
+    color: #ccc;
+    cursor: default;
+}
+
+.calendar-day.exam-period {
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+    color: #856404;
+    font-weight: 600;
+}
+
+.calendar-day.exam-period.available {
+    background-color: #d4edda !important;
+    border-color: #c3e6cb !important;
+    color: #155724 !important;
+}
+
+.calendar-day.exam-period.unavailable {
+    background-color: #f8d7da !important;
+    border-color: #f5c6cb !important;
+    color: #721c24 !important;
+}
+
+.calendar-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+}
+
+.legend-color.available {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.legend-color.unavailable {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.legend-color.exam-period {
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+}
+
+/* Responsive Design for Exam Calendar */
+@media (max-width: 768px) {
+    .exam-calendar-container {
+        margin: 10px;
+    }
+    
+    .calendar-day {
+        font-size: 12px;
+    }
+    
+    .calendar-legend {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+}
+
+/* Hide the role-error by default, only show when JS adds .show */
+#role-error {
+  color: #dc3545;
+  display: none;
+}
+
+#role-error.show {
+  display: block;
+}
+.available-slot {
+  background-color: #d0e9ff !important;
+}
+
+.conflict-slot {
+  background-color: #ffcccc !important;
+}
+
+.data-table th,
+.data-table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    margin-bottom: 1rem;
+}
+
+.form-control:focus {
+    color: #495057;
+    background-color: #fff;
+    border-color: #80bdff;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-control-file::file-selector-button {
+    padding: 0.5rem 1rem;
+    margin: -0.5rem -0.75rem;
+    margin-inline-end: 0.75rem;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 0.25rem 0 0 0.25rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.form-control-file::file-selector-button:hover {
+    background-color: #0056b3;
+}
+
+.template-link-container {
+    margin-top: -0.5rem;
+    margin-bottom: 1rem; 
+    text-align: center;   
+}
+
+.template-link {
+    font-size: 0.9rem;
+    color: #007bff;
+    text-decoration: none;
+    transition: text-decoration 0.15s ease-in-out;
+}
+
+.template-link:hover {
+    text-decoration: underline;
+}
+
+.template-link::before {
+    content: '↓';
+    display: inline-block;
+    margin-right: 0.4rem;
+    font-weight: bold;
+}
+
+.csv-instructions {
+    margin-top: -0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    border: 1px solid #ddd;
+    border-radius: 0.25rem;
+    background-color: #f9f9f9;
+}
+
+.csv-instructions summary {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    color: #555;
+}
+
+.csv-instructions[open] summary {
+    border-bottom: 1px solid #ddd;
+}
+
+.instructions-content {
+    padding: 0 1rem 0.5rem 1rem;
+}
+
+.instructions-content ul {
+    padding-left: 20px;
+    margin-bottom: 0.5rem;
+}
+
+.instructions-content li {
+    margin-bottom: 0.25rem;
 }

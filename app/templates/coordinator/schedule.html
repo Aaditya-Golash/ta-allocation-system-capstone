@@ -2,134 +2,350 @@
 {% block title %}Schedule TA – {{ course.course_code }}{% endblock %}
 
 {% block content %}
+<div id="saveBanner" class="flash-message flash-success" style="display: none; margin-bottom: 1rem;"></div>
+
 <div class="scheduler-container">
-    <aside id="applicantList" class="applicant-list">
-        <h3>Applicants</h3>
-        <ul id="applicantsUl">
-            {% for ta in applicants %}
-            <li class="draggable" data-id="{{ ta.id }}">{{ ta.firstname }} {{ ta.lastname }}</li>
-            {% endfor %}
-        </ul>
-    </aside>
+  <aside id="applicantList" class="applicant-list">
+    <h3>Applicants</h3>
+    <p>Click a student to see their schedule. Drag to assign them.</p>
 
-    <section class="schedule-grid">
-        <div class="grid-header">
-            <div></div>
-            {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday'] %}
-            <div>{{ day }}</div>
-            {% endfor %}
-        </div>
+    <!-- 1st Choice -->
+    <h4>1st Choice</h4>
+    <ul id="firstChoices" class="applicantsUl">
+      {% for app, student, pref in first_choices %}
+      <li class="draggable" data-id="{{ student.id }}">
+        {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+      </li>
+      {% endfor %}
+    </ul>
 
-        {% for hour in range(7, 21) %}
-        <div class="grid-row">
-            <div class="time-label">{{ "%02d:00" % hour }}</div>
-            {% for dow in range(5) %}
-            {% set avail = (dow, hour) in available_slots %}
-            <div
-                    class="schedule-cell droppable{% if avail %} available{% endif %}"
-                    data-day="{{ dow }}"
-                    data-hour="{{ hour }}"
-            ></div>
-            {% endfor %}
-        </div>
-        {% endfor %}
-    </section>
+    <!-- 2nd Choice -->
+    <h4 style="margin-top:1rem;">2nd Choice</h4>
+    <ul id="secondChoices" class="applicantsUl">
+      {% for app, student, pref in second_choices %}
+      <li class="draggable" data-id="{{ student.id }}">
+        {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+      </li>
+      {% endfor %}
+    </ul>
+
+    <!-- 3rd Choice -->
+    <h4 style="margin-top:1rem;">3rd Choice</h4>
+    <ul id="thirdChoices" class="applicantsUl">
+      {% for app, student, pref in third_choices %}
+      <li class="draggable" data-id="{{ student.id }}">
+        {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+      </li>
+      {% endfor %}
+    </ul>
+
+    <!-- No Preference -->
+    <h4 style="margin-top:1rem;">Other Applicants</h4>
+    <ul id="noPreference" class="applicantsUl">
+      {% for app, student, pref in no_preference %}
+      <li class="draggable" data-id="{{ student.id }}">
+        {{ student.firstname }} {{ student.lastname }} — {{ display_year(student.student_year) }} year
+      </li>
+      {% endfor %}
+    </ul>
+
+    <hr>
+  </aside>
+
+  <section class="schedule-grid">
+    <div class="grid-header">
+      <div></div>
+      {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday'] %}
+      <div>{{ day }}</div>
+      {% endfor %}
+    </div>
+    {% for hour in range(7,21) %}
+    <div class="grid-row">
+      <div class="time-label">{{ "%02d:00" % hour }}</div>
+      {% for dow in range(5) %}
+      {% set avail = (dow, hour) in available_slots %}
+      <div
+              class="schedule-cell droppable{% if avail %} available{% endif %}"
+              data-day="{{ dow }}"
+              data-hour="{{ hour }}"
+              style="position: relative;"
+      ></div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </section>
 </div>
 
 <div class="button-container" style="margin-top:1rem;">
-    <button class="btn-primary" onclick="saveSchedule()">Save Schedule</button>
+  <button class="btn-primary" onclick="saveSchedule()">Save Schedule</button>
 </div>
 
+
 <script>
-    const availableSlots = {{ available_slots|list|tojson }};
+  // Use safe so the output is valid JS arrays/objects
+  const availableSlots       = {{ available_slots|tojson|safe }};
+  const existingAssignments  = {{ existing_assignments|tojson|safe }};
+  const studentSchedules     = {{ student_schedules|tojson|safe }};
+  const saveBanner           = document.getElementById('saveBanner');
+  window.currentDragId = null;
 
-    function makeDraggable(el) {
-        el.draggable = true;
-        el.addEventListener('dragstart', e => {
-            e.dataTransfer.setData('text/plain', el.dataset.id);
-        });
+  function showFlash(text, isSuccess = true, duration = 3000) {
+    saveBanner.textContent = text;
+    saveBanner.className = 'flash-message ' + (isSuccess ? 'flash-success' : 'flash-error');
+    saveBanner.style.display = 'block';
+    clearTimeout(saveBanner._timeout);
+    saveBanner._timeout = setTimeout(() => {
+      saveBanner.style.display = 'none';
+    }, duration);
+  }
+
+  function makeDraggable(el) {
+    el.draggable = true;
+    el.addEventListener('dragstart', e => {
+      window.currentDragId = el.dataset.id;
+      e.dataTransfer.setData('text/plain', el.dataset.id);
+      highlightStudentSchedule(el.dataset.id);
+    });
+    el.addEventListener('dragend', () => {
+      window.currentDragId = null;
+    });
+  }
+
+  //recalculate who’s "fully scheduled" and grey‐out only those
+  function updateGreyOuts() {
+    const cellEl = document.querySelector('.schedule-cell');
+    if (!cellEl) return;
+    // height + 1px border
+    const cellUnit = cellEl.offsetHeight + 1;
+    const totalSlots = availableSlots.length;
+
+    document.querySelectorAll('.draggable[data-id]').forEach(li => {
+      const id = li.dataset.id;
+      // sum up how many cells this student is covering
+      let covered = 0;
+      document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(box => {
+        // box.offsetHeight may span multiple cells:
+        covered += Math.round(box.offsetHeight / cellUnit);
+      });
+      // only grey them out once they've covered *every* slot
+      if (covered >= totalSlots) {
+        li.classList.add('assigned');
+      } else {
+        li.classList.remove('assigned');
+      }
+    });
+  }
+
+  function ungrey(id) {
+    const el = document.querySelector(`.draggable[data-id="${id}"]`);
+    if (el) el.classList.remove('assigned');
+  }
+
+  function getSpan(day, hour) {
+    // mirrors the span logic from renderAssignment: expand up/down based on availableSlots
+    let up = 0, down = 0;
+    while (availableSlots.some(([d,h]) => d===day && h===hour-up-1)) up++;
+    while (availableSlots.some(([d,h]) => d===day && h===hour+down+1)) down++;
+    const hours = [];
+    for (let h = hour - up; h <= hour + down; h++) {
+      hours.push(h);
+    }
+    return hours;
+  }
+
+  function hasStudentConflict(student_id, day, hour) {
+    const slots = studentSchedules[student_id] || [];
+    for (const s of slots) {
+      const slotDay = ['Monday','Tuesday','Wednesday','Thursday','Friday'].indexOf(s.day);
+      if (slotDay !== day) continue;
+      const start = +s.start.split(':')[0];
+      const end = +s.end.split(':')[0];
+      if (hour >= start && hour < end) {
+        return { start, end };
+      }
+    }
+    return null;
+  }
+
+  function studentHasConflictInSpan(student_id, day, baseHour) {
+    const spanHours = getSpan(day, baseHour);
+    for (const h of spanHours) {
+      if (hasStudentConflict(student_id, day, h)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function renderAssignment({ student_id, day, hour }) {
+    const cell = document.querySelector(
+            `.schedule-cell[data-day="${day}"][data-hour="${hour}"]`
+    );
+    if (!cell) return;
+    const oldBox = cell.querySelector('.scheduled');
+    if (oldBox) {
+      const oldId = oldBox.dataset.id;
+      oldBox.remove();
+      ungrey(oldId);
     }
 
-    // Initialize draggables
-    document.querySelectorAll('#applicantsUl .draggable').forEach(makeDraggable);
+    // compute how many cells this block spans
+    let up = 0, down = 0;
+    while (availableSlots.some(([d,h]) => d===day && h===hour-up-1)) up++;
+    while (availableSlots.some(([d,h]) => d===day && h===hour+down+1)) down++;
+    const span = up + down + 1,
+            height = cell.offsetHeight * span + (span - 1),
+            offsetY = -up * (cell.offsetHeight + 1);
 
-    // Drop back to remove
-    const applicantList = document.getElementById('applicantList');
-    applicantList.addEventListener('dragover', e => e.preventDefault());
-    applicantList.addEventListener('drop', e => {
-        e.preventDefault();
-        const userId = e.dataTransfer.getData('text/plain');
-        document.querySelectorAll(`.scheduled[data-id="${userId}"]`)
-            .forEach(node => node.remove());
+    const box = document.createElement('div');
+    box.className = 'scheduled';
+    box.dataset.id = student_id;
+    box.textContent = document
+            .querySelector(`.draggable[data-id="${student_id}"]`)
+            .textContent.trim();
+    Object.assign(box.style, {
+      position: 'absolute',
+      top:    `${offsetY}px`,
+      height: `${height}px`,
+      lineHeight: `${cell.offsetHeight}px`,
+      width: '100%',
+      zIndex: '10'
+    });
+    makeDraggable(box);
+    cell.appendChild(box);
+
+    // instead of greyOut(student_id) here, we recalc:
+    updateGreyOuts();
+  }
+
+  function highlightStudentSchedule(id) {
+    document.querySelectorAll('.schedule-cell').forEach(c => {
+      c.classList.remove('conflict-slot','available-slot');
+    });
+    const slots = studentSchedules[id] || [];
+    slots.forEach(s => {
+      const day = ['Monday','Tuesday','Wednesday','Thursday','Friday']
+              .indexOf(s.day);
+      const start = +s.start.split(':')[0], end = +s.end.split(':')[0];
+      for (let h = start; h < end; h++) {
+        const c = document.querySelector(
+                `.schedule-cell[data-day="${day}"][data-hour="${h}"]`
+        );
+        if (!c) continue;
+        c.classList.add(
+                availableSlots.some(([d,hh]) => d===day && hh===h)
+                        ? 'conflict-slot'
+                        : 'available-slot'
+        );
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // make sidebar names draggable
+    document.querySelectorAll('.draggable').forEach(makeDraggable);
+    document.querySelectorAll('.draggable').forEach(el => {
+      el.addEventListener('click', () => highlightStudentSchedule(el.dataset.id));
     });
 
-    // Handle drops into grid
-    document.querySelectorAll('.schedule-cell.droppable').forEach(cell => {
-        cell.addEventListener('dragover', e => {
-            if (cell.classList.contains('available')) {
-                e.preventDefault();
-                cell.classList.add('drag-over');
-            }
-        });
-        cell.addEventListener('dragleave', () => {
-            cell.classList.remove('drag-over');
-        });
-        cell.addEventListener('drop', e => {
+    // draw any saved assignments
+    existingAssignments.forEach(renderAssignment);
+
+    // recalc greying one last time
+    updateGreyOuts();
+  });
+
+  // allow dragging back to applicant list
+  document.getElementById('applicantList')
+          .addEventListener('dragover', e => e.preventDefault());
+  document.getElementById('applicantList')
+          .addEventListener('drop', e => {
             e.preventDefault();
-            cell.classList.remove('drag-over');
-            if (!cell.classList.contains('available')) return;
+            const id = e.dataTransfer.getData('text/plain');
+            document.querySelectorAll(`.scheduled[data-id="${id}"]`).forEach(n => n.remove());
+            ungrey(id);
+            // recalc greying
+            updateGreyOuts();
+          });
 
-            const userId = e.dataTransfer.getData('text/plain');
-            const day    = parseInt(cell.dataset.day, 10);
-            const hour0  = parseInt(cell.dataset.hour, 10);
+  // allow drops onto grid with conflict prevention (including multi-hour spans)
+  document.querySelectorAll('.schedule-cell.droppable').forEach(cell => {
+    cell.addEventListener('dragover', e => {
+      const d = +cell.dataset.day;
+      const h = +cell.dataset.hour;
 
-            // remove any previous placement
-            document.querySelectorAll(`.scheduled[data-id="${userId}"]`)
-                .forEach(old => old.remove());
+      if (window.currentDragId) {
+        if (studentHasConflictInSpan(window.currentDragId, d, h)) {
+          return; // disallow drop silently, no red outline
+        }
+      }
 
-            // determine span length
-            let span = 0;
-            while (
-                availableSlots.some(([d,h]) => d === day && h === hour0 + span)
-                ) {
-                span++;
-            }
-
-            // clear out any old boxes in the span, but leave the "available" class intact
-            for (let i = 0; i < span; i++) {
-                const h      = hour0 + i;
-                const target = document.querySelector(
-                    `.schedule-cell[data-day="${day}"][data-hour="${h}"]`
-                );
-                if (target) target.innerHTML = '';
-            }
-
-            // only append the box in the first cell
-            const firstCell = document.querySelector(
-                `.schedule-cell[data-day="${day}"][data-hour="${hour0}"]`
-            );
-            const orig = document.querySelector(`.draggable[data-id="${userId}"]`);
-            const box  = document.createElement('div');
-            box.classList.add('scheduled');
-            box.dataset.id  = userId;
-            box.textContent = orig.textContent.trim();
-            makeDraggable(box);
-            firstCell.appendChild(box);
-        });
+      if (cell.classList.contains('available')) {
+        e.preventDefault(); // allow drop only if no conflict in span
+      }
     });
 
-    function saveSchedule() {
-        const assignments = [];
-        document.querySelectorAll('.scheduled').forEach(el => {
-            const cell = el.parentNode;
-            assignments.push({
-                student_id: el.dataset.id,
-                day:        cell.dataset.day,
-                hour:       cell.dataset.hour
-            });
-        });
-        console.log('Assignments to save:', assignments);
-        alert('See console for assignments.');
+    cell.addEventListener('dragleave', () => {
+      // no visual change needed here
+    });
+
+    cell.addEventListener('drop', e => {
+      e.preventDefault();
+      if (!cell.classList.contains('available')) return;
+      const id = e.dataTransfer.getData('text/plain'),
+              d  = +cell.dataset.day,
+              h  = +cell.dataset.hour;
+      if (cell.querySelector(`.scheduled[data-id="${id}"]`)) return;
+
+      if (studentHasConflictInSpan(id, d, h)) {
+        return;
+      }
+
+      renderAssignment({ student_id: id, day: d, hour: h });
+    });
+  });
+
+  function saveSchedule() {
+    const assigns = [], conflicts = [];
+    document.querySelectorAll('.scheduled').forEach(el => {
+      const c = el.closest('.schedule-cell'),
+              id = el.dataset.id,
+              day = +c.dataset.day,
+              hr  = +c.dataset.hour;
+
+      // check span conflicts for this assignment block
+      if (studentHasConflictInSpan(id, day, hr)) {
+        conflicts.push(`${el.textContent.trim()} (personal schedule overlap)`);
+      }
+
+      if (c.classList.contains('conflict-slot')) {
+        conflicts.push(el.textContent.trim());
+      }
+      assigns.push({ student_id: id, day, hour: hr });
+    });
+
+    if (conflicts.length) {
+      showFlash('Cannot save – conflicts: ' + [...new Set(conflicts)].join(', '), false);
+      return;
     }
+
+    fetch(`/coordinator/save-schedule/{{ course.id }}`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(assigns)
+    })
+            .then(r => {
+              if (r.ok) {
+                showFlash('Saved!', true);
+                // redraw persisted assignments
+                assigns.forEach(renderAssignment);
+              } else {
+                showFlash('Error saving', false);
+              }
+            })
+            .catch(() => {
+              showFlash('Error saving schedule.', false);
+            });
+  }
 </script>
 {% endblock %}

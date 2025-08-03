@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Display Flashed Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message flash-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+<h2 class="section-title" id="upload-title">Upload Courses & Assignments</h2>
+
+<div class="form-container" style="width:400px; margin:2rem auto;">
+    <h2 class="form-title">Upload Courses</h2>
+    <form method="POST" action="{{ url_for('ta_coordinator.upload_courses') }}" enctype="multipart/form-data">
+        <div class="form-group">
+            <label class="form-label">Courses csv</label>
+            <div>
+                <input type="file" name="file" accept=".csv" class="form-control form-select">
+            </div>
+
+            <details class="csv-instructions">
+                <summary>Click to view expected CSV format</summary>
+                <div class="instructions-content">
+                    <p>Please ensure your CSV file lists labs and tutorials after the main course, and ensure that the following columns are in this order:</p>
+                    <ul>
+                        <li><strong>Discipline:</strong><br>"COSC_O", "MATH_O", "STAT_O", "PHYS_O" accepted</li>
+                        <li><strong>Course Code:</strong><br> e.g., "304", "101"</li>
+                        <li><strong>Section Code:</strong><br> e.g., "001", "L01", "T01", "XM"</li>
+                        <li><strong>Course Title:</strong><br> e.g., "Introduction to Databases"</li>
+                        <li><strong>Instructor:</strong><br> Not Required. Full name, e.g., "John Doe"</li>
+                        <li><strong>Days:</strong><br> Not Required. Use "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" <br> Multiple days e.g., "Mon Tue" or "Mon Tue Thu"</li>
+                        <li><strong>Times:</strong><br> Not Required. e.g., "11:30 a.m. - 3:30 p.m."</li>
+                        <li><strong>Assigned Tas:</strong><br> Not Required. Provide student IDs. e.g., "12345678" <br> For multiple TAs e.g., "(11111111|22222222)"</li>
+                    </ul>
+                </div>
+            </details>
+
+            <div class="template-link-container">
+                <a href="{{ url_for('static', filename='csv_templates/courses_template.csv') }}" class="template-link" download>Download CSV Template</a>
+            </div>
+            <select name="term_id" id="term_select" class="form-select" required>
+                <option value=""> -- Please select a term --</option>
+                {% for term in terms %}
+                    <option value="{{ term.code }}"> {{ term.code }} </option>
+                {% endfor %}
+            </select>
+            <div>
+                <input type="hidden" name="filename" value="{{ temp_filename}}">
+                <button type="submit" class="submit-button">Preview Upload</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+  
+</script>
+
+{% endblock %}
