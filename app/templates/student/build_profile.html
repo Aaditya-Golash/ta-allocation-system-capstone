@@ -534,8 +534,11 @@ function initializeExamCalendar() {
                     dayElement.classList.add('exam-period');
                     if (examAvailabilityData.includes(iso)) {
                         dayElement.classList.add('available');
+                    } else {
+                        dayElement.classList.add('unavailable');
                     }
                 }
+
 
                 dayElement.addEventListener('click', function () {
                     if (!isExamPeriod) return;
