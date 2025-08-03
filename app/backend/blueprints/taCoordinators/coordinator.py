@@ -643,6 +643,17 @@ def schedule(course_id):
         .all()
     )
 
+    requested_names = []
+    request_record = TARequest.query.filter_by(course_id=course.id).first()
+    if request_record:
+        response = InstructorRequestResponse.query.filter_by(request_id=request_record.id).first()
+        if response:
+            raw = response.r_responses_details.get("preferred_students")
+            if isinstance(raw, str):
+                requested_names = [name.strip() for name in raw.split(",") if name.strip()]
+            elif isinstance(raw, list):
+                requested_names = raw
+
     # Rebuild the flat list for “Other Applicants” sidebar
     raw_applications = (
         db.session.query(TAApplication, User)
@@ -734,7 +745,8 @@ def schedule(course_id):
         display_year=display_year,
         student_schedules=student_schedule_map,
 
-        existing_assignments=existing_assignments
+        existing_assignments=existing_assignments,
+        requested_names=requested_names
     )
 
 @ta_coordinators_bp.route('/applicant/<int:user_id>')

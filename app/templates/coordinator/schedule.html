@@ -10,6 +10,18 @@
     <h3>Applicants</h3>
     <p>Click a student to see their schedule. Drag to assign them.</p>
 
+    <!-- Instructor Requested -->
+    {% if requested_names %}
+      <h4>Instructor Requested</h4>
+      <ul style="list-style-type: disc; padding-left: 0.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">
+        {% for name in requested_names %}
+          <li style="all: unset; display: list-item; list-style-type: disc; margin-left: 1rem; font-style: italic; color: #555;">
+            {{ name }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
     <!-- 1st Choice -->
     <h4>1st Choice</h4>
     <ul id="firstChoices" class="applicantsUl">
