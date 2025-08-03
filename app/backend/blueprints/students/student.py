@@ -112,35 +112,44 @@ def student_dashboard():
 #     return redirect(url_for('students.candidate_home'))
 @students_bp.route('/apply/<int:course_id>', methods=['POST'])
 def apply_to_course(course_id):
-    student_id = current_user.id
-    course     = Course.query.get_or_404(course_id)
+    # --- 1) Profile completeness guard ---
+    profile = StudentProfile.query.filter_by(user_id=current_user.id).first()
+    if not profile or not profile.is_complete():
+        flash('Please complete your profile before applying for any course.', 'warning')
+        return redirect(url_for('students.build_profile'))
+
+    # --- 2) Fetch course and check status ---
+    course = Course.query.get_or_404(course_id)
     if not course.is_active:
         return "This course is no longer accepting applications.", 403
 
-    # Prevent double-submits
-    if TAApplication.query.filter_by(student_id=student_id, course_id=course_id).first():
+    # --- 3) Prevent duplicate applications ---
+    existing = TAApplication.query.filter_by(
+        student_id=current_user.id,
+        course_id=course_id
+    ).first()
+    if existing:
         flash("You’ve already applied to this course.", "info")
         return redirect(url_for('students.candidate_home'))
 
-    # Create the application (no profile required here)
-    new_application = TAApplication(
-        student_id       = student_id,
+    # --- 4) Create and save the new application ---
+    new_app = TAApplication(
+        student_id       = current_user.id,
         course_id        = course_id,
         status           = ApplicationStatus.Pending,
         application_date = datetime.utcnow(),
     )
-    db.session.add(new_application)
+    db.session.add(new_app)
     db.session.commit()
 
+    # --- 5) Notify and redirect ---
     notify_user(
         current_user.id,
         "Application submitted for TA position.",
         url_for('students.student_dashboard')
     )
-
     flash("Your application has been submitted!", "success")
     return redirect(url_for('students.candidate_home'))
-
 
 @students_bp.route('/position/<int:course_id>')
 def view_position(course_id):
@@ -416,8 +425,51 @@ def build_profile():
         }
         is_editing = True
     else:
-        profile = {'availability': {}}
-        is_editing = False
+        profile = {
+            # personal & academic (fallbacks can be blank or pull from user)
+            'name':                    '',
+            'email':                   current_user.email,
+            'student_number':          '',
+            'employee_id':             '',
+            'year_of_study':           '',
+            'program':                 '',
+            'degree':                  '',
+            'faculty':                 '',
+
+            # preferences
+            'first_preference':        '',
+            'second_preference':       '',
+            'third_preference':        '',
+
+            # experience & skills
+            'previous_ta_experience':  '',
+            'skills_qualifications':   '',
+
+            # position info
+            'position_type':           '',
+            'term_applying':           '',
+            'hours_per_week':          '',
+
+            # status radios
+            'resides_in_kelowna':      '',
+            'residence_status':        '',
+            'full_time_student':       '',
+
+            # other positions
+            'other_positions':         '',
+            'other_positions_description': '',
+
+            # weekly availability
+            'availability':            {},
+
+            # final exam availability
+            'final_exam_availability': '',    # must match template key
+            'exam_period_details':     [],    # must match template key
+
+            # transcript
+            'transcript_filename':     '',
+        }
+    is_editing = False
 
     # Get distinct terms from the Course table for dropdown
     # terms = db.session.query(Course.term).distinct().order_by(Course.term.desc()).all()

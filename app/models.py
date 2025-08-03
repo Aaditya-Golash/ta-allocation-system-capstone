@@ -441,6 +441,33 @@ class StudentProfile(db.Model):
     updated_at           = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now())
 
     user                 = relationship("User", back_populates="student_profile")
+    
+    def is_complete(self):
+        """
+        Returns True only if all required fields have been filled in.
+        """
+        # Trim strings to catch fields filled with only whitespace
+        name    = (self.name or "").strip()
+        student = (self.student_number or "").strip()
+        year    = self.year_of_study
+        prog    = (self.program or "").strip()
+        degree  = self.degree
+        faculty = self.faculty
+
+        # Pull preferences out of the JSON blob
+        prefs  = self.course_pref or {}
+        first  = prefs.get("first_preference")
+        second = prefs.get("second_preference")
+        third  = prefs.get("third_preference")
+
+        # Availability should be a non-empty JSON object/array
+        avail = bool(self.availability)
+
+        required = [
+            name, student, year, prog, degree, faculty,
+            first, second, third, avail
+        ]
+        return all(required)
 
 
 class StudentAvailability(db.Model):

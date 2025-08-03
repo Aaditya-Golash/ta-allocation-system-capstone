@@ -3,410 +3,351 @@
 {% block title %}Profile{% endblock %}
 
 {% block content %}
-<div class="dashboard-container">
+<div class="student-portal">
+  {# Flash messages #}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="dashboard-container">
     <h1 class="page-title" id="profile-title">Build Your Profile</h1>
     <p class="subtitle" id="profile-subtitle">Complete your profile to start applying for TA positions</p>
 
     <form method="POST" action="{{ url_for('students.submit_profile') }}" class="profile-form" enctype="multipart/form-data">
-    
-
-        
-        <!-- Personal Information Section -->
-        <div class="form-section">
-            <h2 class="section-title">Personal Information</h2>
-            
-            <div class="form-grid">
-                <div class="form-group">
-                    <label for="name">Name *</label>
-                    <input type="text" id="name" name="name" value="{{ user.firstname + ' ' + user.lastname if user.firstname and user.lastname else '' }}" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email">Email *</label>
-                    <input type="email" id="email" name="email" value="{{ user.email }}" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="student_number">Student Number *</label>
-                    <input type="text" id="student_number" name="student_number" value="{{ user.student_number or '' }}" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="employee_id">Employee ID (if previously worked at UBCO)</label>
-                    <input type="text" id="employee_id" name="employee_id" value="">
-                </div>
-            </div>
+      <!-- Personal Information Section -->
+      <div class="form-section">
+        <h2 class="section-title">Personal Information</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Name *</label>
+            <input type="text" id="name" name="name"
+                   value="{{ profile.name or (user.firstname ~ ' ' ~ user.lastname) }}"
+                   required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email"
+                   value="{{ profile.email or user.email }}"
+                   required>
+          </div>
+          <div class="form-group">
+            <label for="student_number">Student Number *</label>
+            <input type="text" id="student_number" name="student_number"
+                   value="{{ profile.student_number or user.student_number or '' }}"
+                   required>
+          </div>
+          <div class="form-group">
+            <label for="employee_id">Employee ID (if previously worked at UBCO)</label>
+            <input type="text" id="employee_id" name="employee_id"
+                   value="{{ profile.employee_id or '' }}">
+          </div>
         </div>
+      </div>
 
-        <!-- Academic Information Section -->
-        <div class="form-section">
-            <h2 class="section-title">Academic Information</h2>
-            
-            <div class="form-grid">
-                <div class="form-group">
-                    <label for="year_of_study">Year of Study *</label>
-                    <select id="year_of_study" name="year_of_study" required>
-                        <option value="">Select Year</option>
-                        <option value="1" {% if user.student_year|string == '1' %}selected{% endif %}>1st Year</option>
-                        <option value="2" {% if user.student_year|string == '2' %}selected{% endif %}>2nd Year</option>
-                        <option value="3" {% if user.student_year|string == '3' %}selected{% endif %}>3rd Year</option>
-                        <option value="4" {% if user.student_year|string == '4' %}selected{% endif %}>4th Year</option>
-                        <option value="5+" {% if user.student_year|string == '5' %}selected{% endif %}>5+ Year</option>
-                        <option value="Graduate" {% if user.student_year == 'Graduate' %}selected{% endif %}>Graduate Student</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="program">Program *</label>
-                    <input type="text" id="program" name="program" value="{{ user.student_program or '' }}" placeholder="e.g., Computer Science" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="degree">Degree *</label>
-                    <select id="degree" name="degree" required>
-                        <option value="">Select Degree</option>
-                        <option value="Bachelor">Bachelor's</option>
-                        <option value="Master">Master's</option>
-                        <option value="PhD">PhD</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="faculty">Faculty *</label>
-                    <select id="faculty" name="faculty" required>
-                        <option value="">Select Faculty</option>
-                        <option value="Science">Faculty of Science</option>
-                        <option value="Arts">Faculty of Arts</option>
-                        <option value="Engineering">Faculty of Engineering</option>
-                        <option value="Business">Faculty of Business</option>
-                        <option value="Education">Faculty of Education</option>
-                        <option value="Health">Faculty of Health and Social Development</option>
-                    </select>
-                </div>
-            </div>
+      <!-- Academic Information Section -->
+      <div class="form-section">
+        <h2 class="section-title">Academic Information</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="year_of_study">Year of Study *</label>
+            <select id="year_of_study" name="year_of_study" required>
+              <option value="">Select Year</option>
+              <option value="1" {% if profile.year_of_study|string == '1'
+                    or (not profile.year_of_study and user.student_year|string == '1') %}
+                  selected{% endif %}>1st Year</option>
+              <option value="2" {% if profile.year_of_study|string == '2'
+                    or (not profile.year_of_study and user.student_year|string == '2') %}
+                  selected{% endif %}>2nd Year</option>
+              <option value="3" {% if profile.year_of_study|string == '3'
+                    or (not profile.year_of_study and user.student_year|string == '3') %}
+                  selected{% endif %}>3rd Year</option>
+              <option value="4" {% if profile.year_of_study|string == '4'
+                    or (not profile.year_of_study and user.student_year|string == '4') %}
+                  selected{% endif %}>4th Year</option>
+              <option value="5+" {% if profile.year_of_study == '5+'
+                    or (not profile.year_of_study and user.student_year|string == '5') %}
+                  selected{% endif %}>5+ Year</option>
+              <option value="Graduate" {% if profile.year_of_study == 'Graduate'
+                    or (not profile.year_of_study and user.student_year == 'Graduate') %}
+                  selected{% endif %}>Graduate Student</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="program">Program *</label>
+            <input type="text" id="program" name="program"
+                   value="{{ profile.program or user.student_program or '' }}"
+                   placeholder="e.g., Computer Science" required>
+          </div>
+          <div class="form-group">
+            <label for="degree">Degree *</label>
+            <select id="degree" name="degree" required>
+              <option value="">Select Degree</option>
+              <option value="Bachelor" {% if profile.degree == 'Bachelor' %}selected{% endif %}>Bachelor's</option>
+              <option value="Master" {% if profile.degree == 'Master' %}selected{% endif %}>Master's</option>
+              <option value="PhD" {% if profile.degree == 'PhD' %}selected{% endif %}>PhD</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="faculty">Faculty *</label>
+            <select id="faculty" name="faculty" required>
+              <option value="">Select Faculty</option>
+              <option value="Science" {% if profile.faculty == 'Science' %}selected{% endif %}>Faculty of Science</option>
+              <option value="Arts" {% if profile.faculty == 'Arts' %}selected{% endif %}>Faculty of Arts</option>
+              <option value="Engineering" {% if profile.faculty == 'Engineering' %}selected{% endif %}>Faculty of Engineering</option>
+              <option value="Business" {% if profile.faculty == 'Business' %}selected{% endif %}>Faculty of Business</option>
+              <option value="Education" {% if profile.faculty == 'Education' %}selected{% endif %}>Faculty of Education</option>
+              <option value="Health" {% if profile.faculty == 'Health' %}selected{% endif %}>Faculty of Health and Social Development</option>
+            </select>
+          </div>
         </div>
+      </div>
 
-        <!-- Course Preferences Ranking Section -->
-        <div class="form-section">
-            <h2 class="section-title">Course Preferences Ranking</h2>
-            <p class="section-description">Please rank your top 3 subject preferences in order of preference:</p>
-            
-            <div class="preferences-container">
-                <div class="preference-ranking">
-                    <div class="form-group">
-                        <label for="first_preference">First Preference *</label>
-                        <select id="first_preference" name="first_preference" required>
-                            <option value="">Select First Preference</option>
-                            <option value="ASTR" {% if profile.first_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
-                            <option value="COSC" {% if profile.first_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
-                            <option value="MATH" {% if profile.first_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
-                            <option value="STAT" {% if profile.first_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
-                            <option value="PHYS" {% if profile.first_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
-                            <option value="DATA" {% if profile.first_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="second_preference">Second Preference *</label>
-                        <select id="second_preference" name="second_preference" required>
-                            <option value="">Select Second Preference</option>
-                            <option value="ASTR" {% if profile.second_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
-                            <option value="COSC" {% if profile.second_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
-                            <option value="MATH" {% if profile.second_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
-                            <option value="STAT" {% if profile.second_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
-                            <option value="PHYS" {% if profile.second_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
-                            <option value="DATA" {% if profile.second_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="third_preference">Third Preference *</label>
-                        <select id="third_preference" name="third_preference" required>
-                            <option value="">Select Third Preference</option>
-                            <option value="ASTR" {% if profile.third_preference == 'ASTR' %}selected{% endif %}>ASTR - Astronomy</option>
-                            <option value="COSC" {% if profile.third_preference == 'COSC' %}selected{% endif %}>COSC - Computer Science</option>
-                            <option value="MATH" {% if profile.third_preference == 'MATH' %}selected{% endif %}>MATH - Mathematics</option>
-                            <option value="STAT" {% if profile.third_preference == 'STAT' %}selected{% endif %}>STAT - Statistics</option>
-                            <option value="PHYS" {% if profile.third_preference == 'PHYS' %}selected{% endif %}>PHYS - Physics</option>
-                            <option value="DATA" {% if profile.third_preference == 'DATA' %}selected{% endif %}>DATA - Data Science</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="course-reference-sidebar">
-                    <h3>Course Descriptions</h3>
-                    <div class="course-list">
-                        <div class="course-item">
-                            <h4>ASTR - Astronomy</h4>
-                            <p>Courses in astronomy and astrophysics, including observational astronomy, stellar evolution, and cosmology. Example courses: ASTR 101 (Introduction to Astronomy), ASTR 201 (Observational Astronomy), ASTR 301 (Stellar Astrophysics).</p>
-                        </div>
-                        <div class="course-item">
-                            <h4>COSC - Computer Science</h4>
-                            <p>Programming, algorithms, data structures, software engineering, and computer systems. Example courses: COSC 101 (Intro to Programming), COSC 121 (Intro to Programming II), COSC 222 (Data Structures), COSC 304 (Intro to Databases), COSC 310 (Software Engineering).</p>
-                        </div>
-                        <div class="course-item">
-                            <h4>MATH - Mathematics</h4>
-                            <p>Calculus, linear algebra, differential equations, discrete mathematics, and mathematical analysis. Example courses: MATH 100 (Calculus I), MATH 101 (Calculus II), MATH 200 (Linear Algebra), MATH 221 (Discrete Mathematics), MATH 300 (Differential Equations).</p>
-                        </div>
-                        <div class="course-item">
-                            <h4>STAT - Statistics</h4>
-                            <p>Probability theory, statistical inference, regression analysis, and experimental design. Example courses: STAT 230 (Intro to Probability), STAT 251 (Intro to Statistics), STAT 302 (Regression Analysis), STAT 401 (Statistical Inference), STAT 450 (Experimental Design.</p>
-                        </div>
-                        <div class="course-item">
-                            <h4>PHYS - Physics</h4>
-                            <p>Classical mechanics, electromagnetism, quantum physics, thermodynamics, and modern physics. Example courses: PHYS 111 (Mechanics), PHYS 112 (Electricity and Magnetism), PHYS 200 (Modern Physics), PHYS 301 (Quantum Mechanics), PHYS 302 (Thermodynamics).</p>
-                        </div>
-                        <div class="course-item">
-                            <h4>DATA - Data Science</h4>
-                            <p>Data analysis, machine learning, statistical computing, and data visualization techniques. Example courses: DATA 201 (Data Analysis), DATA 301 (Machine Learning), DATA 401 (Statistical Computing), DATA 450 (Data Visualization), DATA 500 (Advanced Data Science).</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Experience and Qualifications Section -->
-        <div class="form-section">
-            <h2 class="section-title">Experience & Qualifications</h2>
-            
+      <!-- Course Preferences Ranking Section -->
+      <div class="form-section">
+        <h2 class="section-title">Course Preferences Ranking</h2>
+        <p class="section-description">Please rank your top 3 subject preferences in order of preference:</p>
+        <div class="preferences-container">
+          <div class="preference-ranking">
+            {% for pref, label in [('first_preference','First'),('second_preference','Second'),('third_preference','Third')] %}
             <div class="form-group">
-                <label for="previous_ta_experience">Previous TA Experience</label>
-                <textarea id="previous_ta_experience" name="previous_ta_experience" rows="4" 
-                          placeholder="Describe any previous teaching assistant or tutoring experience..."></textarea>
+              <label for="{{ pref }}">{{ label }} Preference *</label>
+              <select id="{{ pref }}" name="{{ pref }}" required>
+                <option value="">Select {{ label }} Preference</option>
+                {% for code,name in [('ASTR','Astronomy'),('COSC','Computer Science'),('MATH','Mathematics'),('STAT','Statistics'),('PHYS','Physics'),('DATA','Data Science')] %}
+                <option value="{{ code }}" {% if profile[pref] == code %}selected{% endif %}>{{ code }} – {{ name }}</option>
+                {% endfor %}
+              </select>
             </div>
-            
-            <!-- Simplified Skills Selection Section -->
-            <div class="form-group">
-                <label for="skills_qualifications">Skills / Qualifications</label>
-                <input
-                    type="text"
-                    id="skills_qualifications"
-                    name="skills_qualifications"
-                    placeholder="e.g. Python, Teaching, Communication"
-                    value="{{ profile.skills_qualifications or '' }}"
-                >
-                <small class="form-hint">List your skills separated by commas.</small>
+            {% endfor %}
+          </div>
+          <div class="course-reference-sidebar">
+            <h3>Course Descriptions</h3>
+            <div class="course-list">
+              {% set descriptions = {
+                'ASTR': 'Courses in astronomy and astrophysics, including observational astronomy, stellar evolution, and cosmology. Example: ASTR 101, ASTR 201, ASTR 301.',
+                'COSC': 'Programming, algorithms, data structures, software engineering, and computer systems. Example: COSC 101, COSC 121, COSC 222, COSC 304, COSC 310.',
+                'MATH': 'Calculus, linear algebra, differential equations, discrete mathematics. Example: MATH 100, MATH 101, MATH 200, MATH 221, MATH 300.',
+                'STAT': 'Probability theory, statistical inference, regression analysis, experimental design. Example: STAT 230, STAT 251, STAT 302, STAT 401, STAT 450.',
+                'PHYS': 'Classical mechanics, electromagnetism, quantum physics, thermodynamics. Example: PHYS 111, PHYS 112, PHYS 200, PHYS 301, PHYS 302.',
+                'DATA': 'Data analysis, machine learning, statistical computing, and visualization. Example: DATA 201, DATA 301, DATA 401, DATA 450, DATA 500.' } %}
+              {% for code, text in descriptions.items() %}
+              <div class="course-item">
+                <h4>{{ code }}</h4>
+                <p>{{ text }}</p>
+              </div>
+              {% endfor %}
             </div>
+          </div>
         </div>
+      </div>
 
-        <!-- Transcript Upload Section -->
-        <div class="form-section">
-            <h2 class="section-title">Unofficial Transcript</h2>
-            
-            <div class="form-group">
-                <label for="transcript_upload">Upload Unofficial Transcript (Optional)</label>
-                <div class="file-upload-container">
-                    <input type="file" id="transcript_upload" name="transcript_upload" accept=".pdf">
-                    <div class="file-upload-info">
-                        <p>Please upload your unofficial transcript in PDF format.</p>
-                        <p>Maximum file size: 10MB</p>
-                    </div>
-                </div>
-                {% if profile.transcript_filename %}
-                <div class="current-file">
-                    <p>Current file: {{ profile.transcript_filename }}</p>
-                </div>
-                {% endif %}
-            </div>
+      <!-- Experience & Qualifications Section -->
+      <div class="form-section">
+        <h2 class="section-title">Experience & Qualifications</h2>
+        <div class="form-group">
+          <label for="previous_ta_experience">Previous TA Experience</label>
+          <textarea id="previous_ta_experience" name="previous_ta_experience" rows="4"
+                    placeholder="Describe any previous teaching assistant or tutoring experience...">{{ profile.previous_ta_experience or '' }}</textarea>
         </div>
+        <div class="form-group">
+          <label for="skills_qualifications">Skills / Qualifications</label>
+          <input type="text" id="skills_qualifications" name="skills_qualifications"
+                 placeholder="e.g. Python, Teaching, Communication"
+                 value="{{ profile.skills_qualifications or '' }}">
+          <small class="form-hint">List your skills separated by commas.</small>
+        </div>
+      </div>
 
-        <!-- Position Information Section -->
-        <div class="form-section">
-            <h2 class="section-title">Position Information</h2>
-            
-            <div class="form-grid">
-                <div class="form-group">
-                    <label for="position_type">Position Applying For *</label>
-                    <select id="position_type" name="position_type" required>
-                        <option value="">Select Position</option>
-                        <option value="UTA">UTA - Undergraduate Teaching Assistant</option>
-                        <option value="GTA_Masters">GTA (Masters) - Graduate Teaching Assistant</option>
-                        <option value="GTA_PhD">GTA (PhD) - Graduate Teaching Assistant</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="term_applying">Term Applying For *</label>
-                    <select id="term_applying" name="term_applying" required>
-                        <option value="">Select Term</option>
-                        <option value="Fall 2024">Fall 2024</option>
-                        <option value="Winter 2025">Winter 2025</option>
-                        <option value="Summer 2025">Summer 2025</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="hours_per_week">Number of Hours Available Per Week *</label>
-                    <input type="number" id="hours_per_week" name="hours_per_week" min="1" max="12" 
-                           value="" required>
-                    <small class="form-hint">Maximum 12 hours per week</small>
-                </div>
+      <!-- Transcript Upload Section -->
+      <div class="form-section">
+        <h2 class="section-title">Unofficial Transcript</h2>
+        <div class="form-group">
+          <label for="transcript_upload">Upload Unofficial Transcript (Optional)</label>
+          <div class="file-upload-container">
+            <input type="file" id="transcript_upload" name="transcript_upload" accept=".pdf">
+            <div class="file-upload-info">
+              <p>Please upload your unofficial transcript in PDF format (max 10MB).</p>
             </div>
+          </div>
+          {% if profile.transcript_filename %}
+          <div class="current-file">
+            <p>Current file: {{ profile.transcript_filename }}</p>
+          </div>
+          {% endif %}
         </div>
+      </div>
 
-        <!-- Weekly Schedule Conflicts Section -->
-        <div class="form-section">
-            <h2 class="section-title">Weekly Schedule Conflicts</h2>
-            <p class="section-description">Mark time slots when you are NOT available due to classes or commitments.</p>
-            
-            <div class="availability-calendar">
-                <div class="calendar-header">
-                    <div class="time-header">Time</div>
-                    <div class="day-header">Monday</div>
-                    <div class="day-header">Tuesday</div>
-                    <div class="day-header">Wednesday</div>
-                    <div class="day-header">Thursday</div>
-                    <div class="day-header">Friday</div>
-                </div>
-                
-                <div class="calendar-body" id="calendar_body">
-                    <!-- Time slots will be generated by JavaScript -->
-                </div>
-            </div>
-            
-            <div class="calendar-legend">
-                <div class="legend-item">
-                    <div class="legend-color available"></div>
-                    <span>Available for TA work </span>
-                </div>
-                <div class="legend-item">
-                    <div class="legend-color unavailable"></div>
-                    <span>Not available due to classes/commitments </span>
-                </div>
-            </div>
-            
-            <input type="hidden" id="availability_data" name="availability_data" value='{{ profile.availability | tojson | safe }}'>
+      <!-- Position Information Section -->
+      <div class="form-section">
+        <h2 class="section-title">Position Information</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="position_type">Position Applying For *</label>
+            <select id="position_type" name="position_type" required>
+              <option value="">Select Position</option>
+              <option value="UTA" {% if profile.position_type == 'UTA' %}selected{% endif %}>UTA – Undergraduate TA</option>
+              <option value="GTA_Masters" {% if profile.position_type == 'GTA_Masters' %}selected{% endif %}>GTA (Masters)</option>
+              <option value="GTA_PhD" {% if profile.position_type == 'GTA_PhD' %}selected{% endif %}>GTA (PhD)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="term_applying">Term Applying For *</label>
+            <select id="term_applying" name="term_applying" required>
+              <option value="">Select Term</option>
+              {% for term in terms %}
+              <option value="{{ term }}" {% if profile.term_applying == term %}selected{% endif %}>{{ term }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="hours_per_week">Number of Hours Available Per Week *</label>
+            <input type="number" id="hours_per_week" name="hours_per_week" min="1" max="12"
+                   value="{{ profile.hours_per_week or '' }}" required>
+            <small class="form-hint">Maximum 12 hours</small>
+          </div>
         </div>
+      </div>
 
-        <!-- Final Exam Period Availability (GTA Only + matching degree) -->
-        <div class="form-section" id="final_exam_section" style="display:none;">
-            <h2 class="section-title">Final Exam Period Availability</h2>
-            <p class="section-description">As a Graduate Teaching Assistant, you may be required to assist during final exam periods. Please select your availability on the calendar below.</p>
-            
-            <div class="exam-calendar-container">
-                <div class="calendar-header">
-                    <button type="button" id="prev-month" class="calendar-nav-btn">‹</button>
-                    <h3 id="current-month">December 2024</h3>
-                    <button type="button" id="next-month" class="calendar-nav-btn">›</button>
-                </div>
-                
-                <div class="calendar-grid">
-                    <div class="calendar-weekdays">
-                        <div>Sun</div>
-                        <div>Mon</div>
-                        <div>Tue</div>
-                        <div>Wed</div>
-                        <div>Thu</div>
-                        <div>Fri</div>
-                        <div>Sat</div>
-                    </div>
-                    <div class="calendar-days" id="calendar-days">
-                        <!-- Calendar days will be generated by JavaScript -->
-                    </div>
-                </div>
-                
-                <div class="calendar-legend">
-                    <div class="legend-item">
-                        <div class="legend-color available"></div>
-                        <span>Available</span>
-                    </div>
-                    <div class="legend-item">
-                        <div class="legend-color unavailable"></div>
-                        <span>Not Available</span>
-                    </div>
-                    <div class="legend-item">
-                        <div class="legend-color exam-period"></div>
-                        <span>Exam Period</span>
-                    </div>
-                </div>
-                
-                <input type="hidden" id="exam_availability_data" name="exam_availability_data" value='{{ profile.exam_period_details | safe }}'>
-            </div>
-            
-            <div class="exam-period-info">
-                <h4>Final Exam Period Information:</h4>
-                <ul>
-                    <li><strong>Fall Term:</strong> December 9-21, 2024</li>
-                    <li><strong>Winter Term:</strong> April 15-27, 2025</li>
-                    <li><strong>Summer Term:</strong> August 11-23, 2025</li>
-                </ul>
-                <p><em>Note: GTA duties during exam periods may include proctoring, grading, and office hours.</em></p>
-            </div>
+      <!-- Weekly Availability Section -->
+      <div class="form-section">
+        <h2 class="section-title">Weekly Schedule Conflicts</h2>
+        <p class="section-description">Mark time slots when you are <strong>NOT</strong> available due to classes.</p>
+        <div class="availability-calendar">
+          <div class="calendar-header">
+            <div class="time-header">Time</div>
+            {% for day in ['Monday','Tuesday','Wednesday','Thursday','Friday'] %}
+            <div class="day-header">{{ day }}</div>
+            {% endfor %}
+          </div>
+          <div class="calendar-body" id="calendar_body">
+            {# Generated via profile.js #}
+          </div>
         </div>
+        <div class="calendar-legend">
+          <div class="legend-item"><div class="legend-color available"></div><span>Available</span></div>
+          <div class="legend-item"><div class="legend-color unavailable"></div><span>Unavailable</span></div>
+        </div>
+        <input type="hidden" id="availability_data" name="availability_data"
+               value='{{ profile.availability | tojson | safe }}'>
+      </div>
 
-        <!-- Status Information Section -->
-        <div class="form-section">
-            <h2 class="section-title">Status Information</h2>
-            
-            <div class="form-group">
-                <label>Do you reside in Kelowna? *</label>
-                <div class="radio-group horizontal">
-                    <label class="radio-item">
-                        <input type="radio" id="kelowna_yes" name="resides_in_kelowna" value="yes" required>
-                        <span>Yes</span>
-                    </label>
-                    <label class="radio-item">
-                        <input type="radio" id="kelowna_no" name="resides_in_kelowna" value="no" required>
-                        <span>No</span>
-                    </label>
-                </div>
-            </div>
-            
-            <div class="form-group">
-                <label for="residence_status">Residence Status *</label>
-                <select id="residence_status" name="residence_status" required>
-                    <option value="">Select Status</option>
-                    <option value="Canadian_Resident">Canadian Resident</option>
-                    <option value="Study_Permit">On Study Permit</option>
-                    <option value="Permanent_Resident">Permanent Resident</option>
-                </select>
-            </div>
-            
-            <div class="form-group">
-                <label>Will you be a full-time student in the terms you are applying for? *</label>
-                <div class="radio-group horizontal">
-                    <label class="radio-item">
-                        <input type="radio" id="fulltime_yes" name="full_time_student" value="yes" required>
-                        <span>Yes</span>
-                    </label>
-                    <label class="radio-item">
-                        <input type="radio" id="fulltime_no" name="full_time_student" value="no" required>
-                        <span>No</span>
-                    </label>
-                </div>
-            </div>
-        </div>
+      <!-- Final Exam Period Section (GTA Only) -->
+      <div id="final_exam_section"
+     style="display:{{ 'block' if profile.final_exam_availability == 'yes' else 'none' }};">
 
-        <!-- Other Positions Section -->
-        <div class="form-section">
-            <h2 class="section-title">Other Positions</h2>
-            
-            <div class="form-group">
-                <label>Have you accepted or applied for any other student positions? *</label>
-                <div class="radio-group horizontal">
-                    <label class="radio-item">
-                        <input type="radio" id="other_positions_yes" name="other_positions" value="yes" required>
-                        <span>Yes</span>
-                    </label>
-                    <label class="radio-item">
-                        <input type="radio" id="other_positions_no" name="other_positions" value="no" required>
-                        <span>No</span>
-                    </label>
-                </div>
+        <h2 class="section-title">Final Exam Period Availability</h2>
+        <p class="section-description">GTA exam-period availability.</p>
+        <div class="exam-calendar-container">
+          <div class="calendar-header">
+            <button type="button" id="prev-month" class="calendar-nav-btn">‹</button>
+            <h3 id="current-month">December 2024</h3>
+            <button type="button" id="next-month" class="calendar-nav-btn">›</button>
+          </div>
+          <div class="calendar-grid">
+            <div class="calendar-weekdays">
+              {% for wd in ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] %}<div>{{ wd }}</div>{% endfor %}
             </div>
-            
-            <div class="form-group" id="other_positions_details" style="display: none;">
-                <label for="other_positions_description">Please provide details</label>
-                <textarea id="other_positions_description" name="other_positions_description" rows="3" 
-                          placeholder="Describe the other positions you have applied for or accepted..."></textarea>
-            </div>
+            <div class="calendar-days" id="calendar-days">{# Generated via profile.js #}</div>
+          </div>
+          <div class="calendar-legend">
+            <div class="legend-item"><div class="legend-color available"></div><span>Available</span></div>
+            <div class="legend-item"><div class="legend-color unavailable"></div><span>Unavailable</span></div>
+            <div class="legend-item"><div class="legend-color exam-period"></div><span>Exam Period</span></div>
+          </div>
+          <input type="hidden"
+       id="final_exam_availability"
+       name="final_exam_availability"
+       value="{{ profile.final_exam_availability or '' }}">
+          <input type="hidden" id="exam_availability_data" name="exam_availability_data"
+                 value='{{ profile.exam_period_details | safe }}'>
         </div>
+        <div class="exam-period-info">
+          <h4>Final Exam Period Information:</h4>
+          <ul>
+            <li><strong>Fall:</strong> December 9–21, 2024</li>
+            <li><strong>Winter:</strong> April 15–27, 2025</li>
+            <li><strong>Summer:</strong> August 11–23, 2025</li>
+          </ul>
+          <p><em>Note: GTA duties may include proctoring, grading, office hours.</em></p>
+        </div>
+      </div>
 
-        <!-- Submit Button -->
-        <div class="form-actions">
-            <button type="submit" class="btn-primary" id="submit-button" onclick="return confirm('Are you sure you want to save your profile?')">Save Profile</button>
+      <!-- Status Section -->
+      <div class="form-section">
+        <h2 class="section-title">Status Information</h2>
+        <div class="form-group">
+          <label>Do you reside in Kelowna? *</label>
+          <div class="radio-group horizontal">
+            <label class="radio-item">
+              <input type="radio" name="resides_in_kelowna" value="yes" {% if profile.resides_in_kelowna=='yes' %}checked{% endif %} required>
+              <span>Yes</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="resides_in_kelowna" value="no" {% if profile.resides_in_kelowna=='no' %}checked{% endif %} required>
+              <span>No</span>
+            </label>
+          </div>
         </div>
+        <div class="form-group">
+          <label for="residence_status">Residence Status *</label>
+          <select id="residence_status" name="residence_status" required>
+            <option value="">Select Status</option>
+            <option value="Canadian_Resident" {% if profile.residence_status=='Canadian_Resident' %}selected{% endif %}>Canadian Resident</option>
+            <option value="Study_Permit" {% if profile.residence_status=='Study_Permit' %}selected{% endif %}>On Study Permit</option>
+            <option value="Permanent_Resident" {% if profile.residence_status=='Permanent_Resident' %}selected{% endif %}>Permanent Resident</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Full-time student? *</label>
+          <div class="radio-group horizontal">
+            <label class="radio-item">
+              <input type="radio" name="full_time_student" value="yes" {% if profile.full_time_student=='yes' %}checked{% endif %} required>
+              <span>Yes</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="full_time_student" value="no" {% if profile.full_time_student=='no' %}checked{% endif %} required>
+              <span>No</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other Positions Section -->
+      <div class="form-section">
+        <h2 class="section-title">Other Positions</h2>
+        <div class="form-group">
+          <label>Applied for other student positions? *</label>
+          <div class="radio-group horizontal">
+            <label class="radio-item">
+              <input type="radio" name="other_positions" value="yes" {% if profile.other_positions=='yes' %}checked{% endif %} required>
+              <span>Yes</span>
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="other_positions" value="no" {% if profile.other_positions=='no' %}checked{% endif %} required>
+              <span>No</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group" id="other_positions_details" style="display:{{ 'block' if profile.other_positions=='yes' else 'none' }};">
+          <label for="other_positions_description">Please provide details</label>
+          <textarea id="other_positions_description" name="other_positions_description" rows="3"
+                    placeholder="Describe other positions...">{{ profile.other_positions_description or '' }}</textarea>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" id="submit-button"
+                onclick="return confirm('Are you sure you want to save your profile?')">Save Profile</button>
+      </div>
     </form>
+  </div>
 </div>
 
 <script>
@@ -786,6 +727,21 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+document.addEventListener('DOMContentLoaded', () => {
+  // 1) Rebuild weekly calendar
+  initWeeklyCalendar({{ profile.availability | tojson | safe }});
+
+  // 2) Show exam section if needed
+  const examSection = document.getElementById('final_exam_section');
+  if ("{{ profile.final_exam_availability }}" === 'yes') {
+    examSection.style.display = 'block';
+  }
+
+  // 3) Rebuild exam calendar from saved details
+  initExamCalendar({{ profile.exam_period_details | tojson | safe }});
+});
+
+
 </script>
 
 {% endblock %}
