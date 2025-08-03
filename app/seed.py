@@ -536,7 +536,7 @@ def seed():
                 status=AssignmentStatus.Accepted
             ),
             TAAssignment(
-                student_id=2,
+                student_id=5,
                 course_id=1,
                 scheduler_id=3,
                 admin_id=4,
