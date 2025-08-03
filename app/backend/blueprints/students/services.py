@@ -1,7 +1,7 @@
 import os
 from flask import current_app
 from werkzeug.utils import secure_filename
-from app.models import StudentProfile, StudentAvailability, Course, Notification, User
+from app.models import StudentProfile, StudentAvailability, Course, Notification, User, StudentDepartmentPreference 
 from app.extensions import db
 from datetime import datetime, timedelta
 import json
@@ -31,7 +31,11 @@ def save_student_profile(user_id, form_data, transcript_file=None):
     transcript_file: optional FileStorage for 'transcript_upload'
     """
     # Ensure preferences are unique
-    prefs = [form_data.get('first_preference'), form_data.get('second_preference'), form_data.get('third_preference')]
+    prefs = [
+        form_data.get('first_preference'),
+        form_data.get('second_preference'),
+        form_data.get('third_preference')
+    ]
     if len(set(p for p in prefs if p)) != len([p for p in prefs if p]):
         raise ValueError("Duplicate course preferences selected.")
     
@@ -68,12 +72,32 @@ def save_student_profile(user_id, form_data, transcript_file=None):
 
     profile.skill = {"programming": skills_list}
 
-    # Ranked Preferences
+    # Ranked Preferences (JSON blob for backward compatibility)
     profile.course_pref = {
         'first': form_data.get('first_preference', ''),
         'second': form_data.get('second_preference', ''),
         'third': form_data.get('third_preference', '')
     }
+
+    # ----- NEW: Persist Department Preferences -----
+    # Remove any existing preferences for this student
+    StudentDepartmentPreference.query.filter_by(student_id=user_id).delete()
+
+    # Create a ranked entry for each non-empty preference
+    dept_prefs = [
+        form_data.get('first_preference'),
+        form_data.get('second_preference'),
+        form_data.get('third_preference')
+    ]
+    for rank, dept_code in enumerate(dept_prefs, start=1):
+        if dept_code:
+            new_pref = StudentDepartmentPreference(
+                student_id=user_id,
+                department_code=dept_code,
+                rank=rank
+            )
+            db.session.add(new_pref)
+    # -------------------------------------------------
 
     # Application Info
     profile.application_info = {
@@ -95,8 +119,6 @@ def save_student_profile(user_id, form_data, transcript_file=None):
         current_app.logger.warning(f"Invalid availability_data for user {user_id}: {availability_str}")
         profile.availability = {}
 
-
-
     # Final Exam (safe handling)
     exam_json_str = form_data.get('exam_availability_data', '[]').strip()
     try:
@@ -108,10 +130,8 @@ def save_student_profile(user_id, form_data, transcript_file=None):
 
     # Store short summary in final_exam_avail (safe for VARCHAR)
     profile.final_exam_avail = f"{len(exam_days)} days selected" if exam_days else ""
-
     # Store full list in exam_details
     profile.exam_details = json.dumps(exam_days)
-
 
     # Handle Transcript Upload
     if transcript_file and transcript_file.filename:
@@ -121,7 +141,7 @@ def save_student_profile(user_id, form_data, transcript_file=None):
         transcript_file.save(save_path)
         profile.transcript_filename = os.path.basename(save_path)
         
-        
+    # Sync basic User fields
     user = User.query.get(user_id)
     if user:
         new_email = form_data.get("email")
