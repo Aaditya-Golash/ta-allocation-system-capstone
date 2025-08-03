@@ -11,7 +11,6 @@
         {% for category, message in messages %}
           <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
   {{ message }}
-  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
         {% endfor %}
       </div>
     {% endif %}
@@ -241,7 +240,7 @@
 
       <!-- Final Exam Period Section (GTA Only) -->
       <div id="final_exam_section"
-     style="display:{{ 'block' if profile.final_exam_availability == 'yes' else 'none' }};">
+     style="display:{{ 'block' if profile.final_exam_availability else 'none' }};"
 
         <h2 class="section-title">Final Exam Period Availability</h2>
         <p class="section-description">GTA exam-period availability.</p>
