@@ -384,11 +384,23 @@ def build_profile():
 
     # Fetch current student profile
     profile_obj, availability = get_student_profile(current_user.id)
-    if profile_obj and not profile_obj.application_info.get('position_type'):
-        if profile_obj.year_of_study == 'Graduate':
-            profile_obj.application_info['position_type'] = 'GTA_Masters'
-        elif profile_obj.year_of_study and str(profile_obj.year_of_study).isdigit() and int(profile_obj.year_of_study) >= 3:
-            profile_obj.application_info['position_type'] = 'UTA'
+    if profile_obj and profile_obj.exam_details:
+        try:
+            exam_list = json.loads(profile_obj.exam_details)
+        except ValueError:
+            exam_list = []
+    else:
+        exam_list = []
+
+    # 2. build the profile dict (with default position logic)
+    if profile_obj:
+        year       = profile_obj.year_of_study or ""
+        default_pos = (
+            "GTA_Masters" if year == "Graduate"
+            else "UTA"        if year.isdigit() and int(year) >= 3
+            else ""
+        )
+
         
     if profile_obj:
         profile = {
@@ -405,7 +417,7 @@ def build_profile():
             'third_preference': profile_obj.course_pref.get('third') if profile_obj.course_pref else "",
             'previous_ta_experience': profile_obj.ta_experience.get("details", "") if profile_obj.ta_experience else "",
             'skills_qualifications': ", ".join(profile_obj.skill.get("programming", [])) if profile_obj.skill else "",
-            'position_type': profile_obj.application_info.get('position_type') if profile_obj.application_info else "",
+            'position_type': profile_obj.application_info.get('position_type') or default_pos,
             'term_applying': profile_obj.application_info.get('term_applying') if profile_obj.application_info else "",
             'hours_per_week': profile_obj.application_info.get('hours_per_week') if profile_obj.application_info else "",
             'resides_in_kelowna': profile_obj.application_info.get('resides_in_kelowna') if profile_obj.application_info else "",
@@ -419,8 +431,8 @@ def build_profile():
             ),
             # <— add this line so the template can JSON-serialize it:
             'availability': profile_obj.availability or {},
-            'final_exam_availability': profile_obj.final_exam_avail,
-            'exam_period_details': profile_obj.exam_details,
+            'final_exam_availability': profile_obj.final_exam_avail,      # ← add this
+            'exam_period_details':     profile_obj.exam_details,   
             'transcript_filename': profile_obj.transcript_filename,
         }
         is_editing = True
@@ -463,9 +475,9 @@ def build_profile():
             'availability':            {},
 
             # final exam availability
-            'final_exam_availability': '',    # must match template key
-            'exam_period_details':     [],    # must match template key
-
+ 
+            'final_exam_availability': '',
+            'exam_period_details':     [],
             # transcript
             'transcript_filename':     '',
         }
