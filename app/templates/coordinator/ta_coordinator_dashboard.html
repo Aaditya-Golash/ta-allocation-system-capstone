@@ -17,6 +17,19 @@
     {% endif %}
   {% endwith %}
 
+  <form method="get" class="dashboard-filters">
+    <select name="status">
+      <option value="all" {% if request.args.get('status') == 'all' %}selected{% endif %}>All Statuses</option>
+      <option value="active" {% if request.args.get('status') == 'active' %}selected{% endif %}>Active</option>
+      <option value="inactive" {% if request.args.get('status') == 'inactive' %}selected{% endif %}>Inactive</option>
+      <option value="Fulfilled" {% if request.args.get('status') == 'fulfilled' %}selected{% endif %}>Completed</option>
+      <option value="pending" {% if request.args.get('status') == 'pending' %}selected{% endif %}>Pending</option>
+    </select>
+
+    <input type="text" name="query" value="{{ request.args.get('query', '') }}" placeholder="Search by code, title, or instructor"/>
+    <button type="submit">Search</button>
+  </form>
+
   <div class="table-container" style="max-height: 400px; overflow-y: auto;">
     <h2 class="table-title">Courses This Term</h2>
     <table class="data-table">
@@ -28,7 +41,7 @@
                 <th>Discipline</th>
                 <th>Status</th>
                 <th>Lab Slots</th>
-                <th>Availability</th>
+                <th>Lab Times</th>
                 <th>Action</th>
             </tr>
         </thead>

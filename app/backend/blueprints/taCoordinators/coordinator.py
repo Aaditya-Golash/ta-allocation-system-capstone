@@ -47,24 +47,71 @@ def before_ta_coordinators_request():
 @ta_coordinators_bp.route('/')
 def dashboard():
     session['current_role'] = 'scheduler'
+    query = request.args.get('query', '').lower().strip()
+    status_filter = request.args.get('status', 'all').lower()
+
     courses = (
         db.session.query(
-        Course,
-        User,
-        TARequest,
-        func.sum(
-            case(
-                ((TAAssignment.is_active == True) & (TAAssignment.status == 'Accepted'),1),
-                else_=0
-            )
-        ).label('assigned_tas_count')
+            Course,
+            User,
+            TARequest,
+            func.sum(
+                case(
+                    ((TAAssignment.is_active == True) & (TAAssignment.status == 'Accepted'),1),
+                    else_=0
+                )
+            ).label('assigned_tas_count')
+        )
+        .join(User, Course.instructor_id == User.id)
+        .outerjoin(TARequest, TARequest.course_id == Course.id)
+        .outerjoin(TAAssignment, TAAssignment.course_id == Course.id)
+        .group_by(Course.id, User.id, TARequest.id)
+        .all()
     )
-    .join(User, Course.instructor_id == User.id)
-    .outerjoin(TARequest, TARequest.course_id == Course.id)
-    .outerjoin(TAAssignment, TAAssignment.course_id == Course.id)
-    .group_by(Course.id, User.id, TARequest.id)
-    .all()
-)
+
+    if query:
+        courses = [
+            c for c in courses
+            if query in c.Course.course_code.lower()
+            or query in c.Course.title.lower()
+            or query in f"{c.User.firstname} {c.User.lastname}".lower()
+        ]
+
+    fulfilled_map = {}
+    for course in courses:
+        course_id = course.Course.id
+        lab_slots = LabSchedule.query.filter_by(course_id=course_id).count()
+        accepted_assignments = (
+            TAAssignment.query
+            .filter_by(course_id=course_id, status=AssignmentStatus.Accepted, is_active=True)
+            .count()
+        )
+        has_pending_offers = (
+            TAAssignment.query
+            .filter_by(course_id=course_id, status=AssignmentStatus.Pending, is_active=True)
+            .first() is not None
+        )
+
+        if not course.Course.is_active:
+            status = "Inactive"
+        elif accepted_assignments >= lab_slots and lab_slots > 0:
+            status = "Fulfilled"
+        elif has_pending_offers:
+            status = "Pending"
+        else:
+            status = "Active"
+
+        fulfilled_map[course_id] = {
+            'status': status,
+            'filled': accepted_assignments,
+            'total': lab_slots
+        }
+
+    if status_filter != "all":
+        courses = [
+            c for c in courses
+            if fulfilled_map.get(c.Course.id, {}).get('status', '').lower() == status_filter
+        ]
 
     applications = (
         db.session.query(TAApplication, User, Course, TAAssignment)
@@ -88,7 +135,7 @@ def dashboard():
         .filter(TAAssignment.is_active == True)
         .count()
     )
-    # ——— #410: load lab-slot availability per course ———
+
     availability = {}
     for slot in LabSchedule.query.all():
         availability.setdefault(slot.course_id, []).append({
@@ -97,37 +144,15 @@ def dashboard():
             'end':   slot.end_time.strftime('%H:%M')
         })
 
-    fulfilled_map = {}
-    for course in courses:
-        lab_slots = LabSchedule.query.filter_by(course_id=course.Course.id).count()
-        accepted_assignments = (
-            TAAssignment.query
-            .filter_by(course_id=course.Course.id, status=AssignmentStatus.Accepted, is_active=True)
-            .count()
-        )
-        if not course.Course.is_active:
-            status = "Inactive"
-        elif accepted_assignments >= lab_slots and lab_slots > 0:
-            status = "Fulfilled"
-        else:
-            status = "Active"
-
-        fulfilled_map[course.Course.id] = {
-            'status': status,
-            'filled': accepted_assignments,
-            'total': lab_slots
-        }
-
     return render_template(
         'coordinator/ta_coordinator_dashboard.html',
         courses=courses,
         applications=applications,
         no_applications_count=no_applications_count,
         declined_applications_count=declined_applications_count,
-        availability = availability,
-        fulfilled_map=fulfilled_map 
+        availability=availability,
+        fulfilled_map=fulfilled_map
     )
-
 
 # ==============Dates==============
 
@@ -1198,3 +1223,5 @@ def applicant_info_details(user_id):
         "created_at":      user.created_at.isoformat(),
         "active":          user.active
     })
+
+

@@ -2563,3 +2563,36 @@ textarea {
 .instructions-content li {
     margin-bottom: 0.25rem;
 }
+
+/* Coordinator Dashboard Filters */
+.dashboard-filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  align-items: center;
+  width: 100%;
+}
+
+.dashboard-filters select {
+  flex: 0 0 auto;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.dashboard-filters input[type="text"] {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.dashboard-filters button {
+  flex: 0 0 auto;
+  padding: 0.5rem 1rem;
+  background-color: #002145;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
