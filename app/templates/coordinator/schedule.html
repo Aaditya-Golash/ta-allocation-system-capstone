@@ -311,9 +311,16 @@ cell.appendChild(box);
       e.preventDefault();
       if (!cell.classList.contains('available')) return;
       const id = e.dataTransfer.getData('text/plain'),
-              d  = +cell.dataset.day,
-              h  = +cell.dataset.hour;
-      if (cell.querySelector(`.scheduled[data-id="${id}"]`)) return;
+            d  = +cell.dataset.day,
+            h  = +cell.dataset.hour;
+
+      const existing = cell.querySelector('.scheduled');
+      if (existing) {
+        const existingStatus = existing.dataset.status;
+        if (existingStatus === "Accepted" || existingStatus === "Pending") {
+          return;
+        }
+      }
 
       if (studentHasConflictInSpan(id, d, h)) {
         return;
