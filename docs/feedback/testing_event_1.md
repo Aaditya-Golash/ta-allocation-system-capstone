@@ -27,6 +27,7 @@
 - Search for the created user  
 - Deactivate the user  
 
+---
 
 # Feature Suggestions & UX Improvements
 

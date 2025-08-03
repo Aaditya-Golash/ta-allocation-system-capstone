@@ -19,13 +19,17 @@
 - Create a new user  
 - Promote an instructor to a scheduler (add Scheduler role)
 
+---
 
-<h2 style="background-color: #f8d7da; padding: 5px; border-radius: 4px;">High Priority: Bugfix</h2>
+# Feature Suggestions & UX Improvements
+
+
+## 🟥 High Priority: Bugfix
 
 - **Missing Badges (Student Portal)**  
   → Badge styling is missing on the Candidate Home page.
 
-<h2 style="background-color: #fff3cd; padding: 5px; border-radius: 4px;">Medium Priority: Mostly Usability Improvements</h2>
+## 🟧 Medium Priority: Mostly Usability Improvements
 
 *These are not blockers but would significantly enhance the overall user experience.*
 
@@ -50,7 +54,7 @@
 - **Add “Add” Button on Skill Input (Instructor Portal)**  
   → Allow instructors to input skill requests and click an "Add" button to submit them.
 
-<h2 style="background-color: #fff7e6; padding: 5px; border-radius: 4px;">Low Priority: Potentially Deprecated Features</h2>
+## 🟨 Low Priority: Potentially Deprecated Features
 
 *These items are either not critical or may be removed, as the requirements they support are no longer in use (except logout UI suggestion).*
 
