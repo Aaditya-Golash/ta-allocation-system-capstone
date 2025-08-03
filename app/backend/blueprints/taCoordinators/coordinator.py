@@ -156,9 +156,9 @@ def dashboard():
     availability = {}
     for slot in LabSchedule.query.all():
         availability.setdefault(slot.course_id, []).append({
-            'day':   slot.day_of_week.name,
+            'day': slot.day_of_week,
             'start': slot.start_time.strftime('%H:%M'),
-            'end':   slot.end_time.strftime('%H:%M')
+            'end': slot.end_time.strftime('%H:%M')
         })
 
     page_courses = int(request.args.get('page_courses', 1))
