@@ -379,7 +379,7 @@ def build_profile():
             return redirect(url_for('students.candidate_home'))
         except Exception as e:
             # current_app.logger.error(f"Error saving profile: {e}")
-            flash("Error saving profile. Please try again.", "error")
+            flash("Error saving profile. Please try again.", "danger")
             return redirect(url_for('students.build_profile'))
 
     # Fetch current student profile
