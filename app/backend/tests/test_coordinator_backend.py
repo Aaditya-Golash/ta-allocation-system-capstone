@@ -151,8 +151,6 @@ def test_dashboard_shows_lab_schedule_multiple(auth, client, sample_lab_schedule
     html = response.get_data(as_text=True)
     normalized_html = html.replace(":00:00", ":00")
     assert any(slot in normalized_html for slot in [
-        'DayOfWeek.Monday 09:00–11:00',
-        'DayOfWeek.Monday 14:00–15:30',
-        'DayOfWeek.Monday 09:00:00–11:00:00',
-        'DayOfWeek.Monday 14:00:00–15:30:00',
+        'Monday 14:00–15:30',
+        'Wednesday 16:00–17:30',
     ])

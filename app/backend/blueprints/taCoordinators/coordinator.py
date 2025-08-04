@@ -2,7 +2,7 @@ import base64
 import re
 from sqlalchemy.sql import exists
 from glob import escape
-from operator import not_
+from operator import and_, not_
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify, current_app
 from app.extensions import db
 from app.models import AssignmentStatus, DayOfWeek, StudentDepartmentPreference, StudentSchedule, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
@@ -20,7 +20,7 @@ from flask import request as flask_request
 
 from werkzeug.utils import secure_filename
 import os
-import pandas as pd
+import pandas as pd # type: ignore
 import uuid
 
 # Map DayOfWeek enum members directly to 0–4
@@ -765,28 +765,34 @@ def schedule(course_id):
         })
 
     # Load existing assignments for UI, including both new-style and legacy lab_section
-    raw_existing = TAAssignment.query.filter_by(course_id=course.id, is_active=True).all()
+    raw_existing = (
+        db.session.query(TAAssignment, LabSchedule)
+        .outerjoin(LabSchedule, and_(
+            TAAssignment.course_id == LabSchedule.course_id,
+            TAAssignment.lab_section == LabSchedule.section
+        ))
+        .filter(TAAssignment.course_id == course.id, TAAssignment.is_active == True)
+        .all()
+    )
+
     existing_assignments = []
-    for a in raw_existing:
-        if getattr(a, 'assigned_day', None) is not None and getattr(a, 'assigned_hour', None) is not None:
-            # new-style record
+    for assignment, lab in raw_existing:
+        if assignment.assigned_day is not None and assignment.assigned_hour is not None:
             existing_assignments.append({
-                'student_id': a.student_id,
-                'day':        a.assigned_day,
-                'hour':       a.assigned_hour,
-                'status':     a.status.value
+                'student_id': assignment.student_id,
+                'day': assignment.assigned_day,
+                'hour': assignment.assigned_hour,
+                'status': assignment.status.value
+            })
+        elif lab:
+            existing_assignments.append({
+                'student_id': assignment.student_id,
+                'day': DAY_TO_INDEX.get(lab.day_of_week),
+                'hour': lab.start_time.hour,
+                'status': assignment.status.value
             })
         else:
-            # legacy fallback: parse lab_section="D_H"
-            m = re.match(r'^(\d+)_(\d+)$', (a.lab_section or ""))
-            if not m:
-                continue
-            d, h = m.groups()
-            existing_assignments.append({
-                'student_id': a.student_id,
-                'day':        int(d),
-                'hour':       int(h)
-            })
+            continue
 
     return render_template(
         'coordinator/schedule.html',
