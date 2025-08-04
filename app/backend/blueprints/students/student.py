@@ -466,7 +466,10 @@ def assignments():
         time_str = t.start_time.strftime('%-I:%M %p')
         day_str = t.day_of_week.name.lower()
         slot_key = f"{day_str}_{time_str}"
-        assignment_dict[slot_key] = True
+        assignment_dict[slot_key] = {
+            'course_title': t.course.title,
+            'section': t.section
+        }
     return render_template('student/timetable.html', availability=availability_dict, assignments=assignment_dict)
 
 

@@ -2011,13 +2011,27 @@ textarea {
     z-index: 1; /* below lab cell to avoid overlap issues */
 }
 
+.lab-course-title {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    color: white;
+    margin-bottom: 2px;
+    line-height: 1.1;
+}
+
+.lab-section-label {
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+}
+
 /* Exam assignment styling */
 .availability-cell.has-exam.lab {
     background-color: #43a047;
     color: #fff;
 }
-
-
 
 .availability-cell.has-exam.final {
     background-color: #ffd600;

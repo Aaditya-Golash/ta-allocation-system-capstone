@@ -51,11 +51,11 @@
 <!-- Load external JavaScript file as module -->
 <script type="module">
 import { initializeCalendarView } from "{{ url_for('static', filename='js/timetable.js') }}";
+
 document.addEventListener('DOMContentLoaded', function() {
     initializeAvailabilityCalendar();
 });
 
-// Availability Calendar Functionality
 function initializeAvailabilityCalendar() {
     const calendarBody = document.getElementById('calendar_body');
     const availabilityDataInput = document.getElementById('availability_data');
@@ -81,6 +81,7 @@ function initializeAvailabilityCalendar() {
 
     calendarBody.innerHTML = '';
     const labPositions = [];
+    const sectionAssignments = [];
 
     // First build all rows and cells
     timeSlots.forEach((time, rowIndex) => {
@@ -104,6 +105,21 @@ function initializeAvailabilityCalendar() {
             } else if (assignmentData[slotKey]) {
                 cell.classList.add('lab');
                 labPositions.push({ rowIndex, day });
+
+                const assignment = assignmentData[slotKey];
+                const courseTitle = assignment.course_title;
+                const sectionName = assignment.section;
+
+                const titleLabel = document.createElement('div');
+                titleLabel.className = 'lab-course-title';
+                titleLabel.textContent = courseTitle;
+                cell.appendChild(titleLabel);
+
+                sectionAssignments.push({
+                    rowIndex,
+                    day,
+                    sectionName
+                });
             }
 
             row.appendChild(cell);
@@ -112,9 +128,27 @@ function initializeAvailabilityCalendar() {
         calendarBody.appendChild(row);
     });
 
+    // add section name
+    sectionAssignments.forEach(({ rowIndex, day, sectionName }) => {
+        const belowRow = calendarBody.children[rowIndex + 1];
+        if (!belowRow) return;
+        const belowCell = Array.from(belowRow.children).find(c =>
+            c.dataset.day === day
+        );
+        if (belowCell) {
+            belowCell.classList.add('lab-section-cell');
+
+            const sectionLabel = document.createElement('div');
+            sectionLabel.className = 'lab-section-label';
+            sectionLabel.textContent = sectionName;
+
+            belowCell.appendChild(sectionLabel);
+        }
+    });
+
     labPositions.forEach(({ rowIndex, day }) => {
         const belowRow = calendarBody.children[rowIndex + 1];
-        if (!belowRow) return; // no row below
+        if (!belowRow) return;
         const belowCell = Array.from(belowRow.children).find(c => c.dataset.day === day);
         if (belowCell) {
             belowCell.classList.add('lab-above');
@@ -123,7 +157,6 @@ function initializeAvailabilityCalendar() {
 
     availabilityDataInput.value = JSON.stringify(availabilityData);
 }
-
 </script>
 {% endblock %}
 
