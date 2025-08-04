@@ -503,7 +503,12 @@ def assignments():
     if not profile:
         flash("Please complete your profile before viewing assignments.", "danger")
         return redirect(url_for('students.build_profile'))
-    availability_dict = profile.availability or {}
+    availability_dict = {}
+    for sched in availability:
+        day = sched.day_of_week.lower()
+        current = sched.start_time
+        slot_key = f"{day}_{current.strftime('%-I:%M %p')}"
+        availability_dict[slot_key] = True
     # Fetch current student assignment
     assignments = TAAssignment.query.filter_by(student_id=current_user.id).all()
     pairs = [(a.course_id, a.lab_section) for a in assignments]
