@@ -11,7 +11,6 @@
         {% for category, message in messages %}
           <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
   {{ message }}
-  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
         {% endfor %}
       </div>
     {% endif %}
@@ -241,7 +240,7 @@
 
       <!-- Final Exam Period Section (GTA Only) -->
       <div id="final_exam_section"
-     style="display:{{ 'block' if profile.final_exam_availability == 'yes' else 'none' }};">
+     style="display:{{ 'block' if profile.final_exam_availability else 'none' }};"
 
         <h2 class="section-title">Final Exam Period Availability</h2>
         <p class="section-description">GTA exam-period availability.</p>
@@ -531,27 +530,33 @@ function initializeExamCalendar() {
                 );
 
                 if (isExamPeriod) {
-                    dayElement.classList.add('exam-period');
-                    if (examAvailabilityData.includes(iso)) {
-                        dayElement.classList.add('available');
-                    }
-                }
+                  dayElement.classList.add('exam-period');
+                  // only add red/green if there's *saved* data
+                  if (examAvailabilityData.length) {
+                      dayElement.classList.add(
+                          examAvailabilityData.includes(iso) ? 'available' : 'unavailable'
+                      );
+                  }
+              }
 
-                dayElement.addEventListener('click', function () {
-                    if (!isExamPeriod) return;
+              dayElement.addEventListener('click', () => {
+                  if (!isExamPeriod) return;
 
-                    if (this.classList.contains('available')) {
-                        this.classList.remove('available');
-                        this.classList.add('unavailable');
-                    } else if (this.classList.contains('unavailable')) {
-                        this.classList.remove('unavailable');
-                        this.classList.add('available');
-                    } else {
-                        this.classList.add('available');
-                    }
+                  // toggle green ↔ red; never add a third state
+                  if (dayElement.classList.contains('available')) {
+                      dayElement.classList.replace('available', 'unavailable');
+                      // remove from saved
+                      examAvailabilityData = examAvailabilityData.filter(d => d !== iso);
+                  } else {
+                      dayElement.classList.replace('unavailable', 'available') ||
+                      dayElement.classList.add('available');
+                      // add to saved
+                      examAvailabilityData.push(iso);
+                  }
 
-                    updateAvailabilityData();
-                });
+                  updateAvailabilityData();
+              });
+
             } else {
                 dayElement.classList.add('other-month');
             }
