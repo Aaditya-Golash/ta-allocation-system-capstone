@@ -26,17 +26,17 @@
             <div class="form-row">
                 <div class="form-group">
                     {{ register_user_form.firstname.label(class="form-label") }}
-                    {{ register_user_form.firstname(class="form-input") }}
                     {% for error in register_user_form.firstname.errors %}
                         <p class="form-error">{{ error }}</p>
                     {% endfor %}
+                    {{ register_user_form.firstname(class="form-input") }}
                 </div>
                 <div class="form-group">
                     {{ register_user_form.lastname.label(class="form-label") }}
-                    {{ register_user_form.lastname(class="form-input") }}
                     {% for error in register_user_form.lastname.errors %}
                         <p class="form-error">{{ error }}</p>
                     {% endfor %}
+                    {{ register_user_form.lastname(class="form-input") }}
                 </div>
             </div>
 
@@ -44,17 +44,17 @@
             <div class="form-row">
                 <div class="form-group">
                     {{ register_user_form.email.label(class="form-label") }}
-                    {{ register_user_form.email(class="form-input", placeholder="name@example.com") }}
                     {% for error in register_user_form.email.errors %}
                         <p class="form-error">{{ error }}</p>
                     {% endfor %}
+                    {{ register_user_form.email(class="form-input", placeholder="name@example.com") }}
                 </div>
                 <div class="form-group">
                     {{ register_user_form.student_number.label(class="form-label") }}
-                    {{ register_user_form.student_number(class="form-input") }}
                     {% for error in register_user_form.student_number.errors %}
                         <p class="form-error">{{ error }}</p>
                     {% endfor %}
+                    {{ register_user_form.student_number(class="form-input") }}
                 </div>
             </div>
 
@@ -62,17 +62,17 @@
             <div class="form-row">
                 <div class="form-group">
                     {{ register_user_form.password.label(class="form-label") }}
-                    {{ register_user_form.password(class="form-input") }}
                     {% for error in register_user_form.password.errors %}
                         <p class="form-error">{{ error }}</p>
                     {% endfor %}
+                    {{ register_user_form.password(class="form-input") }}
                 </div>
                 <div class="form-group">
                     {{ register_user_form.password_confirm.label(class="form-label") }}
-                    {{ register_user_form.password_confirm(class="form-input") }}
                     {% for error in register_user_form.password_confirm.errors %}
                         <p class="form-error">{{ error }}</p>
                     {% endfor %}
+                    {{ register_user_form.password_confirm(class="form-input") }}
                 </div>
             </div>
 
@@ -80,27 +80,27 @@
             <div class="form-row">
                 <div class="form-group">
                     {{ register_user_form.student_program.label(class="form-label") }}
-                    {{ register_user_form.student_program(class="form-input") }}
                     {% for error in register_user_form.student_program.errors %}
                         <p class="form-error">{{ error }}</p>
                     {% endfor %}
+                    {{ register_user_form.student_program(class="form-input") }}
                 </div>
                 <div class="form-group">
                     {{ register_user_form.student_year.label(class="form-label") }}
-                    {{ register_user_form.student_year(class="form-input") }}
                     {% for error in register_user_form.student_year.errors %}
                         <p class="form-error">{{ error }}</p>
                     {% endfor %}
+                    {{ register_user_form.student_year(class="form-input") }}
                 </div>
             </div>
 
             <!-- Profile Photo -->
             <div class="form-group">
                 {{ register_user_form.student_profile_picture.label(class="form-label") }}
-                {{ register_user_form.student_profile_picture(class="form-input") }}
                 {% for error in register_user_form.student_profile_picture.errors %}
                     <p class="form-error">{{ error }}</p>
                 {% endfor %}
+                {{ register_user_form.student_profile_picture(class="form-input") }}
             </div>
 
             {{ register_user_form.submit(class="submit-button") }}

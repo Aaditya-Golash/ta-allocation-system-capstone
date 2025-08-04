@@ -24,18 +24,18 @@
 
             <div class="form-group">
                 {{ login_user_form.email.label(class="form-label") }}
-                {{ login_user_form.email(class="form-input", placeholder="name@example.com") }}
                 {% for error in login_user_form.email.errors %}
                     <p class="form-error">{{ error }}</p>
                 {% endfor %}
+                {{ login_user_form.email(class="form-input", placeholder="name@example.com") }}
             </div>
 
             <div class="form-group">
                 {{ login_user_form.password.label(class="form-label") }}
-                {{ login_user_form.password(class="form-input") }}
                 {% for error in login_user_form.password.errors %}
                     <p class="form-error">{{ error }}</p>
                 {% endfor %}
+                {{ login_user_form.password(class="form-input") }}
             </div>
 
             <div class="form-options">
