@@ -2010,6 +2010,14 @@ textarea {
     z-index: 1; /* below lab cell to avoid overlap issues */
 }
 
+.availability-cell.assigned{
+    background-color: #dbdbdb;
+}
+
+.assigned-above {
+    background-color: #dbdbdb;
+}
+
 .lab-course-title {
     font-size: 1rem;
     font-weight: 600;
@@ -2024,6 +2032,10 @@ textarea {
     font-weight: bold;
     text-align: center;
     color: white;
+}
+
+.assigned-section-cell{
+
 }
 
 /* Exam assignment styling */
@@ -2090,30 +2102,6 @@ textarea {
     color: #666;
 }
 
-.legend-color {
-    width: 20px;
-    height: 20px;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-}
-
-.legend-color.blocked {
-    background-color: #ffcdd2;
-    border-color: #f44336;
-}
-
-.legend-color.lab {
-    background-color: #43a047; /* Green */
-    border-color: #2e7031;
-}
-
-
-
-.legend-color.final-exam {
-    background-color: #ffd600; /* Bright yellow for final exam */
-    border-color: #ffab00;
-}
-
 .availability-cell.has-exam.lab:hover {
     background-color: #2e7031; /* Darker green on hover */
 }
@@ -2126,8 +2114,6 @@ textarea {
     text-align: center;
     margin-top: 20px;
 }
-
-
 
 /* Course Reference Styling */
 .course-reference {
@@ -2437,6 +2423,21 @@ textarea {
 .legend-color.exam-period {
     background-color: #fff3cd;
     border-color: #ffeaa7;
+}
+
+.legend-color.assigned {
+    background-color: #dbdbdb;
+    border-color: #8e8c8c;
+}
+
+.legend-color.lab {
+    background-color: #43a047; /* Green */
+    border-color: #2e7031;
+}
+
+.legend-color.final-exam {
+    background-color: #ffd600; /* Bright yellow for final exam */
+    border-color: #ffab00;
 }
 
 

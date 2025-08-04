@@ -1,10 +1,11 @@
 import os
 from flask import current_app
 from werkzeug.utils import secure_filename
-from app.models import StudentProfile, StudentAvailability, Course, Notification, User, StudentDepartmentPreference, StudentSchedule 
+from app.models import StudentProfile, LabSchedule, Course, TAAssignment, User, StudentDepartmentPreference, StudentSchedule 
 from app.extensions import db
 from datetime import datetime, timedelta, date
 import json
+from sqlalchemy import tuple_
 
 def _get_transcripts_dir():
     """
@@ -35,6 +36,24 @@ def get_student_availability(user_id):
 
     return availability_dict
 
+
+def get_student_assignment(user_id):
+    assignments = TAAssignment.query.filter_by(student_id=user_id).all()
+    pairs = [(a.course_id, a.lab_section) for a in assignments]
+    lab_times = LabSchedule.query.filter(
+        tuple_(LabSchedule.course_id, LabSchedule.section).in_(pairs)
+    ).all()
+    assignment_list = []
+    for t in lab_times:
+        time_str = t.start_time.strftime('%-I:%M %p')
+        day_str = t.day_of_week.name.lower()
+        slot_key = f"{day_str}_{time_str}"
+        assignment_list.append({
+            'course_title': t.course.title,
+            'section': t.section,
+            'time': slot_key
+        })
+    return assignment_list
 
 def save_student_profile(user_id, form_data, transcript_file=None):
     """

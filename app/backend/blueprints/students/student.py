@@ -11,9 +11,8 @@ from sqlalchemy.orm import aliased
 from datetime import datetime, timedelta, date
 from app.backend.notifications_service import notify_user
 import json
-from sqlalchemy import tuple_
 from app.backend.blueprints.students.services import (
-    get_student_profile, get_student_availability, save_student_profile, save_student_availability, get_all_terms
+    get_student_profile, get_student_availability, get_student_assignment, save_student_profile, save_student_availability, get_all_terms
 )
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
@@ -426,7 +425,7 @@ def build_profile():
     is_editing = False
 
     availability_dict = get_student_availability(current_user.id)
-
+    assignment_list = get_student_assignment(current_user.id)
     # Get distinct terms from the Course table for dropdown
     # terms = db.session.query(Course.term).distinct().order_by(Course.term.desc()).all()
     # terms_list = [t[0] for t in terms if t[0]]
@@ -445,7 +444,8 @@ def build_profile():
         is_editing=is_editing,
         hide_sidebar=hide_sidebar,
         terms=terms_list,
-        availability = availability_dict
+        availability = availability_dict,
+        assignments = assignment_list
     )
 
 
@@ -508,21 +508,7 @@ def assignments():
         return redirect(url_for('students.build_profile'))
     availability_dict = get_student_availability(current_user.id)
     # Fetch current student assignment
-    assignments = TAAssignment.query.filter_by(student_id=current_user.id).all()
-    pairs = [(a.course_id, a.lab_section) for a in assignments]
-    lab_times = LabSchedule.query.filter(
-        tuple_(LabSchedule.course_id, LabSchedule.section).in_(pairs)
-    ).all()
-    assignment_list = []
-    for t in lab_times:
-        time_str = t.start_time.strftime('%-I:%M %p')
-        day_str = t.day_of_week.name.lower()
-        slot_key = f"{day_str}_{time_str}"
-        assignment_list.append({
-            'course_title': t.course.title,
-            'section': t.section,
-            'time': slot_key
-        })
+    assignment_list = get_student_assignment(current_user.id)
     return render_template('student/timetable.html', availability=availability_dict, assignments=assignment_list)
 
 
