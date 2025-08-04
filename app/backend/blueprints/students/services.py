@@ -24,6 +24,18 @@ def get_student_profile(user_id):
     return profile, availability
 
 
+def get_student_availability(user_id):
+    availability = StudentSchedule.query.filter_by(student_id=user_id).all()
+    availability_dict = {}
+    for sched in availability:
+        day = sched.day_of_week.lower()
+        current = sched.start_time
+        slot_key = f"{day}_{current.strftime('%-I:%M %p')}"
+        availability_dict[slot_key] = True
+
+    return availability_dict
+
+
 def save_student_profile(user_id, form_data, transcript_file=None):
     """
     Upsert StudentProfile and save transcript file if provided.

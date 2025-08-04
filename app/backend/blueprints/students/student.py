@@ -13,7 +13,7 @@ from app.backend.notifications_service import notify_user
 import json
 from sqlalchemy import tuple_
 from app.backend.blueprints.students.services import (
-    get_student_profile, save_student_profile, save_student_availability, get_all_terms
+    get_student_profile, get_student_availability, save_student_profile, save_student_availability, get_all_terms
 )
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
@@ -425,6 +425,8 @@ def build_profile():
         }
     is_editing = False
 
+    availability_dict = get_student_availability(current_user.id)
+
     # Get distinct terms from the Course table for dropdown
     # terms = db.session.query(Course.term).distinct().order_by(Course.term.desc()).all()
     # terms_list = [t[0] for t in terms if t[0]]
@@ -442,7 +444,8 @@ def build_profile():
         profile=profile,
         is_editing=is_editing,
         hide_sidebar=hide_sidebar,
-        terms=terms_list
+        terms=terms_list,
+        availability = availability_dict
     )
 
 
@@ -503,12 +506,7 @@ def assignments():
     if not profile:
         flash("Please complete your profile before viewing assignments.", "danger")
         return redirect(url_for('students.build_profile'))
-    availability_dict = {}
-    for sched in availability:
-        day = sched.day_of_week.lower()
-        current = sched.start_time
-        slot_key = f"{day}_{current.strftime('%-I:%M %p')}"
-        availability_dict[slot_key] = True
+    availability_dict = get_student_availability(current_user.id)
     # Fetch current student assignment
     assignments = TAAssignment.query.filter_by(student_id=current_user.id).all()
     pairs = [(a.course_id, a.lab_section) for a in assignments]
