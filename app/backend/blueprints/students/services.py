@@ -1,7 +1,7 @@
 import os
 from flask import current_app
 from werkzeug.utils import secure_filename
-from app.models import StudentProfile, StudentAvailability, Course, Notification, User, StudentDepartmentPreference 
+from app.models import StudentProfile, StudentAvailability, Course, Notification, User, StudentDepartmentPreference, StudentSchedule 
 from app.extensions import db
 from datetime import datetime, timedelta
 import json
@@ -20,7 +20,7 @@ def get_student_profile(user_id):
     Retrieve the StudentProfile record for the given user_id and their availability.
     """
     profile = StudentProfile.query.filter_by(user_id=user_id).first()
-    availability = StudentAvailability.query.filter_by(user_id=user_id).all()
+    availability = StudentSchedule.query.filter_by(student_id=user_id).all()
     return profile, availability
 
 

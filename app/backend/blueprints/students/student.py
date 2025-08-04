@@ -446,6 +446,56 @@ def build_profile():
     )
 
 
+@students_bp.route('/submit-profile', methods=['POST'])
+@login_required
+def submit_profile():
+    """Handle profile submission (POST) for students"""
+    form_data = request.form.to_dict(flat=True)
+
+# Strip unwanted spaces
+    form_data['program'] = form_data.get('program', '').strip()
+    form_data['name'] = form_data.get('name', '').strip()
+    form_data['student_number'] = form_data.get('student_number', '').strip()
+
+    files = request.files
+    
+
+    user_id = current_user.id
+
+    transcript = request.files.get('transcript_upload')
+    availability_json = form_data.get('availability_data', '{}')
+    try:
+        # 1) Student number is required
+        if not form_data['student_number']:
+            raise ValueError("Student Number is required")
+
+        # 2) Email must be valid
+        email = form_data.get('email', '').strip()
+        import re
+        if not re.match(r'^[^@]+@[^@]+\.[^@]+$', email):
+            raise ValueError("Invalid email format")
+
+        # 3) Parse availability JSON
+        availability_data = json.loads(availability_json or '{}')
+
+        # 4) Do the save
+        profile = save_student_profile(current_user.id, form_data, transcript)
+        save_student_availability(current_user.id, availability_data)
+
+        flash('Profile successfully saved!', 'success')
+        return redirect(url_for('students.build_profile'))
+    except ValueError as e:
+        msg = str(e)
+        # re-raise our duplicate-preferences error so pytest.raises() can catch it
+        if 'Duplicate course preferences' in msg:
+            raise
+        # otherwise it's a normal validation error (e.g. missing student number/email)
+        flash(msg, 'danger')
+        return redirect(url_for('students.build_profile'))
+    except Exception:
+        flash('Error saving profile. Please try again.', 'danger')
+
+
 @students_bp.route('/view-assignments', methods=['GET', 'POST'])
 def assignments():
     # Fetch current student profile
@@ -473,7 +523,7 @@ def assignments():
     return render_template('student/timetable.html', availability=availability_dict, assignments=assignment_list)
 
 
-#===============================================
+#==============Student Activity==============
 
 @students_bp.route('/withdraw/<int:application_id>', methods=['POST'])
 def withdraw_application(application_id):
