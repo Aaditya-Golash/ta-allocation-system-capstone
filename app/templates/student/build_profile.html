@@ -202,7 +202,7 @@
             <select id="term_applying" name="term_applying" required>
               <option value="">Select Term</option>
               {% for term in terms %}
-              <option value="{{ term }}" {% if profile.term_applying == term %}selected{% endif %}>{{ term }}</option>
+              <option value="{{ term }}" {% if profile.term_applying == term %}selected{% endif %}>{{ term.name }}</option>
               {% endfor %}
             </select>
           </div>

@@ -1,7 +1,7 @@
 import os
 from flask import current_app
 from werkzeug.utils import secure_filename
-from app.models import StudentProfile, LabSchedule, Course, TAAssignment, User, StudentDepartmentPreference, StudentSchedule 
+from app.models import StudentProfile, LabSchedule, Term, TAAssignment, User, StudentDepartmentPreference, StudentSchedule 
 from app.extensions import db
 from datetime import datetime, timedelta, date
 import json
@@ -224,5 +224,5 @@ def get_all_terms():
     """
     Retrieve a list of distinct academic terms from the Course table.
     """
-    terms = db.session.query(Course.term).distinct().order_by(Course.term.desc()).all()
-    return [t[0] for t in terms if t[0]]
+    term = Term.query.filter_by(is_active=True).all()
+    return term if term else None

@@ -130,8 +130,8 @@ def seed():
 
         # 3. Insert terms
         terms = [
-            Term(code='2025W2', name='Fall 2025', start_date=date(2025, 9, 1), end_date=date(2025, 12, 15)),
-            Term(code='2025W1', name='Winter 2025', start_date=date(2025, 1, 1), end_date=date(2025, 4, 30)),
+            Term(code='2025W2', name='Winter2 2025', start_date=date(2025, 9, 1), end_date=date(2025, 12, 15)),
+            Term(code='2025W1', name='Winter1 2025', start_date=date(2025, 1, 1), end_date=date(2025, 4, 30)),
             Term(code='2025S', name='Summer 2025', start_date=date(2025, 5, 1), end_date=date(2025, 8, 31)),
         ]
         db.session.add_all(terms)
