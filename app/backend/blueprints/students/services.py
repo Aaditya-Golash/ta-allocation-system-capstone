@@ -3,7 +3,7 @@ from flask import current_app
 from werkzeug.utils import secure_filename
 from app.models import StudentProfile, StudentAvailability, Course, Notification, User, StudentDepartmentPreference, StudentSchedule 
 from app.extensions import db
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
 import json
 
 def _get_transcripts_dir():
@@ -174,39 +174,32 @@ def save_student_profile(user_id, form_data, transcript_file=None):
 
 
 
+def parse_time_string(time_str):
+    return datetime.strptime(time_str.strip(), '%I:%M %p').time()
+
 def save_student_availability(user_id, availability_data):
-    """
-    Persist calendar availability slots to StudentAvailability rows.
-    Handles both '8:00 AM' and '08:00' (24-hour) formats.
-    """
-    # Clear existing slots
-    StudentAvailability.query.filter_by(user_id=user_id).delete()
+    # Remove existing schedules for this user first (to avoid duplicates)
+    StudentSchedule.query.filter_by(student_id=user_id).delete()
 
-    for slot, val in availability_data.items():
-        if not val:
-            continue
-        day, time = slot.split('_', 1)
-        # Try parsing time in both formats
+    for slot_key in availability_data.keys():
         try:
-            t = datetime.strptime(time, '%I:%M %p').time()  # 12-hour with AM/PM
-        except ValueError:
-            try:
-                t = datetime.strptime(time, '%H:%M').time()  # 24-hour fallback
-            except ValueError:
-                raise ValueError(f"Invalid time format: {time}")
+            day, time_str = slot_key.split('_', 1)
+            start_time = parse_time_string(time_str)
+            # Assuming a 30-minute slot duration, adjust as needed:
+            end_time = (datetime.combine(date.today(), start_time) + timedelta(hours=1)).time()
 
-        # One-hour block
-        end_dt = (datetime.combine(datetime.now().date(), t) + timedelta(hours=1)).time()
-        entry = StudentAvailability(
-            user_id=user_id,
-            day_of_week=day.capitalize(),
-            start_time=t,
-            end_time=end_dt
-        )
-        db.session.add(entry)
+            schedule = StudentSchedule(
+                student_id=user_id,
+                day_of_week=day.capitalize(),
+                start_time=start_time,
+                end_time=end_time,
+            )
+            db.session.add(schedule)
+        except Exception as e:
+            # optionally log error, skip bad keys
+            continue
 
     db.session.commit()
-    return True
 
 def get_all_terms():
     """
