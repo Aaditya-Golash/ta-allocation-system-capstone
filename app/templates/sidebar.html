@@ -2,7 +2,7 @@
 
 <aside
   id="sidebar"
-  class="sidebar{% if 'admin' in current_user.roles and session['current_role']=='admin' %} admin-only-scroll{% endif %}"
+  class="sidebar{% if current_user.has_role('admin') %} admin-only-scroll{% endif %}"
 >
 
     <button id="sidebar-toggle" class="toggle-btn">☰</button>

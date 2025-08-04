@@ -10,15 +10,17 @@
     <link rel="stylesheet" href="{{ url_for('css_static', filename='settings.css') }}">
 </head>
 <body class="
-    {% if session.current_role=='admin' %}admin-page{% endif %}
-    {% if hide_sidebar %} no-sidebar{% endif %}
-    {% block body_class %}{% endblock %}
+    {# “admin-page” whenever the _user_ is an admin #}
+    {% if current_user.has_role('admin') %}admin-page{% endif %}
+    {# only hide when hide_sidebar=True _and_ the user is _not_ an admin #}
+    {% if hide_sidebar and not current_user.has_role('admin') %} no-sidebar{% endif %}
 ">
+ 
+  <div class="app-container">
+    {% if current_user.is_authenticated and not (hide_sidebar and session.current_role!='admin') %}
+      {% include 'sidebar.html' %}
+    {% endif %}
 
-<div class="app-container">
-      {% if current_user.is_authenticated and not hide_sidebar %}
-        {% include 'sidebar.html' %}
-      {% endif %}
 
     <div class="main-area">
 
