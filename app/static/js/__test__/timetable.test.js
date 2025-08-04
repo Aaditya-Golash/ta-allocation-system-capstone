@@ -1,178 +1,117 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { initializeCalendarView, findExamAssignment } from '../timetable';
+import { describe, it, expect, beforeEach } from 'vitest'
+import { JSDOM } from 'jsdom'
+import { initializeAvailabilityCalendar } from '../timetable.js'
 
-describe('Timetable Component', () => {
-    let container;
-    let mockExamAssignments;
-    let mockUnavailableSlots;
+describe('initializeAvailabilityCalendar', () => {
+  let dom
+  let document
+  let calendarBody, availabilityDataInput, assignmentDataInput
 
-    beforeEach(() => {
-        // Setup DOM
-        document.body.innerHTML = `
-            <div id="calendar_body"></div>
-            <input type="hidden" id="exam_assignments_data" value="[]">
-            <input type="hidden" id="unavailable_data" value="{}">
-        `;
-        container = document.getElementById('calendar_body');
+  beforeEach(() => {
+    dom = new JSDOM(`
+      <div id="calendar_body"></div>
+      <input type="hidden" id="availability_data" value="{}">
+      <input type="hidden" id="assignment_data" value="[]">
+    `)
+    document = dom.window.document
+    calendarBody = document.getElementById('calendar_body')
+    availabilityDataInput = document.getElementById('availability_data')
+    assignmentDataInput = document.getElementById('assignment_data')
+  })
 
-        // Mock data
-        mockExamAssignments = [
-            {
-                title: 'Test Lab',
-                course_code: 'COSC 101',
-                type: 'Lab',
-                day_of_week: 'Monday',
-                start_time: '10:00',
-                end_time: '11:00',
-                location: 'Room 101',
-                start_hour: 10
-            },
-            {
-                title: 'Final Exam',
-                course_code: 'COSC 102',
-                type: 'Final',
-                day_of_week: 'Tuesday',
-                start_time: '14:00',
-                end_time: '15:00',
-                location: 'Room 102',
-                start_hour: 14
-            }
-        ];
+  it('returns early if required elements are missing', () => {
+    const fakeDoc = {
+      getElementById: () => null,
+    }
+    expect(initializeAvailabilityCalendar(fakeDoc)).toBeUndefined()
+  })
 
-        mockUnavailableSlots = {
-            'Monday_0900': true,
-            'Wednesday_1400': true
-        };
-    });
+  it('renders empty calendar when no availability or assignments', () => {
+    availabilityDataInput.value = '{}'
+    assignmentDataInput.value = '[]'
 
-    describe('Time Conversion', () => {
-        it('should convert AM times correctly', () => {
-            const result = findExamAssignment('monday', '9:00 AM', mockExamAssignments);
-            expect(result).toBe(null); // No assignment at 9 AM
-        });
+    initializeAvailabilityCalendar(document)
 
-        it('should convert PM times correctly', () => {
-            const result = findExamAssignment('tuesday', '2:00 PM', mockExamAssignments);
-            expect(result).toBeDefined();
-            expect(result.type).toBe('Final');
-        });
+    // Expect calendarBody to have rows for each time slot (14 rows)
+    expect(calendarBody.children.length).toBe(14)
 
-        it('should handle 12 PM correctly', () => {
-            const result = findExamAssignment('monday', '12:00 PM', mockExamAssignments);
-            expect(result).toBe(null);
-        });
+    // Each row should have 6 cells (1 time cell + 5 days)
+    for (const row of calendarBody.children) {
+      expect(row.children.length).toBe(6)
+    }
 
-        it('should handle 12 AM correctly', () => {
-            const result = findExamAssignment('monday', '12:00 AM', mockExamAssignments);
-            expect(result).toBe(null);
-        });
-    });
+    // No blocked or lab classes
+    const blockedCells = calendarBody.querySelectorAll('.blocked')
+    const labCells = calendarBody.querySelectorAll('.lab')
+    expect(blockedCells.length).toBe(0)
+    expect(labCells.length).toBe(0)
+  })
 
-    describe('Day Mapping', () => {
-        it('should match case-insensitive day names', () => {
-            const result = findExamAssignment('MONDAY', '10:00 AM', mockExamAssignments);
-            expect(result).toBeDefined();
-            expect(result.type).toBe('Lab');
-        });
+  it('renders blocked cells from availabilityData', () => {
+    // Mark Monday 9:00 AM as unavailable
+    availabilityDataInput.value = JSON.stringify({ 'monday_9:00 AM': true })
+    assignmentDataInput.value = '[]'
 
-        it('should handle all weekdays', () => {
-            const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
-            days.forEach(day => {
-                const result = findExamAssignment(day, '10:00 AM', mockExamAssignments);
-                expect(typeof result).toBe('object'); // Could be null or assignment
-            });
-        });
-    });
+    initializeAvailabilityCalendar(document)
 
-    describe('Calendar Initialization', () => {
-        it('should create correct number of time slots', () => {
-            initializeCalendarView(true);
-            const rows = container.querySelectorAll('.calendar-row');
-            expect(rows.length).toBe(14); // 8 AM to 9 PM = 14 slots
-        });
+    const blockedCells = calendarBody.querySelectorAll('.blocked')
+    expect(blockedCells.length).toBe(1)
 
-        it('should create correct number of days', () => {
-            initializeCalendarView(true);
-            const firstRow = container.querySelector('.calendar-row');
-            const cells = firstRow.querySelectorAll('.availability-cell');
-            expect(cells.length).toBe(5); // Monday to Friday
-        });
+    // Check that the blocked cell has data attributes matching
+    const cell = blockedCells[0]
+    expect(cell.dataset.day).toBe('monday')
+    expect(cell.dataset.time).toBe('9:00 AM')
+  })
 
-        it('should mark unavailable slots correctly', () => {
-            document.getElementById('unavailable_data').value = JSON.stringify(mockUnavailableSlots);
-            initializeCalendarView(true);
-            const blockedCells = container.querySelectorAll('.availability-cell.blocked');
-            expect(blockedCells.length).toBe(2);
-        });
-    });
+  it('renders lab cells from assignmentData and includes course titles and section labels', () => {
+    const assignments = [
+      { time: 'tuesday_10:00 AM', course_title: 'Course 101', section: 'A' },
+      { time: 'tuesday_10:00 AM', course_title: 'Course 102', section: 'B' }, // multiple assignments same slot
+    ]
+    assignmentDataInput.value = JSON.stringify(assignments)
+    availabilityDataInput.value = '{}'
 
-    describe('GTA vs Non-GTA View', () => {
-        beforeEach(() => {
-            document.getElementById('exam_assignments_data').value = JSON.stringify(mockExamAssignments);
-        });
+    initializeAvailabilityCalendar(document)
 
-        it('should show final exams for GTAs', () => {
-            initializeCalendarView(true);
-            const finalExams = container.querySelectorAll('.has-exam.final');
-            expect(finalExams.length).toBe(1);
-        });
+    const labCells = calendarBody.querySelectorAll('.lab')
+    expect(labCells.length).toBe(1)
 
-        it('should hide final exams for non-GTAs', () => {
-            initializeCalendarView(false);
-            const finalExams = container.querySelectorAll('.has-exam.final');
-            expect(finalExams.length).toBe(0);
-        });
+    const labCell = labCells[0]
 
-        it('should show other assignments for both GTAs and non-GTAs', () => {
-            // Test for GTA
-            initializeCalendarView(true);
-            let labAssignments = container.querySelectorAll('.has-exam.lab');
-            expect(labAssignments.length).toBe(1);
+    // Should contain two course titles
+    const titles = labCell.querySelectorAll('.lab-course-title')
+    expect(titles.length).toBe(2)
+    expect(titles[0].textContent).toBe('Course 101')
+    expect(titles[1].textContent).toBe('Course 102')
 
-            // Test for non-GTA
-            container.innerHTML = '';
-            initializeCalendarView(false);
-            labAssignments = container.querySelectorAll('.has-exam.lab');
-            expect(labAssignments.length).toBe(1);
-        });
-    });
+    // The row below the lab cell should have the section labels
+    const rowIndex = Array.from(calendarBody.children).findIndex(row => Array.from(row.children).includes(labCell))
+    const belowRow = calendarBody.children[rowIndex + 1]
+    expect(belowRow).toBeDefined()
 
-    describe('Tooltip Functionality', () => {
-        beforeEach(() => {
-            document.getElementById('exam_assignments_data').value = JSON.stringify(mockExamAssignments);
-            initializeCalendarView(true);
-        });
+    // Find the cell below that matches the day
+    const belowCell = Array.from(belowRow.children).find(c => c.dataset.day === 'tuesday')
+    expect(belowCell).toBeDefined()
+    expect(belowCell.classList.contains('lab-section-cell')).toBe(true)
 
-        it('should create tooltips for assignments', () => {
-            const assignmentCell = container.querySelector('.has-exam');
-            const tooltip = assignmentCell.querySelector('.exam-tooltip');
-            expect(tooltip).toBeDefined();
-            expect(tooltip.innerHTML).toContain('COSC 101');
-        });
+    // There should be two section labels inside belowCell
+    const sectionLabels = belowCell.querySelectorAll('.lab-section-label')
+    // if two assignments with different sections, both should appear. (TO BE HANDLED)
+    expect(sectionLabels.length).toBe(2)
+    expect(sectionLabels[0].textContent).toBe('A')
+    expect(sectionLabels[1].textContent).toBe('B')
 
-        it('should include all required information in tooltip', () => {
-            const tooltip = container.querySelector('.exam-tooltip');
-            expect(tooltip.innerHTML).toContain('Test Lab');
-            expect(tooltip.innerHTML).toContain('COSC 101');
-            expect(tooltip.innerHTML).toContain('10:00');
-            expect(tooltip.innerHTML).toContain('Room 101');
-        });
-    });
+    // belowCell should have 'lab-above' class from labPositions
+    expect(belowCell.classList.contains('lab-above')).toBe(true)
+  })
 
-    describe('Error Handling', () => {
-        it('should handle invalid JSON in exam assignments', () => {
-            document.getElementById('exam_assignments_data').value = 'invalid json';
-            expect(() => initializeCalendarView(true)).not.toThrow();
-        });
+  it('handles invalid JSON in hidden inputs gracefully', () => {
+    availabilityDataInput.value = 'invalid json'
+    assignmentDataInput.value = 'also invalid json'
 
-        it('should handle invalid JSON in unavailable slots', () => {
-            document.getElementById('unavailable_data').value = 'invalid json';
-            expect(() => initializeCalendarView(true)).not.toThrow();
-        });
+    expect(() => initializeAvailabilityCalendar(document)).not.toThrow()
 
-        it('should handle missing DOM elements gracefully', () => {
-            document.body.innerHTML = '<div></div>';
-            expect(() => initializeCalendarView(true)).not.toThrow();
-        });
-    });
-}); 
+    // Calendar should still be rendered with no blocked or lab cells
+    expect(calendarBody.children.length).toBe(14)
+  })
+})
