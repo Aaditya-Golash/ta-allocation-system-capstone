@@ -11,6 +11,7 @@ from sqlalchemy.orm import aliased
 from datetime import datetime, timedelta, date
 from app.backend.notifications_service import notify_user
 import json
+from sqlalchemy import tuple_
 from app.backend.blueprints.students.services import (
     get_student_profile, save_student_profile, save_student_availability, get_all_terms
 )
@@ -455,22 +456,21 @@ def assignments():
     availability_dict = profile.availability or {}
     # Fetch current student assignment
     assignments = TAAssignment.query.filter_by(student_id=current_user.id).all()
-    assigned_courses = [a.course_id for a in assignments]
-    assigned_labs = [a.lab_section for a in assignments]
+    pairs = [(a.course_id, a.lab_section) for a in assignments]
     lab_times = LabSchedule.query.filter(
-        LabSchedule.course_id.in_(assigned_courses),
-        LabSchedule.section.in_(assigned_labs)
+        tuple_(LabSchedule.course_id, LabSchedule.section).in_(pairs)
     ).all()
-    assignment_dict = {}
+    assignment_list = []
     for t in lab_times:
         time_str = t.start_time.strftime('%-I:%M %p')
         day_str = t.day_of_week.name.lower()
         slot_key = f"{day_str}_{time_str}"
-        assignment_dict[slot_key] = {
+        assignment_list.append({
             'course_title': t.course.title,
-            'section': t.section
-        }
-    return render_template('student/timetable.html', availability=availability_dict, assignments=assignment_dict)
+            'section': t.section,
+            'time': slot_key
+        })
+    return render_template('student/timetable.html', availability=availability_dict, assignments=assignment_list)
 
 
 #===============================================

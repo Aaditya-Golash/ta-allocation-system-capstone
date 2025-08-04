@@ -1973,7 +1973,6 @@ textarea {
     background-color: #fff; /* Neutral base */
     color: #2e7d32;
     position: relative;
-    cursor: pointer;
     transition: all 0.2s ease;
     z-index: 1;
 }

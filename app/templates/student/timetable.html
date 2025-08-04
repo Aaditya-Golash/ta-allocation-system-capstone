@@ -50,8 +50,6 @@
 
 <!-- Load external JavaScript file as module -->
 <script type="module">
-import { initializeCalendarView } from "{{ url_for('static', filename='js/timetable.js') }}";
-
 document.addEventListener('DOMContentLoaded', function() {
     initializeAvailabilityCalendar();
 });
@@ -60,17 +58,31 @@ function initializeAvailabilityCalendar() {
     const calendarBody = document.getElementById('calendar_body');
     const availabilityDataInput = document.getElementById('availability_data');
     const assignmentDataInput = document.getElementById('assignment_data');
-    if (!calendarBody || !availabilityDataInput) return;
+    if (!calendarBody || !availabilityDataInput || !assignmentDataInput) return;
 
     let availabilityData = {};
     try {
         availabilityData = JSON.parse(availabilityDataInput.value || '{}');
-    } catch { availabilityData = {}; }
+    } catch {
+        availabilityData = {};
+    }
 
-    let assignmentData = {};
+    let assignmentData = [];
     try {
-        assignmentData = JSON.parse(assignmentDataInput?.value || '{}');
-    } catch { assignmentData = {}; }
+        assignmentData = JSON.parse(assignmentDataInput.value || '[]');
+    } catch {
+        assignmentData = [];
+    }
+
+    // Group assignments by time slot key
+    const groupedAssignments = {};
+    assignmentData.forEach(item => {
+        const slotKey = item.time;
+        if (!groupedAssignments[slotKey]) {
+            groupedAssignments[slotKey] = [];
+        }
+        groupedAssignments[slotKey].push(item);
+    });
 
     const timeSlots = [
         '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
@@ -102,23 +114,26 @@ function initializeAvailabilityCalendar() {
             const slotKey = `${day}_${time}`;
             if (availabilityData[slotKey]) {
                 cell.classList.add('blocked');
-            } else if (assignmentData[slotKey]) {
+            } else if (groupedAssignments[slotKey]) {
                 cell.classList.add('lab');
                 labPositions.push({ rowIndex, day });
 
-                const assignment = assignmentData[slotKey];
-                const courseTitle = assignment.course_title;
-                const sectionName = assignment.section;
+                const assignments = groupedAssignments[slotKey];
 
-                const titleLabel = document.createElement('div');
-                titleLabel.className = 'lab-course-title';
-                titleLabel.textContent = courseTitle;
-                cell.appendChild(titleLabel);
+                // Clear cell before adding course titles
+                cell.innerHTML = '';
 
-                sectionAssignments.push({
-                    rowIndex,
-                    day,
-                    sectionName
+                assignments.forEach(assignment => {
+                    const titleLabel = document.createElement('div');
+                    titleLabel.className = 'lab-course-title';
+                    titleLabel.textContent = assignment.course_title;
+                    cell.appendChild(titleLabel);
+
+                    sectionAssignments.push({
+                        rowIndex,
+                        day,
+                        sectionName: assignment.section
+                    });
                 });
             }
 
@@ -132,20 +147,19 @@ function initializeAvailabilityCalendar() {
     sectionAssignments.forEach(({ rowIndex, day, sectionName }) => {
         const belowRow = calendarBody.children[rowIndex + 1];
         if (!belowRow) return;
-        const belowCell = Array.from(belowRow.children).find(c =>
-            c.dataset.day === day
-        );
+
+        const belowCell = Array.from(belowRow.children).find(c => c.dataset.day === day);
         if (belowCell) {
             belowCell.classList.add('lab-section-cell');
 
             const sectionLabel = document.createElement('div');
             sectionLabel.className = 'lab-section-label';
             sectionLabel.textContent = sectionName;
-
             belowCell.appendChild(sectionLabel);
         }
     });
 
+    // Add styling class lab-above to below row cells with sections
     labPositions.forEach(({ rowIndex, day }) => {
         const belowRow = calendarBody.children[rowIndex + 1];
         if (!belowRow) return;
