@@ -8,8 +8,10 @@ from app.models import (
 from sqlalchemy import func
 from app.backend.blueprints.admin.admin import log_action,admin_bp
 from datetime import datetime
+from app.backend.notifications_service import notify_user
 import math
 
+from app.backend.instructor_notifications import send_ta_request_window_notifications
 
 instructors_bp = Blueprint('instructors', __name__, url_prefix='/instructors')
 
@@ -19,6 +21,8 @@ def before_instructors_request():
     if not current_user.has_role('instructor'):
         abort(403)
     session['current_role'] = 'instructor'
+
+    send_ta_request_window_notifications()
 
 @instructors_bp.route('/', endpoint='dashboard')
 def instructor_dashboard():
@@ -323,8 +327,19 @@ def deactivate_request(req_id):
     req = TARequest.query.get_or_404(req_id)
     if req.instructor_id != current_user.id:
         abort(403)
+    req._skip_deactivation_notif = True
     req.is_active = False
     db.session.commit()
+
+    # explicit deactivation notification
+    course = None
+    try:
+        course = Course.query.get(req.course_id)
+        course_code = course.course_code if course else f"(course {req.course_id})"
+    except Exception:
+        course_code = f"(course {req.course_id})"
+    notify_user(current_user.id, f"Your TA request for {course_code} was deactivated.", "/instructors")
+
     flash('Request deactivated.', 'info')
     return redirect(url_for('instructors.dashboard'))
 
