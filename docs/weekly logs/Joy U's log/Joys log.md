@@ -1292,3 +1292,72 @@ Several PRs have remained open for too long. These need to be fixed, reviewed an
 - Implement Calendar View for TA Assignment backend.
 - Add audit logs for more actions.
 - Fix bugs as they arise.
+
+
+# Cycle 23 Fri(8/1) ~ Mon(8/4)
+
+## Friday (8/1)
+
+### Timesheet
+<img width="1337" height="415" alt="Image" src="https://github.com/user-attachments/assets/7e3d68fb-906c-496c-89fe-071f3cf6d150" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Took Knowledge Quiz.
+* #2: Attended meeting with the team.
+* #3: Looked for features without testing.
+* #4: Wrote down my personal log.
+* #5: Did a Peer evaluation.
+* #6: Did a PR Review for [#444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [#475](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/475), [#502](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/502) [#507](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/507) and [#508](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/508).
+
+--- 
+
+## Saturday (8/2)
+
+### Timesheet
+<img width="1335" height="292" alt="Image" src="https://github.com/user-attachments/assets/58cd7f8a-71fd-434f-9362-8167710ab730" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Added testings for Admin portal and Student Portal [#509](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/509).
+* #2: Made reports of feedback from Testing Events. [#510](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/510)
+* #3: Reviewed the codes for [#473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473) and [#466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466)  to begin work on Calendar View.
+* #4: Did a PR Review for [#444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [#466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466) and [#489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489).
+
+--- 
+
+## Sunday (8/3)
+
+### Timesheet
+<img width="1337" height="291" alt="Image" src="https://github.com/user-attachments/assets/922a484c-a285-48b8-b543-0ae5cd77dc21" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Started working on Calendar View backend.
+* #2: Did a PR Review for [#466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466).
+
+--- 
+
+## Monday (8/4)
+
+### Timesheet
+<img width="1336" height="230" alt="Image" src="https://github.com/user-attachments/assets/d7f5024f-07dd-4c6f-be28-13681bc90484" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Completed Calendar View backend [#514](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/514).
+* #2: Did a PR Review for [#511](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/511).
+* #3: Wrote down my Personal log.
+
+--- 
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+Reflection:
+This cycle, I focused on backend development for the Calendar View and contributed extensively to PR reviews, which helped improve code quality and team progress. I also added testing and reporting tasks to ensure better coverage and feedback integration.
+
+Retrospective:
+Some PRs have been taking significantly longer than expected to merge, which caused delays in dependent tasks. I hope these can be completed by tomorrow, our team’s development deadline. Once they are merged, I will proceed with the Audit Log addition after merging all current PRs. Overall, the process is moving forward but could improve with faster PR review and merge cycles.
+
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+- Adding audit logs.
+- Work on documentation.
+- Video Preparation
+- Demo Preparation
