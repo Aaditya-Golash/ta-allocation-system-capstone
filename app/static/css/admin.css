@@ -682,3 +682,28 @@ body.admin-page .sidebar.admin-only-scroll.collapsed .logo {
   height: auto;
  text-align: center;
 }
+/* ─────────────────────────────────────────────────────────────────
+   Force vertical scrolling on all containers, but hide scrollbars
+   ───────────────────────────────────────────────────────────────── */
+.container {
+  overflow-y: scroll;      /* always allow vertical scroll */
+  overflow-x: hidden;      /* prevent horizontal scrollbars */
+  /* IE/Edge fallback */
+  -ms-overflow-style: none;
+}
+
+/* Firefox */
+@-moz-document url-prefix() {
+  .container {
+    scrollbar-width: none;
+  }
+}
+
+/* WebKit (Chrome, Safari, new Edge) */
+.container::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.container::-webkit-scrollbar-thumb {
+  background: transparent; /* hide thumb */
+}
