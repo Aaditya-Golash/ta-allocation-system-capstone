@@ -1,43 +1,54 @@
-# Cycle 22
-  ## Tuesday (29/07)
+# Cycle 23
+  ## Friday (01/08)
 
   ### Timesheet
-  ![alt text](image-54.png)
+  ![alt text](image-59.png)
+
   ### Current Tasks (Provide sufficient detail)
-    * #1: Team Testing Event
-    * #2: Small Team meeting
-    
+    * #1: Personal Logs
+    * #2: [504](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/504), [505](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/505), [444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [492](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/492)
   ---
-  ## Wednesday (30/07)
+
+  ## Saturday (02/08)
 
   ### Timesheet
-  ![alt text](image-55.png)
+  ![alt text](image-58.png)
+
   ### Current Tasks (Provide sufficient detail)
-    * #1: PR's - [490](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/490), [492](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/492), [496](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/496), [498](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/498), [499](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/499)
+    * #1: [444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [502](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/502)
+    * #2: Coordinator Bug Fixes
   ---
 
-  ## Thursday (31/07)
+  ## Sunday (03/08)
 
   ### Timesheet
-  ![alt text](image-56.png)
+  ![alt text](image-57.png)
 
   ### Current Tasks (Provide sufficient detail)
-    * #1: Coordinator Bugs
-
+    * #1: Fixing my PR - [511](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/511)
+    * #2: [489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489), [512](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/512)
   ---
 
-    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+  ## Monday (04/08)
+
+  ### Current Tasks (Provide sufficient detail)
+    Not Applicable
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-  This cycle saw strong progress on wrapping up outstanding work. Early in the week, the team testing event and small team meeting helped align priorities, which set the stage for more efficient solo contributions. I handled a high volume of PRs mid-week—specifically #490, #492, #496, #498, and #499—and these contributed directly to identifing issues. Thursday was spent refining coordinator portal. While some small blockers and coordination inefficiencies persisted, overall this cycle was productive for me.
+  This cycle I focused mostly on reviewing others' work and helping push their PRs forward. I spent a good chunk of time testing and giving feedback on PRs like #504, #505, #444, #473, #492, #489, and #512. My own contribution this cycle was fixing up PR #511, which took a bit of time but it included important changes to our coordinator portal. 
 
   Retrospective
-  We’re still falling behind schedule, with several tasks and bugs carrying over from past cycles. PR turnaround continues to be a major bottleneck—too many remain open for too long, and some are being submitted without adequate testing or attention to review feedback. This has led to avoidable rework and delays, especially on the coordinator side where polish and stability are critical. Although our team testing event and smaller meetings helped surface issues and clarify priorities, we’re not always following through quickly or effectively. There’s a noticeable gap between identifying problems and resolving them, and it’s putting added pressure on the end of each cycle.
-  
+  The review process is definitely important at this stage, and I feel like I’ve been able to help catch issues before they get merged. That said, some PRs are taking a while to get finalized—even after reviews—so there’s still room to tighten up turnaround times. As usual, the workflow is steady from some members but could use more overall contribution to keep us on track as we finish things up.
+
+
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * Close out remaining coordinator-side bugs
-    * Support final testing to ensure system issue-free
-    * Finalize and merge all open work this cycle
+    * Close all open work
+    * Prep and practice the presentation
+    
+
 
 # Cycle 2 and 3
   ## Sunday (18/5)
@@ -952,6 +963,46 @@
     * Organize oursevles for the last cycle of development
     * Study for the test
 
+# Cycle 22
+  ## Tuesday (29/07)
+
+  ### Timesheet
+  ![alt text](image-54.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Team Testing Event
+    * #2: Small Team meeting
+    
+  ---
+  ## Wednesday (30/07)
+
+  ### Timesheet
+  ![alt text](image-55.png)
+  ### Current Tasks (Provide sufficient detail)
+    * #1: PR's - [490](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/490), [492](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/492), [496](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/496), [498](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/498), [499](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/499)
+  ---
+
+  ## Thursday (31/07)
+
+  ### Timesheet
+  ![alt text](image-56.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Coordinator Bugs
+
+  ---
+
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This cycle saw strong progress on wrapping up outstanding work. Early in the week, the team testing event and small team meeting helped align priorities, which set the stage for more efficient solo contributions. I handled a high volume of PRs mid-week—specifically #490, #492, #496, #498, and #499—and these contributed directly to identifing issues. Thursday was spent refining coordinator portal. While some small blockers and coordination inefficiencies persisted, overall this cycle was productive for me.
+
+  Retrospective
+  We’re still falling behind schedule, with several tasks and bugs carrying over from past cycles. PR turnaround continues to be a major bottleneck—too many remain open for too long, and some are being submitted without adequate testing or attention to review feedback. This has led to avoidable rework and delays, especially on the coordinator side where polish and stability are critical. Although our team testing event and smaller meetings helped surface issues and clarify priorities, we’re not always following through quickly or effectively. There’s a noticeable gap between identifying problems and resolving them, and it’s putting added pressure on the end of each cycle.
+  
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Close out remaining coordinator-side bugs
+    * Support final testing to ensure system issue-free
+    * Finalize and merge all open work this cycle
 
 ___________________________________________________________________________________________________
 
