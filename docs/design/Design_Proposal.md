@@ -412,11 +412,11 @@ Data Stores:
 ### Login and Register Page
 Upon opening the system the user willk be met with an intro screen where they can either log in or sign up if they are a first time student.
 
-![alt text](image-22.png)
+![alt text](images/image-22.png)
 
 Choosing log in will take you to a log in page where a user can enter their email and password to gain access to the system.
 
-![alt text](image-23.png)
+![alt text](images/image-23.png)
 
 Choosing register which is only necessary for students will bring a user to the register page. Here a student must: 
 - Enter an email
@@ -430,27 +430,27 @@ Choosing register which is only necessary for students will bring a user to the 
 
 If all criteria is met they will be re-directed to the student dashboard.
 
-![alt text](image-24.png)
+![alt text](images/image-24.png)
 
 ### Student Portal 
 The student portal would consist of a Dashboard, candidate home, timetable (a goal for us currently), and a settings page.
 
 The dashboard would show available TA positions being offered. Each one would include the course being offered and a brief description of the responsabilities. Students would be able to hit apply directly from the dashboard or get more info by clicking on the listing. If a student does not meet the requirements set by the instructor the listing will not be avialable for them to apply to.
 
-![alt text](image-7.png)
+![alt text](images/image-7.png)
 
 Clicking on the listing would open up a more detailed view of the position. The position page would include the professor, responsabilities, and the required courses needed to be a TA for this class. It would also include a button to apply with.
 
-![alt text](image-8.png)
+![alt text](images/image-8.png)
 
 The candidate home page would show a student the positions they submitted for, including the course name, instructor, when they submitted and where their application is in the submission progress. The home page would also show them tasks such as if they have been assigned a position or a proctar assignment for grad students. There will also be a suggested positions section where positions a student has not applied for but are in the same faculty as other positions they have applied for.
 
-![alt text](image-14.png)
+![alt text](images/image-14.png)
 
 A student will be able to click into their assigned positions and either accept or decline the position. For an exam the TA will be able to see the information about when and where the exam is located.
 
-![alt text](image-11.png)
-![alt text](image-13.png)
+![alt text](images/image-11.png)
+![alt text](images/image-13.png)
 
 The settings page will allow a student to:
 - change their information such as email, photo, or password
@@ -458,19 +458,19 @@ The settings page will allow a student to:
 - Upload their schedule
 - Upload their resume
 
-![alt text](image-9.png)
-![alt text](image-10.png)
+![alt text](images/image-9.png)
+![alt text](images/image-10.png)
 
 If we have the resources to implement the timetable functions a student will be able to see their school schedule and also their TA-associated time blocks such as lab instruction time.
 
-![alt text](image-12.png)
+![alt text](images/image-12.png)
 
 ### Instrcutor Portal
 The instructor page will be made up of an instructor dashboard, request form and a settings page.
 
 The instructor dashboard shows 2 pieces of information. The status of their TA request for each course they have and what students have been assigned to each class.
 
-![alt text](image-2.png)
+![alt text](images/image-2.png)
 
 The course display shows which courses they are teahcing, the number of labs, the status of their request for TAs, and the current number of TA's they have been assigned. There is also a request button which directs to the request form.
 
@@ -478,25 +478,25 @@ The other piece of show information if who has been assigned to their courses. E
 
 The request form allows the instructor to set requirements for their TA's if they so choose. The form consists of choosing what course the instructor is requesting for, the number of TA's required, a minimum GPA of the requested TA's, if the student has to have taken the course before, a specified grade in the course they're applying to, how recently the TA took the course, if there is a required academic level, if the student has TA'd before, a minimum rating if the student has TA'd in the past and preffered roles for the students.
 
-![alt text](image-3.png)
+![alt text](images/image-3.png)
 
 The review page will bring up a specific student's information showing their previous reviews if they have TA'd before including a rating, their year, their program and comments. There will also be a button for the instructor to leave a review of the student. Clicking that links to the review form where the instructor is able to fill out a likert scale questionnaire based on their experience of working with the TA as well as leaving comments.
 
-![alt text](image-5.png)
-![alt text](image-6.png)
+![alt text](images/image-5.png)
+![alt text](images/image-6.png)
 
 The instructor will also have a settings page similar to the students setting page but it will the ability to set default requirements for TA requests.
 
-![alt text](image-4.png)
+![alt text](images/image-4.png)
 
 ### General Pages
 We will include an about page where we explain the purpose and general use of our system. This will also include access to view the code we used, the developers personal github pages, and any attributions included in the program. 
 
-![alt text](image.png)
+![alt text](images/image.png)
 
 We will also include a help page to help users using the system for the first time, a FAQ section, and a contact option.
 
-![alt text](image-1.png)
+![alt text](images/image-1.png)
 
 ### Coordinator Portal 
 The coordinator portal will be made up of a coordinator dashboard, assignments page, an issue board and a settings page.
@@ -521,29 +521,29 @@ Below this will be a general tracking system showing critical issues such as
 - Positions with no or only inelligible applicants
 - Declined position offers
 
-![alt text](image-15.png)
+![alt text](images/image-15.png)
 
 Clicking view details will show more details of the TA reuqest made by an instructor including the requirements the instructor set for the TA. There will be 3 buttons to delete the request, contact the prof, or move to the assignment section. This is important for scenarios where perhaps an instructor has made too restrict of requirements and may need to adjust the applcation. The coordinator will also be able to edit the application on behalf of the professor.
 
-![alt text](image-18.png)
+![alt text](images/image-18.png)
 
 Moving to assignment via the request details will pre-fill the requirements and info of the selected course. The coordinator is then able to filter more so in reagrds to the TA's availability through each day and through the week. This section will also show the lab sections associated with this section and the details as to whether or not they have been filled. The drop down menu will show any TA who matches the requirements and time filters applied by the coordinator. This is how the coordinators will assign the TA's.
 
 Accessing via navigation will show a blank filtering system.
 
-![alt text](image-17.png)
+![alt text](images/image-17.png)
 
 The system will allow you to click on a students name from dashboard to see more about their previous TA experiences, their general information, and current applications. The coordinator will be able to delete individual applications or remove the student from the portal altogether.
 
-![alt text](image-19.png)
+![alt text](images/image-19.png)
 
 The system will also show an issue board to highlight applications that have either been denied or no one has applied for. This is to ensure issues that come up are able to easily be noticed by the coordinators.
 
-![alt text](image-20.png)
+![alt text](images/image-20.png)
 
 And just like students and instructors the coordinators will also have a settings page where they can reset their email and or password.
 
-![alt text](image-21.png)
+![alt text](images/image-21.png)
 
 ### Admin Portal 
 Admin Portal consists with Dashboard, user accounts, courses, TA applications, TA request pages, TA requests, TA assignments, and TA reviews pages.
