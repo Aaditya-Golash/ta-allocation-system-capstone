@@ -350,3 +350,21 @@ def sample_lab_schedule(app, sample_course):
     db.session.commit()
 
     return [slot1, slot2]
+
+
+@pytest.fixture
+def sample_profile(db_session, sample_users):
+    student = sample_users['student']
+    profile = StudentProfile(
+        user_id = student.id,
+        name = f"{student.firstname}  {student.lastname}",
+        student_number = student.student_number,
+        year_of_study = "4th Year",
+        program = "Computer Science",
+        degree = "Bachelor's",
+        faculty = "Faculty of Science"
+    )
+    db_session.add(profile)
+    db_session.commit()
+
+    return profile
