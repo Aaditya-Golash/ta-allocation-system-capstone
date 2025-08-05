@@ -1384,7 +1384,7 @@ Lack of team meetings due to quiz and user testing and my laptop being out of se
 * #5: [Reviewed PR #508](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/508)
 
 
-## Sunday(27/07)
+## Sunday(3/08)
 
 ### Timesheet  
 <img width="1608" height="274" alt="image" src="https://github.com/user-attachments/assets/62f8fd12-4951-49b0-ab11-d60316caf32d" />
@@ -1398,7 +1398,7 @@ Lack of team meetings due to quiz and user testing and my laptop being out of se
  
 
 
-## Monday(28/07)
+## Monday(4/08)
 
 ### Timesheet  
 <img width="1612" height="203" alt="image" src="https://github.com/user-attachments/assets/f628f236-e2ce-438e-89ad-c62b83ad641e" />
@@ -1433,3 +1433,4 @@ Unexpected issues keep popping up in PRs
 * Continue contributing to team documentation and dev process cleanup 
 
 ---
+
