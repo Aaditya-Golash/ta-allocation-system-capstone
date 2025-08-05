@@ -134,7 +134,11 @@ def test_ta_review_submission_acknowledgement(sample_course, sample_users, sampl
 
         notes = get_latest_msgs(instr.id)
         messages = [n["message"] for n in notes]
-        assert any("Review for TA (ID" in m for m in messages), f"Got: {messages}"
+        # expect the notification with full student name and course code
+        assert any(
+            f"Review for {sample_users['student'].firstname} {sample_users['student'].lastname} in course {course.course_code} submitted successfully."
+            in m for m in messages
+        ), f"Got: {messages}"
 
 
 @pytest.mark.usefixtures("app", "sample_course", "sample_users")
