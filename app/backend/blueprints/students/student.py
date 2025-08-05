@@ -57,18 +57,13 @@ def student_dashboard():
 
 @students_bp.route('/apply/<int:course_id>', methods=['POST'])
 def apply_to_course(course_id):
-    # --- 1) Profile completeness guard ---
-    profile = StudentProfile.query.filter_by(user_id=current_user.id).first()
-    if not profile or not profile.is_complete():
-        flash('Please complete your profile before applying for any course.', 'info')
-        return redirect(url_for('students.build_profile'))
 
-    # --- 2) Fetch course and check status ---
+    # --- Fetch course and check status ---
     course = Course.query.get_or_404(course_id)
     if not course.is_active:
         return "This course is no longer accepting applications.", 403
 
-    # --- 3) Prevent duplicate applications ---
+    # --- Prevent duplicate applications ---
     existing = TAApplication.query.filter_by(
         student_id=current_user.id,
         course_id=course_id
@@ -77,7 +72,7 @@ def apply_to_course(course_id):
         flash("You’ve already applied to this course.", "info")
         return redirect(url_for('students.candidate_home'))
 
-    # --- 4) Create and save the new application ---
+    # --- Create and save the new application ---
     new_app = TAApplication(
         student_id       = current_user.id,
         course_id        = course_id,
@@ -87,7 +82,7 @@ def apply_to_course(course_id):
     db.session.add(new_app)
     db.session.commit()
 
-    # --- 5) Notify and redirect ---
+    # --- Notify and redirect ---
     notify_user(
         current_user.id,
         "Application submitted for TA position.",
