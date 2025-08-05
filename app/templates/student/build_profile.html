@@ -245,7 +245,6 @@
      style="display:{{ 'block' if profile.final_exam_availability else 'none' }};"
 
         <h2 class="section-title">Final Exam Period Availability</h2>
-        <p class="section-description">GTA exam-period availability.</p>
         <div class="exam-calendar-container">
           <div class="calendar-header">
             <button type="button" id="prev-month" class="calendar-nav-btn">‹</button>
@@ -273,9 +272,7 @@
         <div class="exam-period-info">
           <h4>Final Exam Period Information:</h4>
           <ul>
-            <li><strong>Fall:</strong> December 9–21, 2024</li>
-            <li><strong>Winter:</strong> April 15–27, 2025</li>
-            <li><strong>Summer:</strong> August 11–23, 2025</li>
+            <li><strong>Winter 2</strong> December 8–19, 2025</li>
           </ul>
           <p><em>Note: GTA duties may include proctoring, grading, office hours.</em></p>
         </div>
@@ -539,11 +536,9 @@ function initializeExamCalendar() {
     }
 
     const examPeriods = [
-        { start: new Date(2024, 11, 9), end: new Date(2024, 11, 21), term: 'Fall' },
-        { start: new Date(2025, 3, 15), end: new Date(2025, 3, 27), term: 'Winter' },
-        { start: new Date(2025, 7, 11), end: new Date(2025, 7, 23), term: 'Summer' }
+        { start: new Date(2025, 11, 8), end: new Date(2025, 11, 19), term: 'Winter 2' }
     ];
-
+    
     function renderCalendar() {
         const firstDay = new Date(currentYear, currentMonth, 1);
         const startDate = new Date(firstDay);
