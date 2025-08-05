@@ -1,9 +1,7 @@
 import pytest
-from app.models import Course, TARequest, InstructorRequestResponse, TARequestStatus
-from datetime import time
+from app.models import Course, TARequest, InstructorRequestResponse, TARequestStatus, TAApplication
 
 def test_view_position_loads_request_details(client, db_session, sample_users):
-    from app.models import DayOfWeek
 
     student = sample_users['student']
     instructor = sample_users['instructor']
@@ -95,3 +93,65 @@ def test_student_dashboard_lists_courses(client, db_session, sample_users, sampl
     assert b"Capstone" not in response.data
     assert b"COSC421" not in response.data  # position is filled
     assert b"Network Science" not in response.data
+
+
+def test_student_candidate_home_one_application(client, sample_users, sample_ta_application):
+    student = sample_users['student']
+    client.post('/login', data={
+        'email': student.email,
+        'password': 'dummyhash1'},
+        follow_redirects=True
+    )
+
+    response = client.get("/students/home")
+    instructor = sample_users['instructor']
+    expected_name = f"{instructor.firstname} {instructor.lastname}".encode()
+    assert response.status_code == 200
+    assert b"COSC499" in response.data
+    assert b"Capstone" in response.data
+    assert b"Pending" in response.data
+    assert expected_name in response.data
+
+
+def test_student_candidate_home_multiple_applications(client, db_session, sample_users, sample_course, sample_ta_application):
+    student = sample_users['student']
+    client.post('/login', data={
+        'email': student.email,
+        'password': 'dummyhash1'},
+        follow_redirects=True
+    )
+
+    course_2 = sample_course['course_2']
+    application = TAApplication(
+        student_id=sample_users['student'].id,
+        course_id=course_2.id,
+        status="Pending",
+        is_active=True
+    )
+    db_session.add(application)
+    db_session.commit()
+
+    response = client.get("/students/home")
+    assert response.status_code == 200
+    assert b"COSC499" in response.data
+    assert b"Capstone" in response.data
+    assert b"COSC328" in response.data
+    assert b"Computer Network" in response.data
+    assert b"Pending" in response.data
+    assert b"Pending" in response.data
+
+
+def test_student_candidate_home_accepted_offer(client, sample_users, sample_ta_assignment):
+    student = sample_users['student']
+    client.post('/login', data={
+        'email': student.email,
+        'password': 'dummyhash1'},
+        follow_redirects=True
+    )
+    response = client.get("/students/home")
+    # print(response.data)
+    assert response.status_code == 200
+    assert b"COSC499" in response.data
+    assert b"Capstone" in response.data
+    assert b"Lab1" in response.data
+    assert b"Offered" in response.data
