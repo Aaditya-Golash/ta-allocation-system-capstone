@@ -186,12 +186,21 @@ def _after_tareview_insert(mapper, connection, target: TAReview):
     if not (has_request_context() or current_app.testing):
         return
 
+    # Skip hook if explicit flag set in view
+    if getattr(target, "_skip_instructor_notif", False):
+        return
+
+    # Lookup full names and codes
+    student = User.query.get(target.student_id)
+    student_name = f"{student.firstname} {student.lastname}" if student else f"ID {target.student_id}"
+    course = Course.query.get(target.course_id)
+    course_code = course.course_code if course else f"ID {target.course_id}"
+
     instr_id = target.reviewer_id
-    code = target.course_id
     session = object_session(target) or db.session
     queue_notify(
         session, notify_user, instr_id,
-        f"Review for TA (ID: {target.student_id}) in course {code} submitted successfully.",
+        f"Review for {student_name} in course {course_code} submitted successfully.",
         "/instructors"
     )
 
