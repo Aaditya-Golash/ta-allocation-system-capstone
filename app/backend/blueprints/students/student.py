@@ -8,7 +8,8 @@ from app.models import (
 )
 from app.extensions import db
 from sqlalchemy.orm import aliased
-from datetime import datetime, timedelta, date
+from datetime import datetime, timedelta,date
+import json, re
 from app.backend.notifications_service import notify_user
 import json
 from app.backend.blueprints.students.services import (
@@ -44,15 +45,35 @@ def student_dashboard():
         .all()
     )
     course_data = []
+    student_level = current_user.student_year
+
     for course, instructor in courses:
-        course_data.append({
-            'id': course.id,
-            'course_code': course.course_code,
-            'title': course.title,
-            'instructor': f"{instructor.firstname} {instructor.lastname}",
-            'eligible': True  # placeholder eligibility
-        })
+        match = re.search(r'\d{3}', course.course_code)
+        if match:
+            course_code_number = int(match.group())
+            course_level = course_code_number // 100
+        else:
+            course_level = 0
+
+        if student_level <= 5:
+            is_eligible = student_level > course_level
+        elif student_level == 6:
+            is_eligible = course_level < 7
+        elif student_level == 7:
+            is_eligible = True
+        else:
+            is_eligible = False
+
+        if is_eligible:
+            course_data.append({
+                'id': course.id,
+                'course_code': course.course_code,
+                'title': course.title,
+                'instructor': f"{instructor.firstname} {instructor.lastname}",
+            })
+
     return render_template('student/student_dashboard.html', courses=course_data)
+
 
 
 @students_bp.route('/apply/<int:course_id>', methods=['POST'])
