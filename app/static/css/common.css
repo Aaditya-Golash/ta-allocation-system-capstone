@@ -2638,6 +2638,10 @@ textarea {
     font-weight: 600;
     color: #374151;
     margin-bottom: 0.5rem;
+}
+
+/* Homepage-specific form label styling */
+.homepage .form-label {
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
@@ -2653,6 +2657,20 @@ textarea {
     transition: all 0.2s ease;
     width: 100%;
     font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    margin-bottom: 1rem;
 }
 
 
@@ -2713,8 +2731,6 @@ textarea {
     font-weight: bold;
 }
 
-
-
 .template-link:hover {
     text-decoration: underline;
 }
@@ -2758,6 +2774,7 @@ textarea {
     padding: 0.5rem 1rem;
     font-weight: bold;
     color: #555;
+    cursor: pointer;
 }
 
 .csv-instructions[open] summary {
@@ -2809,8 +2826,12 @@ textarea {
     transition: all 0.2s ease;
     width: 100%;
     margin-top: 1.5rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    }
+
+    /* Homepage-specific submit button styling */
+    .homepage .submit-button {
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
     
     .submit-button:hover {
@@ -2928,4 +2949,5 @@ input[type="file"].form-input::-webkit-file-upload-button:hover {
         background-size: 1.5em 1.5em;
         padding-right: 2.5rem;
     }
+    
 
