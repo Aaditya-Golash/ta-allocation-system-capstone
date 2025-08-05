@@ -737,5 +737,16 @@ def decline_lab_offer(assignment_id):
         assignment.assigned_hour = None
     db.session.commit()
 
+    assigned_lab = LabSchedule.query.filter_by(course_id=assignment.course_id, section=assignment.lab_section).first()
+
+    assigned_slot = StudentSchedule(
+        student_id=assignment.student_id,
+        day_of_week=assigned_lab.day_of_week.value,
+        start_time=assigned_lab.start_time,
+        end_time=assigned_lab.end_time
+    )
+    db.session.add_all([assignment, assigned_slot])
+    db.session.commit()
+
     flash(f"You have declined the lab offer for course ID {assignment.course_id}.", "info")
     return redirect(url_for('students.view_position', course_id=assignment.course_id))
