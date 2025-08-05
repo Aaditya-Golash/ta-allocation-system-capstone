@@ -56,7 +56,7 @@ def apply_to_course(course_id):
     # --- 1) Profile completeness guard ---
     profile = StudentProfile.query.filter_by(user_id=current_user.id).first()
     if not profile or not profile.is_complete():
-        flash('Please complete your profile before applying for any course.', 'danger')
+        flash('Please complete your profile before applying for any course.', 'info')
         return redirect(url_for('students.build_profile'))
 
     # --- 2) Fetch course and check status ---
@@ -320,7 +320,7 @@ def build_profile():
             return redirect(url_for('students.candidate_home'))
         except Exception as e:
             # current_app.logger.error(f"Error saving profile: {e}")
-            flash("Error saving profile. Please try again.", "danger")
+            flash("Error saving profile. Please try again.", "error")
             return redirect(url_for('students.build_profile'))
 
     # Fetch current student profile
@@ -493,10 +493,10 @@ def submit_profile():
         if 'Duplicate course preferences' in msg:
             raise
         # otherwise it's a normal validation error (e.g. missing student number/email)
-        flash(msg, 'danger')
+        flash(msg, 'error')
         return redirect(url_for('students.build_profile'))
     except Exception:
-        flash('Error saving profile. Please try again.', 'danger')
+        flash('Error saving profile. Please try again.', 'error')
 
 
 @students_bp.route('/view-assignments', methods=['GET', 'POST'])
@@ -504,7 +504,7 @@ def assignments():
     # Fetch current student profile
     profile, availability = get_student_profile(current_user.id)
     if not profile:
-        flash("Please complete your profile before viewing assignments.", "danger")
+        flash("Please complete your profile before viewing assignments.", "info")
         return redirect(url_for('students.build_profile'))
     availability_dict = get_student_availability(current_user.id)
     # Fetch current student assignment

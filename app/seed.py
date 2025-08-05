@@ -670,21 +670,6 @@ def seed():
         db.session.add_all(dates)
         db.session.commit()
 
-        profile = [
-            StudentProfile(
-            user_id=5,
-            name = "Student Two",
-            student_number = "87654321",
-            year_of_study = "4th Year",
-            program = "Mathematics",
-            degree = "Bachelor's",
-            faculty = "Faculty of Science", 
-            availability = {"friday_10:00 AM": True, "monday_10:00 AM": True, "tuesday_11:00 AM": True, "thursday_11:00 AM": True, "wednesday_10:00 AM": True}
-            )
-        ]
-        db.session.add_all(profile)
-        db.session.commit()
-
         from app.models import Notification  # make sure the model exists
 
         messages = [
