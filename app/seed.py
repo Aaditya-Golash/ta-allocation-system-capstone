@@ -35,8 +35,8 @@ def seed():
             User(email='scheduler2@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='admin2@gmail.com', firstname='Admin', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='student2@gmail.com', firstname='Betty', lastname='Salem', password=hash_password('password'), student_number='10000001', student_program='Computer Science', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='master@gmail.com', firstname='Inez', lastname='Bolter', password=hash_password('password'), student_number='10000002', student_program='Mathematics', student_year=3, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='phd@gmail.com', firstname='Taylor', lastname='Swift', password=hash_password('password'), student_number='10000003', student_program='Physics', student_year=4, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='master@gmail.com', firstname='Inez', lastname='Bolter', password=hash_password('password'), student_number='10000002', student_program='Mathematics', student_year=6, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='phd@gmail.com', firstname='Taylor', lastname='Swift', password=hash_password('password'), student_number='10000003', student_program='Physics', student_year=7, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='student3@gmail.com', firstname='Cassandra', lastname='Robin', password=hash_password('password'), student_number='10000004', student_program='Data Science', student_year=5, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16))
         ]
         db.session.add_all(users)

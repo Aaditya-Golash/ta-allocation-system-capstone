@@ -140,4 +140,4 @@ def test_assign_multiple_labs(auth, sample_users, sample_course):
         student_id=student.id,
         course_id=course.id
     ).all()
-    assert len(assignments) == 1
+    assert len(assignments) == 2
