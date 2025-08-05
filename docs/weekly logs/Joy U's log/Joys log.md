@@ -1318,7 +1318,7 @@ Several PRs have remained open for too long. These need to be fixed, reviewed an
 
 ### Current Tasks (Provide sufficient detail)
 * #1: Added testings for Admin portal and Student Portal [#509](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/509).
-* #2: Made reports of feedback from Testing Events. [#510](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/510)
+* #2: Made reports of feedback from Testing Events [#510](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/510).
 * #3: Reviewed the codes for [#473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473) and [#466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466)  to begin work on Calendar View.
 * #4: Did a PR Review for [#444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [#466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466) and [#489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489).
 
@@ -1361,3 +1361,4 @@ Some PRs have been taking significantly longer than expected to merge, which cau
 - Work on documentation.
 - Video Preparation
 - Demo Preparation
+
