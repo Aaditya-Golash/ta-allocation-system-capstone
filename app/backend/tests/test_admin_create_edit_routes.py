@@ -264,9 +264,7 @@ def test_create_user_email_mismatch(client, sample_roles, sample_users):
     assert user is None
     
 
-
-
-def test_edit_user_role_change(client, sample_users):
+def test_edit_user_promote(client, sample_users):
     admin = sample_users['admin']
     user = sample_users['student']
     client.post('/login', data={
@@ -274,14 +272,17 @@ def test_edit_user_role_change(client, sample_users):
         'password': 'dummyhash4'
     }, follow_redirects=True)
 
+    roles = UserRole.query.filter_by(user_id=user.id).all()
+    assert len(roles) == 1 # only role "student"
+
     res = client.post(f'/admin/user/{user.id}/edit', data={
         'firstname': 'Emily',
         'lastname': 'Abbott',
         'email': 'emilyabbott@example.com',
         'confirm_email': 'emilyabbott@example.com',
         'roles-0-role': '1',
-        'roles-1-role': '2',
-        'roles-2-role': '3',
+        'roles-1-role': '2', # add instructor role
+        'roles-2-role': '3', # add scheduler role
         'student_number': '00000000',
         'student_program': 'Statistics',
         'student_year': '3',
@@ -289,12 +290,67 @@ def test_edit_user_role_change(client, sample_users):
     }, follow_redirects=True)
 
     assert res.status_code == 200
+    roles = UserRole.query.filter_by(user_id=user.id).all()
+    role_names = []
+    for role in roles:
+        role_name = Role.query.filter_by(id=role.role_id).first().name
+        role_names.append(role_name)
+    assert len(roles) == 3
+    assert "student" in role_names
+    assert "instructor" in role_names
+    assert "scheduler" in role_names
 
-    # Check that the user was updated with the new email
-    updated_user = User.query.filter_by(email='emilyabbott@example.com').first()
-    assert updated_user is not None
-    assert updated_user.firstname == 'Emily'
-    assert updated_user.lastname == 'Abbott'
+
+def test_edit_user_demote(client, sample_users):
+    admin = sample_users['admin']
+    user = sample_users['instructor']
+    client.post('/login', data={
+        'email': admin.email,
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+
+    res = client.post(f'/admin/user/{user.id}/edit', data={
+        'firstname': 'ABC',
+        'lastname': 'DEF',
+        'email': 'abcdef@example.com',
+        'confirm_email': 'abcdef@example.com',
+        'roles-0-role': '2',
+        'roles-1-role': '3', # has scheduler role as well
+        'student_number': '',
+        'student_program': '',
+        'student_year': '',
+        'submit': True
+    }, follow_redirects=True)
+
+    assert res.status_code == 200
+    roles = UserRole.query.filter_by(user_id=user.id).all()
+    role_names = []
+    for role in roles:
+        role_name = Role.query.filter_by(id=role.role_id).first().name
+        role_names.append(role_name)
+    assert len(roles) == 2
+    assert "instructor" in role_names
+    assert "scheduler" in role_names
+
+    res = client.post(f'/admin/user/{user.id}/edit', data={
+        'firstname': 'Emily',
+        'lastname': 'Abbott',
+        'email': 'emilyabbott@example.com',
+        'confirm_email': 'emilyabbott@example.com',
+        'roles-0-role': '2', # Demote to instructor
+        'student_number': '',
+        'student_program': '',
+        'student_year': '',
+        'submit': True
+    }, follow_redirects=True)
+
+    roles = UserRole.query.filter_by(user_id=user.id).all()
+    role_names = []
+    for role in roles:
+        role_name = Role.query.filter_by(id=role.role_id).first().name
+        role_names.append(role_name)
+    assert len(roles) == 1
+    assert "instructor" in role_names
 
 
 def test_create_user_empty_required_fields(client, sample_roles, sample_users):

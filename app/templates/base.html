@@ -7,19 +7,16 @@
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('css_static', filename='common.css') }}">
     <link rel="stylesheet" href="{{ url_for('css_static', filename='admin.css') }}">
+    <link rel="stylesheet" href="{{ url_for('css_static', filename='student.css') }}">
     <link rel="stylesheet" href="{{ url_for('css_static', filename='settings.css') }}">
+
 </head>
-<body class="
-    {# “admin-page” whenever the _user_ is an admin #}
-    {% if current_user.has_role('admin') %}admin-page{% endif %}
-    {# only hide when hide_sidebar=True _and_ the user is _not_ an admin #}
-    {% if hide_sidebar and not current_user.has_role('admin') %} no-sidebar{% endif %}
-">
- 
+<body class="student-portal{% if current_user.has_role('admin') %} admin-page{% endif %}{% if hide_sidebar and not current_user.has_role('admin') %} no-sidebar{% endif %}">
   <div class="app-container">
-    {% if current_user.is_authenticated and not (hide_sidebar and session.current_role!='admin') %}
+    {% if current_user.is_authenticated and not (hide_sidebar and session.current_role != 'admin') %}
       {% include 'sidebar.html' %}
     {% endif %}
+
 
 
     <div class="main-area">

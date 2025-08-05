@@ -12,8 +12,10 @@ def remind_application_deadlines(days_before: int = 1) -> int:
     Send a reminder to students with PENDING applications when the TARequest
     deadline is `days_before` days away. Only one reminder per course/student.
     """
-    today = date.today()
-    target = today + timedelta(days=days_before)
+
+    today_pst = date.today()
+    target = today_pst + timedelta(days=days_before)
+
 
     requests = (TARequest.query
                 .filter(TARequest.is_active == True)

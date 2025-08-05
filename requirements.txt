@@ -36,6 +36,5 @@ pytest-mock
 WTForms==3.2.1
 APScheduler==3.10.4
 Flask-Mail==0.9.1
+APScheduler==3.10.4
 requests==2.28.1
-
-

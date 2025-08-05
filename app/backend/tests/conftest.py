@@ -191,6 +191,7 @@ def sample_ta_assignment(app, sample_course, sample_users):
         staff_email=sample_users['instructor'].email,
         assignment_start_date=date(2023, 1, 1),
         assignment_end_date=date(2023, 1, 31),
+        lab_section = 'Lab1',
         is_active=True,
         status="Pending",
     )
