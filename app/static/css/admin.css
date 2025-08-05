@@ -553,3 +553,34 @@ body.admin-page .main-area {
   margin-left: 240px;                   /* match sidebar width */
   width: calc(100% - 240px);            /* fill remaining space */
 }
+/* Collapse behavior for all sidebars */
+/* Collapsed: leave 20px visible on the left */
+.sidebar.collapsed,
+.sidebar.admin-only-scroll.collapsed {
+  transform: translateX(-180px);                                   
+  transition: transform 0.3s ease-in-out;
+}
+
+
+/* Normal sidebar */
+.sidebar,
+.sidebar.admin-only-scroll {
+  width: 240px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: #002145;
+  color: white;
+  z-index: 1000;
+  transition: transform 0.3s ease-in-out;
+}
+/* Push content based on sidebar width */
+body.admin-page .main-area {
+  margin-left: 240px;
+  transition: margin-left 0.3s ease-in-out;
+}
+
+body.admin-page .sidebar.collapsed ~ .main-area {
+  margin-left: 60px;
+}
