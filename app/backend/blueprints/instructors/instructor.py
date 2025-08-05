@@ -6,10 +6,12 @@ from app.models import (
     TARequestStatus, InstructorRequestResponse, ActionType
 )
 from sqlalchemy import func
-from app.backend.blueprints.admin.admin import log_action,admin_bp
+from app.backend.blueprints.admin.admin import log_action, admin_bp
 from datetime import datetime
+from app.backend.notifications_service import notify_user
 import math
 
+from app.backend.instructor_notifications import send_ta_request_window_notifications
 
 instructors_bp = Blueprint('instructors', __name__, url_prefix='/instructors')
 
@@ -19,6 +21,8 @@ def before_instructors_request():
     if not current_user.has_role('instructor'):
         abort(403)
     session['current_role'] = 'instructor'
+
+    send_ta_request_window_notifications()
 
 @instructors_bp.route('/', endpoint='dashboard')
 def instructor_dashboard():
@@ -120,7 +124,7 @@ def instructor_requests(course_id):
         academic_level = request.form.get('academicLevel')
         has_tad_before = bool(request.form.get('hasTAdBefore'))
 
-        # === NEW: Validate & parse optional minRating ===
+        # Validate & parse optional minRating
         min_rating_raw = request.form.get('minRating')
         validated_rating = None
         if min_rating_raw:
@@ -284,8 +288,21 @@ def ta_reviews(ta_id, course_id):
                 review_details   = review_details,
                 is_active        = True
             )
+            # tell the hook to skip sending
+            review._skip_instructor_notif = True
             db.session.add(review)
             db.session.commit()
+
+            # explicit notification with full name & code
+            student_name = f"{ta.firstname} {ta.lastname}"
+            course_obj = Course.query.get(course_id)
+            course_code = course_obj.course_code if course_obj else f"ID {course_id}"
+            notify_user(
+                current_user.id,
+                f"Review for {student_name} in course {course_code} submitted successfully.",
+                "/instructors"
+            )
+
             flash("Review submitted successfully!", "success")
         return redirect(url_for('instructors.ta_profile', ta_id=ta.id, course_id=course_id))
 
@@ -305,8 +322,8 @@ def ta_profile(ta_id, course_id):
 
     comments = [
         c[0] for c in db.session.query(TAReview.content)
-                              .filter(TAReview.student_id == ta_id)
-                              .all()
+                              .filter(TAReview.student_id == ta_id) \
+        .all()
     ]
 
     return render_template(
@@ -323,8 +340,19 @@ def deactivate_request(req_id):
     req = TARequest.query.get_or_404(req_id)
     if req.instructor_id != current_user.id:
         abort(403)
+    req._skip_deactivation_notif = True
     req.is_active = False
     db.session.commit()
+
+    # explicit deactivation notification
+    course = None
+    try:
+        course = Course.query.get(req.course_id)
+        course_code = course.course_code if course else f"(course {req.course_id})"
+    except Exception:
+        course_code = f"(course {req.course_id})"
+    notify_user(current_user.id, f"Your TA request for {course_code} was deactivated.", "/instructors")
+
     flash('Request deactivated.', 'info')
     return redirect(url_for('instructors.dashboard'))
 

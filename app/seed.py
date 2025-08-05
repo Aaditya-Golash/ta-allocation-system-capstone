@@ -635,6 +635,8 @@ def seed():
                 academic_end=date(2025, 12, 15),
                 application_start=date(2025, 7, 1),
                 application_end=date(2025, 8, 15),
+                ta_request_start=date(2025, 8, 5),
+                ta_request_end=date(2025, 8, 7),
                 coordinator_id=3
             ),
             Date(
@@ -645,7 +647,9 @@ def seed():
                 academic_start=date(2026, 1, 5),
                 academic_end=date(2026, 4, 20),
                 application_start=date(2025, 11, 1),
-                application_end=date(2025, 12, 15),
+                application_end=date(2026, 12, 15),
+                ta_request_start=date(2026, 8, 5),
+                ta_request_end=date(2026, 8, 6),
                 coordinator_id=3
             ),
         ]
