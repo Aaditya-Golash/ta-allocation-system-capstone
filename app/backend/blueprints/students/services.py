@@ -1,7 +1,7 @@
 import os
 from flask import current_app
 from werkzeug.utils import secure_filename
-from app.models import StudentProfile, LabSchedule, Term, TAAssignment, User, StudentDepartmentPreference, StudentSchedule 
+from app.models import StudentProfile, LabSchedule, Term, TAAssignment, User, StudentDepartmentPreference, StudentSchedule, AssignmentStatus
 from app.extensions import db
 from datetime import datetime, timedelta, date
 import json
@@ -38,7 +38,7 @@ def get_student_availability(user_id):
 
 
 def get_student_assignment(user_id):
-    assignments = TAAssignment.query.filter_by(student_id=user_id).all()
+    assignments = TAAssignment.query.filter_by(student_id=user_id, status=AssignmentStatus.Accepted).all()
     pairs = [(a.course_id, a.lab_section) for a in assignments]
     lab_times = LabSchedule.query.filter(
         tuple_(LabSchedule.course_id, LabSchedule.section).in_(pairs)
