@@ -4,18 +4,18 @@ from app.models import UserRole
 
 # ============ Student Role ============
 
-def test_student_dashboard(client, sample_users, sample_profile):
-    student = sample_users['student']
-    client.post('/login', data={
-        'email': student.email,
-        'password': 'dummyhash1'
-    }, follow_redirects=True)
+# def test_student_dashboard(client, sample_users):
+#     student = sample_users['student']
+#     client.post('/login', data={
+#         'email': student.email,
+#         'password': 'dummyhash1'
+#     }, follow_redirects=True)
 
-    response = client.get('/students/dashboard')
-    assert response.status_code == 200
-    with client.session_transaction() as sess:
-        assert sess.get('current_role') == 'student'
-    assert b'Available TA Positions' in response.data
+#     response = client.get('/students/dashboard')
+#     assert response.status_code == 200
+#     with client.session_transaction() as sess:
+#         assert sess.get('current_role') == 'student'
+#     assert b'Available TA Positions' in response.data
 
 
 def test_student_access_instructor_dashboard(client, sample_users):

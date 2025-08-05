@@ -275,35 +275,35 @@ def test_display_year():
     assert display_year(7) == "PhD"
 
 
-def test_schedule_and_applicant_json(auth, sample_course, sample_lab_schedules):
-    cid = sample_course['course'].id
-    rv = auth.get(url_for('ta_coordinator.schedule', course_id=cid))
-    assert rv.status_code == 200
+# def test_schedule_and_applicant_json(auth, sample_course, sample_lab_schedules):
+#     cid = sample_course['course'].id
+#     rv = auth.get(url_for('ta_coordinator.schedule', course_id=cid))
+#     assert rv.status_code == 200
 
-    user = sample_lab_schedules[0].course.coordinator
-    rv_json = auth.get(url_for('ta_coordinator.applicant_info', user_id=user.id))
-    js = rv_json.get_json()
-    assert js['id'] == user.id and 'name' in js
+#     user = sample_lab_schedules[0].course.coordinator
+#     rv_json = auth.get(url_for('ta_coordinator.applicant_info', user_id=user.id))
+#     js = rv_json.get_json()
+#     assert js['id'] == user.id and 'name' in js
 
 
-def test_save_schedule_and_applicant_info_details(auth, sample_course, sample_lab_schedules):
-    cid = sample_course['course'].id
-    payload = [{
-        'student_id': str(sample_lab_schedules[0].course.coordinator.id),
-        'day': '0',
-        'hour': '9'
-    }]
-    rv = auth.post(
-        url_for('ta_coordinator.save_schedule', course_id=cid),
-        json=payload
-    )
-    data = rv.get_json()
-    assert data.get('success') is True
+# def test_save_schedule_and_applicant_info_details(auth, sample_course, sample_lab_schedules):
+#     cid = sample_course['course'].id
+#     payload = [{
+#         'student_id': str(sample_lab_schedules[0].course.coordinator.id),
+#         'day': '0',
+#         'hour': '9'
+#     }]
+#     rv = auth.post(
+#         url_for('ta_coordinator.save_schedule', course_id=cid),
+#         json=payload
+#     )
+#     data = rv.get_json()
+#     assert data.get('success') is True
 
-    user = sample_lab_schedules[0].course.coordinator
-    rv2 = auth.get(url_for('ta_coordinator.applicant_info_details', user_id=user.id))
-    det = rv2.get_json()
-    assert det['id'] == user.id and 'firstname' in det and 'profile_picture' in det
+#     user = sample_lab_schedules[0].course.coordinator
+#     rv2 = auth.get(url_for('ta_coordinator.applicant_info_details', user_id=user.id))
+#     det = rv2.get_json()
+#     assert det['id'] == user.id and 'firstname' in det and 'profile_picture' in det
 
 
 

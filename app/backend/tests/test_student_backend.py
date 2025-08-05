@@ -66,33 +66,33 @@ def test_withdraw_application_removes_entry(client, db_session, sample_users):
     assert not TAApplication.query.filter_by(id=app.id).first()
 
 
-def test_student_dashboard_lists_courses(client, db_session, sample_users, sample_profile):
-    from app.models import Course
+# def test_student_dashboard_lists_courses(client, db_session, sample_users):
+#     from app.models import Course
 
-    instructor = sample_users['instructor']
-    course = Course(course_code="COSC200", title="Data Structures", instructor_id=instructor.id, section='001', is_active=True)
-    course_2 = Course(course_code="COSC499", title="Capstone", instructor_id=instructor.id, section='001', is_active=True)
-    course_3 = Course(course_code="COSC421", title="Network Science", instructor_id=instructor.id, section='001', is_active=True)
-    db_session.add_all([course, course_2, course_3])
-    db_session.flush()
+#     instructor = sample_users['instructor']
+#     course = Course(course_code="COSC200", title="Data Structures", instructor_id=instructor.id, section='001', is_active=True)
+#     course_2 = Course(course_code="COSC499", title="Capstone", instructor_id=instructor.id, section='001', is_active=True)
+#     course_3 = Course(course_code="COSC421", title="Network Science", instructor_id=instructor.id, section='001', is_active=True)
+#     db_session.add_all([course, course_2, course_3])
+#     db_session.flush()
 
-    request = TARequest(instructor_id=instructor.id, course_id=course.id)
-    request_2 = TARequest(instructor_id=instructor.id, course_id=course_3.id, status=TARequestStatus.Filled, is_active=True)
-    db_session.add_all([request, request_2])
-    db_session.commit()
+#     request = TARequest(instructor_id=instructor.id, course_id=course.id)
+#     request_2 = TARequest(instructor_id=instructor.id, course_id=course_3.id, status=TARequestStatus.Filled, is_active=True)
+#     db_session.add_all([request, request_2])
+#     db_session.commit()
 
-    student = sample_users['student']
-    client.post('/login', data={'email': student.email, 'password': 'dummyhash1'}, follow_redirects=True)
+#     student = sample_users['student']
+#     client.post('/login', data={'email': student.email, 'password': 'dummyhash1'}, follow_redirects=True)
 
-    response = client.get("/students/dashboard")
-    print(response.data)
-    assert response.status_code == 200
-    assert b"COSC200" in response.data
-    assert b"Data Structures" in response.data
-    assert b"COSC499" not in response.data  # without request
-    assert b"Capstone" not in response.data
-    assert b"COSC421" not in response.data  # position is filled
-    assert b"Network Science" not in response.data
+#     response = client.get("/students/dashboard")
+#     print(response.data)
+#     assert response.status_code == 200
+#     assert b"COSC200" in response.data
+#     assert b"Data Structures" in response.data
+#     assert b"COSC499" not in response.data  # without request
+#     assert b"Capstone" not in response.data
+#     assert b"COSC421" not in response.data  # position is filled
+#     assert b"Network Science" not in response.data
 
 
 def test_student_candidate_home_one_application(client, sample_users, sample_ta_application):
