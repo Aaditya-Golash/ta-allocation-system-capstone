@@ -4,7 +4,7 @@ from flask_security import auth_required, current_user
 from app.models import (
     ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule,
     StudentAvailability, TAApplication, TAAssignment, User, TARequest,
-    InstructorRequestResponse, InstructorRequestQuestion, StudentProfile, Notification
+    InstructorRequestResponse, InstructorRequestQuestion, StudentSchedule, Notification
 )
 from app.extensions import db
 from sqlalchemy.orm import aliased
@@ -617,6 +617,15 @@ def accept_lab_offer(assignment_id):
     """Accept a TA lab assignment offer."""
     assignment = TAAssignment.query.get_or_404(assignment_id)
     assignment.status = AssignmentStatus.Accepted
+    assigned_lab = LabSchedule.query.filter_by(course_id=assignment.course_id, section=assignment.lab_section).first()
+
+    assigned_slot = StudentSchedule(
+        student_id=assignment.student_id,
+        day_of_week=assigned_lab.day_of_week.value,
+        start_time=assigned_lab.start_time,
+        end_time=assigned_lab.end_time
+    )
+    db.session.add_all([assignment, assigned_slot])
     db.session.commit()
 
     flash(f"You have accepted the lab offer for course ID {assignment.course_id}.", "success")
@@ -634,6 +643,17 @@ def decline_lab_offer(assignment_id):
         assignment.assigned_day = None
     if hasattr(assignment, "assigned_hour"):
         assignment.assigned_hour = None
+    db.session.commit()
+
+    assigned_lab = LabSchedule.query.filter_by(course_id=assignment.course_id, section=assignment.lab_section).first()
+
+    assigned_slot = StudentSchedule(
+        student_id=assignment.student_id,
+        day_of_week=assigned_lab.day_of_week.value,
+        start_time=assigned_lab.start_time,
+        end_time=assigned_lab.end_time
+    )
+    db.session.add_all([assignment, assigned_slot])
     db.session.commit()
 
     flash(f"You have declined the lab offer for course ID {assignment.course_id}.", "info")
