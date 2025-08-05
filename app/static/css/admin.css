@@ -1,14 +1,15 @@
 .container {
   width: 100%;
-  max-width: 100%;         /* Ensure it spans the main-area */
-  margin: 0;               /* Remove extra margin */
-  padding: 20px;           /* Reduce padding for consistency */
+  max-width: 960px;
+  max-height: 66vh;
+  overflow-y: auto;
+  margin: 80px auto;
+  padding: 48px 64px;
   background-color: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   border: 1px solid #e5e7eb;
 }
-
 
 .container h2 {
   font-size: 28px;
@@ -105,6 +106,23 @@
     border-bottom: 2px solid #002145;
     padding-bottom: 0.5rem;
     text-align: left;
+}
+
+.inactive-user{
+  background-color: #f1f1f1;
+  color: #999;
+}
+
+.reactivate-button{
+  background-color: #cce0ff; /* soft light blue */
+  color: #002145;            /* your existing sidebar blue text */
+  border: 1px solid #002145;
+}
+
+.reactivate-button:hover {
+  background-color: #b3d1ff; /* slightly darker blue on hover */
+  cursor: pointer;
+  box-shadow: 0 0 0 2px #00214533; /* soft focus ring */
 }
 
 .role-box {
@@ -218,9 +236,14 @@
   color: #c62828;
 }
 
+.status-badge.account-created {
+  background: #fff8e1;
+  color: #f9a825;
+}
+
 .status-badge.account-updated {
-  background: #fff3e0;  /* new: softer amber */
-  color: #ef6c00;        /* new: modern orange */
+  background: #fff3e0;
+  color: #ef6c00;
 }
 
 .status-badge.ta-request-updated {
