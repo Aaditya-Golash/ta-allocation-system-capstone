@@ -612,3 +612,73 @@ body.admin-page .sidebar.collapsed ~ .main-area {
   text-align: right;
   padding: 0.75rem 0;     /* remove side padding */
 }
+/* ─── Fix collapsed admin sidebar toggle and logo ─── */
+.sidebar.admin-only-scroll.collapsed .toggle-btn {
+  /* center the “☰” when collapsed */
+  text-align: center;
+  padding: 0.75rem 0; 
+}
+
+.sidebar.admin-only-scroll.collapsed .logo {
+  /* stick the UBC logo at the bottom */
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0;
+  margin: 0;
+  z-index: 1;
+}
+
+.sidebar.admin-only-scroll.collapsed .logo img {
+  /* shrink the logo to fit */
+  width: 40px;
+  height: auto;
+}
+/* ─── Align the ☰ toggle to the right when collapsed ─── */
+body.admin-page .sidebar.admin-only-scroll.collapsed .toggle-btn {
+  display: block;
+  width: 100%;
+  text-align: right !important;
+  padding-right: 0.75rem;
+}
+
+/* ─── Pin the UBC logo to the bottom-right when collapsed ─── */
+body.admin-page .sidebar.admin-only-scroll.collapsed .logo {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  left: auto;
+ text-align: right !important;
+  transform: none;
+}
+/* collapsed admin sidebar: center both toggle & logo */
+.sidebar.admin-only-scroll.collapsed {
+  /* ensure the visible gutter is only 60px wide */
+  width: 60px;
+}
+
+/* toggle: center at top of that 60px */
+.sidebar.admin-only-scroll.collapsed .toggle-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.75rem 0;
+}
+
+/* logo: stick to bottom, center under toggle */
+.sidebar.admin-only-scroll.collapsed .logo {
+  position: absolute;
+  bottom: 0.75rem;       /* same distance from bottom */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0;
+  margin: 0;
+  z-index: 1;
+}
+
+.sidebar.admin-only-scroll.collapsed .logo img {
+  width: 40px; /* or your preferred small size */
+  height: auto;
+ text-align: center;
+}
