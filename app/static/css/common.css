@@ -1244,6 +1244,55 @@ textarea {
     border: 1px solid #c8e6c9;
 }
 
+.status-badge.inactive {
+    background: #fef3e2;
+    color: #f57c00;
+    border: 1px solid #ffe0b2;
+}
+
+.status-badge.declined {
+    background: #fdecea;
+    color: #c62828;
+    border: 1px solid #f5c6cb;
+    text-align: center;
+}
+
+.status-badge.unassigned {
+    background-color: #e6e6e6;
+    color: #555;
+    border: 1px solid #ccc;
+}
+
+.status-badge.inProgress {
+    background: #d0f0fd;
+    color: #0288d1;
+    border: 1px solid #c6d3f5;
+}
+
+.status-badge.pending {
+    background-color: #fff9c4;
+    color: #c6a700;
+    border: 1px solid #f0e68c;
+}
+
+.scheduled.accepted {
+  background-color: #d4edda;
+  border-left: 5px solid #28a745;
+  color: #155724;
+}
+
+.scheduled.pending {
+  background-color: #fff3cd;
+  border-left: 5px solid #fd7e14;
+  color: #856404;
+}
+
+.scheduled.draft {
+  background-color: #fffde7;
+  border-left: 5px solid #f2c037;
+  color: #8a6d3b;
+}
+
 
 /* ===== TERMS & COURSES MANAGEMENT STYLES ===== */
 
@@ -1340,24 +1389,6 @@ textarea {
     margin: 0 0.1rem;
 }
 
-/* Status badges */
-.status-badge {
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.875rem;
-    font-weight: 500;
-}
-
-.status-badge.active {
-    background-color: #d4edda;
-    color: #155724;
-}
-
-.status-badge.inactive {
-    background-color: #f8d7da;
-    color: #721c24;
-}
-
 /* Modal styling */
 .modal {
     position: fixed;
@@ -1421,26 +1452,6 @@ textarea {
         padding: 0.2rem 0.4rem;
         margin: 0 0.1rem;
     }
-}
-
-
-.status-badge.inactive {
-    background: #fef3e2;
-    color: #f57c00;
-    border: 1px solid #ffe0b2;
-}
-
-.status-badge.declined {
-    background: #fdecea;
-    color: #c62828;
-    border: 1px solid #f5c6cb;
-    text-align: center;
-}
-
-.status-badge.unassigned {
-    background-color: #e6e6e6;
-    color: #555;
-    border: 1px solid #ccc;
 }
 
 /*TA Coordinator page CSS*/
@@ -2552,4 +2563,65 @@ textarea {
 
 .instructions-content li {
     margin-bottom: 0.25rem;
+}
+
+/* Coordinator Dashboard Filters */
+.dashboard-filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  align-items: center;
+  width: 100%;
+}
+
+.dashboard-filters select {
+  flex: 0 0 auto;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.dashboard-filters input[type="text"] {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.dashboard-filters button {
+  flex: 0 0 auto;
+  padding: 0.5rem 1rem;
+  background-color: #002145;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pagination {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.pagination-list {
+  list-style: none;
+  padding: 0;
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
+.pagination-item a {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #ccc;
+  text-decoration: none;
+  border-radius: 4px;
+  color: #333;
+  background-color: #f9f9f9;
+}
+
+.pagination-item.active a {
+  background-color: #0c4a6e;
+  color: #fff;
+  border-color: #0c4a6e;
 }

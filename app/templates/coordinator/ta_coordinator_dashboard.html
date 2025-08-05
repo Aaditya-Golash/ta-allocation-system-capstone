@@ -17,6 +17,24 @@
     {% endif %}
   {% endwith %}
 
+  <form method="get" class="dashboard-filters">
+    <input type="hidden" name="page_students" value="{{ page_students }}">
+    <input type="hidden" name="per_page_students" value="{{ per_page_students }}">
+    <input type="hidden" name="app_query" value="{{ request.args.get('app_query') }}">
+    <input type="hidden" name="app_status" value="{{ request.args.get('app_status') }}">
+
+    <select name="status">
+      <option value="all" {% if request.args.get('status') == 'all' %}selected{% endif %}>All Statuses</option>
+      <option value="active" {% if request.args.get('status') == 'active' %}selected{% endif %}>Active</option>
+      <option value="inactive" {% if request.args.get('status') == 'inactive' %}selected{% endif %}>Inactive</option>
+      <option value="Fulfilled" {% if request.args.get('status') == 'fulfilled' %}selected{% endif %}>Completed</option>
+      <option value="pending" {% if request.args.get('status') == 'pending' %}selected{% endif %}>Pending</option>
+    </select>
+
+    <input type="text" name="query" value="{{ request.args.get('query', '') }}" placeholder="Search by code, title, or instructor"/>
+    <button type="submit">Search</button>
+  </form>
+
   <div class="table-container" style="max-height: 400px; overflow-y: auto;">
     <h2 class="table-title">Courses This Term</h2>
     <table class="data-table">
@@ -27,8 +45,8 @@
                 <th>Instructor</th>
                 <th>Discipline</th>
                 <th>Status</th>
-                <th>Assigned TAs</th>
-                <th>Availability</th>
+                <th>Lab Slots</th>
+                <th>Lab Times</th>
                 <th>Action</th>
             </tr>
         </thead>
@@ -44,17 +62,29 @@
                 <td>{{ instructor.firstname }} {{ instructor.lastname }}</td>
                 <td>{{ course.category }}</td>
                 <td>
-                    {% if course.is_active %}
-                        <span class="status-badge active">Active</span>
+                  {% set f = fulfilled_map[course.id] %}
+                  {% if course.is_active %}
+                    {% if f.status == 'Fulfilled' %}
+                      <span class="status-badge active">Completed</span>
+                    {% elif f.status == 'Pending' %}
+                      <span class="status-badge inactive">Pending</span>
                     {% else %}
-                        <span class="status-badge inactive">Inactive</span>
+                      <span class="status-badge inProgress">Active</span>
                     {% endif %}
+                  {% else %}
+                    <span class="status-badge pending">Inactive</span>
+                  {% endif %}
+                                  </td>
+                <td>
+                  {% set coverage = fulfilled_map[course.id] %}
+                  <span class="lab-count">
+                    {{ coverage.filled }} / {{ coverage.total }}
+                  </span>
                 </td>
-                <td>{{ assigned_tas }}</td>
                 <td>
                   {% for slot in availability.get(course.id, []) %}
                     <div class="small">
-                      {{ slot.day }} {{ slot.start }}–{{ slot.end }}
+                      {{ slot.day.name }} {{ slot.start }}–{{ slot.end }}
                     </div>
                   {% else %}
                     <div class="small text-muted">No slots</div>
@@ -75,9 +105,40 @@
             {% endfor %}
         </tbody>
     </table>
+    {% if total_courses > per_page_courses %}
+      <div class="pagination">
+        <ul class="pagination-list">
+          {% for p in range(1, (total_courses // per_page_courses) + (1 if total_courses % per_page_courses > 0 else 0) + 1) %}
+            <li class="pagination-item {% if p == page_courses %}active{% endif %}">
+              <a href="{{ url_for('ta_coordinator.dashboard', page_courses=p, per_page_courses=per_page_courses, page_students=page_students, per_page_students=per_page_students, query=request.args.get('query'), status=request.args.get('status'), app_query=request.args.get('app_query'), app_status=request.args.get('app_status')) }}">
+
+                {{ p }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
   </div>
 
   <div class="table-container">
+    <form method="get" class="dashboard-filters">
+      <input type="hidden" name="page_courses" value="{{ page_courses }}">
+      <input type="hidden" name="per_page_courses" value="{{ per_page_courses }}">
+      <input type="hidden" name="query" value="{{ request.args.get('query') }}">
+      <input type="hidden" name="status" value="{{ request.args.get('status') }}">
+
+      <select name="app_status">
+        <option value="all" {% if request.args.get('app_status') == 'all' %}selected{% endif %}>All Statuses</option>
+        <option value="accepted" {% if request.args.get('app_status') == 'accepted' %}selected{% endif %}>Hired</option>
+        <option value="declined" {% if request.args.get('app_status') == 'declined' %}selected{% endif %}>Declined</option>
+        <option value="pending" {% if request.args.get('app_status') == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="unassigned" {% if request.args.get('app_status') == 'unassigned' %}selected{% endif %}>Unassigned</option>
+      </select>
+
+      <input type="text" name="app_query" value="{{ request.args.get('app_query', '') }}" placeholder="Search by student or course"/>
+      <button type="submit">Search</button>
+    </form>
     <h2 class="table-title">TA Applications</h2>
     <table class="data-table">
       <thead>
@@ -117,6 +178,19 @@
         {% endfor %}
       </tbody>
     </table>
+    {% if total_students > per_page_students %}
+      <div class="pagination">
+        <ul class="pagination-list">
+          {% for p in range(1, (total_students // per_page_students) + (1 if total_students % per_page_students > 0 else 0) + 1) %}
+            <li class="pagination-item {% if p == page_students %}active{% endif %}">
+              <a href="{{ url_for('ta_coordinator.dashboard', page_courses=page_courses, per_page_courses=per_page_courses, page_students=p, per_page_students=per_page_students, query=request.args.get('query'), status=request.args.get('status'), app_query=request.args.get('app_query'), app_status=request.args.get('app_status')) }}">
+                {{ p }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
   </div>
   <div style="display: flex; gap: 2rem; justify-content: center;">
     <div class="summary-box">
