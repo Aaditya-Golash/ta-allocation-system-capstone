@@ -103,10 +103,6 @@ def seed():
             StudentSchedule(student_id=users[0].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
             StudentSchedule(student_id=users[0].id, day_of_week='Friday', start_time=time(14, 0), end_time=time(15, 30)),
 
-            StudentSchedule(student_id=users[4].id, day_of_week='Monday', start_time=time(9, 0), end_time=time(10, 30)),
-            StudentSchedule(student_id=users[4].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
-            StudentSchedule(student_id=users[4].id, day_of_week='Friday', start_time=time(14, 0), end_time=time(15, 30)),
-
             StudentSchedule(student_id=users[8].id, day_of_week='Tuesday', start_time=time(11, 0), end_time=time(12, 30)),
             StudentSchedule(student_id=users[8].id, day_of_week='Thursday', start_time=time(13, 0), end_time=time(14, 30)),
             StudentSchedule(student_id=users[8].id, day_of_week='Friday', start_time=time(10, 0), end_time=time(11, 30)),
@@ -534,21 +530,7 @@ def seed():
                 auto_expire=False,
                 expired_by_admin=False,
                 status=AssignmentStatus.Accepted
-            ),
-            TAAssignment(
-                student_id=5,
-                course_id=7,
-                scheduler_id=3,
-                admin_id=4,
-                staff_email="student103@example.com",
-                assignment_start_date=date(2025, 9, 1),
-                assignment_end_date=date(2025, 12, 15),
-                lab_section="Lab1",
-                is_active=True,
-                auto_expire=False,
-                expired_by_admin=False,
-                status=AssignmentStatus.Accepted
-            ),
+            )
         ]
         db.session.add_all(ta_assignments)
         db.session.commit()

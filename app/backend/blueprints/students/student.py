@@ -27,6 +27,10 @@ def before_students_request():
 
 @students_bp.route('/dashboard')
 def student_dashboard():
+    profile, availability = get_student_profile(current_user.id)
+    if not profile:
+        flash("Please complete your profile before viewing assignments.", "info")
+        return redirect(url_for('students.build_profile'))
     session['current_role'] = 'student'
     courses = (
         db.session.query(Course, User)
