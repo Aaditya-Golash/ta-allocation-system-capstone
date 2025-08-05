@@ -1348,4 +1348,88 @@ Lack of team meetings due to quiz and user testing and my laptop being out of se
 
 * Continue contributing to team documentation and dev process cleanup
 
+
+---
+
+# Cycle 23 Friday(1/8) - Monday(4/8)
+
+## Friday(1/8)
+
+### Timesheet  
+<img width="1610" height="124" alt="image" src="https://github.com/user-attachments/assets/5b02d035-9853-4dd9-8e20-7facf4888643" />
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Quiz Prep and Quiz taking
+* #2: Personal logs
+* #3: Team meeting
+* #4: [Reviewed PR #503](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/503)
+* #5: [Reviewed PR #501](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/501)
+* #6: [Reviewed PR #497](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/483)
+
+
+---
+
+## Saturday(2/8)
+
+### Timesheet  
+<img width="1605" height="127" alt="image" src="https://github.com/user-attachments/assets/0c465977-c3cf-4427-9a11-fb11bb815200" />
+
+
+
+### Current Tasks (Provide sufficient detail)  
+* #1: [Reviewed PR #509](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/509)
+* #2:  Development: Feature: CSV,pdf download [PR #489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489)
+* #3: Development: Student portal backend [PR #466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466)
+* #4: Peer review
+* #5: [Reviewed PR #508](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/508)
+
+
+## Sunday(27/07)
+
+### Timesheet  
+<img width="1608" height="274" alt="image" src="https://github.com/user-attachments/assets/62f8fd12-4951-49b0-ab11-d60316caf32d" />
+
+
+### Current Tasks (Provide sufficient detail)  
+* #1:Development: Student portal backend [PR #466](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/466)
+* #2: testing to get coverage over 90%
+
+  
+ 
+
+
+## Monday(28/07)
+
+### Timesheet  
+<img width="1612" height="203" alt="image" src="https://github.com/user-attachments/assets/f628f236-e2ce-438e-89ad-c62b83ad641e" />
+
+
+### Current Tasks (Provide sufficient detail)  
+* #1: Development: Feature: CSV,pdf download [PR #489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489)
+* #2: personal logs
+* #3: testing to get coverage over 90%
+
+
+---
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- **What Was Done**  
+Working on final PRs and did a decent coverage on testing.
+- **What Didn’t Go As Planned**  
+Unexpected issues keep popping up in PRs
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+* Plan next goals
+
+* Finish reintegration and cleanup and testing for current PRs
+
+* Help review and unblock open PRs
+
+* Ensure tests pass and CI remains green with latest environment changes
+
+* Work on assigned tasks and test cases
+
+* Continue contributing to team documentation and dev process cleanup 
+
 ---
