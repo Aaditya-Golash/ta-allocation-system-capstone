@@ -584,3 +584,8 @@ body.admin-page .main-area {
 body.admin-page .sidebar.collapsed ~ .main-area {
   margin-left: 60px;
 }
+
+.sidebar.collapsed .toggle-btn {
+  text-align: right;
+  padding: 0.75rem 0;     /* remove side padding */
+}
