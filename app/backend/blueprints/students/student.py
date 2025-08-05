@@ -13,7 +13,7 @@ import json, re
 from app.backend.notifications_service import notify_user
 import json
 from app.backend.blueprints.students.services import (
-    get_student_profile, save_student_profile, save_student_availability, get_all_terms
+    get_student_profile, get_student_availability, get_student_assignment, save_student_profile, save_student_availability, get_all_terms
 )
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
@@ -28,6 +28,10 @@ def before_students_request():
 
 @students_bp.route('/dashboard')
 def student_dashboard():
+    profile, availability = get_student_profile(current_user.id)
+    if not profile:
+        flash("Please complete your profile before viewing assignments.", "info")
+        return redirect(url_for('students.build_profile'))
     session['current_role'] = 'student'
     courses = (
         db.session.query(Course, User)
@@ -72,80 +76,15 @@ def student_dashboard():
 
 
 
-# @students_bp.route('/apply/<int:course_id>', methods=['POST'])
-# def apply_to_course(course_id):
-#     student_id = current_user.id
-#     course = Course.query.get_or_404(course_id)
-#     if not course.is_active:
-#         return "This course is no longer accepting applications.", 403
-
-#     # Prevent double‐submits
-#     existing = TAApplication.query.filter_by(
-#         student_id=student_id,
-#         course_id=course_id
-#     ).first()
-#     if existing:
-#         flash("You’ve already applied to this course.", "info")
-#         return redirect(url_for('students.candidate_home'))
-
-#     # Load the student's completed profile
-#     profile, availability = get_student_profile(student_id)
-
-#     # if not profile:
-#     #      flash("Please complete your profile before applying.", "warning")
-#     #      return redirect(url_for('students.build_profile'))
-#     # if not availability or len(availability) == 0:
-#     #      flash("Please set your availability before applying to courses.", "warning")
-#     #      return redirect(url_for('students.build_profile'))
-
-
-#     # Create the application, stamping in all the new fields
-#     new_application = TAApplication(
-#         student_id      = student_id,
-#         course_id       = course_id,
-#         status          = ApplicationStatus.Pending,
-#         application_date= datetime.utcnow(),
-
-#         # UR4.3: carry over ranked prefs
-#         first_pref      = profile.course_pref.get('first'),
-#         second_pref     = profile.course_pref.get('second'),
-#         third_pref      = profile.course_pref.get('third'),
-
-#         # UR4.3: carry over calendar availability JSON
-#         availability    = availability,
-
-#         # UR4.3: carry over key position info
-#         position_type   = profile.application_info.get('position_type'),
-#         term_applying   = profile.application_info.get('term_applying'),
-#         hours_per_week  = profile.application_info.get('hours_per_week'),
-#     )
-
-#     db.session.add(new_application)
-#     db.session.commit()
-
-#     notify_user(current_user.id, "Application submitted for TA position.", url_for('students.student_dashboard'))
-
-
-#     after_count = Notification.query.count()
-#     # current_app.logger.info(f"Notifications after apply: {after_count}")
-    
-#     flash("Your application has been submitted!", "success")
-#     return redirect(url_for('students.candidate_home'))
-
 @students_bp.route('/apply/<int:course_id>', methods=['POST'])
 def apply_to_course(course_id):
-    # --- 1) Profile completeness guard ---
-    # profile = StudentProfile.query.filter_by(user_id=current_user.id).first()
-    # if not profile or not profile.is_complete():
-    #     flash('Please complete your profile before applying for any course.', 'warning')
-    #     return redirect(url_for('students.build_profile'))
 
-    # --- 2) Fetch course and check status ---
+    # --- Fetch course and check status ---
     course = Course.query.get_or_404(course_id)
     if not course.is_active:
         return "This course is no longer accepting applications.", 403
 
-    # --- 3) Prevent duplicate applications ---
+    # --- Prevent duplicate applications ---
     existing = TAApplication.query.filter_by(
         student_id=current_user.id,
         course_id=course_id
@@ -154,7 +93,7 @@ def apply_to_course(course_id):
         flash("You’ve already applied to this course.", "info")
         return redirect(url_for('students.candidate_home'))
 
-    # --- 4) Create and save the new application ---
+    # --- Create and save the new application ---
     new_app = TAApplication(
         student_id       = current_user.id,
         course_id        = course_id,
@@ -164,7 +103,7 @@ def apply_to_course(course_id):
     db.session.add(new_app)
     db.session.commit()
 
-    # --- 5) Notify and redirect ---
+    # --- Notify and redirect ---
     notify_user(
         current_user.id,
         "Application submitted for TA position.",
@@ -401,7 +340,7 @@ def build_profile():
             return redirect(url_for('students.candidate_home'))
         except Exception as e:
             # current_app.logger.error(f"Error saving profile: {e}")
-            flash("Error saving profile. Please try again.", "danger")
+            flash("Error saving profile. Please try again.", "error")
             return redirect(url_for('students.build_profile'))
 
     # Fetch current student profile
@@ -505,11 +444,18 @@ def build_profile():
         }
     is_editing = False
 
+    availability_dict = get_student_availability(current_user.id)
+    assignment_list = get_student_assignment(current_user.id)
     # Get distinct terms from the Course table for dropdown
     # terms = db.session.query(Course.term).distinct().order_by(Course.term.desc()).all()
     # terms_list = [t[0] for t in terms if t[0]]
     terms_list = get_all_terms()
 
+    notify_user(
+        current_user.id,
+        "Your profile has been updated.",
+        url_for('students.student_dashboard')
+    )
     hide_sidebar = False
     return render_template(
         'student/build_profile.html',
@@ -517,7 +463,9 @@ def build_profile():
         profile=profile,
         is_editing=is_editing,
         hide_sidebar=hide_sidebar,
-        terms=terms_list
+        terms=terms_list,
+        availability = availability_dict,
+        assignments = assignment_list
     )
 
 
@@ -565,13 +513,26 @@ def submit_profile():
         if 'Duplicate course preferences' in msg:
             raise
         # otherwise it's a normal validation error (e.g. missing student number/email)
-        flash(msg, 'danger')
+        flash(msg, 'error')
         return redirect(url_for('students.build_profile'))
     except Exception:
-        flash('Error saving profile. Please try again.', 'danger')
+        flash('Error saving profile. Please try again.', 'error')
+
+
+@students_bp.route('/view-assignments', methods=['GET', 'POST'])
+def assignments():
+    # Fetch current student profile
+    profile, availability = get_student_profile(current_user.id)
+    if not profile:
+        flash("Please complete your profile before viewing assignments.", "info")
         return redirect(url_for('students.build_profile'))
+    availability_dict = get_student_availability(current_user.id)
+    # Fetch current student assignment
+    assignment_list = get_student_assignment(current_user.id)
+    return render_template('student/timetable.html', availability=availability_dict, assignments=assignment_list)
 
 
+#==============Student Activity==============
 
 @students_bp.route('/withdraw/<int:application_id>', methods=['POST'])
 def withdraw_application(application_id):
@@ -594,6 +555,7 @@ def withdraw_application(application_id):
     after = Notification.query.count()
    #current_app.logger.info(f"[DEBUG] Notifications after apply: {after}")
     return redirect(url_for('students.candidate_home'))
+
 
 @students_bp.route('/withdraw_offer/<int:course_id>', methods=['POST'])
 def withdraw_offer(course_id):
@@ -649,60 +611,6 @@ def decline_offer(course_id):
     return redirect(url_for('students.candidate_home'))
 
 
-@students_bp.route('/availability', methods=['GET', 'POST'])
-def availability():
-    user_id = current_user.id
-    if request.method == 'POST':
-        selected = request.form.getlist('availability')
-        StudentAvailability.query.filter_by(user_id=user_id).delete()
-        for entry in selected:
-            day_str, time_str = entry.split('_')
-            start_t = datetime.strptime(time_str, "%H:%M").time()
-            end_t   = (datetime.combine(date.today(), start_t) + timedelta(hours=1)).time()
-
-            new_slot = StudentAvailability(
-                user_id=user_id,
-                day_of_week=day_str.capitalize(),
-                start_time=start_t,
-                end_time=end_t
-            )
-            db.session.add(new_slot)
-        db.session.commit()
-
-        notify_user(
-            user_id,
-            "Your availability has been updated.",
-            url_for('students.build_profile')
-        )
-        return redirect(url_for('students.availability'))
-
-    existing = StudentAvailability.query.filter_by(user_id=user_id).all()
-    saved_slots = {
-        f"{entry.day_of_week.name}_{entry.start_time.strftime('%H:%M')}"
-        for entry in existing
-    }
-    return render_template('student/timetable.html', saved_slots=saved_slots)
-
-
-@students_bp.route('/name/<string:name>')
-def get_student_by_name(name):
-    return render_template('student_dashboard.html', name=name)
-
-
-@students_bp.route('/id/<int:id>')
-def get_student_by_id(id):
-    return render_template('student_dashboard.html', id=id)
-
-
-@students_bp.route('/name/<string:name>/id/<int:id>')
-def get_student_by_name_and_id(name, id):
-    return render_template('student_dashboard.html', name=name, id=id)
-
-
-@students_bp.route('/')
-def index():
-    return render_template('student_dashboard.html')# Additional routes for accepting/declining lab-specific offers
-  
 @students_bp.route('/accept-offer/<int:assignment_id>', methods=['POST'])
 @login_required
 def accept_lab_offer(assignment_id):
@@ -730,3 +638,24 @@ def decline_lab_offer(assignment_id):
 
     flash(f"You have declined the lab offer for course ID {assignment.course_id}.", "info")
     return redirect(url_for('students.view_position', course_id=assignment.course_id))
+
+
+@students_bp.route('/name/<string:name>')
+def get_student_by_name(name):
+    return render_template('student_dashboard.html', name=name)
+
+
+@students_bp.route('/id/<int:id>')
+def get_student_by_id(id):
+    return render_template('student_dashboard.html', id=id)
+
+
+@students_bp.route('/name/<string:name>/id/<int:id>')
+def get_student_by_name_and_id(name, id):
+    return render_template('student_dashboard.html', name=name, id=id)
+
+
+@students_bp.route('/')
+def index():
+    return render_template('student_dashboard.html')# Additional routes for accepting/declining lab-specific offers
+  

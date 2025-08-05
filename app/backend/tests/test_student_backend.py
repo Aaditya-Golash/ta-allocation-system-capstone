@@ -66,7 +66,7 @@ def test_withdraw_application_removes_entry(client, db_session, sample_users):
     assert not TAApplication.query.filter_by(id=app.id).first()
 
 
-def test_student_dashboard_lists_courses(client, db_session, sample_users):
+def test_student_dashboard_lists_courses(client, db_session, sample_users, sample_profile):
     from app.models import Course
 
     instructor = sample_users['instructor']
