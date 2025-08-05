@@ -1,0 +1,21 @@
+/* ============================
+   STUDENT PORTAL STYLES
+   ============================ */
+
+
+.student-portal .alert {
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.student-portal .alert-success {
+  background-color: #d4edda;
+  color: #155724;
+}
+.student-portal .alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+/* Add other alert-* styles similarly */

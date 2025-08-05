@@ -35,8 +35,8 @@ def seed():
             User(email='scheduler2@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='admin2@gmail.com', firstname='Admin', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='student2@gmail.com', firstname='Betty', lastname='Salem', password=hash_password('password'), student_number='10000001', student_program='Computer Science', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='master@gmail.com', firstname='Inez', lastname='Bolter', password=hash_password('password'), student_number='10000002', student_program='Mathematics', student_year=3, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='phd@gmail.com', firstname='Taylor', lastname='Swift', password=hash_password('password'), student_number='10000003', student_program='Physics', student_year=4, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='master@gmail.com', firstname='Inez', lastname='Bolter', password=hash_password('password'), student_number='10000002', student_program='Mathematics', student_year=6, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='phd@gmail.com', firstname='Taylor', lastname='Swift', password=hash_password('password'), student_number='10000003', student_program='Physics', student_year=7, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='student3@gmail.com', firstname='Cassandra', lastname='Robin', password=hash_password('password'), student_number='10000004', student_program='Data Science', student_year=5, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16))
         ]
         db.session.add_all(users)
@@ -535,6 +535,20 @@ def seed():
                 expired_by_admin=False,
                 status=AssignmentStatus.Accepted
             ),
+            TAAssignment(
+                student_id=2,
+                course_id=1,
+                scheduler_id=3,
+                admin_id=4,
+                staff_email="student103@example.com",
+                assignment_start_date=date(2025, 9, 1),
+                assignment_end_date=date(2025, 12, 15),
+                lab_section="0_9",
+                is_active=True,
+                auto_expire=False,
+                expired_by_admin=False,
+                status=AssignmentStatus.Accepted
+            ),
         ]
         db.session.add_all(ta_assignments)
         db.session.commit()
@@ -639,6 +653,8 @@ def seed():
                 academic_end=date(2025, 12, 15),
                 application_start=date(2025, 7, 1),
                 application_end=date(2025, 8, 15),
+                ta_request_start=date(2025, 8, 5),
+                ta_request_end=date(2025, 8, 7),
                 coordinator_id=3
             ),
             Date(
@@ -649,7 +665,9 @@ def seed():
                 academic_start=date(2026, 1, 5),
                 academic_end=date(2026, 4, 20),
                 application_start=date(2025, 11, 1),
-                application_end=date(2025, 12, 15),
+                application_end=date(2026, 12, 15),
+                ta_request_start=date(2026, 8, 5),
+                ta_request_end=date(2026, 8, 6),
                 coordinator_id=3
             ),
         ]
