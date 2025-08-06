@@ -17,19 +17,8 @@
       </div>
     {% endif %}
   {% endwith %}
-<div class="dashboard-container">
-    <!-- Display Flashed Messages -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            {% for category, message in messages %}
-                <div class="flash-message flash-{{ category }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
-  </div>
-    
+
+  <div class="dashboard-container">
     <h1 class="page-title" id="profile-title">Build Your Profile</h1>
     <p class="subtitle" id="profile-subtitle">Complete your profile to start applying for TA positions</p>
 

@@ -2,7 +2,6 @@
    STUDENT PORTAL STYLES
    ============================ */
 
-
 .student-portal .alert {
   padding: 1rem;
   border-radius: 6px;
@@ -19,3 +18,162 @@
   color: #721c24;
 }
 /* Add other alert-* styles similarly */
+
+/* Fix for student portal layout */
+.student-portal {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.student-portal .app-container {
+  display: flex;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.student-portal .main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.student-portal .content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  justify-content: flex-start;
+  padding: 1rem;
+}
+
+.student-portal .site-footer {
+  background: #f5f5f5;
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid #e0e0e0;
+  text-align: center;
+  margin-top: auto;
+}
+
+/* Flash messages styling */
+.student-portal .flash-messages {
+  margin-bottom: 1rem;
+}
+
+.student-portal .alert {
+  margin-bottom: 0.5rem;
+}
+
+/* Dashboard container for student portal */
+.student-portal .dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 1rem;
+}
+
+/* Profile form specific styling */
+.student-portal .profile-form {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  margin-top: 1rem;
+}
+
+.student-portal .page-title {
+  color: #002145;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.student-portal .subtitle {
+  color: #666;
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Ensure sidebar displays properly */
+.student-portal .sidebar {
+  width: 240px;
+  height: 100vh;
+  background: #002145;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  transition: width 0.3s;
+  flex-shrink: 0;
+}
+
+.student-portal .sidebar .top-section {
+  padding-left: 1rem;
+}
+
+.student-portal .sidebar .logo {
+  text-align: center;
+}
+
+.student-portal .sidebar .logo img {
+  width: 100px;
+  height: 110px;
+}
+
+.student-portal .sidebar nav ul,
+.student-portal .sidebar .bottom-section ul {
+  list-style: none;
+}
+
+.student-portal .sidebar .bottom-section {
+  padding-top: 0.5rem;
+  margin-top: auto;
+}
+
+.student-portal .sidebar nav li a,
+.student-portal .sidebar .bottom-section li a {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+  color: #fff;
+  text-decoration: none;
+}
+
+.student-portal .sidebar nav li a:hover,
+.student-portal .sidebar .bottom-section li a:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.student-portal .sidebar .icon {
+  width: 24px;
+  text-align: center;
+  margin-right: 0.75rem;
+  font-size: 1.1rem;
+}
+
+/* Responsive design for student portal */
+@media (max-width: 768px) {
+  .student-portal .dashboard-container {
+    padding: 0.5rem;
+  }
+  
+  .student-portal .profile-form {
+    padding: 1rem;
+  }
+  
+  .student-portal .page-title {
+    font-size: 1.5rem;
+  }
+  
+  .student-portal .sidebar {
+    width: 200px;
+  }
+}
