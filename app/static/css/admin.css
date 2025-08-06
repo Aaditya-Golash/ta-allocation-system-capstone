@@ -261,7 +261,22 @@
   color: #6a1b9a;
 }
 
+.status-badge.ta-application-withdrawn {
+  background: #f3e5f5;
+  color: #6a1b9a;
+}
+
 .status-badge.ta-allocated {
+  background: #eceff1;
+  color: #37474f;
+}
+
+.status-badge.ta-offer-accepted {
+  background: #eceff1;
+  color: #37474f;
+}
+
+.status-badge.ta-offer-declined {
   background: #eceff1;
   color: #37474f;
 }

@@ -1202,7 +1202,8 @@ def save_schedule(course_id):
     student_id = ""
     # upsert each assignment by slot
     for entry in data:
-        sid, student_id = int(entry['student_id'])
+        sid = int(entry['student_id'])
+        student_id = int(entry['student_id'])
         day = int(entry['day'])
         hr  = int(entry['hour'])
         sec = slot_to_section.get((day, hr), f"{day}_{hr}")
@@ -1246,14 +1247,14 @@ def save_schedule(course_id):
         TAAssignment.status == AssignmentStatus.Declined
     ).delete(synchronize_session='fetch')
 
-    course = Course.query.get(id=course_id)
-
+    course = Course.query.get(course_id)
+    student = User.query.get(student_id)
     db.session.commit()
     log_action(
         current_user.id,
         datetime.now(PACIFIC),
-        ActionType.NEW_USER,
-        f"Student \"ID{student_id.id}: {student_id.firstname} {student_id.lastname}\" was assigned to {course.course_code} - {course.title}."
+        ActionType.ASSIGNMENT,
+        f"Student \"ID{student.id}: {student.firstname} {student.lastname}\" was offered a TA position for {course.course_code} - {course.title}."
     )
     return jsonify(success=True)
 

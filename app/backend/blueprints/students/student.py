@@ -623,14 +623,14 @@ def withdraw_offer(course_id):
         db.session.commit()
 
         course = Course.query.get(course_id)
-        notify_user(current_user.id, f"You withdrew your offer/assignment for {course.course_code}.",
-                    url_for('students.candidate_home'))
         log_action(
             current_user.id,
             datetime.now(PACIFIC),
             ActionType.WITHDRAW,
             f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" withdraw the application for \"{course.cource_code} - {course.title}\"."
         )
+        notify_user(current_user.id, f"You withdrew your offer/assignment for {course.course_code}.",
+                    url_for('students.candidate_home'))
     return redirect(url_for('students.candidate_home'))
 
 
@@ -646,12 +646,6 @@ def accept_offer(course_id):
         course = Course.query.get(course_id)
         notify_user(current_user.id, f"Offer accepted for {course.course_code}.",
                     url_for('students.candidate_home'))
-        log_action(
-            current_user.id,
-            datetime.now(PACIFIC),
-            ActionType.ACCEPT_OFFER,
-            f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" accepted the offer for \"{course.cource_code} - {course.title}\"."
-        )
     return redirect(url_for('students.candidate_home'))
 
 
@@ -675,12 +669,6 @@ def decline_offer(course_id):
     course = Course.query.get(course_id)
     notify_user(student_id, f"You declined the offer for {course.course_code}.",
                 url_for('students.candidate_home'))
-    log_action(
-        current_user.id,
-        datetime.now(PACIFIC),
-        ActionType.DECLINE,
-        f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" declined the offer for \"{course.cource_code} - {course.title}\"."
-    )
     return redirect(url_for('students.candidate_home'))
 
 
@@ -756,6 +744,12 @@ def accept_lab_offer(assignment_id):
     db.session.commit()
 
     flash(f"You have accepted the lab offer for course ID {assignment.course_id}.", "success")
+    log_action(
+        current_user.id,
+        datetime.now(PACIFIC),
+        ActionType.ACCEPT_OFFER,
+        f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" accepted the offer for \"{assignment.course.course_code} - {assignment.course.title}\"."
+    )
     return redirect(url_for('students.view_position', course_id=assignment.course_id))
 
 
@@ -784,4 +778,10 @@ def decline_lab_offer(assignment_id):
     db.session.commit()
 
     flash(f"You have declined the lab offer for course ID {assignment.course_id}.", "info")
+    log_action(
+        current_user.id,
+        datetime.now(PACIFIC),
+        ActionType.DECLINE,
+        f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" declined the offer for \"{assignment.course.course_code} - {assignment.course.title}\"."
+    )
     return redirect(url_for('students.view_position', course_id=assignment.course_id))
