@@ -4,22 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}TA Allocation System{% endblock %}</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
     {% block extra_css %}{% endblock %}
 </head>
-<body class="min-h-screen flex flex-col bg-white">
+<body class="page-container">
     {% block header %}
-    <header class="w-full py-4 shadow-sm bg-gray-50">
-        <h1 class="text-2xl font-semibold text-center">TA Allocation system</h1>
+    <header class="main-header">
+        <h1 class="header-title">TA Allocation system</h1>
     </header>
     {% endblock %}
 
-    <main class="flex-1 flex flex-col items-center justify-center">
+    <main class="main-content">
         {% block content %}{% endblock %}
     </main>
-
- 
 
     <script src="{{ url_for('static', filename='main.js') }}"></script>
     {% block extra_js %}{% endblock %}
