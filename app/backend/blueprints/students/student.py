@@ -4,7 +4,7 @@ from flask_security import auth_required, current_user
 from app.models import (
     ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule,
     StudentAvailability, TAApplication, TAAssignment, User, TARequest,
-    InstructorRequestResponse, InstructorRequestQuestion, StudentSchedule, Notification
+    InstructorRequestResponse, InstructorRequestQuestion, StudentSchedule, Notification, ActionType
 )
 from app.extensions import db
 from sqlalchemy.orm import aliased
@@ -15,6 +15,11 @@ import json
 from app.backend.blueprints.students.services import (
     get_student_profile, save_student_profile, save_student_availability, get_all_terms
 )
+from app.backend.blueprints.admin.admin import log_action
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Vancouver")
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
 
@@ -171,6 +176,12 @@ def apply_to_course(course_id):
         url_for('students.candidate_home')
     )
     flash("Your application has been submitted!", "success")
+    log_action(
+        current_user.id,
+        datetime.now(PACIFIC),
+        ActionType.APPLICATION,
+        f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" applied for \"{course.course_code} - {course.title}."
+    )
     return redirect(url_for('students.candidate_home'))
 
 @students_bp.route('/position/<int:course_id>')
@@ -558,6 +569,12 @@ def submit_profile():
         save_student_availability(current_user.id, availability_data)
 
         flash('Profile successfully saved!', 'success')
+        log_action(
+            current_user.id,
+            datetime.now(PACIFIC),
+            ActionType.PROFILE_UPDATE,
+            f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" updated the profile."
+        )
         return redirect(url_for('students.build_profile'))
     except ValueError as e:
         msg = str(e)
@@ -608,6 +625,12 @@ def withdraw_offer(course_id):
         course = Course.query.get(course_id)
         notify_user(current_user.id, f"You withdrew your offer/assignment for {course.course_code}.",
                     url_for('students.candidate_home'))
+        log_action(
+            current_user.id,
+            datetime.now(PACIFIC),
+            ActionType.WITHDRAW,
+            f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" withdraw the application for \"{course.cource_code} - {course.title}\"."
+        )
     return redirect(url_for('students.candidate_home'))
 
 
@@ -623,6 +646,12 @@ def accept_offer(course_id):
         course = Course.query.get(course_id)
         notify_user(current_user.id, f"Offer accepted for {course.course_code}.",
                     url_for('students.candidate_home'))
+        log_action(
+            current_user.id,
+            datetime.now(PACIFIC),
+            ActionType.ACCEPT_OFFER,
+            f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" accepted the offer for \"{course.cource_code} - {course.title}\"."
+        )
     return redirect(url_for('students.candidate_home'))
 
 
@@ -646,6 +675,12 @@ def decline_offer(course_id):
     course = Course.query.get(course_id)
     notify_user(student_id, f"You declined the offer for {course.course_code}.",
                 url_for('students.candidate_home'))
+    log_action(
+        current_user.id,
+        datetime.now(PACIFIC),
+        ActionType.DECLINE,
+        f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" declined the offer for \"{course.cource_code} - {course.title}\"."
+    )
     return redirect(url_for('students.candidate_home'))
 
 

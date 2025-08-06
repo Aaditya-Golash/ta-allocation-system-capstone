@@ -54,10 +54,14 @@ class ActionType(enum.Enum):
     ACTIVATE = "Account Activated"
     DEACTIVATE = "Account Deactivated"
     UPDATE_ACCOUNT = "Account Updated" 
-    UPDATE_REQUEST = "TA Request Updated"
-    APPLICATION = "TA Application Submitted"
     REQUEST = "TA Request Created"
+    UPDATE_REQUEST = "TA Request Updated"
+    PROFILE_UPDATE = "Student Profile Updated"
+    APPLICATION = "TA Application Submitted"
+    WITHDRAW = "TA Application Withdrawn"
     ASSIGNMENT = "TA Allocated"
+    ACCEPT_OFFER = "TA Offer Accepted"
+    DECLINE = "TA Offer Declined"
 
 
 class User(db.Model, UserMixin):
