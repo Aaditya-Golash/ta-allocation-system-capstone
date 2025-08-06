@@ -7,15 +7,13 @@
   {# Flash messages #}
   {% with messages = get_flashed_messages(with_categories=true) %}
     {% if messages %}
-      <div class="flash-messages">
         {% for category, message in messages %}
-          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-  {{ message }}
+            <div class="flash-message flash-{{ category }}">
+                {{ message }}
+            </div>
         {% endfor %}
-      </div>
     {% endif %}
   {% endwith %}
-
   <div class="dashboard-container">
     <h1 class="page-title" id="profile-title">Build Your Profile</h1>
     <p class="subtitle" id="profile-subtitle">Complete your profile to start applying for TA positions</p>
@@ -202,7 +200,7 @@
             <select id="term_applying" name="term_applying" required>
               <option value="">Select Term</option>
               {% for term in terms %}
-              <option value="{{ term }}" {% if profile.term_applying == term %}selected{% endif %}>{{ term }}</option>
+              <option value="{{ term }}" {% if profile.term_applying == term %}selected{% endif %}>{{ term.name }}</option>
               {% endfor %}
             </select>
           </div>
@@ -231,11 +229,13 @@
           </div>
         </div>
         <div class="calendar-legend">
-          <div class="legend-item"><div class="legend-color available"></div><span>Available</span></div>
+          <div class="legend-item"><div class="legend-color assigned"></div><span>Assigned</span></div>
           <div class="legend-item"><div class="legend-color unavailable"></div><span>Unavailable</span></div>
         </div>
         <input type="hidden" id="availability_data" name="availability_data"
-               value='{{ profile.availability | tojson | safe }}'>
+          value='{{ availability | tojson | safe }}'>
+        <input type="hidden" id="assignment_data" name="assignment_data"
+          value='{{ assignments | tojson | safe }}'>
       </div>
 
       <!-- Final Exam Period Section (GTA Only) -->
@@ -243,7 +243,6 @@
      style="display:{{ 'block' if profile.final_exam_availability else 'none' }};"
 
         <h2 class="section-title">Final Exam Period Availability</h2>
-        <p class="section-description">GTA exam-period availability.</p>
         <div class="exam-calendar-container">
           <div class="calendar-header">
             <button type="button" id="prev-month" class="calendar-nav-btn">‹</button>
@@ -271,9 +270,7 @@
         <div class="exam-period-info">
           <h4>Final Exam Period Information:</h4>
           <ul>
-            <li><strong>Fall:</strong> December 9–21, 2024</li>
-            <li><strong>Winter:</strong> April 15–27, 2025</li>
-            <li><strong>Summer:</strong> August 11–23, 2025</li>
+            <li><strong>Winter 2</strong> December 8–19, 2025</li>
           </ul>
           <p><em>Note: GTA duties may include proctoring, grading, office hours.</em></p>
         </div>
@@ -392,17 +389,32 @@ function resetProfileStatus() {
 function initializeAvailabilityCalendar() {
     const calendarBody = document.getElementById('calendar_body');
     const availabilityDataInput = document.getElementById('availability_data');
-    if (!calendarBody || !availabilityDataInput) return;
+    const assignmentDataInput = document.getElementById('assignment_data');
+    if (!calendarBody || !availabilityDataInput || !assignmentDataInput) return;
 
     let availabilityData = {};
     try {
-        const existing = availabilityDataInput.value;
-        if (existing && existing.trim() !== '' && existing !== '{}' && existing !== '[]') {
-            availabilityData = JSON.parse(existing);
-        }
-    } catch (e) {
+        availabilityData = JSON.parse(availabilityDataInput.value || '{}');
+    } catch {
         availabilityData = {};
     }
+
+    let assignmentData = [];
+    try {
+        assignmentData = JSON.parse(assignmentDataInput.value || '[]');
+    } catch {
+        assignmentData = [];
+    }
+
+    // Group assignments by time slot key
+    const groupedAssignments = {};
+    assignmentData.forEach(item => {
+        const slotKey = item.time;
+        if (!groupedAssignments[slotKey]) {
+            groupedAssignments[slotKey] = [];
+        }
+        groupedAssignments[slotKey].push(item);
+    });
 
     const timeSlots = [
         '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
@@ -412,41 +424,67 @@ function initializeAvailabilityCalendar() {
     const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
 
     calendarBody.innerHTML = '';
-    timeSlots.forEach(time => {
-        const row = document.createElement('div');
-        row.className = 'calendar-row';
+    const labPositions = [];
+    const sectionAssignments = [];
 
-        const timeCell = document.createElement('div');
-        timeCell.className = 'time-cell';
-        timeCell.textContent = time;
-        row.appendChild(timeCell);
+    timeSlots.forEach((time, rowIndex) => {
+      const row = document.createElement('div');
+      row.className = 'calendar-row';
 
-        days.forEach(day => {
-            const cell = document.createElement('div');
-            cell.className = 'availability-cell';
-            cell.dataset.day = day;
-            cell.dataset.time = time;
+      const timeCell = document.createElement('div');
+      timeCell.className = 'time-cell';
+      timeCell.textContent = time;
+      row.appendChild(timeCell);
 
-            const slotKey = `${day}_${time}`;
-            if (availabilityData[slotKey]) {
-                cell.classList.add('blocked');
-            }
+      days.forEach(day => {
+          const cell = document.createElement('div');
+          cell.className = 'availability-cell';
+          cell.dataset.day = day;
+          cell.dataset.time = time;
 
-            cell.addEventListener('click', () => {
-                const key = `${cell.dataset.day}_${cell.dataset.time}`;
-                const blocked = cell.classList.toggle('blocked');
-                if (blocked) {
-                    availabilityData[key] = true;
-                } else {
-                    delete availabilityData[key];
-                }
-                availabilityDataInput.value = JSON.stringify(availabilityData);
-            });
+          const slotKey = `${day}_${time}`;
 
-            row.appendChild(cell);
-        });
+          // Mark blocked (unavailable) cells
+          if (availabilityData[slotKey]) {
+              cell.classList.add('blocked');
+          }
 
-        calendarBody.appendChild(row);
+          // Mark assigned cells
+          if (groupedAssignments && groupedAssignments[slotKey]) {
+              cell.classList.add('assigned');
+              labPositions.push({ rowIndex, day });
+          }
+
+          // Attach click handler for toggling availability
+          cell.addEventListener('click', () => {
+              // If it's already assigned, prevent toggling
+              if (cell.classList.contains('assigned') || cell.classList.contains('assigned-above')) return;
+
+              const key = `${cell.dataset.day}_${cell.dataset.time}`;
+              const blocked = cell.classList.toggle('blocked');
+              if (blocked) {
+                  availabilityData[key] = true;
+              } else {
+                  delete availabilityData[key];
+              }
+              availabilityDataInput.value = JSON.stringify(availabilityData);
+          });
+
+          row.appendChild(cell);
+      });
+
+      calendarBody.appendChild(row);
+  });
+
+
+    // Add styling class lab-above to below row cells with sections
+    labPositions.forEach(({ rowIndex, day }) => {
+        const belowRow = calendarBody.children[rowIndex + 1];
+        if (!belowRow) return;
+        const belowCell = Array.from(belowRow.children).find(c => c.dataset.day === day);
+        if (belowCell) {
+            belowCell.classList.add('assigned-above');
+        }
     });
 
     availabilityDataInput.value = JSON.stringify(availabilityData);
@@ -496,11 +534,9 @@ function initializeExamCalendar() {
     }
 
     const examPeriods = [
-        { start: new Date(2024, 11, 9), end: new Date(2024, 11, 21), term: 'Fall' },
-        { start: new Date(2025, 3, 15), end: new Date(2025, 3, 27), term: 'Winter' },
-        { start: new Date(2025, 7, 11), end: new Date(2025, 7, 23), term: 'Summer' }
+        { start: new Date(2025, 11, 8), end: new Date(2025, 11, 19), term: 'Winter 2' }
     ];
-
+    
     function renderCalendar() {
         const firstDay = new Date(currentYear, currentMonth, 1);
         const startDate = new Date(firstDay);

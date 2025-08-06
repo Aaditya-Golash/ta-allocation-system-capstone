@@ -4,7 +4,7 @@ from app.models import UserRole
 
 # ============ Student Role ============
 
-def test_student_dashboard(client, sample_users):
+def test_student_dashboard(client, sample_users, sample_profile):
     student = sample_users['student']
     client.post('/login', data={
         'email': student.email,

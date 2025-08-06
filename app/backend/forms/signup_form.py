@@ -62,17 +62,20 @@ class ExtendedRegisterForm(RegisterFormV2):
         # Add prints for any other fields you want to inspect
         print("--- End Form Data ---")
         
-        rv = super().validate(**kwargs)
-        
-        print(f"--- Built-in Validation Result: {rv} ---")
-        if not rv:
+        # First validate all fields
+        if not super().validate(**kwargs):
+            print(f"--- Built-in Validation Result: False ---")
             print(f"--- Validation Errors: {self.errors} ---")
-        print("="*60 + "\n")
+            print("="*60 + "\n")
+            return False
 
+        # Then check for duplicate student number
         existing = User.query.filter_by(student_number=self.student_number.data).first()
         if existing:
             self.student_number.errors.append("This student number is already registered.")
             print(f"Duplicate student number found: {self.student_number.data}")
             return False
         
-        return rv
+        print("--- Built-in Validation Result: True ---")
+        print("="*60 + "\n")
+        return True

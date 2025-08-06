@@ -1,10 +1,11 @@
 import os
 from flask import current_app
 from werkzeug.utils import secure_filename
-from app.models import StudentProfile, StudentAvailability, Course, Notification, User, StudentDepartmentPreference 
+from app.models import StudentProfile, LabSchedule, Term, TAAssignment, User, StudentDepartmentPreference, StudentSchedule, AssignmentStatus
 from app.extensions import db
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
 import json
+from sqlalchemy import tuple_
 
 def _get_transcripts_dir():
     """
@@ -20,9 +21,39 @@ def get_student_profile(user_id):
     Retrieve the StudentProfile record for the given user_id and their availability.
     """
     profile = StudentProfile.query.filter_by(user_id=user_id).first()
-    availability = StudentAvailability.query.filter_by(user_id=user_id).all()
+    availability = StudentSchedule.query.filter_by(student_id=user_id).all()
     return profile, availability
 
+
+def get_student_availability(user_id):
+    availability = StudentSchedule.query.filter_by(student_id=user_id).all()
+    availability_dict = {}
+    for sched in availability:
+        day = sched.day_of_week.lower()
+        current = sched.start_time
+        slot_key = f"{day}_{current.strftime('%-I:%M %p')}"
+        availability_dict[slot_key] = True
+
+    return availability_dict
+
+
+def get_student_assignment(user_id):
+    assignments = TAAssignment.query.filter_by(student_id=user_id, status=AssignmentStatus.Accepted).all()
+    pairs = [(a.course_id, a.lab_section) for a in assignments]
+    lab_times = LabSchedule.query.filter(
+        tuple_(LabSchedule.course_id, LabSchedule.section).in_(pairs)
+    ).all()
+    assignment_list = []
+    for t in lab_times:
+        time_str = t.start_time.strftime('%-I:%M %p')
+        day_str = t.day_of_week.name.lower()
+        slot_key = f"{day_str}_{time_str}"
+        assignment_list.append({
+            'course_title': t.course.title,
+            'section': t.section,
+            'time': slot_key
+        })
+    return assignment_list
 
 def save_student_profile(user_id, form_data, transcript_file=None):
     """
@@ -162,43 +193,36 @@ def save_student_profile(user_id, form_data, transcript_file=None):
 
 
 
+def parse_time_string(time_str):
+    return datetime.strptime(time_str.strip(), '%I:%M %p').time()
+
 def save_student_availability(user_id, availability_data):
-    """
-    Persist calendar availability slots to StudentAvailability rows.
-    Handles both '8:00 AM' and '08:00' (24-hour) formats.
-    """
-    # Clear existing slots
-    StudentAvailability.query.filter_by(user_id=user_id).delete()
+    # Remove existing schedules for this user first (to avoid duplicates)
+    StudentSchedule.query.filter_by(student_id=user_id).delete()
 
-    for slot, val in availability_data.items():
-        if not val:
-            continue
-        day, time = slot.split('_', 1)
-        # Try parsing time in both formats
+    for slot_key in availability_data.keys():
         try:
-            t = datetime.strptime(time, '%I:%M %p').time()  # 12-hour with AM/PM
-        except ValueError:
-            try:
-                t = datetime.strptime(time, '%H:%M').time()  # 24-hour fallback
-            except ValueError:
-                raise ValueError(f"Invalid time format: {time}")
+            day, time_str = slot_key.split('_', 1)
+            start_time = parse_time_string(time_str)
+            # Assuming a 30-minute slot duration, adjust as needed:
+            end_time = (datetime.combine(date.today(), start_time) + timedelta(hours=1)).time()
 
-        # One-hour block
-        end_dt = (datetime.combine(datetime.now().date(), t) + timedelta(hours=1)).time()
-        entry = StudentAvailability(
-            user_id=user_id,
-            day_of_week=day.capitalize(),
-            start_time=t,
-            end_time=end_dt
-        )
-        db.session.add(entry)
+            schedule = StudentSchedule(
+                student_id=user_id,
+                day_of_week=day.capitalize(),
+                start_time=start_time,
+                end_time=end_time,
+            )
+            db.session.add(schedule)
+        except Exception as e:
+            # optionally log error, skip bad keys
+            continue
 
     db.session.commit()
-    return True
 
 def get_all_terms():
     """
     Retrieve a list of distinct academic terms from the Course table.
     """
-    terms = db.session.query(Course.term).distinct().order_by(Course.term.desc()).all()
-    return [t[0] for t in terms if t[0]]
+    term = Term.query.filter_by(is_active=True).all()
+    return term if term else None

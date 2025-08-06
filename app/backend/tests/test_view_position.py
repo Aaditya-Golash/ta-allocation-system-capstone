@@ -47,7 +47,7 @@ def test_accept_assigned_lab_slot(student_auth, sample_ta_assignment, sample_lab
 
 def test_dashboard_no_request_does_not_crash(student_auth, sample_course):
     rv = student_auth.get("/students/dashboard")
-    assert rv.status_code == 200
+    assert rv.status_code == 302  # redirected to Build Profile without profile
     assert b"Computer Network" not in rv.data
 
 def test_schedule_shows_conflicts(auth, sample_course):
