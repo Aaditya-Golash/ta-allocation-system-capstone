@@ -14,34 +14,25 @@
 
 <!-- Footer -->
 
-<nav class="footer-nav">
-    <div class="footer-links">
-        <a href="{{ url_for('support.about') if current_user.is_authenticated else url_for('security.login', next=url_for('support.about')) }}" class="footer-link">
-            <svg xmlns="http://www.w3.org/2000/svg" class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            <span class="footer-text">About us</span>
-        </a>
-        
-        <a href="{{ url_for('support.contact') if current_user.is_authenticated else url_for('security.login', next=url_for('support.contact')) }}" class="footer-link">
-            <svg xmlns="http://www.w3.org/2000/svg" class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span class="footer-text">Contact us</span>
-        </a>
-        
-        <a href="{{ url_for('support.faq') }}" class="footer-link">
-            <svg xmlns="http://www.w3.org/2000/svg" class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-            </svg>
-            <span class="footer-text">Help center</span>
-        </a>
-    </div>
-
+<nav class="fixed bottom-0 w-full py-4 bg-gradient-to-t from-gray-100 to-transparent flex justify-center gap-12 border-t">
+    <nav class="w-full py-4 bg-gradient-to-t from-gray-100 to-transparent flex justify-center gap-12 border-t">
+    <a href="{{ url_for('support.about') if current_user.is_authenticated else url_for('security.login', next=url_for('support.about')) }}" class="flex flex-col items-center focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span class="text-xs">About us</span>
+    </a>
+    
+    <a href="{{ url_for('support.contact') if current_user.is_authenticated else url_for('security.login', next=url_for('support.contact')) }}"
+    class="flex flex-col items-center focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 mb-1" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span class="text-xs">Contact Us</span>
+    </a>
 </nav>
 
 {% endblock %}

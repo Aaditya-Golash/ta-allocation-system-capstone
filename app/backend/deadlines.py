@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
 from zoneinfo import ZoneInfo
 from sqlalchemy import and_
 from app.models import TARequest, TAApplication, ApplicationStatus, Notification
@@ -12,7 +12,7 @@ def remind_application_deadlines(days_before: int = 1) -> int:
     Send a reminder to students with PENDING applications when the TARequest
     deadline is `days_before` days away. Only one reminder per course/student.
     """
-    today_pst = datetime.now(PACIFIC).date()
+    today_pst = date.today()
     target = today_pst + timedelta(days=days_before)
 
     requests = (TARequest.query

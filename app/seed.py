@@ -35,8 +35,8 @@ def seed():
             User(email='scheduler2@gmail.com', firstname='Scheduler', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='admin2@gmail.com', firstname='Admin', lastname='Two', password=hash_password('password'), profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='student2@gmail.com', firstname='Betty', lastname='Salem', password=hash_password('password'), student_number='10000001', student_program='Computer Science', student_year=2, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='master@gmail.com', firstname='Inez', lastname='Bolter', password=hash_password('password'), student_number='10000002', student_program='Mathematics', student_year=3, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
-            User(email='phd@gmail.com', firstname='Taylor', lastname='Swift', password=hash_password('password'), student_number='10000003', student_program='Physics', student_year=4, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='master@gmail.com', firstname='Inez', lastname='Bolter', password=hash_password('password'), student_number='10000002', student_program='Mathematics', student_year=6, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
+            User(email='phd@gmail.com', firstname='Taylor', lastname='Swift', password=hash_password('password'), student_number='10000003', student_program='Physics', student_year=7, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16)),
             User(email='student3@gmail.com', firstname='Cassandra', lastname='Robin', password=hash_password('password'), student_number='10000004', student_program='Data Science', student_year=5, profile_picture_data=None, active=True, fs_uniquifier=secrets.token_hex(16))
         ]
         db.session.add_all(users)
@@ -103,10 +103,6 @@ def seed():
             StudentSchedule(student_id=users[0].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
             StudentSchedule(student_id=users[0].id, day_of_week='Friday', start_time=time(14, 0), end_time=time(15, 30)),
 
-            StudentSchedule(student_id=users[4].id, day_of_week='Monday', start_time=time(9, 0), end_time=time(10, 30)),
-            StudentSchedule(student_id=users[4].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
-            StudentSchedule(student_id=users[4].id, day_of_week='Friday', start_time=time(14, 0), end_time=time(15, 30)),
-
             StudentSchedule(student_id=users[8].id, day_of_week='Tuesday', start_time=time(11, 0), end_time=time(12, 30)),
             StudentSchedule(student_id=users[8].id, day_of_week='Thursday', start_time=time(13, 0), end_time=time(14, 30)),
             StudentSchedule(student_id=users[8].id, day_of_week='Friday', start_time=time(10, 0), end_time=time(11, 30)),
@@ -130,8 +126,8 @@ def seed():
 
         # 3. Insert terms
         terms = [
-            Term(code='2025W2', name='Fall 2025', start_date=date(2025, 9, 1), end_date=date(2025, 12, 15)),
-            Term(code='2025W1', name='Winter 2025', start_date=date(2025, 1, 1), end_date=date(2025, 4, 30)),
+            Term(code='2025W2', name='Winter2 2025', start_date=date(2025, 9, 1), end_date=date(2025, 12, 15)),
+            Term(code='2025W1', name='Winter1 2025', start_date=date(2025, 1, 1), end_date=date(2025, 4, 30)),
             Term(code='2025S', name='Summer 2025', start_date=date(2025, 5, 1), end_date=date(2025, 8, 31)),
         ]
         db.session.add_all(terms)
@@ -534,7 +530,7 @@ def seed():
                 auto_expire=False,
                 expired_by_admin=False,
                 status=AssignmentStatus.Accepted
-            ),
+            )
         ]
         db.session.add_all(ta_assignments)
         db.session.commit()
@@ -639,6 +635,8 @@ def seed():
                 academic_end=date(2025, 12, 15),
                 application_start=date(2025, 7, 1),
                 application_end=date(2025, 8, 15),
+                ta_request_start=date(2025, 8, 5),
+                ta_request_end=date(2025, 8, 7),
                 coordinator_id=3
             ),
             Date(
@@ -649,7 +647,9 @@ def seed():
                 academic_start=date(2026, 1, 5),
                 academic_end=date(2026, 4, 20),
                 application_start=date(2025, 11, 1),
-                application_end=date(2025, 12, 15),
+                application_end=date(2026, 12, 15),
+                ta_request_start=date(2026, 8, 5),
+                ta_request_end=date(2026, 8, 6),
                 coordinator_id=3
             ),
         ]

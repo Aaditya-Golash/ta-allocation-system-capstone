@@ -22,9 +22,13 @@ ACTION_LABEL_TO_ENUM = {
     "Account Deactivation": ActionType.DEACTIVATE,
     "Account Update": ActionType.UPDATE_ACCOUNT,
     "Application Submission": ActionType.APPLICATION,
+    "Application Withdraw": ActionType.WITHDRAW,
+    "Profile Creation": ActionType.PROFILE_UPDATE,
     "TA Request Creation": ActionType.REQUEST,
     "TA Request Update": ActionType.UPDATE_REQUEST,
     "TA Allocation": ActionType.ASSIGNMENT,
+    "TA Acceptance": ActionType.ACCEPT_OFFER,
+    "TA Decline": ActionType.DECLINE
 }
 
 def search_logs(query, date_from=None, date_to=None, action_label=None):
@@ -710,4 +714,60 @@ def remove_reviews_info(review_id):
         print(f"Error removing course: {e}", flush=True)
 
     reviews = get_reviews()
+
     return reviews
+def get_course_allocations():
+    return (
+        db.session.query(Course.course_code, Course.title.label('course_title'),
+                         User.firstname.label('ta_firstname'), User.lastname.label('ta_lastname'))
+        .join(TAAssignment, TAAssignment.course_id == Course.id)
+        .join(User, User.id == TAAssignment.student_id)
+        .filter(TAAssignment.is_active == True)
+        .all()
+    )
+
+def get_student_assignments():
+    return (
+        db.session.query(User.firstname, User.lastname, User.email, Course.course_code)
+        .join(TAAssignment, TAAssignment.student_id == User.id)
+        .join(Course, Course.id == TAAssignment.course_id)
+        .filter(TAAssignment.is_active == True)
+        .all()
+    )
+
+
+def get_hours_summary():
+    return (
+        db.session.query(
+            Course.course_code,
+            func.count(TARequest.id).label('requested_count'),
+            func.count(TAAssignment.id).label('assigned_count')
+        )
+        .outerjoin(TARequest, TARequest.course_id == Course.id)
+        .outerjoin(TAAssignment, TAAssignment.course_id == Course.id)
+        .group_by(Course.course_code)
+        .all()
+    )
+
+
+
+def get_unfilled_courses_count():
+    """Return the number of courses without any TA assignments."""
+    subquery = db.session.query(TAAssignment.course_id).distinct()
+    count = db.session.query(Course).filter(~Course.id.in_(subquery)).count()
+    return count
+
+
+def get_overbooked_students_count():
+    """
+    Return the number of students assigned to more than 1 course (or > some threshold).
+    For now, threshold = 1 (students with multiple courses).
+    """
+    return (
+        db.session.query(User.id)
+        .join(TAAssignment, User.id == TAAssignment.student_id)
+        .group_by(User.id)
+        .having(func.count(TAAssignment.course_id) > 1)
+        .count()
+    )
+

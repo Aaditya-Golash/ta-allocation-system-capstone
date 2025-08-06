@@ -24,6 +24,10 @@ from app.backend.forms.reset_password_form import ExtendedResetForm
 from app.backend.notifications import notifications_bp
 from app.backend.notification_stream import stream_bp
 from app.backend.deadlines import remind_application_deadlines
+from app.backend.instructor_notifications import (
+    register_instructor_notification_handlers,
+    send_ta_request_window_notifications
+)
 
 from apscheduler.schedulers.background import BackgroundScheduler
 import atexit
@@ -189,6 +193,21 @@ def create_app(test_config=None):
             coalesce=True
         )
         scheduler.start()
+
+        # register instructor notification event hooks (does not change existing logic)
+        register_instructor_notification_handlers(app)
+
+        # schedule the TA request window notifications (daily at 09:00 Pacific)
+        scheduler.add_job(
+            func=send_ta_request_window_notifications,
+            trigger='cron',
+            hour=9,
+            minute=0,
+            id='instructor_ta_window_notifs',
+            replace_existing=True,
+            timezone="America/Vancouver"
+        )
+
         app.extensions['scheduler'] = scheduler
         atexit.register(lambda: scheduler.shutdown(wait=False))
 
