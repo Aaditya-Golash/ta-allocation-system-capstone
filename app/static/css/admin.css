@@ -255,6 +255,11 @@
   color: #512da8;
 }
 
+.status-badge.student-profile-updated {
+  background: #b2dfdb;
+  color: #00695c;
+}
+
 .status-badge.ta-application-submitted {
   background: #f8bbd0;
   color: #880e4f;

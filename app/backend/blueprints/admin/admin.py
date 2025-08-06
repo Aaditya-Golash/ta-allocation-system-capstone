@@ -11,6 +11,10 @@ from app.extensions import db
 from datetime import datetime, timezone
 from flask_security import auth_required, current_user
 from sqlalchemy.orm import joinedload
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Vancouver")
 
 
 admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
@@ -160,7 +164,7 @@ def create_user():
             flash(f"User '{new_user.firstname} {new_user.lastname}' created successfully.", "success")
             log_action(
                 current_user.id,
-                datetime.now(),
+                datetime.now(PACIFIC),
                 ActionType.NEW_USER,
                 f"Admin created user \"ID{new_user.id}: {new_user.firstname} {new_user.lastname}\" with user type: {role}."
             )
@@ -233,7 +237,7 @@ def edit_user(user_id):
                 flash(f"User {updated_user.firstname} {updated_user.lastname}'s profile updated successfully.", "success")
                 log_action(
                     current_user.id,
-                    datetime.now(),
+                    datetime.now(PACIFIC),
                     ActionType.UPDATE_ACCOUNT,
                     f"Admin updated user \"ID{updated_user.id} {updated_user.firstname} {updated_user.lastname}\" 's account information."
                 )
@@ -249,7 +253,7 @@ def deactivate_user(user_id):
     flash(f"User '{firstname} {lastname}' deactivated successfully.", "success")
     log_action(
         current_user.id,
-        datetime.now(),
+        datetime.now(PACIFIC),
         ActionType.DEACTIVATE,
         f"Admin deactivated user \"ID{user_id}: {firstname} {lastname}\"."
     )
@@ -262,7 +266,7 @@ def activate_user(user_id):
     flash(f"User '{firstname} {lastname}' activated successfully.", "success")
     log_action(
         current_user.id,
-        datetime.now(),
+        datetime.now(PACIFIC),
         ActionType.ACTIVATE,
         f"Admin activated user \"ID{user_id}: {firstname} {lastname}\"."
     )
