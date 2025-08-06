@@ -27,3 +27,6 @@ mysqldata/
 
 # Node frontend
 node_modules/
+
+# Vitest
+/coverage/
