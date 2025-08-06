@@ -6,8 +6,13 @@ from flask_security.utils import hash_password, verify_password
 from app.extensions import db
 from flask import send_file, abort
 from io import BytesIO
-from app.models import User
+from app.models import User, ActionType
+from app.backend.blueprints.admin.admin import log_action
 import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Vancouver")
 
 settings_bp = Blueprint('settings', __name__)
 
@@ -59,6 +64,12 @@ def settings():
 
             db.session.commit()
             flash('Profile updated successfully.', 'success')
+            log_action(
+                current_user.id,
+                datetime.now(PACIFIC),
+                ActionType.UPDATE_ACCOUNT,
+                f"User \"ID{current_user.id} {current_user.firstname} {current_user.lastname}\" 's account information is updated."
+            )
             return redirect(url_for('settings.settings'))
 
         elif form_type == 'password_form':
@@ -88,6 +99,12 @@ def settings():
             current_user.password = hash_password(new)
             db.session.commit()
             flash('Password changed successfully.', 'success')
+            log_action(
+                current_user.id,
+                datetime.now(PACIFIC),
+                ActionType.UPDATE_ACCOUNT,
+                f"User \"ID{current_user.id} {current_user.firstname} {current_user.lastname}\" 's account information is updated."
+            )
             return redirect(url_for('settings.settings'))
 
     return render_template('settings.html', user=current_user)

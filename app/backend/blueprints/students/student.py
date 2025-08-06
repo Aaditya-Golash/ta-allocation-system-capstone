@@ -4,7 +4,7 @@ from flask_security import auth_required, current_user
 from app.models import (
     ApplicationStatus, AssignmentStatus, Course, DayOfWeek, LabSchedule,
     StudentAvailability, TAApplication, TAAssignment, User, TARequest,
-    InstructorRequestResponse, InstructorRequestQuestion, StudentSchedule, Notification
+    InstructorRequestResponse, InstructorRequestQuestion, StudentSchedule, Notification, ActionType
 )
 from app.extensions import db
 from sqlalchemy.orm import aliased
@@ -15,6 +15,11 @@ import json
 from app.backend.blueprints.students.services import (
     get_student_profile, get_student_availability, get_student_assignment, save_student_profile, save_student_availability, get_all_terms
 )
+from app.backend.blueprints.admin.admin import log_action
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Vancouver")
 
 students_bp = Blueprint('students', __name__, url_prefix='/students')
 
@@ -110,6 +115,12 @@ def apply_to_course(course_id):
         url_for('students.candidate_home')
     )
     flash("Your application has been submitted!", "success")
+    log_action(
+        current_user.id,
+        datetime.now(PACIFIC),
+        ActionType.APPLICATION,
+        f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" applied for \"{course.course_code} - {course.title}."
+    )
     return redirect(url_for('students.candidate_home'))
 
 @students_bp.route('/position/<int:course_id>')
@@ -506,6 +517,12 @@ def submit_profile():
         save_student_availability(current_user.id, availability_data)
 
         flash('Profile successfully saved!', 'success')
+        log_action(
+            current_user.id,
+            datetime.now(PACIFIC),
+            ActionType.PROFILE_UPDATE,
+            f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" updated the profile."
+        )
         return redirect(url_for('students.build_profile'))
     except ValueError as e:
         msg = str(e)
@@ -549,7 +566,12 @@ def withdraw_application(application_id):
 
     db.session.delete(application)
     db.session.commit()
-
+    log_action(
+        current_user.id,
+        datetime.now(PACIFIC),
+        ActionType.WITHDRAW,
+        f'User "ID{current_user.id}: {current_user.firstname} {current_user.lastname}" withdrew the application for "{course.course_code} - {course.title}".'
+    )
     notify_user(current_user.id, "You withdrew your application.", url_for('students.candidate_home'))
 
     after = Notification.query.count()
@@ -629,6 +651,12 @@ def accept_lab_offer(assignment_id):
     db.session.commit()
 
     flash(f"You have accepted the lab offer for course ID {assignment.course_id}.", "success")
+    log_action(
+        current_user.id,
+        datetime.now(PACIFIC),
+        ActionType.ACCEPT_OFFER,
+        f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" accepted the offer for \"{assignment.course.course_code} - {assignment.course.title}\"."
+    )
     return redirect(url_for('students.view_position', course_id=assignment.course_id))
 
 
@@ -657,6 +685,12 @@ def decline_lab_offer(assignment_id):
     db.session.commit()
 
     flash(f"You have declined the lab offer for course ID {assignment.course_id}.", "info")
+    log_action(
+        current_user.id,
+        datetime.now(PACIFIC),
+        ActionType.DECLINE,
+        f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" declined the offer for \"{assignment.course.course_code} - {assignment.course.title}\"."
+    )
     return redirect(url_for('students.view_position', course_id=assignment.course_id))
 
 

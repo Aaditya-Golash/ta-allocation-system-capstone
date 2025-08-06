@@ -8,6 +8,7 @@ from sqlalchemy import or_
 from datetime import datetime
 
 
+
 def get_assignments(course_id):
     assignments = db.session.query(TAAssignment).filter_by(course_id=course_id).all()
     return assignments

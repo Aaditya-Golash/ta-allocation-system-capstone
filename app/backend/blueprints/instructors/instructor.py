@@ -12,6 +12,10 @@ from app.backend.notifications_service import notify_user
 import math
 
 from app.backend.instructor_notifications import send_ta_request_window_notifications
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Vancouver")
 
 instructors_bp = Blueprint('instructors', __name__, url_prefix='/instructors')
 
@@ -173,7 +177,7 @@ def instructor_requests(course_id):
 
             log_action(
                 current_user.id,
-                datetime.now(),
+                datetime.now(PACIFIC),
                 ActionType.UPDATE_REQUEST,
                 f"Instructor {current_user.id} updated TA request for {course.course_code} - {course.title}."
             )
@@ -197,7 +201,7 @@ def instructor_requests(course_id):
 
             log_action(
                 current_user.id,
-                datetime.now(),
+                datetime.now(PACIFIC),
                 ActionType.REQUEST,
                 f"Instructor {current_user.id} created TA request for {course.course_code} - {course.title}."
             )

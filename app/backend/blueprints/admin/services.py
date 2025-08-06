@@ -22,9 +22,13 @@ ACTION_LABEL_TO_ENUM = {
     "Account Deactivation": ActionType.DEACTIVATE,
     "Account Update": ActionType.UPDATE_ACCOUNT,
     "Application Submission": ActionType.APPLICATION,
+    "Application Withdraw": ActionType.WITHDRAW,
+    "Profile Creation": ActionType.PROFILE_UPDATE,
     "TA Request Creation": ActionType.REQUEST,
     "TA Request Update": ActionType.UPDATE_REQUEST,
     "TA Allocation": ActionType.ASSIGNMENT,
+    "TA Acceptance": ActionType.ACCEPT_OFFER,
+    "TA Decline": ActionType.DECLINE
 }
 
 def search_logs(query, date_from=None, date_to=None, action_label=None):
