@@ -605,7 +605,12 @@ def withdraw_application(application_id):
 
     db.session.delete(application)
     db.session.commit()
-
+    log_action(
+        current_user.id,
+        datetime.now(PACIFIC),
+        ActionType.WITHDRAW,
+        f'User "ID{current_user.id}: {current_user.firstname} {current_user.lastname}" withdrew the application for "{course.course_code} - {course.title}".'
+    )
     notify_user(current_user.id, "You withdrew your application.", url_for('students.candidate_home'))
 
     after = Notification.query.count()
@@ -623,12 +628,6 @@ def withdraw_offer(course_id):
         db.session.commit()
 
         course = Course.query.get(course_id)
-        log_action(
-            current_user.id,
-            datetime.now(PACIFIC),
-            ActionType.WITHDRAW,
-            f"User \"ID{current_user.id}: {current_user.firstname} {current_user.lastname}\" withdraw the application for \"{course.cource_code} - {course.title}\"."
-        )
         notify_user(current_user.id, f"You withdrew your offer/assignment for {course.course_code}.",
                     url_for('students.candidate_home'))
     return redirect(url_for('students.candidate_home'))

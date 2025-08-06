@@ -184,6 +184,30 @@ def test_update_ta_request(app, client, sample_users, sample_course, sample_ta_r
     assert b'Admin User' in response.data
 
 
+def test_student_application_submitted(client, sample_users, sample_course, sample_ta_assignment, sample_lab_schedule, sample_profile):
+    student = sample_users['student']
+    client.post('/login', data={
+        'email': student.email,
+        'password': 'dummyhash1'
+    }, follow_redirects=True)
+
+    course = sample_course['course']
+    response = client.post(f'/students/apply/{course.id}')
+    logout_resp = client.get('/logout', follow_redirects=True)
+    assert logout_resp.status_code == 200
+
+    admin = sample_users['admin']
+    client.post('/login', data={
+        'email': admin.email,
+        'password': 'dummyhash4'
+    }, follow_redirects=True)
+    response = client.get('/admin/')
+    print(response.data.decode())
+    assert response.status_code == 200
+    assert b'TA Application Submitted' in response.data
+    assert b'Admin User' in response.data
+
+
 def test_student_accept_offer_log(client, sample_users, sample_course, sample_ta_assignment, sample_lab_schedule):
     student = sample_users['student']
     client.post('/login', data={
