@@ -32,6 +32,8 @@
             <option {% if request.form.get('action_label') == 'Account Deactivation' %}selected{% endif %}>Account Deactivation</option>
             <option {% if request.form.get('action_label') == 'Account Activation' %}selected{% endif %}>Account Activation</option>
             <option {% if request.form.get('action_label') == 'Application Submission' %}selected{% endif %}>Application Submission</option>
+            <option {% if request.form.get('action_label') == 'Application Withdraw' %}selected{% endif %}>Application Withdraw</option>
+            <option {% if request.form.get('action_label') == 'Profile Creation' %}selected{% endif %}>Profile Creation</option>
             <option {% if request.form.get('action_label') == 'TA Request Creation' %}selected{% endif %}>TA Request Creation</option>
             <option {% if request.form.get('action_label') == 'TA Request Update' %}selected{% endif %}>TA Request Update</option>
             <option {% if request.form.get('action_label') == 'TA Allocation' %}selected{% endif %}>TA Allocation</option>
