@@ -105,7 +105,18 @@ textarea {
     display: flex;              /* Flex layout */
     flex-direction: column;     /* Vertical stack */
     transition: width 0.3s;     /* Animate width change */
+    overflow-y: scroll;
 }
+
+.sidebar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
 .sidebar .top-section {
     padding-left: 1rem;                /* Inner spacing */
 }
