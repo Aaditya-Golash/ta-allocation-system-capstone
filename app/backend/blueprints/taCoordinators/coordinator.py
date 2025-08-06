@@ -5,7 +5,7 @@ from glob import escape
 from operator import and_, not_
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, abort, jsonify, current_app
 from app.extensions import db
-from app.models import AssignmentStatus, DayOfWeek, StudentDepartmentPreference, StudentSchedule, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date
+from app.models import AssignmentStatus, DayOfWeek, StudentDepartmentPreference, StudentSchedule, Term,InstructorRequestQuestion, InstructorRequestResponse, User, Course, TARequest, TAApplication, ApplicationStatus, LabSchedule, CourseSchedule, TAAssignment, Role, UserRole, Date, ActionType
 from flask_login import current_user
 from flask_security import auth_required
 from sqlalchemy.orm import joinedload
@@ -22,6 +22,11 @@ from werkzeug.utils import secure_filename
 import os
 import pandas as pd # type: ignore
 import uuid
+from app.backend.blueprints.admin.admin import log_action
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+PACIFIC = ZoneInfo("America/Vancouver")
 
 # Map DayOfWeek enum members directly to 0–4
 DAY_TO_INDEX = {
@@ -1194,10 +1199,10 @@ def save_schedule(course_id):
                            f"{entry['day']}_{entry['hour']}")
         for entry in data
     }
-
+    student_id = ""
     # upsert each assignment by slot
     for entry in data:
-        sid = int(entry['student_id'])
+        sid, student_id = int(entry['student_id'])
         day = int(entry['day'])
         hr  = int(entry['hour'])
         sec = slot_to_section.get((day, hr), f"{day}_{hr}")
@@ -1241,7 +1246,15 @@ def save_schedule(course_id):
         TAAssignment.status == AssignmentStatus.Declined
     ).delete(synchronize_session='fetch')
 
+    course = Course.query.get(id=course_id)
+
     db.session.commit()
+    log_action(
+        current_user.id,
+        datetime.now(PACIFIC),
+        ActionType.NEW_USER,
+        f"Student \"ID{student_id.id}: {student_id.firstname} {student_id.lastname}\" was assigned to {course.course_code} - {course.title}."
+    )
     return jsonify(success=True)
 
 
