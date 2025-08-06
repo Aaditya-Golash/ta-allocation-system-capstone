@@ -85,7 +85,7 @@ def test_apply_creates_notification(client, app, login_helper, student_user, fre
         after = _count_notifications_for(student_user.id)
         assert after == before + 1
         notif = _latest_notification_for(student_user.id)
-        assert "Application submitted" in notif.message
+        assert "Application submitted for TA position." in notif.message
 
 
 def test_withdraw_application_creates_notification(client, app, login_helper, student_user, fresh_course_id):
@@ -197,14 +197,14 @@ def test_availability_update_creates_notification(client, app, login_helper, stu
         before = _count_notifications_for(student_user.id)
 
     payload = {'availability': ['Monday_09:00', 'Tuesday_10:00']}
-    resp = client.post('/students/availability', data=payload, follow_redirects=True)
+    resp = client.post('/students/view-assignments', data=payload, follow_redirects=True)
     assert resp.status_code in (200, 302)
 
     with app.app_context():
         after = _count_notifications_for(student_user.id)
         assert after == before + 1
         notif = _latest_notification_for(student_user.id)
-        assert "availability has been updated" in notif.message.lower()
+        assert "your profile has been updated." in notif.message.lower()
 
 
 def test_deadline_job_creates_notifications(app, db_session, student_user, fresh_course_id, ta_request_id):

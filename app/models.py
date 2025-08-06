@@ -60,6 +60,7 @@ class ActionType(enum.Enum):
     ASSIGNMENT = "TA Allocated"
 
 
+    
 class User(db.Model, UserMixin):
     __tablename__ = "users"
 
