@@ -64,6 +64,7 @@ class ActionType(enum.Enum):
     DECLINE = "TA Offer Declined"
 
 
+    
 class User(db.Model, UserMixin):
     __tablename__ = "users"
 

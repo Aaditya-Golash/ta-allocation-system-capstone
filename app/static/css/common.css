@@ -105,7 +105,18 @@ textarea {
     display: flex;              /* Flex layout */
     flex-direction: column;     /* Vertical stack */
     transition: width 0.3s;     /* Animate width change */
+    overflow-y: scroll;
 }
+
+.sidebar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
 .sidebar .top-section {
     padding-left: 1rem;                /* Inner spacing */
 }
@@ -1203,33 +1214,6 @@ textarea {
   background-color: #003e80;
 }
 
-/* Flash message styles */
-.flash-message {
-    padding: 1rem;
-    margin-bottom: 1rem;
-    border-radius: 4px;
-    border: 1px solid;
-    font-size: 0.875rem;
-}
-
-.flash-success {
-    background: #e8f5e8;
-    color: #2e7d32;
-    border-color: #c8e6c9;
-}
-
-.flash-error {
-    background: #fef3e2;
-    color: #f57c00;
-    border-color: #ffe0b2;
-}
-
-.flash-info {
-    background: #e3f2fd;
-    color: #1976d2;
-    border-color: #bbdefb;
-}
-
 .status-badge {
     padding: 0.25rem 0.75rem;
     border-radius: 20px;
@@ -1312,6 +1296,12 @@ textarea {
     background-color: #f8d7da;
     color: #721c24;
     border: 1px solid #f5c6cb;
+}
+
+.flash-info {
+    background-color: #fff3cd;
+    color: #856404;
+    border-color: #ffeeba;
 }
 
 /* Section styling */
@@ -1433,17 +1423,7 @@ textarea {
     margin: 0.5rem 0;
 }
 
-/* Responsive design for terms & courses */
-@media (max-width: 768px) {
-    .button-center {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-}
+
 
 /* Keep table action buttons horizontal on mobile */
 @media (max-width: 480px) {
@@ -1824,32 +1804,7 @@ textarea {
     display: block;
 }
 
-/* Responsive design for smaller screens */
-@media (max-width: 768px) {
-    .profile-form {
-        width: 100%;
-        max-width: none;
-    }
-    
-    .profile-form .form-section {
-        padding: 1.5rem;
-        margin-bottom: 1.5rem;
-    }
-    
-    .profile-form .form-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-    
-    .checkbox-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-    
-    .radio-group.horizontal {
-        gap: 1rem;
-    }
-}
+
 
 
 
@@ -2012,26 +1967,15 @@ textarea {
 .availability-cell {
     padding: 10px;
     border: 1px solid #ddd;
-    cursor: pointer;
-    transition: all 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
     min-height: 50px;
-    background-color: #e8f5e8;
+    background-color: #fff; /* Neutral base */
     color: #2e7d32;
     position: relative;
-}
-
-.availability-cell:hover {
-    background-color: #c8e6c9;
-    transform: scale(1.02);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.availability-cell.blocked {
-    background-color: #ffebee;
-    color: #c62828;
+    transition: all 0.2s ease;
+    z-index: 1;
 }
 
 /* Add a subtle indicator for clickability */
@@ -2048,11 +1992,101 @@ textarea {
     transition: all 0.2s ease;
 }
 
-.availability-cell:hover::after {
-    border-color: #4caf50;
+.availability-cell.blocked {
+    background-color: #ffcdd2;
+    color: #c62828;
 }
 
-/* Calendar Legend Styling */
+.availability-cell.lab {
+    background-color: #4caf50;
+    border-bottom: none;  /* remove bottom border */
+    border-color: #4caf50; /* green border on sides and top */
+    z-index: 2; /* keep on top */
+}
+
+.availability-cell.lab-above {
+    background-color: #4caf50;
+    border-top: none;     /* remove top border */
+    border-color: #4caf50; /* green border on sides and bottom */
+    z-index: 1; /* below lab cell to avoid overlap issues */
+}
+
+.availability-cell.assigned{
+    background-color: #dbdbdb;
+}
+
+.assigned-above {
+    background-color: #dbdbdb;
+}
+
+.lab-course-title {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    color: white;
+    margin-bottom: 2px;
+    line-height: 1.1;
+}
+
+.lab-section-label {
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+}
+
+.assigned-section-cell{
+
+}
+
+/* Exam assignment styling */
+.availability-cell.has-exam.lab {
+    background-color: #43a047;
+    color: #fff;
+}
+
+.availability-cell.has-exam.final {
+    background-color: #ffd600;
+    color: #333;
+}
+
+/* Tooltip for exam details */
+.exam-tooltip {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: none;
+    max-width: 200px;
+    text-align: center;
+}
+
+.availability-cell.has-exam:hover .exam-tooltip {
+    display: block;
+}
+
+.exam-tooltip h4 {
+    margin: 0 0 4px 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: #002145;
+}
+
+.exam-tooltip p {
+    margin: 2px 0;
+    font-size: 11px;
+    color: #666;
+}
+
+
 .calendar-legend {
     display: flex;
     gap: 20px;
@@ -2069,21 +2103,17 @@ textarea {
     color: #666;
 }
 
-.legend-color {
-    width: 20px;
-    height: 20px;
-    border-radius: 4px;
-    border: 1px solid #ddd;
+.availability-cell.has-exam.lab:hover {
+    background-color: #2e7031; /* Darker green on hover */
 }
 
-.legend-color.available {
-    background-color: #e8f5e8;
-    border-color: #4caf50;
+.availability-cell.has-exam.final:hover {
+    background-color: #ffab00;
 }
 
-.legend-color.unavailable {
-    background-color: #ffcdd2;
-    border-color: #f44336;
+.button-center {
+    text-align: center;
+    margin-top: 20px;
 }
 
 /* Course Reference Styling */
@@ -2201,40 +2231,7 @@ textarea {
     font-size: 14px;
 }
 
-/* Responsive Design for Build Profile */
-@media (max-width: 768px) {
-    .calendar-header,
-    .calendar-row {
-        grid-template-columns: 80px repeat(5, 1fr);
-    }
-    
-    .time-header, .time-cell {
-        font-size: 12px;
-        padding: 8px 4px;
-    }
-    
-    .availability-cell {
-        padding: 8px 4px;
-        min-height: 40px;
-    }
-    
-    .skills-input-area {
-        flex-direction: column;
-    }
-    
-    .preferences-container {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    
-    .preference-ranking {
-        grid-template-columns: 1fr;
-    }
-    
-    .course-reference-sidebar {
-        max-height: 400px;
-    }
-}
+
 
 /* Schedule Conflict Instructions */
 .conflict-instructions {
@@ -2429,22 +2426,22 @@ textarea {
     border-color: #ffeaa7;
 }
 
-/* Responsive Design for Exam Calendar */
-@media (max-width: 768px) {
-    .exam-calendar-container {
-        margin: 10px;
-    }
-    
-    .calendar-day {
-        font-size: 12px;
-    }
-    
-    .calendar-legend {
-        flex-direction: column;
-        gap: 10px;
-        align-items: center;
-    }
+.legend-color.assigned {
+    background-color: #dbdbdb;
+    border-color: #8e8c8c;
 }
+
+.legend-color.lab {
+    background-color: #43a047; /* Green */
+    border-color: #2e7031;
+}
+
+.legend-color.final-exam {
+    background-color: #ffd600; /* Bright yellow for final exam */
+    border-color: #ffab00;
+}
+
+
 
 /* Hide the role-error by default, only show when JS adds .show */
 #role-error {
