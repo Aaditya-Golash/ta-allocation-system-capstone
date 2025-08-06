@@ -330,64 +330,23 @@ def sample_lab_schedule(app, sample_course):
 
     slot1 = LabSchedule(
         course_id=course.id,
-        section="001",
+        section="Lab1",
         day_of_week=DayOfWeek.Monday,
         start_time=time(10, 0),
-        end_time=time(12, 0)
+        end_time=time(12, 0),
+        term_code="2025W2"
     )
 
     slot2 = LabSchedule(
         course_id=course.id,
-        section="002",
+        section="Lab2",
         day_of_week=DayOfWeek.Wednesday,
         start_time=time(14, 0),
-        end_time=time(16, 0)
+        end_time=time(16, 0),
+        term_code="2025W2"
     )
 
     db.session.add_all([slot1, slot2])
     db.session.commit()
 
     return [slot1, slot2]
-
-
-@pytest.fixture
-def sample_lab_schedules(app, sample_course):
-    from app.models import LabSchedule
-
-    course1 = sample_course['course']
-    course2 = sample_course['course_2']
-
-    schedules = [
-        LabSchedule(course_id=course1.id, section="001", day_of_week="Monday", start_time=time(9, 0), end_time=time(11, 0), term_code="2025W2"),
-        LabSchedule(course_id=course1.id, section="002", day_of_week="Friday", start_time=time(13, 0), end_time=time(15, 0), term_code="2025W2"),
-        LabSchedule(course_id=course2.id, section="001", day_of_week="Tuesday", start_time=time(10, 0), end_time=time(12, 0), term_code="2025W2"),
-    ]
-    db.session.add_all(schedules)
-    db.session.commit()
-    return schedules
-
-@pytest.fixture
-def sample_lab_schedule(sample_course):
-    from app.models import Term
-
-    course = sample_course["course"]
-    term = Term(
-        code="2024W1",
-        name="Winter 2024",
-        start_date=date(2024, 1, 1),
-        end_date=date(2024, 4, 30),
-        is_active=True
-    )
-    db.session.add(term)
-
-    lab = LabSchedule(
-        course_id=course.id,
-        section='LabA',
-        day_of_week=DayOfWeek.Tuesday,
-        start_time=time(10, 0),
-        end_time=time(11, 30),
-        term_code="2024W1"
-    )
-    db.session.add(lab)
-    db.session.commit()
-    return lab

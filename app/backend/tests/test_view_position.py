@@ -33,7 +33,7 @@ def test_view_assigned_lab_slots(student_auth, sample_ta_assignment):
     rv = student_auth.get(f"/students/position/{sample_ta_assignment.course_id}")
     assert rv.status_code == 200
 
-def test_accept_assigned_lab_slot(student_auth, sample_ta_assignment):
+def test_accept_assigned_lab_slot(student_auth, sample_ta_assignment, sample_lab_schedule):
     assert sample_ta_assignment.status == AssignmentStatus.Pending
 
     response = student_auth.post(
@@ -72,7 +72,7 @@ def test_offer_visible_in_candidate_home(student_auth, sample_ta_assignment):
 def test_assign_student_to_lab(auth, sample_users, sample_course, sample_lab_schedule):
     student = sample_users['student']
     course = sample_course['course']
-    lab = sample_lab_schedule
+    lab = sample_lab_schedule[0]
 
     day_index = {
         "Monday": 0, "Tuesday": 1, "Wednesday": 2,
@@ -140,4 +140,4 @@ def test_assign_multiple_labs(auth, sample_users, sample_course):
         student_id=student.id,
         course_id=course.id
     ).all()
-    assert len(assignments) == 1
+    assert len(assignments) == 2
