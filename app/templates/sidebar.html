@@ -1,6 +1,9 @@
 {% set user_role = current_user %}
 
-<aside class="sidebar" id="sidebar">
+<aside
+  id="sidebar"
+  class="sidebar"
+>
 
     <button id="sidebar-toggle" class="toggle-btn">☰</button>
 
@@ -22,6 +25,9 @@
                 <li><a href="{{ url_for('admin.admin_assignments') }}"><span class="icon">🗂️</span><span class="label">Assignments</span></a></li>
                 <li><a href="{{ url_for('admin.admin_reviews') }}"><span class="icon">🔍</span><span class="label">Reviews</span></a></li>
                 <li><a href="{{ url_for('admin.admin_dates') }}"><span class="icon">📆</span><span class="label">Dates</span></a></li>
+                <li><a href="{{ url_for('admin.admin_reports') }}"><span class="icon">📊</span><span class="label">Reports & Analytics</span></a></li>
+
+
 
                 <!-- ta coordinator sidebar -->
                {% elif 'scheduler' in current_user.roles and session['current_role'] == 'scheduler' %}
