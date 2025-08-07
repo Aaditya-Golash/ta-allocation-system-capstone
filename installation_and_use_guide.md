@@ -110,13 +110,13 @@ Whenever you add a new dependency to the Python environment (like a new package)
     Stop your containers using ctrl+c, or stop the container via Docker Desktop. You will then need to run
 
     ```
-    docker-compose down -v
+    docker-compose down
     ```
 
     You should see the containers stop gracefully, then disappear entirely after the docker-compose.
 
     >[!NOTE]
-    DO NOT omit the -v. It is very important to unmount the volumes when you re-build the container, which the -v command specifies. If you do not, the database connections will not act in a predictable way and might introduce bugs.
+    In the development environment, add `-v` to the end of the command. It is very important to unmount the volumes when you re-build the container, which the -v command specifies. If you do not, the database connections will not act in a predictable way and might introduce bugs. DO NOT unbind the mount in production
 
 2. **Freeze the requirements:**
 
