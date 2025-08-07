@@ -536,7 +536,7 @@ def submit_profile():
         flash('Error saving profile. Please try again.', 'error')
 
 
-@students_bp.route('/view-assignments', methods=['GET', 'POST'])
+@students_bp.route('/assignments', methods=['GET', 'POST'])
 def assignments():
     # Fetch current student profile
     profile, availability = get_student_profile(current_user.id)
