@@ -16,6 +16,13 @@ The project has dockerized containers for the database, reverse proxy, and datab
 
 ### Three-Tier Architecture
 
+<img width="211" height="381" alt="ThreeTier drawio" src="https://github.com/user-attachments/assets/90437c96-660d-4196-83ed-d9f381c5a5f9"/>
+
+
+
+<img width="642" height="322" alt="SysArch drawio" src="https://github.com/user-attachments/assets/c7c06582-6397-4509-92c1-6758d9e94002" />
+
+
 ### Technology Stack
 | Category | Tech | Rationale |
 | -------- | ---- | --------- |
