@@ -72,41 +72,7 @@
     background-color: #f9fafb;
 }
 
-/* Footer styles */
-.footer-nav {
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    padding: 1rem 0;
-    background: linear-gradient(to top, #f3f4f6, transparent);
-    border-top: 1px solid #e5e7eb;
-}
-
-.footer-links {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-}
-
-.footer-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.footer-link:focus {
-    outline: none;
-}
-
-.footer-icon {
-    width: 1.75rem;
-    height: 1.75rem;
-    margin-bottom: 0.25rem;
-}
-
-.footer-text {
-    font-size: 0.75rem;
-}
+/* Footer styles - removed conflicting styles */
 /* Reset box model and remove default spacing */
 * {
     box-sizing: border-box; /* Include padding/border in element's total width/height */
@@ -2800,6 +2766,69 @@ textarea {
 
 .instructions-content li {
     margin-bottom: 0.25rem;
+}
+
+/* Homepage Layout */
+.homepage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 120px; /* Space for footer */
+}
+
+/* Homepage Footer Styling */
+.homepage-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100vw; /* Use viewport width instead of percentage */
+    background: linear-gradient(to top, rgba(245, 245, 245, 0.95), rgba(245, 245, 245, 0.8));
+    border-top: 1px solid #e0e0e0;
+    padding: 1rem 0;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    margin: 0; /* Remove any default margins */
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.footer-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #374151;
+    transition: all 0.2s ease;
+    padding: 0.5rem;
+    border-radius: 8px;
+}
+
+.footer-link:hover {
+    color: #002145;
+    transform: translateY(-2px);
+}
+
+.footer-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.footer-text {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: center;
 }
 
 
