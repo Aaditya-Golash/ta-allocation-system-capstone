@@ -331,8 +331,6 @@ textarea {
     flex: 1;                        /* Fill remaining space */
     display: flex;                  /* Flexible layout */
     flex-direction: column;         /* Vertical stacking */
-    align-items: center;            /* Center content horizontally */
-    width: 100%;                    /* Full width */
 }
 
 /* Date-picker row layout */
@@ -1547,10 +1545,7 @@ textarea {
 .button-center {
     display: flex;
     justify-content: center;
-    align-items: center;
     gap: 1rem;
-    width: 100%;
-    margin: 1rem 0;
 }
 
 /* Table action buttons */
