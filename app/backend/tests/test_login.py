@@ -137,7 +137,14 @@ def test_logout(client, new_user):
         # Logout
         response = client.get("/logout", follow_redirects=True)
         assert response.status_code == 200
-        assert b"TA Allocation system" in response.data or b"Streamlining TA assignments for UBCO" in response.data
+
+        html = response.data.decode('utf-8')
+        # Homepage now wraps "UBC" in a span
+        assert "Welcome to <span" in html
+        assert "</span> Assign" in html
+        # Login & Signup buttons should be present
+        assert "LOG IN" in html
+        assert "SIGN UP" in html
 
         # User is logged out
         client.get("/")

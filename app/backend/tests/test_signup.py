@@ -43,8 +43,12 @@ def test_signup_get(client, app):
     with app.test_request_context():
         response = client.get(url_for('auth.user_register'))
     assert response.status_code == 200
-    assert b'Create your account' in response.data
-    assert b'Join our TA allocation system and start your journey' in response.data
+
+    html = response.data.decode('utf-8')
+    assert "Welcome to <span" in html
+    assert "</span> Assign" in html
+    assert "Already have an account?" in html
+    assert "Sign in" in html
 
 
 def test_signup_post_success(client, app):

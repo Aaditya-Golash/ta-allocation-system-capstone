@@ -103,7 +103,9 @@ def test_home_template(app):
     with app.test_request_context('/'):
         g._login_user = MagicMock(is_authenticated=True)
         rendered = render_template('index.html', current_user=g._login_user)
-        assert "Streamlining TA assignments for UBCO" in rendered
+        assert "Welcome to <span" in rendered
+        assert "</span> Assign" in rendered
         assert "LOG IN" in rendered
         assert "SIGN UP" in rendered
-        assert "ubc-logo.png" in rendered
+        assert "CONTACT US" in rendered
+        assert "ABOUT US" in rendered
