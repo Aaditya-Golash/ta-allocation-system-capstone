@@ -24,7 +24,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    padding: 1rem;
 }
 
 /* Content container styles */
@@ -165,6 +166,8 @@ textarea {
     min-height: 100vh;   /* Full viewport height */
     height: 100vh;      
     overflow: hidden;
+    margin: 0;
+    padding: 0;
 }
 
 /* Sidebar container */
@@ -177,12 +180,12 @@ textarea {
     flex-direction: column;         /* Vertical stacking */
     gap: 1rem;
     position: relative;         /* For absolute children */
-    display: flex;              /* Flex layout */
-    flex-direction: column;     /* Vertical stack */
     transition: width 0.3s;     /* Animate width change */
-    overflow-y: scroll;
+    overflow-y: auto;            /* Enable scrolling */
+    overflow-x: hidden;          /* Hide horizontal scroll */
 }
 
+/* Hide scrollbar but keep functionality */
 .sidebar {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -281,9 +284,12 @@ textarea {
 
 /* Always show logo container */
 .sidebar .logo {
-    display: block;       /* Ensure visible */
+    display: flex;        /* Use flexbox for better centering */
+    justify-content: center; /* Center horizontally */
+    align-items: center;     /* Center vertically */
     text-align: center;   /* Center content */
-    padding: 0;      /* Vertical spacing */
+    padding: 1rem 0;     /* Add some vertical padding */
+    margin: 0 auto;      /* Center the logo container */
 }
 
 /* Shrink logo image when collapsed */
@@ -325,6 +331,8 @@ textarea {
     flex: 1;                        /* Fill remaining space */
     display: flex;                  /* Flexible layout */
     flex-direction: column;         /* Vertical stacking */
+    align-items: center;            /* Center content horizontally */
+    width: 100%;                    /* Full width */
 }
 
 /* Date-picker row layout */
@@ -1539,7 +1547,10 @@ textarea {
 .button-center {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 1rem;
+    width: 100%;
+    margin: 1rem 0;
 }
 
 /* Table action buttons */
