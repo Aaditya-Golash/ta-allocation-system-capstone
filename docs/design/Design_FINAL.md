@@ -10,11 +10,11 @@ This section outlines the system architecture for UBC Assign, our web applicatio
 - **Simplicity**: This web application caters to a very specific user group and will not have many users. This app offers a simple, but effective, architecture that fulfills the needs of the user groups without complexities that are unnecessary for this app from a more involved architecture.
 - **Performance**: A microservices architecture requires many back-and-forth calls over the network for full functionality. A monolithic architecture reduces these requests, making it much faster and more responsive, especially with poor network connections.
 
-Due to these constraints, our system uses the **monolithic, three-tiered architecture** design.
+Due to these constraints, our system uses the **monolithic, three-tiered architecture** design. The three-tiered model separates our app into three discrete layers: the user-facing layer, the application logic, and the database. This pattern gives the team a clear separation between the three categories of the system, which allows for more rapid and focused development on each individual component.
 
 The project has dockerized containers for the database, reverse proxy, and database. The reverse proxy container holds our Nginx reverse proxy - a server that lies in between the web and our services that handles external requests. The Flask container holds all of our services and code, and is the entirety of the "app" part of our website. The database container holds our static info, such as users and their information, courses, and the status of TA applications.
 
-### Three-
+### Three-Tier Architecture
 
 ### Technology Stack
 | Category | Tech | Rationale |
