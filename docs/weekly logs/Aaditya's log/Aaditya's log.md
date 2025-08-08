@@ -1434,3 +1434,59 @@ Unexpected issues keep popping up in PRs
 
 ---
 
+
+# Cycle 24 Tuesday (5/08) ~ Thursday (7/08)
+
+## Tuesday (5/08)
+
+### Timesheet  
+![Clockify](image-56.png)
+### Current Tasks (Provide sufficient detail)  
+* #1: Development: Feature: CSV,pdf download [PR #489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489)
+* #2: [Reviewed PR #522](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/522)
+* #3: [Reviewed PR #517](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/517)
+* #4: [Reviewed PR #518](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/518)
+* #5: Personal logs: Updated and reviewed daily time-tracking entries
+* #6: Team meeting
+* #7: [Reviewed PR #519](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/519)
+---
+
+## Wednesday (6/08)
+
+### Timesheet  
+![alt text](image-57.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: testing event
+
+
+## Thursday (7/08)
+
+### Timesheet  
+![alt text](image-58.png)
+
+### Current Tasks (Provide sufficient detail)  
+* #1: testing + report
+* #2: team meeting
+* #3: Presentation prep
+* #4: [Reviewed PR #529](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/529)
+
+---
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)  
+
+- **What Was Done**  
+Final Push, testing event, reports.
+
+- **What Didn’t Go As Planned**  
+Time went by quicker than expected
+---
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)   
+
+* Review existing work 
+
+* Continue contributing to team documentation and dev process cleanup
+
+
+---
