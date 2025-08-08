@@ -26,20 +26,6 @@ services:
       retries: 20
     volumes:
       - mysql-data:/var/lib/mysql
-      
-  
-  phpmyadmin:
-    image: phpmyadmin/phpmyadmin:latest
-    restart: always
-    env_file:
-      - ./.env
-    environment:
-      PMA_HOST: mysql-server
-      PMA_USER: root
-      PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-    depends_on:
-      mysql-server:
-        condition: service_healthy
   
   nginx: 
     build: ./nginx
