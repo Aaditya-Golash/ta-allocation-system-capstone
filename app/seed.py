@@ -114,10 +114,6 @@ def seed():
             StudentSchedule(student_id=users[10].id, day_of_week='Monday', start_time=time(10, 0), end_time=time(12, 0)),
             StudentSchedule(student_id=users[10].id, day_of_week='Tuesday', start_time=time(9, 0), end_time=time(10, 30)),
             StudentSchedule(student_id=users[10].id, day_of_week='Thursday', start_time=time(15, 0), end_time=time(17, 0)),
-
-            StudentSchedule(student_id=users[11].id, day_of_week='Wednesday', start_time=time(9, 0), end_time=time(10, 30)),
-            StudentSchedule(student_id=users[11].id, day_of_week='Friday', start_time=time(11, 0), end_time=time(12, 30)),
-            StudentSchedule(student_id=users[11].id, day_of_week='Tuesday', start_time=time(14, 0), end_time=time(15, 30)),
         ]
 
         db.session.add_all(student_schedules)
