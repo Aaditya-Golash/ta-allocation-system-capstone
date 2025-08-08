@@ -1362,3 +1362,51 @@ Some PRs have been taking significantly longer than expected to merge, which cau
 - Video Preparation
 - Demo Preparation
 
+
+# Cycle 24 Tue(8/5) ~ Thu(8/7)
+
+## Tuesday(8/5)
+
+### Timesheet
+<img width="2680" height="460" alt="Image" src="https://github.com/user-attachments/assets/6cc3099d-8aa6-4d5c-90ea-08bfe4ed16ad" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended meetings with team and with Scott.
+* #3: Completed Audit Log feature by adding missing logs [#524](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/524).
+* #3: Fixed a bug on Student Availability on timetable [#522](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/522) .
+* #2: Did a PR Review for [#502](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/502), [#516](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/516), [#518](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/518) and [#520](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/520).
+
+--- 
+
+## Wednesday (8/6)
+
+### Timesheet
+<img width="2674" height="586" alt="Image" src="https://github.com/user-attachments/assets/4bad9f89-cb5d-4043-8977-3a60c8b374af" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended meetings with team and with Sam.
+* #2: Did a PR Review for [#523](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/523), [#525](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/525), [#526](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/526).
+* #3: Started working on Final Report (UX Analysis & PM Activities)
+
+--- 
+
+## Thursday (8/7)
+
+### Timesheet
+<img width="2678" height="584" alt="Image" src="https://github.com/user-attachments/assets/80a62828-b683-4976-b08d-a6162ee29e02" />
+
+### Current Tasks (Provide sufficient detail)
+* #1: Attended meetings with team
+* #2: Continued working on Final Report (PM Activities)
+* #3: Recorded a video.
+
+
+### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+Reflection:
+This cycle went well overall. I made solid progress on completing the Audit Log feature, bugfix and conducting thorough PR reviews. The team maintained consistent communication through meetings, which helped keep everyone aligned. Starting and continuing the Final Report has also been productive, and recording the video was completed as planned.
+
+Retrospective:
+Preparation for the Final Report, videos, and presentation is going well. The process feels organized, and the team is staying on track to meet upcoming deadlines.
+
+### Next Cycle Goals (What are you going to accomplish during the next cycle)
+This was the final cycle.
