@@ -20,7 +20,7 @@ This cycle was focused on finalizing the project for delivery - completing remai
 ## Associated Tasks from Project Board and Tasks for next cycle:
 This is the last cycle!
 ## Burn-up Chart (Velocity):
-### Aug 5 - Aug 7
+### August 5 - August 7
 <img width="1035" height="566" alt="Screenshot 2025-08-08 at 13 28 34" src="https://github.com/user-attachments/assets/71a335a1-0eae-4a3d-88d0-f03d9b0975bb" />
 
 
