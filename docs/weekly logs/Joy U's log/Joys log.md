@@ -1386,7 +1386,7 @@ Some PRs have been taking significantly longer than expected to merge, which cau
 ### Current Tasks (Provide sufficient detail)
 * #1: Attended meetings with team and with Sam.
 * #2: Did a PR Review for [#523](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/523), [#525](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/525), [#526](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/526).
-* #3: Started working on Final Report (UX Analysis & PM Activities)
+* #3: Started working on Final Report (UX Analysis & PM Activities).
 
 --- 
 
@@ -1396,9 +1396,10 @@ Some PRs have been taking significantly longer than expected to merge, which cau
 <img width="2678" height="584" alt="Image" src="https://github.com/user-attachments/assets/80a62828-b683-4976-b08d-a6162ee29e02" />
 
 ### Current Tasks (Provide sufficient detail)
-* #1: Attended meetings with team
-* #2: Continued working on Final Report (PM Activities)
-* #3: Recorded a video.
+* #1: Attended meetings with team.
+* #2: Fixed Calendar View issue [#529](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/529).
+* #3: Continued working on Final Report (PM Activities).
+* #4: Recorded a video.
 
 
 ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
@@ -1409,4 +1410,5 @@ Retrospective:
 Preparation for the Final Report, videos, and presentation is going well. The process feels organized, and the team is staying on track to meet upcoming deadlines.
 
 ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+
 This was the final cycle.
