@@ -1,53 +1,59 @@
-# Cycle 23
-  ## Friday (01/08)
+# Cycle 24 - the last cycle
+  ## Tuesday (05/08)
 
   ### Timesheet
-  ![alt text](image-59.png)
-
+  ![alt text](image-60.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: Personal Logs
-    * #2: [504](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/504), [505](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/505), [444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [492](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/492)
+    * #1: PR review - [473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489), [502](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/502), [524](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/524)
+    * #2: Team meeting
+    
   ---
-
-  ## Saturday (02/08)
+  ## Wednesday (06/08)
 
   ### Timesheet
-  ![alt text](image-58.png)
-
+  ![alt text](image-61.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: [444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [502](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/502)
-    * #2: Coordinator Bug Fixes
+    * #1: Preparing the slide deck for the presentation
+    * #2: Started writing the report
   ---
 
-  ## Sunday (03/08)
+  ## Thursday (07/08)
 
   ### Timesheet
-  ![alt text](image-57.png)
 
+  ![alt text](image-63.png)
   ### Current Tasks (Provide sufficient detail)
-    * #1: Fixing my PR - [511](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/511)
-    * #2: [489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489), [512](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/512)
+    * #1: Team Meeting
+    * #2: Working on report
+    * #3: Recording my piece of the video
+    * #4: Personal Logs
+    * #5: PR - [529](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/529), [528](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/528)
+
   ---
 
-  ## Monday (04/08)
+  ## Friday (08/08)
+
+  ### Timesheet
+    ![alt text](image-62.png)
 
   ### Current Tasks (Provide sufficient detail)
-    Not Applicable
+    * #1: Reviewing presentations
+    * #2: Giving presentation
+
   ---
 
-  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+    ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
 
   Reflection
-  This cycle I focused mostly on reviewing others' work and helping push their PRs forward. I spent a good chunk of time testing and giving feedback on PRs like #504, #505, #444, #473, #492, #489, and #512. My own contribution this cycle was fixing up PR #511, which took a bit of time but it included important changes to our coordinator portal. 
+  We finished the things that needed finishing. It might not work 100% but it works. C'est la vie.
 
   Retrospective
-  The review process is definitely important at this stage, and I feel like I’ve been able to help catch issues before they get merged. That said, some PRs are taking a while to get finalized—even after reviews—so there’s still room to tighten up turnaround times. As usual, the workflow is steady from some members but could use more overall contribution to keep us on track as we finish things up.
-
-
+  Its over so Im out, cause this sucked!
+  
   ### Next Cycle Goals (What are you going to accomplish during the next cycle)
-    * Close all open work
-    * Prep and practice the presentation
-    
+    * 
+    * 
+    * 
 
 
 # Cycle 2 and 3
@@ -1004,6 +1010,55 @@
     * Support final testing to ensure system issue-free
     * Finalize and merge all open work this cycle
 
+  # Cycle 23
+  ## Friday (01/08)
+
+  ### Timesheet
+  ![alt text](image-59.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Personal Logs
+    * #2: [504](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/504), [505](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/505), [444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [492](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/492)
+  ---
+
+  ## Saturday (02/08)
+
+  ### Timesheet
+  ![alt text](image-58.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: [444](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/444), [473](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/473), [502](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/502)
+    * #2: Coordinator Bug Fixes
+  ---
+
+  ## Sunday (03/08)
+
+  ### Timesheet
+  ![alt text](image-57.png)
+
+  ### Current Tasks (Provide sufficient detail)
+    * #1: Fixing my PR - [511](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/511)
+    * #2: [489](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/489), [512](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/512)
+  ---
+
+  ## Monday (04/08)
+
+  ### Current Tasks (Provide sufficient detail)
+    Not Applicable
+  ---
+
+  ### Cycle Goal Review (Reflection: what went well, what was done, what didn't; Retrospective: how is the process going and why?)
+
+  Reflection
+  This cycle I focused mostly on reviewing others' work and helping push their PRs forward. I spent a good chunk of time testing and giving feedback on PRs like #504, #505, #444, #473, #492, #489, and #512. My own contribution this cycle was fixing up PR #511, which took a bit of time but it included important changes to our coordinator portal. 
+
+  Retrospective
+  The review process is definitely important at this stage, and I feel like I’ve been able to help catch issues before they get merged. That said, some PRs are taking a while to get finalized—even after reviews—so there’s still room to tighten up turnaround times. As usual, the workflow is steady from some members but could use more overall contribution to keep us on track as we finish things up.
+
+
+  ### Next Cycle Goals (What are you going to accomplish during the next cycle)
+    * Close all open work
+    * Prep and practice the presentation
 ___________________________________________________________________________________________________
 
 
