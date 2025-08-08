@@ -25,7 +25,7 @@
         </div>
         <div class="calendar-legend">
             <div class="legend-item">
-                <div class="legend-color blocked"></div>
+                <div class="legend-color unavailable"></div>
                 <span>Unavailable (classes/commitments)</span>
             </div>
             <div class="legend-item">
@@ -110,9 +110,7 @@ function initializeAvailabilityCalendar() {
             cell.dataset.time = time;
 
             const slotKey = `${day}_${time}`;
-            if (availabilityData[slotKey]) {
-                cell.classList.add('blocked');
-            } else if (groupedAssignments[slotKey]) {
+            if (groupedAssignments[slotKey]) {
                 cell.classList.add('lab');
                 labPositions.push({ rowIndex, day });
 
@@ -133,6 +131,9 @@ function initializeAvailabilityCalendar() {
                         sectionName: assignment.section
                     });
                 });
+            }
+            else if (availabilityData[slotKey]) {
+                cell.classList.add('blocked');
             }
 
             row.appendChild(cell);
