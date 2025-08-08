@@ -1469,6 +1469,7 @@ Unexpected issues keep popping up in PRs
 * #1: testing + report
 * #2: team meeting
 * #3: Presentation prep
+* #4: [Reviewed PR #529](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/529)
 
 ---
 
