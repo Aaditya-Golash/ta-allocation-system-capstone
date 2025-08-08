@@ -36,7 +36,6 @@ services:
       - ./nginx/error_pages/413.html:/usr/share/nginx/html/413.html
     depends_on:
       - web
-      - phpmyadmin
   
 volumes:
   mysql-data: {}
