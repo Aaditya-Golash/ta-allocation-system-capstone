@@ -21,13 +21,13 @@
 
   ### Timesheet
 
-
+  ![alt text](image-63.png)
   ### Current Tasks (Provide sufficient detail)
     * #1: Team Meeting
     * #2: Working on report
     * #3: Recording my piece of the video
     * #4: Personal Logs
-    * #5: One last PR - 
+    * #5: PR - [529](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/529), [528](https://github.com/UBCO-COSC499-S2025/ta-allocation-system-capstone-team-7/pull/528)
 
   ---
 
