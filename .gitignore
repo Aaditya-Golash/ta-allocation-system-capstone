@@ -1,0 +1,32 @@
+# Global ignores
+.DS_Store
+.idea/
+.env
+.env.*
+.vscode/
+
+# Python backend
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+venv_new/
+test_env/
+ven_/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Docker
+*.log
+*.pid
+mysqldata/
+
+# Node frontend
+node_modules/
+
+# Vitest
+/coverage/

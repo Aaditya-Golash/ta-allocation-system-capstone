@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Request Details{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 class="page-title">TA Request Details</h1>
+
+    <div class="course-container compact">
+        <h2>Course Information</h2>
+        <p><strong>Course:</strong> {{ course.course_code }} - {{ course.title }}</p>
+        <p><strong>Section:</strong> {{ course.section }}</p>
+        <p><strong>Instructor:</strong> {{ instructor.firstname }} {{ instructor.lastname }}</p>
+        <p><strong>Term:</strong> {{ course.term }}</p>
+    </div>
+
+    <div class="course-container">
+        <h2>TA Requirements</h2>
+        <p><strong>Number of Requested TAs:</strong> {{ request.num_tas }}</p>
+        <p><strong>Student must have taken course before:</strong>
+            {% if request.must_have_taken in [True, 'True', 'true', 'yes', 'Yes'] %}
+                Yes
+            {% else %}
+                No
+            {% endif %}
+            </p>
+
+        <p><strong>Minimum Grade in Course:</strong> {{ request.min_grade }}</p>
+        <p><strong>Recency (taken within):</strong> {{ request.how_recent }}</p>
+        <p><strong>Academic Level:</strong> {{ request.academic_level }}</p>
+        <p><strong>TA Experience Preferred:</strong>
+            {% if request.has_tad_before in [True, 'True', 'true', 'yes', 'Yes'] %}
+                Yes
+            {% else %}
+                No
+            {% endif %}
+            </p>
+        <p><strong>Preferred Students:</strong> {{ request.preferred_students }}</p>
+        <p><strong>Minimum TA Rating:</strong> {{ request.min_rating }}</p>
+    </div>
+    {% if user_role == 'scheduler' %}
+    <div class="button-group">
+        <form method="POST" action="{{ url_for('ta_coordinator.delete_full_request', course_id=course.id) }}">
+            <button type="submit" class="btn-primary">Delete Request</button>
+        </form>
+        <a href="mailto:{{ instructor.email }}" class="btn-primary">Contact Professor</a>
+        <a href="{{ url_for('ta_coordinator.edit_request', course_id=course.id) }}" class="btn-primary">Edit Request</a>
+        <a href="{{ url_for('ta_coordinator.schedule', course_id=course.id) }}" class="btn-primary">Assign TAs</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,563 @@
+.container {
+  width: 100%;
+  max-width: 960px;
+  max-height: 66vh;
+  overflow-y: auto;
+  margin: 80px auto;
+  padding: 48px 64px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.container h2 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #002145;
+  margin-bottom: 16px;
+}
+
+.container label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #002145;
+}
+
+.container input, .container select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.container input:focus, select:focus {
+  border-color: #0055a5;
+  box-shadow: 0 0 0 2px rgba(0, 85, 165, 0.3);
+}
+
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.hidden {
+  display: none;
+}
+
+#criteria-student{
+  margin-top: 20px;
+}
+
+#submit-btn{
+  text-align: center;
+  display: block; 
+  margin: 24px auto 0;
+  width: 30%;
+}
+
+.form-text{
+  display: block;
+  padding: 0.375rem 0.75rem;
+  line-height: 1.5;
+  color: #212529;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #002145;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  font-weight: 450;
+  color: #002145;
+}
+
+.section-title {
+    color: #002145;
+    margin-bottom: 1.5rem;
+    margin-top: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    border-bottom: 2px solid #002145;
+    padding-bottom: 0.5rem;
+    text-align: left;
+}
+
+.inactive-user{
+  background-color: #f1f1f1;
+  color: #999;
+}
+
+.reactivate-button{
+  background-color: #cce0ff; /* soft light blue */
+  color: #002145;            /* your existing sidebar blue text */
+  border: 1px solid #002145;
+}
+
+.reactivate-button:hover {
+  background-color: #b3d1ff; /* slightly darker blue on hover */
+  cursor: pointer;
+  box-shadow: 0 0 0 2px #00214533; /* soft focus ring */
+}
+
+.role-box {
+  display: flex;
+  width: 300px;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+#role-list{
+  margin: 1rem;
+}
+
+.role-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  margin-left: 1rem;
+}
+
+.grid-role{
+  display: flex;
+}
+
+.readonly-field {
+  background-color: #f5f5f5;
+  border: 1px solid #ccc;
+  padding: 8px;
+  border-radius: 4px;
+  width: 100%;
+  color: #555;
+}
+
+.log-row {
+  cursor: pointer;
+}
+
+.log-row:hover {
+  background-color: #f3f4f6; /* light gray on hover */
+}
+
+#modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  z-index: 1000;
+  width: 90%;
+  max-width: 400px;
+  max-height: 300px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.modal-content .close-btn {
+  float: right;
+  cursor: pointer;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  max-height: 300px;
+}
+
+.hidden {
+  display: none;
+}
+
+#log-modal p{
+  margin-top: 1rem;
+}
+
+.status-badge{
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.status-badge.logged-in {
+  background: #d0f0fd;
+  color: #0288d1;
+}
+
+.status-badge.account-activated {
+  background: #d0f7e3;
+  color: #2e7d32;
+}
+
+.status-badge.account-deactivated {
+  background: #fdecea;
+  color: #c62828;
+}
+
+.status-badge.account-created {
+  background: #fff7cc;
+  color: #f9a825;
+}
+
+.status-badge.account-updated {
+  background: #ffecb3;
+  color: #ef6c00;
+}
+
+.status-badge.ta-request-updated {
+  background: #eceff1;
+  color: #455a64;
+}
+
+.status-badge.ta-request-created {
+  background: #d1c4e9;
+  color: #512da8;
+}
+
+.status-badge.student-profile-updated {
+  background: #b2dfdb;
+  color: #00695c;
+}
+
+.status-badge.ta-application-submitted {
+  background: #f8bbd0;
+  color: #880e4f;
+}
+
+.status-badge.ta-application-withdrawn {
+  background: #fce4ec;
+  color: #ad1457;
+}
+
+.status-badge.ta-allocated {
+  background: #cfd8dc;
+  color: #37474f;
+}
+
+.status-badge.ta-offer-accepted {
+  background: #dcedc8;
+  color: #558b2f;
+}
+
+.status-badge.ta-offer-declined {
+  background: #ffcdd2;
+  color: #b71c1c;
+}
+
+
+
+/* Date-picker row layout */
+.date-row {
+  display: flex;              /* Inline layout */
+  align-items: center;        /* Vertical centering */
+  gap: 0.5rem;                /* Space between items */
+  margin-top: 1.5rem;
+}
+.date-row input {
+  flex: 1;                /* Fill available space */
+  padding: 0.5rem;        /* Inner spacing */
+  border: 1px solid #ccc; /* Light gray border */
+  border-radius: 4px;     /* Rounded corners */
+}
+.date-row button {
+  padding: 0.5rem 1rem;      /* Inner spacing */
+  background-color: #002145; /* Accent blue */
+  color: white;              /* White text */
+  border: none;              /* No border */
+  border-radius: 4px;        /* Rounded corners */
+  cursor: pointer;           /* Pointer cursor */
+}
+.year-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.year-row select input{
+  width: 150px;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+#term-name{
+  width: 150px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.form-box {
+  padding: 0.5rem 1.5rem 1.5rem 1.5rem; /* top right bottom left */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  margin-top: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+.form-title-dates{
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #002145;
+  text-decoration: underline;
+}
+#session-picker,
+#term-picker,
+#dates-table-container{
+  margin-left: 1rem;
+}
+#dates-second-table-container{
+  margin-top: 2rem;
+  overflow-y: scroll;
+}
+#term-actions{
+  display: inline;
+}
+
+.term-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.term-card {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.term-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.term-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.term-details p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+}
+
+.term-card button {
+  align-self: flex-end;
+  background-color: #002145;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.term-card button:hover {
+  background-color: #133c65;
+}
+
+#download-btn {
+  display: flex; 
+  justify-content: flex-end; 
+  align-items: center;
+  display: flex; 
+  justify-content: flex-end; 
+  align-items: center;
+}
+
+#log{
+  overflow-y: hidden;
+}
+
+.link-page{
+  text-decoration:  underline;
+  color: #0055a5;
+}
+/* ================================
+   Reports & Analytics Page
+   ================================ */
+.reports-main-area {
+  padding: 2rem;
+  background-color: #f8f9fa;
+  min-height: calc(100vh - 60px); /* full-height minus header */
+}
+
+.reports-main-area .dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* -------- Summary Cards -------- */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.summary-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 1rem 1.25rem;
+  text-align: center;
+}
+
+.summary-card h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: #002145;
+}
+
+.summary-card p {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #0055a5;
+}
+
+/* -------- Report Boxes -------- */
+.report-box {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.report-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #002145;
+}
+
+/* -------- Download Dropdown -------- */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-btn {
+  background-color: #0055a5;
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dropdown-btn:hover {
+  background-color: #003f7f;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  min-width: 120px;
+  z-index: 10;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  color: #002145;
+  text-decoration: none;
+}
+
+.dropdown-content a:hover {
+  background-color: #f3f4f6;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* -------- Data Tables -------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table thead {
+  background: #f1f5f9;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  font-size: 0.95rem;
+  color: #333333;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+

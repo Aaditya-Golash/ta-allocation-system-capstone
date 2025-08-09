@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Edit TA Request - UBC TA Management{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h2 class="form-title">Edit TA Request for {{ course.course_code }} - {{ course.title }} ({{ course.term }} Sec {{ course.section }})</h2>
+
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Number of TAs Required</label>
+        <input type="number" name="num_tas" min="1" max="20" class="form-input" value="{{ data.num_tas or '' }}" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Minimum GPA</label>
+        <input type="number" name="min_gpa" min="2.3" max="4.33" step="0.01" class="form-input" value="{{ data.min_gpa or '' }}" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Minimum Grade in Course</label>
+        <select name="min_grade" class="form-select">
+          {% set grades = ["", "A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-"] %}
+          {% for grade in grades %}
+          <option value="{{ grade }}" {% if data.min_grade == grade %}selected{% endif %}>{{ grade or 'No minimum' }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">How Recently Taken</label>
+        {% set options = ["", "Within 1 year", "Within 2 years", "Within 3 years"] %}
+        <select name="how_recent" class="form-select">
+          {% for opt in options %}
+          <option value="{{ opt }}" {% if data.how_recent == opt %}selected{% endif %}>{{ opt or 'Anytime' }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Required Academic Level</label>
+        {% set levels = ["", "Year 2", "Year 3", "Year 4", "Graduate"] %}
+        <select name="academic_level" class="form-select">
+          {% for level in levels %}
+          <option value="{{ level }}" {% if data.academic_level == level %}selected{% endif %}>{{ level or 'Any' }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Minimum Previous TA Rating</label>
+        <input type="number" name="min_rating" min="1" max="5" step="0.1" class="form-input" value="{{ data.min_rating or '' }}" />
+      </div>
+    </div>
+
+    <div class="form-grid" style="margin-bottom: 1.5rem; align-items: center;">
+      <div class="checkbox-group" style="margin-bottom: 0;">
+        <input type="checkbox" name="must_have_taken" id="must_have_taken" {% if data.must_have_taken %}checked{% endif %} />
+        <label for="must_have_taken" class="checkbox-label">Must have taken the course before</label>
+      </div>
+      <div class="checkbox-group" style="margin-bottom: 0;">
+        <input type="checkbox" name="has_tad_before" id="has_tad_before" {% if data.has_tad_before %}checked{% endif %} />
+        <label for="has_tad_before" class="checkbox-label">Student must have TA'd before</label>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <h4 class="form-label">Preferred TA Roles</h4>
+        <div class="roles-container">
+          {% set all_roles = ["Grading", "Lab Support", "Office Hours", "Leading Tutorials"] %}
+          {% set selected_roles = data.preferred_roles if data.preferred_roles is iterable else [] %}
+          {% for role in all_roles %}
+          <div class="checkbox-group" style="margin-bottom: 0;">
+            <input type="checkbox" name="preferred_roles" value="{{ role }}" id="role_{{ role }}" {% if role in selected_roles %}checked{% endif %}>
+            <label for="role_{{ role }}" class="checkbox-label">{{ role }}</label>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-button">Save Changes</button>
+  </form>
+</div>
+{% endblock %}

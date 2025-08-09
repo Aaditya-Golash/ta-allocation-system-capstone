@@ -1,0 +1,13 @@
+
+/* Sidebar spacing */
+#applicantList h3 { margin-bottom: 0.75rem; }
+#applicantList p  { margin-bottom: 1rem; }
+#applicantList h4 { margin: 1.25rem 0 0.5rem; }
+#applicantList ul { list-style:none; padding:0; margin:0 0 1rem; }
+#applicantList li { margin-left:0.5rem; }
+
+.draggable.assigned { opacity:0.5; pointer-events:none; color:#888; }
+.scheduled         { background:#002145; border-radius:4px; text-align:center; }
+.conflict-slot     { background: rgba(255,0,0,0.2); }
+.available-slot    { background: rgba(255,0,0,0.1); }
+.conflict-target   { outline: 2px solid rgba(255,0,0,0.8); }

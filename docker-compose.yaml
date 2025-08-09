@@ -1,0 +1,41 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000" 
+    restart: always
+    volumes:
+      - .:/app
+    env_file:
+      - ./.env
+    depends_on:
+      mysql-server:
+        condition: service_healthy
+  
+  mysql-server:
+    image: mysql:8.0
+    restart: always
+    env_file:
+      - ./.env
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - mysql-data:/var/lib/mysql
+  
+  nginx: 
+    build: ./nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/error_pages/413.html:/usr/share/nginx/html/413.html
+    depends_on:
+      - web
+  
+volumes:
+  mysql-data: {}

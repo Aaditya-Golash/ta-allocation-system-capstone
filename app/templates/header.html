@@ -1,0 +1,237 @@
+<header class="site-header" style="position: relative; display: flex; align-items: center; padding: 1rem;">
+    <h1 class="site-title"
+        style="position: absolute; left: 50%; transform: translateX(-50%); margin: 0;">
+        UBC TA Portal
+    </h1>
+
+    {% if current_user.is_authenticated %}
+    <div class="notifications-container" style="margin-left: auto; position: relative;">
+        <button id="notifBtn"
+                style="background: none;
+                       border: none;
+                       font-size: 1.5rem;
+                       cursor: pointer;
+                       padding-right: 2rem;"
+                aria-label="Notifications">
+            <span id="bellIcon">🔔</span>
+        </button>
+
+        <div id="notifMenu"
+             class="notif-menu hidden"
+             style="position: absolute;
+                    right: 0;
+                    top: 2.5rem;
+                    background: white;
+                    border: 1px solid #ccc;
+                    border-radius: 4px;
+                    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+                    width: 320px;
+                    max-height: 350px;
+                    overflow-y: auto;
+                    z-index: 100;">
+            <div style="display:flex; justify-content: space-between; align-items:center; padding:0.4rem 0.75rem; border-bottom:1px solid #eee;">
+                <strong style="font-size:0.9rem;">Notifications</strong>
+                <div style="display:flex; gap:0.5rem;">
+                    <button id="markAllReadBtn" style="background:none;border:none;color:#0074d9;font-size:0.8rem;cursor:pointer;">Mark all read</button>
+                </div>
+            </div>
+            <ul id="notifList" style="list-style: none; margin: 0; padding: 0.5rem 0;">
+                <li style="padding: 0.5rem 1rem; border-bottom: 1px solid #eee;">No new notifications</li>
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+</header>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const btn        = document.getElementById('notifBtn');
+        const menu       = document.getElementById('notifMenu');
+        const list       = document.getElementById('notifList');
+        const bellIcon   = document.getElementById('bellIcon');
+        const markAllBtn = document.getElementById('markAllReadBtn');
+
+        if (!btn) return; // not logged in
+
+        const ICON_DEFAULT = '🔕';
+        const ICON_UNREAD  = '🔔';
+        let loaded = false;
+        let pollTimer = null;
+
+        // ---- helpers ----------------------------------------------------------
+
+        function hasUnread(items) {
+            return items && items.some(n => !n.is_read);
+        }
+
+        function setBellIcon(unread) {
+            bellIcon.textContent = unread ? ICON_UNREAD : ICON_DEFAULT;
+        }
+
+        function toListItem(n) {
+            const li = document.createElement('li');
+            li.style.padding = '0.5rem 1rem';
+            li.style.borderBottom = '1px solid #eee';
+            li.style.cursor = 'pointer';
+            li.className = n.is_read ? 'notif-read' : 'notif-unread';
+
+            li.innerHTML = `
+            <div style="font-size:0.9rem; ${n.is_read ? 'opacity:0.6;' : ''}">
+                ${n.message}
+                ${n.url ? ` <a href="${n.url}" style="font-size:0.85rem; text-decoration:underline;">View</a>` : ''}
+            </div>
+            <small style="color:#888;">${new Date(n.created_at).toLocaleString()}</small>
+        `;
+
+            li.addEventListener('click', async () => {
+                if (!n.is_read) {
+                    try {
+                        await fetch('/api/notifications/' + n.id + '/read', { method: 'POST' });
+                        li.querySelector('div').style.opacity = '0.6';
+                        n.is_read = true;
+                        li.className = 'notif-read';
+                        if (!list.querySelector('.notif-unread')) {
+                            setBellIcon(false);
+                        }
+                    } catch (e) {
+                        console.error('Failed to mark read', e);
+                    }
+                }
+            });
+
+            return li;
+        }
+
+        function renderNotifications(items) {
+            list.innerHTML = '';
+            if (!items.length) {
+                list.innerHTML = '<li style="padding:0.5rem 1rem;">No new notifications</li>';
+                return;
+            }
+            items.forEach(n => list.appendChild(toListItem(n)));
+        }
+
+        function prependNotification(n) {
+            // If list currently says "No new notifications", clear it
+            if (list.children.length === 1 && list.children[0].textContent.includes('No new')) {
+                list.innerHTML = '';
+            }
+            const li = toListItem(n);
+            list.insertBefore(li, list.firstChild);
+        }
+
+        async function loadNotifications() {
+            try {
+                const res = await fetch('/api/notifications?limit=50');
+                const data = await res.json();
+                renderNotifications(data);
+                setBellIcon(hasUnread(data));
+            } catch (e) {
+                console.error(e);
+                renderNotifications([{ message: 'Error loading notifications.', is_read: true, created_at: new Date().toISOString() }]);
+            }
+        }
+
+        async function checkUnreadOnly() {
+            try {
+                const res = await fetch('/api/notifications?limit=1');
+                const data = await res.json();
+                setBellIcon(hasUnread(data));
+            } catch (e) {
+                console.error('Unread check failed:', e);
+            }
+        }
+
+        function startPolling() {
+            if (pollTimer) return;
+            pollTimer = setInterval(loadNotifications, 30000); // 30s
+        }
+
+        function stopPolling() {
+            if (pollTimer) {
+                clearInterval(pollTimer);
+                pollTimer = null;
+            }
+        }
+
+        // ---- UI bindings ------------------------------------------------------
+
+        // initial bell check
+        checkUnreadOnly();
+
+        btn.addEventListener('click', async () => {
+            menu.classList.toggle('hidden');
+
+            if (!loaded && !menu.classList.contains('hidden')) {
+                await loadNotifications();
+                loaded = true;
+            }
+        });
+
+        document.addEventListener('click', e => {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        if (markAllBtn) {
+            markAllBtn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                try {
+                    await fetch('/api/notifications/read-all', { method: 'POST' });
+                    // reflect in UI
+                    const items = list.querySelectorAll('li');
+                    items.forEach(li => {
+                        li.classList.remove('notif-unread');
+                        li.classList.add('notif-read');
+                        const div = li.querySelector('div');
+                        if (div) div.style.opacity = '0.6';
+                    });
+                    setBellIcon(false);
+                } catch (err) {
+                    console.error('Failed to mark all read', err);
+                }
+            });
+        }
+
+        // ---- Live updates via SSE (fallback to polling) -----------------------
+
+        if (window.EventSource) {
+            const es = new EventSource('/api/notifications/stream');
+
+            es.onopen = () => {
+                // Connected → no need to poll
+                stopPolling();
+            };
+
+            es.onmessage = (evt) => {
+                try {
+                    const n = JSON.parse(evt.data);
+                    // If dropdown already loaded, insert item. Otherwise just flip icon.
+                    if (loaded) {
+                        prependNotification(n);
+                    }
+                    setBellIcon(true);
+                } catch (e) {
+                    console.error('Bad SSE payload', e);
+                }
+            };
+
+            es.onerror = () => {
+                console.warn('SSE error, switching to polling.');
+                es.close();
+                startPolling();
+            };
+        } else {
+            // No SSE support
+            startPolling();
+        }
+    });
+</script>
+
+<style>
+    .hidden { display: none; }
+    .notif-menu li:hover { background: #f5f5f5; }
+    .notif-unread { font-weight: 500; }
+    .notif-read { font-weight: 400; }
+</style>

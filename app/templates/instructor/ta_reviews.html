@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Leave a Review{% endblock %}
+
+{% block content %}
+<div class="review-form-container">
+    <h1>Leave a review for Teaching Assistant: {{ ta.firstname }} {{ ta.lastname }}</h1>
+
+    <form action="{{ url_for('instructors.ta_reviews', ta_id=ta.id, course_id=course_id) }}" method="POST" onsubmit="return validateForm()">
+        <div class="form-group overall-rating">
+            <label>Overall Rating:</label>
+            <div class="stars">
+                {% for i in range(5, 0, -1) %}
+                <input type="radio" id="star{{i}}" name="overall_rating" value="{{i}}" /><label for="star{{i}}">★</label>
+            {% endfor %}
+        </div>
+    </div>
+
+    <table class="review-table">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Strongly Disagree</th>
+                <th>Disagree</th>
+                <th>Neutral</th>
+                <th>Agree</th>
+                <th>Strongly Agree</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>The TA met their responsibilities in a timely manner.</td>
+                {% for i in range(1, 6) %}
+                <td><input type="radio" name="q1" value="{{i}}"></td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <td>The TA demonstrated a strong understanding of the course material.</td>
+                {% for i in range(1, 6) %}
+                <td><input type="radio" name="q2" value="{{i}}"></td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <td>The TA communicated professionally with both students and instructors.</td>
+                {% for i in range(1, 6) %}
+                <td><input type="radio" name="q3" value="{{i}}"></td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <td>I would recommend this TA for future appointments.</td>
+                {% for i in range(1, 6) %}
+                <td><input type="radio" name="q4" value="{{i}}"></td>
+                {% endfor %}
+            </tr>
+            <tr>
+                <td>The TA handled student interactions appropriately.</td>
+                {% for i in range(1, 6) %}
+                <td><input type="radio" name="q5" value="{{i}}"></td>
+                {% endfor %}
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="form-group">
+        <label for="comments">Please feel free to provide any other comments that you would like to share.</label>
+        <textarea id="comments" name="comments" rows="4"></textarea>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Submit</button>
+        <a href="{{ url_for('instructors.ta_profile', ta_id=ta.id, course_id=course_id) }}" class="btn btn-secondary">Discard</a>
+    </div>
+</form>
+</div>
+<script>
+    function validateForm() {
+        const questions = [
+            "The TA met their responsibilities in a timely manner.",
+            "The TA demonstrated a strong understanding of the course material.",
+            "The TA communicated professionally with both students and instructors.",
+            "I would recommend this TA for future appointments.",
+            "The TA handled student interactions appropriately."
+        ];
+    
+        // Check overall rating
+        const overallRating = document.querySelector('input[name="overall_rating"]:checked');
+        if (!overallRating) {
+            alert('Please provide an overall rating.');
+            return false;
+        }
+    
+        // Check all questions
+        for (let i = 1; i <= 5; i++) {
+            const question = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!question) {
+                alert(`Please provide a rating for: "${questions[i-1]}"`);
+                return false;
+            }
+        }
+    
+        return true;
+    }
+    </script>
+    {% endblock %}
+
+    

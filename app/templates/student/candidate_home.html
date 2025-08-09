@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <h1 class="page-title">My Applications</h1>
+
+    <div class="form-section">
+        <h2>Current Applications</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Instructor</th>
+                    <th>Status</th>
+                    <th>Applied On</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>
+                        <a class="clickable-link" href="{{ url_for('students.view_position', course_id=app.course_id) }}">
+                            {{ app.course_code }}: {{ app.title }}
+                        </a>
+                    </td>
+                    <td>{{ app.instructor }}</td>
+                    <td>{{ app.status }}</td>
+                    <td>{{ app.date }}</td>
+                    <td>
+                        {% if app.status == 'Pending' %}
+                            <form method="POST" action="{{ url_for('students.withdraw_application', application_id=app.id) }}" onsubmit="return confirm('Are you sure you want to withdraw this application?');">
+                                <button type="submit" class="btn-primary">Withdraw</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="form-section">
+        <h2>Assigned Positions</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Instructor</th>
+                    <th>Lab Section</th>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                <tr>
+                    <td>
+                        <a class="clickable-link" href="{{ url_for('students.view_position', course_id=task.course_id) }}">
+                            {{ task.course_code }}: {{ task.title }}
+                        </a>
+                    </td>
+                    <td>{{ task.instructor }}</td>
+                    <td>{{ task.lab_section }}</td>
+                    <td>{{ task.lab_day }}</td>
+                    <td>{{ task.lab_time }}</td>
+                    <td>
+                        {% if task.status == 'Pending' %}
+                            <span class="status-badge inactive">Offered</span>
+                        {% elif task.status == 'Accepted' %}
+                            <span class="status-badge active">Accepted</span>
+                        {% elif task.status == 'Confirmed' %}
+                            <span class="status-badge active">Confirmed</span>
+                        {% else %}
+                            <span class="status-badge">{{ task.status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="form-section">
+        <h2>Declined Positions</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Instructor</th>
+                    <th>Lab Section</th>
+                    <th>Day</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in declined %}
+                <tr>
+                    <td>
+                        <a class="clickable-link" href="{{ url_for('students.view_position', course_id=task.course_id) }}">
+                            {{ task.course_code }}: {{ task.title }}
+                        </a>
+                    </td>
+                    <td class=>{{ task.instructor }}</td>
+                    <td class=>{{ task.lab_section }}</td>
+                    <td class=>{{ task.lab_day }}</td>
+                    <td class=>{{ task.lab_time }}</td>
+                    <td class=><span class="status-badge declined">Declined</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Application Details{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1 class="page-title">TA Application Details</h1>
+
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+        <div class="course-container" style="flex: 1;">
+            <h2>Applicant Information</h2>
+            <p><strong>Name:</strong> {{ applicant.firstname }} {{ applicant.lastname }}</p>
+            <p><strong>Student Number:</strong> {{ applicant.student_number }}</p>
+            <p><strong>Program:</strong> {{ applicant.student_program }}</p>
+            <p><strong>Year:</strong> {{ applicant.student_year }}</p>
+        </div>
+
+        <div class="course-container" style="flex: 1;">
+            <h2>Selected Application</h2>
+            <p><strong>Course Applied For:</strong> {{ course.course_code }} - {{ course.title }}</p>
+            <p><strong>Status:</strong> {{ application.status.value }}</p>
+            <p><strong>Application Date:</strong> {{ application.application_date }}</p>
+        </div>
+    </div>
+
+    <div class="course-container">
+        <h2>All Applications by {{ applicant.firstname }}</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Status</th>
+                    <th>Applied On</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app, course in student_applications %}
+                <tr>
+                    <td>
+                        <a href="{{ url_for('ta_coordinator.request_details', course_id=course.id) }}">
+                            {{ course.course_code }} - {{ course.title }}
+                        </a>
+                    </td>
+                    <td>
+                        <span class="status-badge {{ 'active' if app.is_active else 'inactive' }}">
+                            {{ 'Active' if app.is_active else 'Inactive' }}
+                        </span>
+                    </td>
+                    <td>{{ app.application_date }}</td>
+                    <td>
+                        {% if app.is_active %}
+                            <form method="POST" action="{{ url_for('ta_coordinator.deactivate_application', application_id=app.id) }}" style="display:inline;">
+                            <button type="submit" onclick="return confirm('Deactivate this application?')" class="btn-primary">Deactivate</button>
+                            </form>
+                        {% else %}
+                            <form method="POST" action="{{ url_for('ta_coordinator.activate_application', application_id=app.id) }}" style="display:inline;">
+                            <button type="submit" onclick="return confirm('Activate this application?')" class="btn-primary">Activate</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+  <h2>Create New User</h2>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+          {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">
+                      {{ message }}
+                </div>
+          {% endfor %}
+      {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="">
+    <div>
+    <label>User Type</label>
+    <div id="role-list">
+      {% if selected_roles %}
+        {% for role_id in selected_roles %}
+        <div class="role-box">
+          <select name="roles-{{ loop.index0 }}-role" class="role-select">
+            <option value="">Select a role</option>
+            <option value="1" {% if role_id == 1 %}selected{% endif %}>Student</option>
+            <option value="2" {% if role_id == 2 %}selected{% endif %}>Instructor</option>
+            <option value="3" {% if role_id == 3 %}selected{% endif %}>Scheduler</option>
+            <option value="4" {% if role_id == 4 %}selected{% endif %}>Admin</option>
+          </select>
+          <button type="button" class="remove-role red-btn small">Remove</button>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="role-box">
+          <select name="roles-0-role" class="role-select">
+            <option value="">Select a role</option>
+            <option value="1">Student</option>
+            <option value="2">Instructor</option>
+            <option value="3">Scheduler</option>
+            <option value="4">Admin</option>
+          </select>
+          <button type="button" class="remove-role red-btn small">Remove</button>
+        </div>
+      {% endif %}
+    </div>
+
+    <button type="button" id="add-role" class="blue-btn small">+ Add Role</button>
+    </div>
+
+    {{ form.hidden_tag() }}
+
+    <div id="form-body" class="form-body">
+      <div class="grid">
+        <div>
+          <label>{{ form.firstname.label }}</label>
+          {{ form.firstname(placeholder="Enter first name") }}
+          {% for error in form.firstname.errors %}
+            <p class="error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label>{{ form.lastname.label }}</label>
+          {{ form.lastname(placeholder="Enter last name") }}
+          {% for error in form.lastname.errors %}
+            <p class="error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label>{{ form.email.label }}</label>
+          {{ form.email(placeholder="user@example.com") }}
+          {% for error in form.email.errors %}
+            <p class="error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label>{{ form.confirm_email.label }}</label>
+          {{ form.confirm_email(placeholder="Confirm email") }}
+          {% for error in form.confirm_email.errors %}
+            <p class="error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label>{{ form.password.label }}</label>
+          {{ form.password(placeholder="Create a strong password") }}
+          {% for error in form.password.errors %}
+            <p class="error">{{ error }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label>{{ form.confirm_password.label }}</label>
+          {{ form.confirm_password(placeholder="Confirm password") }}
+          {% for error in form.confirm_password.errors %}
+            <p class="error">{{ error }}</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Student Fields -->
+      <div id="criteria-student" class="hidden" style="margin-top: 2rem;">
+        <div class="grid">
+          <div>
+            <label>{{ form.student_number.label }}</label>
+            {{ form.student_number(placeholder="Enter student number") }}
+            {% for error in form.student_number.errors %}
+              <p class="error">{{ error }}</p>
+            {% endfor %}
+          </div>
+
+          <div>
+            <label>{{ form.student_program.label }}</label>
+            {{ form.student_program(placeholder="Enter program") }}
+            {% for error in form.student_program.errors %}
+              <p class="error">{{ error }}</p>
+            {% endfor %}
+          </div>
+
+          <div>
+            <label>{{ form.student_year.label }}</label>
+            {{ form.student_year(placeholder="Enter year") }}
+            {% for error in form.student_year.errors %}
+              <p class="error">{{ error }}</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div id="submit-btn">
+        {{ form.submit(class="blue-btn") }}
+      </div>
+    </div>
+  </form>
+</div>
+<script>
+  const addBtn = document.getElementById('add-role');
+  const roleList = document.getElementById('role-list');
+  const studentSection = document.getElementById('criteria-student');
+  let roleCount = document.querySelectorAll('.role-select').length;
+
+  const roleOptions = [
+    { value: "1", label: "Student" },
+    { value: "2", label: "Instructor" },
+    { value: "3", label: "Scheduler" },
+    { value: "4", label: "Admin" },
+  ];
+
+  function updateStudentVisibility() {
+    const roleSelects = document.querySelectorAll('.role-select');
+    let hasStudent = false;
+
+    roleSelects.forEach(select => {
+      if (select.value === '1') hasStudent = true;
+    });
+
+    studentSection.classList.toggle('hidden', !hasStudent);
+  }
+
+  function getSelectedRoles() {
+    return Array.from(document.querySelectorAll('.role-select'))
+      .map(select => select.value)
+      .filter(val => val !== '');
+  }
+
+  function rebuildOptions(select, selectedValues, currentValue) {
+    // Clear existing options
+    select.innerHTML = '<option value="">Select a role</option>';
+    roleOptions.forEach(opt => {
+      if (!selectedValues.includes(opt.value) || opt.value === currentValue) {
+        const option = document.createElement('option');
+        option.value = opt.value;
+        option.textContent = opt.label;
+        if (opt.value === currentValue) option.selected = true;
+        select.appendChild(option);
+      }
+    });
+  }
+
+  function refreshAllRoleOptions() {
+    const selectedValues = getSelectedRoles();
+    document.querySelectorAll('.role-select').forEach(select => {
+      const currentValue = select.value;
+      rebuildOptions(select, selectedValues, currentValue);
+    });
+  }
+
+  function addRoleField() {
+    if (roleCount >= 4) return;
+
+    const newDiv = document.createElement('div');
+    newDiv.classList.add('role-box');
+
+    const selectHTML = document.createElement('select');
+    selectHTML.name = `roles-${roleCount}-role`;
+    selectHTML.classList.add('role-select');
+
+    const buttonHTML = document.createElement('button');
+    buttonHTML.type = 'button';
+    buttonHTML.className = 'remove-role red-btn small';
+    buttonHTML.textContent = 'Remove';
+
+    newDiv.appendChild(selectHTML);
+    newDiv.appendChild(buttonHTML);
+    roleList.appendChild(newDiv);
+
+    roleCount++;
+    refreshAllRoleOptions();
+    selectHTML.addEventListener('change', () => {
+      updateStudentVisibility();
+      refreshAllRoleOptions();
+    });
+  }
+
+  addBtn.addEventListener('click', addRoleField);
+
+  roleList.addEventListener('click', (e) => {
+    if (e.target && e.target.classList.contains('remove-role')) {
+      e.target.parentElement.remove();
+      roleCount--;
+      updateStudentVisibility();
+      refreshAllRoleOptions();
+    }
+  });
+
+  document.querySelectorAll('.role-select').forEach(select => {
+    select.addEventListener('change', () => {
+      updateStudentVisibility();
+      refreshAllRoleOptions();
+    });
+  });
+
+  // Initial setup
+  refreshAllRoleOptions();
+  updateStudentVisibility();
+</script>
+
+{% endblock %}

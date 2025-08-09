@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('css_static', filename='common.css') }}">
+<div class="dashboard-container">
+    <div class="flex items-center gap-4">
+        <h2 class="section-title">Courses</h2>
+        <!-- Display Flashed Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+    <form method="GET" action="{{ url_for('admin.admin_courses') }}">
+        <div class="search-bar">
+            <input
+            type="text"
+            name="query"
+            placeholder="Search by course or instructor…"
+            value="{{ request.args.get('query', '') }}"
+            >            
+        <button>Search</button>
+        </div>
+    </form>
+
+    <div class="course-container">
+        <table>
+            <thead>
+            <tr><th>Name</th><th>Instructor</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            {% set active_courses = courses | selectattr("is_active") | list %}
+
+            {% if active_courses %}
+                {% for course in active_courses %}
+                    <tr>
+                        <td>
+                            <a href="{{ url_for('admin.request_details', course_id=course.id) }}">
+                            {{ course.course_code }}: {{ course.title }}
+                            </a>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('admin.user_profile', user_id=course.instructor_id) }}">
+                                {{ course.instructor_name }}
+                            </a>
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('admin.remove_courses', course_id=course.id) }}" style="display:inline;">
+                                <button type="submit" onclick="return confirm('Are you sure you want to remove the course {{ course.course_code }}: {{ course.title }}?')">
+                                    Remove
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="3" class="text-center py-4 text-gray-500">No courses found.</td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

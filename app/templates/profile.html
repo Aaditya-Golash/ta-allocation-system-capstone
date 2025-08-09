@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.firstname }} {{ user.lastname}} 's Profile{% endblock %}
+
+{% block content %}
+<div class="profile-container_admin">
+    <div class="profile-header">
+        <h1>{{ user.firstname }} {{ user.lastname }}'s Profile</h1>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-main">
+            <div class="profile-image">
+                {# Placeholder for profile image #}
+                <img src="https://via.placeholder.com/150" alt="Profile Picture">
+            </div>
+            <div class="profile-info">
+                <p><strong>Name:</strong> {{ user.firstname }} {{ user.lastname }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+            </div>
+        </div>
+
+        <div class="student-details">
+            <h2>User Details</h2>
+            <p><strong>Student Number:</strong> {% if user.student_number %}{{ user.student_number }}{% else %}N/A{% endif %}</p>
+            <p><strong>Program:</strong> {% if user.student_program %}{{ user.student_program }}{% else %}N/A{% endif %}</p>
+            <p><strong>Year:</strong> {% if user.student_year %}{{ user.student_year }}{% else %}N/A{% endif %}</p>
+            <p><strong>Role:</strong> {{ user.role }}</p>
+            <p><strong>Account Created:</strong> {{ user.created_at }}</p>
+        
+        </div>
+
+        
+    </div>
+</div>
+{% endblock %} 

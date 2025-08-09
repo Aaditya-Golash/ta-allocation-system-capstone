@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Position Details{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <h1 class="page-title">{{ course.course_code }}: {{ course.title }}</h1>
+
+    <div class="form-section">
+        <p><strong>Instructor:</strong> {{ course.instructor }}</p>
+        <p><strong>Number of TAs Requested:</strong> {{ course.num_requested_tas }}</p>
+        <p><strong>Minimum GPA:</strong> {{ course.minimum_grade }}</p>
+        <p><strong>Prior Course Required:</strong> {{ course.prior_course_taken }}</p>
+        <p><strong>TA Experience Preferred:</strong> {{ course.ta_experience_preferred }}</p>
+        <p><strong>Academic Level Required:</strong> {{ course.academic_level }}</p>
+        <p><strong>Recent Course Completion:</strong> {{ course.course_taken_within }}</p>
+        <p><strong>Minimum TA Rating:</strong> {{ course.minimum_ta_rating }}</p>
+        <p><strong>Application Deadline:</strong> {{ course.application_deadline or 'TBD' }}</p>
+
+        {% if course.assignments %}
+            <h2>Lab Offers</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Lab Section</th>
+                        <th>Day</th>
+                        <th>Time</th>
+                        <th>Status / Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in course.assignments %}
+                    <tr>
+                        <td>{{ a.lab_section }}</td>
+                        <td>{{ a.lab_day }}</td>
+                        <td>{{ a.lab_time }}</td>
+                        <td>
+                            {% if a.status == 'Pending' %}
+                                <form method="POST"
+                                    action="{{ url_for('students.accept_lab_offer', assignment_id=a.assignment_id) }}"
+                                    onsubmit="return confirm('Are you sure you want to accept this lab offer?');">
+                                    <button type="submit" class="btn-primary btn-small">Accept</button>
+                                </form>
+                                <form method="POST"
+                                    action="{{ url_for('students.decline_lab_offer', assignment_id=a.assignment_id) }}"
+                                    onsubmit="return confirm('Are you sure you want to decline this lab offer?');">
+                                    <button type="submit" class="btn-secondary btn-small">Decline</button>
+                                </form>
+                            {% elif a.status == 'Accepted' %}
+                                <span class="status-badge active">Accepted</span>
+                            {% elif a.status == 'Confirmed' %}
+                                <span class="status-badge active">Confirmed</span>
+                            {% elif a.status == 'Declined' %}
+                                <span class="status-badge declined">Declined</span>
+                            {% else %}
+                                <span class="status-badge">{{ a.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+
+        <div class="button-group" style="justify-content: center;">
+            {% if course.assignments | length == 0 %}
+                {% if course.application_status == 'Pending' %}
+                    <form method="POST" action="{{ url_for('students.withdraw_application', application_id=course.application_id) }}">
+                        <button type="submit" class="btn-primary">Withdraw Application</button>
+                    </form>
+                {% elif course.application_status == 'Rejected' %}
+                    <span>You were not selected for this position.</span>
+                {% elif course.has_applied %}
+                    <span>Your application has been submitted.</span>
+                {% else %}
+                    <form method="POST" action="{{ url_for('students.apply_to_course', course_id=course.id) }}">
+                        <button type="submit" class="btn-primary">Apply to this Position</button>
+                    </form>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

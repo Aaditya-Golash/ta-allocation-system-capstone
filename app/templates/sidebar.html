@@ -1,0 +1,115 @@
+{% set user_role = current_user %}
+
+<aside
+  id="sidebar"
+  class="sidebar"
+>
+
+    <button id="sidebar-toggle" class="toggle-btn">☰</button>
+
+    <div class="logo">
+        <img src="{{ url_for('static', filename='images/ubc-logo-white.png') }}" alt="UBC Logo">
+    </div>
+
+    <div class="top-section">
+        <nav>
+            <ul>
+                {% if current_user.is_authenticated %}
+                <!-- admin sidebar -->
+                {% if 'admin' in current_user.roles and session['current_role'] == 'admin'  %}
+                <li><a href="{{ url_for('admin.admin_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <li><a href="{{ url_for('admin.admin_user_accounts') }}"><span class="icon">👥</span><span class="label">User Accounts</span></a></li>
+                <li><a href="{{ url_for('admin.admin_courses') }}"><span class="icon">📚</span><span class="label">Courses</span></a></li>
+                <li><a href="{{ url_for('admin.admin_applications') }}"><span class="icon">📝</span><span class="label">Applications</span></a></li>
+                <li><a href="{{ url_for('admin.admin_requests') }}"><span class="icon">📩</span><span class="label">Requests</span></a></li>
+                <li><a href="{{ url_for('admin.admin_assignments') }}"><span class="icon">🗂️</span><span class="label">Assignments</span></a></li>
+                <li><a href="{{ url_for('admin.admin_reviews') }}"><span class="icon">🔍</span><span class="label">Reviews</span></a></li>
+                <li><a href="{{ url_for('admin.admin_dates') }}"><span class="icon">📆</span><span class="label">Dates</span></a></li>
+                <li><a href="{{ url_for('admin.admin_reports') }}"><span class="icon">📊</span><span class="label">Reports & Analytics</span></a></li>
+
+
+
+                <!-- ta coordinator sidebar -->
+               {% elif 'scheduler' in current_user.roles and session['current_role'] == 'scheduler' %}
+                <li><a href="{{ url_for('ta_coordinator.dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <li><a href="{{ url_for('ta_coordinator.select_course') }}"><span class="icon">📁</span><span class="label">Assignments</span></a></li>
+                <li><a href="{{ url_for('ta_coordinator.issue_board') }}"><span class="icon">❗</span><span class="label">Issue Board</span></a></li>
+                <li><a href="{{ url_for('ta_coordinator.set_dates') }}"><span class="icon">📆</span><span class="label">Dates</span></a></li>
+                <li><a href="{{ url_for('ta_coordinator.coordinator_upload') }}"><span class="icon">📤</span><span class="label">Upload</span></a></li>
+
+                <!-- instructor sidebar -->
+                {% elif 'instructor' in current_user.roles and session['current_role'] == 'instructor' %}
+                <li><a href="{{ url_for('instructors.dashboard') }}"><span class="icon">🏠</span><span class="label">Instructor Home</span></a></li>
+                <li><a href="{{ url_for('instructors.instructor_requests', course_id=0) }}"><span class="icon">📩</span><span class="label">TA Requests</span></a></li>
+
+                <!-- student sidebar -->
+                {% elif 'student' in current_user.roles  and session['current_role'] == 'student' %}
+                <li><a href="{{ url_for('students.student_dashboard') }}"><span class="icon">🏠</span><span class="label">Dashboard</span></a></li>
+                <li><a href="{{ url_for('students.candidate_home') }}"><span class="icon">👤</span><span class="label">Candidate Home</span></a></li>
+                <li><a href="{{ url_for('students.build_profile') }}" id="profile-link"><span class="icon">📝</span><span class="label" id="profile-label">Edit Profile</span></a></li>
+                <li><a href="{{ url_for('students.assignments') }}"><span class="icon">📅</span><span class="label">Timetable</span></a></li> 
+                
+                {% endif %}
+
+                <!-- other dashboard routes -->
+                {% if 'admin' in current_user.roles and not session['current_role'] == 'admin' %}
+                <li><a href="{{ url_for('admin.admin_dashboard')}}"><span class="icon">🏠</span><span class="label">To Admin Dashboard</span></a></li>
+                {% endif %}
+
+                {% if 'scheduler' in current_user.roles and not session['current_role'] == 'scheduler' %}
+                <li><a href="{{ url_for('ta_coordinator.dashboard')}}"><span class="icon">🏠</span><span class="label">To Coordinator Dashboard</span></a></li>
+                {% endif %}
+
+                {% if 'instructor' in current_user.roles and not session['current_role'] == 'instructor' %}
+                <li><a href="{{ url_for('instructors.dashboard')}}"><span class="icon">🏠</span><span class="label">To Instructor Dashboard</span></a></li>
+                {% endif %}
+
+                {% if 'student' in current_user.roles and not session['current_role'] == 'student' %}
+                <li><a href="{{ url_for('students.candidate_home')}}"><span class="icon">🏠</span><span class="label">To Student Home</span></a></li>
+                {% endif %}
+
+
+                {% endif %}
+
+            </ul>
+        </nav>
+    </div>
+    
+    <!-- sidebar footer -->
+    <div class="bottom-section">
+        <ul>
+            <!-- TODO replace hashtag below with settings route -->
+            <li><a href="{{url_for('settings.settings')}}">  <span class="icon">⚙️</span><span class="label">Settings</span></a></li>
+            <li><a href="{{ url_for('support.about') }}"><span class="icon">ℹ️</span><span class="label">About</span></a></li>
+            <li><a href="{{ url_for('support.contact') }}"><span class="icon">📧</span><span class="label">Contact Us</span></a></li>
+            <li><a href="{{url_for('security.logout')}}" onclick="clearProfileData()"><span class="icon">↩️</span><span class="label">Logout</span></a></li>
+        </ul>
+    </div>
+
+</aside>
+
+<script>
+    document.getElementById('sidebar-toggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+    });
+    
+    // Check profile status for sidebar label
+    document.addEventListener('DOMContentLoaded', function() {
+        const profileLabel = document.getElementById('profile-label');
+        if (profileLabel) {
+            const hasProfile = localStorage.getItem('hasProfile');
+            console.log('Sidebar profile check - hasProfile:', hasProfile);
+            if (hasProfile !== 'true') {
+                profileLabel.textContent = 'Build Profile';
+                console.log('Sidebar: Changed to Build Profile');
+            } else {
+                console.log('Sidebar: Keeping Edit Profile');
+            }
+        }
+    });
+    
+    // Clear profile data when logging out
+    function clearProfileData() {
+        localStorage.removeItem('hasProfile');
+    }
+</script>
